@@ -99,6 +99,21 @@ async function claim(t: string) {
   if (error) throw error;
 }
 
+/** Onboarding's yes, saved right away: the guest account already exists by
+ *  the reminder screen, and many leave at the paywall before Ready ever
+ *  subscribes them, leaving no way to reach them. Quiet: no session, no
+ *  token or no network just means Ready (or Home) does it later. */
+export async function claimGrantedDevice(): Promise<void> {
+  try {
+    if (!Device.isDevice) return;
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) return;
+    await claim(await token());
+  } catch {
+    // Ready subscribes again after the paywall; nothing lost.
+  }
+}
+
 export async function enableNativePush(userId: string): Promise<PushStatus> {
   if (!Device.isDevice) return 'unsupported';
   const { status } = await Notifications.requestPermissionsAsync();
