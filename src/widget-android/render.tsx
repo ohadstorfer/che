@@ -1,3 +1,7 @@
+// The library calls these components as plain functions, outside React: the
+// React Compiler's memo cache is a hook there and throws "Invalid Hook Call".
+'use no memo';
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { ImageRequireSource } from 'react-native';
 import { FlexWidget, ImageWidget, OverlapWidget, SvgWidget, TextWidget, type WidgetInfo } from 'react-native-android-widget';
