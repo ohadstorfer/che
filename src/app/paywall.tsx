@@ -218,16 +218,23 @@ export default function Paywall() {
   // The yearly plan comes first and is chosen for her until she picks one
   // herself — even if the store lists the monthly plan a moment before it.
   const picked = useRef(false);
-  const shownPlans = (main?.plans ?? []).filter((p) => cfg?.show_monthly !== false || p.period !== 'month' || main!.plans.length === 1);
+  // The 40% offer she closed takes the regular yearly plan's place (the user,
+  // 2026-11-23): once seen out of onboarding, the yearly card is the offer.
+  const keptOffer = offerReady && offerSeen === true ? (catalog?.winback?.plans.find((p) => p.period === 'year') ?? null) : null;
+  const shownPlans = (main?.plans ?? [])
+    .filter((p) => cfg?.show_monthly !== false || p.period !== 'month' || main!.plans.length === 1)
+    .map((p) => (keptOffer && p.period === 'year' ? keptOffer : p));
   useEffect(() => {
     // Her pick stands unless that plan is no longer shown (the config arrived late and hid it).
     if (picked.current && !shownPlans.some((p) => p.id === selected)) picked.current = false;
     const first = shownPlans.find((p) => p.period === (cfg?.preselect ?? 'year')) ?? shownPlans[0];
     if (first && !picked.current && selected !== first.id) setSelected(first.id);
-  }, [main, selected, cfg]);
+  }, [main, selected, cfg, keptOffer?.id]);
 
   const plan = shownPlans.find((p) => p.id === selected) ?? null;
-  const creatorOffer = !!creator && billing.available && plan?.period === 'year';
+  const onOffer = !!keptOffer && plan?.id === keptOffer.id;
+  const offerOff = onOffer ? winbackDiscount(main, catalog?.winback ?? null) : null;
+  const creatorOffer = !!creator && billing.available && plan?.period === 'year' && !onOffer;
   
   // Out of onboarding the welcome screen is still underneath, so the app
   // starts fresh at Ready, bought or not: a guest saves her account there, and
@@ -531,6 +538,7 @@ export default function Paywall() {
                 plan={p}
                 selected={selected === p.id}
                 save={p.period === 'year' ? annualSaving(main.plans) : null}
+                offer={keptOffer && p.id === keptOffer.id ? { regular: main.plans.find((x) => x.period === 'year') ?? null, off: winbackDiscount(main, catalog?.winback ?? null) } : undefined}
                 onPress={() => {
                   tap();
                   picked.current = true;
@@ -568,8 +576,8 @@ export default function Paywall() {
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <View style={styles.actions}>
           <Button
-            title={creatorOffer ? 'Start my free month' : plan && trialLabel(plan) ? `Start ${trialLabel(plan)!.adj} free trial` : 'Continue'}
-            onPress={() => void (creatorOffer ? buyWithCreator() : buy('main', plan))}
+            title={creatorOffer ? 'Start my free month' : onOffer && !trialLabel(plan!) ? (offerOff ? `Claim ${offerOff}% off` : 'Claim offer') : plan && trialLabel(plan) ? `Start ${trialLabel(plan)!.adj} free trial` : 'Continue'}
+            onPress={() => void (creatorOffer ? buyWithCreator() : buy(onOffer ? 'winback' : 'main', plan))}
             loading={busy === 'buy' || (creatorOffer && busy === 'code')}
             disabled={!plan || !!busy}
           />
@@ -599,7 +607,11 @@ export default function Paywall() {
           <Text style={styles.terms}>
             {/* The date the store charges, counted the way it counts (a trial
                 month is a calendar month): the most binding line on the page. */}
-            {trialEnd(plan)
+            {plan.introPrice && trialEnd(plan)
+              ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
+              : plan.introPrice
+              ? `${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}. Auto-renews. Cancel anytime.`
+              : trialEnd(plan)
               ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
               : `${plan.priceString}/${perPeriod(plan)}. Renews automatically. Cancel anytime.`}
           </Text>
@@ -636,11 +648,35 @@ export default function Paywall() {
 
 // --- a plan, as a sticker -------------------------------------------------------
 
-function PlanCard({ plan, selected, save, onPress }: { plan: Plan; selected: boolean; save: number | null; onPress: () => void }) {
+function PlanCard({
+  plan,
+  selected,
+  save,
+  offer,
+  onPress,
+}: {
+  plan: Plan;
+  selected: boolean;
+  save: number | null;
+  /** The 40% offer standing in for the yearly plan: its first year, against the regular price. */
+  offer?: { regular: Plan | null; off: number | null };
+  onPress: () => void;
+}) {
   const name = plan.period === 'year' ? 'Yearly' : plan.period === 'week' ? 'Weekly' : 'Monthly';
   const trial = trialLabel(plan);
-  const tag = [trial ? `${trial.noun} free` : null, save ? `Save ${save}%` : null].filter(Boolean).join(' · ');
-  const under = plan.period === 'year' && plan.perMonthString ? `Just ${plan.perMonthString} a month` : `Billed every ${perPeriod(plan)}`;
+  const first = offer ? (plan.introPrice?.priceString ?? plan.priceString) : null;
+  const tag = offer
+    ? [trial ? `${trial.noun} free` : null, offer.off ? (trial ? `${offer.off}% off` : `${offer.off}% off your first year`) : trial ? null : 'Special offer']
+        .filter(Boolean)
+        .join(' · ')
+    : [trial ? `${trial.noun} free` : null, save ? `Save ${save}%` : null].filter(Boolean).join(' · ');
+  const under = offer
+    ? offer.regular
+      ? `Instead of ${offer.regular.priceString}`
+      : `Then ${plan.priceString} a year`
+    : plan.period === 'year' && plan.perMonthString
+      ? `Just ${plan.perMonthString} a month`
+      : `Billed every ${perPeriod(plan)}`;
   // The tag is the card's sibling, drawn after it: as a child, iOS paints the card's outline across it.
   return (
     <View>
@@ -648,7 +684,11 @@ function PlanCard({ plan, selected, save, onPress }: { plan: Plan; selected: boo
         onPress={onPress}
         accessibilityRole="radio"
         accessibilityState={{ selected }}
-        accessibilityLabel={`${name}, ${plan.priceString} a ${perPeriod(plan)}${tag ? `, ${tag}` : ''}`}
+        accessibilityLabel={
+          first
+            ? `${name}, ${first} for the first year${offer?.regular ? ` instead of ${offer.regular.priceString}` : ''}, then ${plan.priceString} a year${tag ? `, ${tag}` : ''}`
+            : `${name}, ${plan.priceString} a ${perPeriod(plan)}${tag ? `, ${tag}` : ''}`
+        }
         style={({ pressed }) => [
           styles.plan,
           selected ? styles.planSelected : styles.planFlat,
@@ -662,8 +702,8 @@ function PlanCard({ plan, selected, save, onPress }: { plan: Plan; selected: boo
         </View>
         {/* The amount she's billed is the biggest number on the card (Apple 3.1.2). */}
         <View style={{ alignItems: 'flex-end' }}>
-          <Text style={styles.planPrice}>{plan.priceString}</Text>
-          <Text style={styles.planUnder}>a {perPeriod(plan)}</Text>
+          <Text style={styles.planPrice}>{first ?? plan.priceString}</Text>
+          <Text style={styles.planUnder}>{first ? 'first year' : `a ${perPeriod(plan)}`}</Text>
         </View>
       </Pressable>
       {tag ? (
@@ -695,7 +735,9 @@ function TrialSteps({ plan, tones }: { plan: Plan; tones?: PaywallConfig['timeli
     { when: `In ${Math.max(1, days - 2)} days`, what: 'We’ll remind you that your free trial is ending.', icon: 'notifications', tone: tone(1, pastel.sky) },
     {
       when: `In ${days} days`,
-      what: `Your ${plan.period === 'year' ? 'yearly' : plan.period === 'week' ? 'weekly' : 'monthly'} plan starts. You’ll be charged ${plan.priceString}.`,
+      what: plan.introPrice
+        ? `Your first year starts. You’ll be charged ${plan.introPrice.priceString}, then ${plan.priceString} a year after that.`
+        : `Your ${plan.period === 'year' ? 'yearly' : plan.period === 'week' ? 'weekly' : 'monthly'} plan starts. You’ll be charged ${plan.priceString}.`,
       icon: 'star',
       tone: tone(2, pastel.lav),
     },
@@ -802,7 +844,10 @@ function WinbackSheet({
             {regular ? <Text style={styles.offerOld}>{regular.priceString}</Text> : null}
             <Text style={styles.offerNew}>{firstYear}</Text>
           </View>
-          <Text style={styles.offerPer}>for your first year · {until ? `until ${formatDate(until)}` : 'only now'}</Text>
+          <Text style={styles.offerPer}>
+            {offer && trialLabel(offer) ? `for your first year, after ${trialLabel(offer)!.noun} free` : 'for your first year'} ·{' '}
+            {until ? `until ${formatDate(until)}` : 'only now'}
+          </Text>
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <View style={{ alignSelf: 'stretch', gap: 2, marginTop: 14 }}>
             <Button title="Claim offer" onPress={onClaim} loading={busy} />
@@ -814,7 +859,12 @@ function WinbackSheet({
           <View style={styles.offerFine}>
             {/* After the cheaper first year she renews at the offer product's own
                 price, which need not be the regular annual's. */}
-            {offer?.introPrice ? <Text style={styles.terms}>Then {offer.priceString}/year. Cancel anytime.</Text> : null}
+            {offer?.introPrice ? (
+              <Text style={styles.terms}>
+                {trialEnd(offer) ? `Free until ${formatDate(trialEnd(offer)!)}, then ${offer.introPrice.priceString} for the first year and ` : 'Then '}
+                {offer.priceString}/year. Cancel anytime.
+              </Text>
+            ) : null}
             <Legal />
           </View>
         </SafeAreaView>

@@ -199,24 +199,29 @@ function plan(product: ProductSubscription, introEligible: boolean): Plan | null
 
   // Play lists a base plan and the offers on it she can still take; each is a
   // run of phases ending in the regular price. The paywall can say exactly
-  // two shapes: the base plan alone, or one opening phase (a free trial or a
-  // cheaper start) and then the regular price. An offer with more phases
-  // would be bought with prices the paywall never showed, so it is skipped
-  // (and reported). Of the two-phase offers, a free trial comes first, then
-  // the longer one, then the id, so the pick never depends on Play's order.
+  // three shapes: the base plan alone; one opening phase (a free trial or a
+  // cheaper start) and then the regular price; or a free trial, then a cheaper
+  // start, then the regular price (the 40% offer with its free week,
+  // 2026-11-23). Any other offer would be bought with prices the paywall never
+  // showed, so it is skipped (and reported). The fuller offer wins, then a
+  // free trial first, then the longer opening, then the id, so the pick never
+  // depends on Play's order.
   // Offers kept for discount codes are never what the paywall shows.
   const phaseCount = (o: (typeof product.subscriptionOffers)[number]) => o.pricingPhasesAndroid?.pricingPhaseList.length ?? 0;
+  const micros = (o: (typeof product.subscriptionOffers)[number], i: number) => Number(o.pricingPhasesAndroid!.pricingPhaseList[i].priceAmountMicros);
+  // Three phases only as free trial → paid start → regular.
+  const readable = (o: (typeof product.subscriptionOffers)[number]) =>
+    phaseCount(o) <= 2 || (phaseCount(o) === 3 && micros(o, 0) === 0 && micros(o, 1) > 0);
   const candidates = product.subscriptionOffers
     .filter((o) => o.offerTokenAndroid && phaseCount(o) > 0)
     .filter((o) => !isCodeOffer(o.offerTagsAndroid));
-  const tooLong = candidates.filter((o) => phaseCount(o) > 2);
-  if (tooLong.length) unreadable('play offer with more than 2 phases', { product: product.id, offers: tooLong.map((o) => o.id) });
-  const freeFirst = (o: (typeof candidates)[number]) =>
-    phaseCount(o) === 2 && Number(o.pricingPhasesAndroid!.pricingPhaseList[0].priceAmountMicros) === 0 ? 1 : 0;
+  const tooLong = candidates.filter((o) => !readable(o));
+  if (tooLong.length) unreadable('play offer the paywall cannot show', { product: product.id, offers: tooLong.map((o) => o.id) });
+  const freeFirst = (o: (typeof candidates)[number]) => (phaseCount(o) >= 2 && micros(o, 0) === 0 ? 1 : 0);
   const firstDays = (o: (typeof candidates)[number]) =>
-    phaseCount(o) === 2 ? lengthDays(isoLength(o.pricingPhasesAndroid!.pricingPhaseList[0].billingPeriod) ?? { months: 0, days: 0 }) : 0;
+    phaseCount(o) >= 2 ? lengthDays(isoLength(o.pricingPhasesAndroid!.pricingPhaseList[0].billingPeriod) ?? { months: 0, days: 0 }) : 0;
   const offer = candidates
-    .filter((o) => phaseCount(o) <= 2)
+    .filter(readable)
     .sort(
       (a, b) =>
         phaseCount(b) - phaseCount(a) ||
@@ -228,14 +233,22 @@ function plan(product: ProductSubscription, introEligible: boolean): Plan | null
   offerTokens.set(product.id, offer.offerTokenAndroid!);
   const phases = offer.pricingPhasesAndroid!.pricingPhaseList;
   const regular = phases[phases.length - 1];
-  const first = phases.length > 1 ? phases[0] : null;
+  // Opening phases before the regular price: [free or paid], or [free, paid].
+  const openers = phases.slice(0, -1);
+  const free = openers.length && Number(openers[0].priceAmountMicros) === 0 ? openers[0] : null;
+  const paid = openers.find((p) => Number(p.priceAmountMicros) > 0) ?? null;
   const price = Number(regular.priceAmountMicros) / 1_000_000;
   const period = periodOf(regular.billingPeriod);
-  const firstPrice = first ? Number(first.priceAmountMicros) / 1_000_000 : 0;
-  const one = first ? isoLength(first.billingPeriod) : null;
-  if (first && !one) unreadable('play phase period', { product: product.id, offer: offer.id, period: first.billingPeriod });
-  const firstLength = first && one ? timesLength(one, first.billingCycleCount) : null;
-  const trial = first && firstPrice === 0 && firstLength && lengthDays(firstLength) > 0 ? firstLength : null;
+  const lengthOf = (p: (typeof phases)[number] | null) => {
+    if (!p) return null;
+    const one = isoLength(p.billingPeriod);
+    if (!one) unreadable('play phase period', { product: product.id, offer: offer.id, period: p.billingPeriod });
+    return one ? timesLength(one, p.billingCycleCount) : null;
+  };
+  const freeLength = lengthOf(free);
+  const trial = freeLength && lengthDays(freeLength) > 0 ? freeLength : null;
+  const first = paid;
+  const firstPrice = paid ? Number(paid.priceAmountMicros) / 1_000_000 : 0;
   return {
     id: product.id,
     period,

@@ -59,7 +59,10 @@ export type OnboardingStep =
   | 'intro'
   | 'class'
   | 'streak'
-  | 'offer';
+  | 'offer'
+  | 'feel'
+  | 'proof'
+  | 'gift';
 
 const DEVICE_KEY = 'posta.onboarding-device';
 const sentSteps = new Set<OnboardingStep>();

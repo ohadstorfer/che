@@ -42,6 +42,26 @@ of any broken row. A broken row is never shown to anyone.
 Only `name`, `why`, `struggle` and `goal` can be skipped. A skipped `why`
 counts as "trip", a skipped `goal` as 10 minutes.
 
+## Reviews before the gift: `onboarding_reviews`
+
+```json
+[
+  { "title": "Recommended on Reddit", "date": "Nov 15",
+    "text": "There is an app now, named Posta. …",
+    "who": "AirportBusiness9023 · r/SpanishLearning" }
+]
+```
+
+The cards on the "Join the happy argentinizados" screen, in order, up to 4.
+`title`, `text` and `who` are required, `date` is optional. Real quotes only,
+from where they were written. A row missing a field is dropped; an empty or
+broken list shows the app's own copy. Changed here, it shows on the next app
+launch (read once at welcome).
+
+```sql
+update app_config set value = '[ … ]'::jsonb, updated_at = now() where key = 'onboarding_reviews';
+```
+
 ## A/B tests
 
 Any value above can be a test instead:

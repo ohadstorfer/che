@@ -16,6 +16,7 @@ import { courseArt, packArt } from '@/lib/word-art';
 // app_config keys:
 //   · paywall          PaywallConfig: headline, plans shown, the close button and its 40% offer
 //   · onboarding_skip  questions left out: any of name, why, struggle, goal
+//   · onboarding_reviews  the reviews screen before the gift: [{ title, text, who, date? }]
 //   · experiments      splits for custom screens: { "bf": { "a": 50, "none": 50 } };
 //                      a screen with audience { experiment: "bf", variant: "a" } shows
 //                      only to "a" (a variant with no screens is the control)
@@ -105,7 +106,7 @@ const optNum = (v: unknown) => v === undefined || (typeof v === 'number' && Numb
 
 // --- app_config ----------------------------------------------------------------
 
-const KEYS = ['paywall', 'onboarding_skip', 'experiments'];
+const KEYS = ['paywall', 'onboarding_skip', 'experiments', 'onboarding_reviews'];
 let configAsk: Promise<Map<string, unknown>> | null = null;
 
 function loadConfig() {
@@ -143,7 +144,33 @@ export function prefetchRemoteConfig() {
   void loadConfig().then((m) => {
     const v = m.get('onboarding_skip');
     if (Array.isArray(v)) skipNow = v.filter((x) => (SKIPPABLE as readonly string[]).includes(x)) as Skippable[];
+    reviewsNow = validReviews(m.get('onboarding_reviews'));
   });
+}
+
+/** A review on the screen before the gift: a real quote, where it was written. */
+export interface Review {
+  title: string;
+  text: string;
+  /** "Dalia W. · Buenos Aires Expats (Facebook)" */
+  who: string;
+  /** "Oct 30"; left out, the card shows none. */
+  date?: string;
+}
+let reviewsNow: Review[] | null = null;
+/** Only well-formed rows; an empty or broken list is null (the app's own list shows). */
+function validReviews(v: unknown): Review[] | null {
+  if (!Array.isArray(v)) return null;
+  const out = v
+    .filter((r): r is Record<string, unknown> => !!r && typeof r === 'object' && str(r.title) && str(r.text) && str(r.who) && optStr(r.date))
+    .slice(0, 4)
+    .map((r) => ({ title: String(r.title), text: String(r.text), who: String(r.who), date: str(r.date) ? String(r.date) : undefined }));
+  return out.length ? out : null;
+}
+/** The reviews if they're already here (asked at welcome), for the screen's first frame. */
+export const peekReviews = () => reviewsNow;
+export async function onboardingReviews(): Promise<Review[] | null> {
+  return validReviews(await resolve<unknown>((await loadConfig()).get('onboarding_reviews')));
 }
 let skipNow: Skippable[] | null = null;
 /** The skip list if it's already here and a plain list (not a test): for onboarding's first frame. */

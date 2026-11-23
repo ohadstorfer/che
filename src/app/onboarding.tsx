@@ -47,6 +47,7 @@ import { MASCOT_NAME, MascotSays, pop, type Pose, POSE, SpeechBubble } from '@/c
 import { EASE_OUT, IconButton, ProgressBar, rise, slide } from '@/components/onboarding-ui';
 import { type Provider, SocialButtons } from '@/components/social-buttons';
 import { StreakCelebration } from '@/components/streak-celebration';
+import { FeelScreen, GiftScreen, ReviewsScreen } from '@/components/pre-paywall';
 import { Button } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { r } from '@/lib/cheer-deck';
@@ -108,7 +109,7 @@ import { clay, colors, font, pastel, radius, type } from '@/lib/theme';
 // picks: no reply per answer (2026-11-17).
 // ---------------------------------------------------------------------------
 
-type Step = 'name' | 'level' | 'why' | 'try' | 'struggle' | 'goal' | 'building' | 'intro' | 'class' | 'streak' | 'notify' | 'offer' | 'account' | 'screen';
+type Step = 'name' | 'level' | 'why' | 'try' | 'struggle' | 'goal' | 'building' | 'intro' | 'class' | 'streak' | 'notify' | 'offer' | 'feel' | 'proof' | 'gift' | 'account' | 'screen';
 /** The order, by where notifications are asked (app_config `onboarding_notify_at`). */
 const ORDER: Record<NotifyAt, Step[]> = {
   after_class: ['name', 'level', 'why', 'struggle', 'goal', 'building', 'intro', 'class', 'streak', 'notify', 'account'],
@@ -124,7 +125,7 @@ const BAR: Record<NotifyAt, Step[]> = {
   after_build: ['name', 'level', 'why', 'struggle', 'goal', 'notify'],
 };
 /** Full-screen steps: no back button or bar above them. */
-const BARE: Step[] = ['intro', 'class', 'streak', 'offer', 'screen'];
+const BARE: Step[] = ['intro', 'class', 'streak', 'offer', 'feel', 'proof', 'gift', 'screen'];
 /** Where back goes, where it isn't simply the step before: a moment (the
  *  builder, the class, the streak) is never gone back into. */
 const BACK: Record<NotifyAt, Partial<Record<Step, Step>>> = {
@@ -133,9 +134,9 @@ const BACK: Record<NotifyAt, Partial<Record<Step, Step>>> = {
 };
 /** The steps the funnel table knows (its check constraint); the new ones wait for a migration. */
 // intro → class → streak: reaching streak means she finished the trial class.
-const TRACKED = new Set<Step>(['name', 'level', 'why', 'try', 'struggle', 'goal', 'building', 'intro', 'class', 'streak', 'notify', 'offer', 'account']);
+const TRACKED = new Set<Step>(['name', 'level', 'why', 'try', 'struggle', 'goal', 'building', 'intro', 'class', 'streak', 'notify', 'offer', 'feel', 'proof', 'gift', 'account']);
 /** Past the builder, where her guest account exists: kept, so a restart comes back here (lib/onboarding.ts). */
-const RESUMABLE = new Set<Step>(['intro', 'class', 'streak', 'notify', 'offer']);
+const RESUMABLE = new Set<Step>(['intro', 'class', 'streak', 'notify', 'offer', 'feel', 'proof', 'gift']);
 /** Where a restart lands: the step she was on (in the class, its screen). */
 const resumeAt = (s: string): Step => (RESUMABLE.has(s as Step) ? (s as Step) : 'intro');
 
@@ -315,7 +316,12 @@ export default function Onboarding() {
   const back = () => {
     // The beat before the paywall, and the Day 1 screen once the class is done
     // (its reminder may already be answered), are not gone back from.
-    if (step === 'offer' || step === 'screen' || (step === 'streak' && notifyAt === 'after_class')) return;
+    if (step === 'offer' || step === 'feel' || step === 'screen' || (step === 'streak' && notifyAt === 'after_class')) return;
+    // These go back one beat; the loader before the feeling isn't replayed.
+    if (step === 'proof') return goStep('feel', -1);
+    if (step === 'gift') return goStep('proof', -1);
+    // The first class is a must (2026-11-22): from its opener on, only forward.
+    if (step === 'intro' || step === 'class') return;
     if (index === 0) return router.canGoBack() ? router.back() : router.replace('/welcome');
     // A left-out question is never gone back to: the one before it instead.
     let to: Step | undefined = BACK[notifyAt][step] ?? STEPS[index - 1];
@@ -363,7 +369,7 @@ export default function Onboarding() {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      // The class asks before it lets her go (its own handler, next in line).
+      // The class has its own handler (next in line): it keeps her in.
       if (step === 'class') return false;
       back();
       return true;
@@ -432,13 +438,20 @@ export default function Onboarding() {
             );
           })()
         ) : step === 'offer' ? (
-          <OfferLoading player={pancho} reduced={reduced} onDone={() => void toPaywall()} />
+          <OfferLoading player={pancho} reduced={reduced} onDone={() => goStep('feel')} />
+        ) : step === 'feel' ? (
+          <FeelScreen onNext={() => goStep('proof')} />
+        ) : step === 'proof' ? (
+          <ReviewsScreen onNext={() => goStep('gift')} />
+        ) : step === 'gift' ? (
+          <GiftScreen onNext={() => void toPaywall()} />
         ) : step === 'class' ? (
           <FirstClassLesson
             level={a.level}
             part={jump ? devPart : undefined}
             startAt={classAt}
             startScript={classScript}
+            resumed={resumed?.step === 'class' && typeof resumed.classAt === 'number'}
             onProgress={(at, script) => {
               setClassAt(at);
               setClassScript(script);
