@@ -15,6 +15,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { usePostHog } from 'posthog-react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
 import Animated, {
@@ -22,6 +23,7 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
@@ -34,12 +36,16 @@ import {
   type Attachment,
   type FeedbackMessage,
   MAX_IMAGES,
-  feedbackAccess,
   feedbackContext,
+  feedbackStore,
   imageUrls,
   loadThread,
+  markBubbleSeen,
   markFeedbackRead,
+  onOpenFeedback,
   sendFeedback,
+  setBubbleHidden,
+  useFeedbackAccess,
 } from '@/lib/feedback';
 import { listenForFeedbackPush } from '@/lib/feedback-push';
 import { success, tap } from '@/lib/haptics';
@@ -60,6 +66,12 @@ import { useWelcomeTourOn } from '@/lib/welcome-tour';
 //
 // A rosa dot on the bubble counts the team's replies she hasn't read; a push
 // brings them too, and tapping that push opens the chat.
+//
+// Day 2 (docs/feedback-bubble-day2.md): every account gets the chat from its
+// second day. For them the bubble floats on the tabs only (not over a class,
+// a call or the paywall), says what it is once, and can be hidden from the
+// chat; the chat then lives in Account ("Talk to the team"), which opens it
+// through openFeedback(). Testers keep it on every screen.
 // ---------------------------------------------------------------------------
 
 const SIZE = 52;
@@ -68,6 +80,10 @@ const SPOT_KEY = 'feedback-bubble-spot';
 /** Where the bubble starts: the right edge, a little below the middle. */
 const DEFAULT_SPOT = { right: true, at: 0.62 };
 const POLL_MS = 60_000;
+/** Where a day-2 bubble floats; testers get it everywhere. */
+const TAB_ROUTES = new Set(['/home', '/words', '/culture', '/hablar']);
+/** How long the first-time label stays beside the bubble. */
+const LABEL_MS = 4_500;
 const SHEET_POLL_MS = 8_000;
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
@@ -79,7 +95,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function FeedbackLayer() {
   const { session } = useAuth();
   const pathname = usePathname();
-  const [access, setAccess] = useState({ open: false, unread: 0 });
+  const posthog = usePostHog();
+  const access = useFeedbackAccess();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [shot, setShot] = useState<Attachment | null>(null);
   const [capturing, setCapturing] = useState(false);
@@ -87,7 +104,7 @@ export function FeedbackLayer() {
   const userId = session?.user.id;
 
   const refresh = useCallback(() => {
-    feedbackAccess().then(setAccess);
+    void feedbackStore.refresh();
   }, []);
 
   // Whether she sees it changes with who she is, and with the switch.
@@ -101,10 +118,11 @@ export function FeedbackLayer() {
     };
   }, [refresh, userId]);
 
-  const openSheet = useCallback(async (withScreenshot: boolean) => {
+  const openSheet = useCallback(async (withScreenshot: boolean, source: 'bubble' | 'account' | 'push') => {
     if (busy.current) return;
     busy.current = true;
     tap();
+    posthog?.capture('feedback_opened', { source });
     let captured: Attachment | null = null;
     if (withScreenshot) {
       setCapturing(true);
@@ -116,12 +134,14 @@ export function FeedbackLayer() {
     setShot(captured);
     setSheetOpen(true);
     busy.current = false;
-  }, []);
+  }, [posthog]);
+
+  useEffect(() => onOpenFeedback(() => void openSheet(false, 'account')), [openSheet]);
 
   useEffect(
     () =>
       listenForFeedbackPush({
-        opened: (d) => (d.feedback === 'reply' ? openSheet(false) : router.push(`/admin/feedback/${d.user}`)),
+        opened: (d) => (d.feedback === 'reply' ? openSheet(false, 'push') : router.push(`/admin/feedback/${d.user}`)),
         received: refresh,
       }),
     [openSheet, refresh],
@@ -131,20 +151,54 @@ export function FeedbackLayer() {
     setSheetOpen(false);
     refresh();
   }, [refresh]);
-  const read = useCallback(() => setAccess((a) => (a.unread ? { ...a, unread: 0 } : a)), []);
-  const pressBubble = useCallback(() => openSheet(true), [openSheet]);
+  const read = useCallback(() => feedbackStore.get().unread && feedbackStore.patch({ unread: 0 }), []);
+  const pressBubble = useCallback(() => openSheet(true, 'bubble'), [openSheet]);
 
   // The welcome tour dims everything; the bubble would float over it.
   const touring = useWelcomeTourOn();
-  const visible = access.open && !pathname.startsWith('/admin') && !sheetOpen && !touring;
+  const where = access.tester || TAB_ROUTES.has(pathname);
+  const visible = access.bubble && where && !pathname.startsWith('/admin') && !sheetOpen && !touring;
+
+  // The first time it floats, a label beside it says what it is, once.
+  const [label, setLabel] = useState(false);
+  const firstShown = useRef(false);
+  useEffect(() => {
+    if (!visible || !access.first || firstShown.current) return;
+    firstShown.current = true;
+    posthog?.capture('feedback_bubble_shown', { tester: access.tester });
+    markBubbleSeen();
+    setLabel(true);
+    const t = setTimeout(() => setLabel(false), LABEL_MS);
+    return () => clearTimeout(t);
+  }, [visible, access.first, access.tester, posthog]);
+  useEffect(() => {
+    if (!visible) setLabel(false);
+  }, [visible]);
+
+  const toggleBubble = useCallback(
+    (hidden: boolean) => {
+      posthog?.capture(hidden ? 'feedback_bubble_hidden' : 'feedback_bubble_restored');
+      void setBubbleHidden(hidden);
+    },
+    [posthog],
+  );
 
   return (
     <>
-      <Bubble visible={visible} capturing={capturing} unread={access.unread} onPress={pressBubble} />
+      <Bubble
+        visible={visible}
+        capturing={capturing}
+        unread={access.unread}
+        label={label}
+        onPress={pressBubble}
+      />
       <FeedbackSheet
         open={sheetOpen}
         screenshot={shot}
         route={pathname}
+        bubbleOn={access.bubble}
+        onBubble={toggleBubble}
+        onSent={() => posthog?.capture('feedback_sent')}
         onRead={read}
         onClose={close}
       />
@@ -158,13 +212,17 @@ function Bubble({
   visible,
   capturing,
   unread,
+  label,
   onPress,
 }: {
   visible: boolean;
   capturing: boolean;
   unread: number;
+  /** Show "Tell us anything" beside it (its first appearance). */
+  label: boolean;
   onPress: () => void;
 }) {
+  const reduced = useReducedMotion();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const minY = insets.top + 8;
@@ -173,6 +231,9 @@ function Bubble({
   const rightX = width - SIZE - EDGE;
 
   const [spot, setSpot] = useState<typeof DEFAULT_SPOT | null>(null);
+  /** Which edge it sits on, so the label opens toward the screen. */
+  const [onRight, setOnRight] = useState(DEFAULT_SPOT.right);
+  const labelIn = useSharedValue(0);
   const x = useSharedValue(rightX);
   const y = useSharedValue(minY + (maxY - minY) * DEFAULT_SPOT.at);
   const startX = useSharedValue(0);
@@ -192,7 +253,18 @@ function Bubble({
     if (!spot) return;
     x.set(spot.right ? rightX : leftX);
     y.set(minY + (maxY - minY) * spot.at);
+    setOnRight(spot.right);
   }, [spot, leftX, rightX, minY, maxY, x, y]);
+
+  // In a beat after the bubble lands; out quicker than it came.
+  useEffect(() => {
+    const on = label && visible && !capturing;
+    labelIn.set(
+      on
+        ? withDelay(260, withTiming(1, { duration: 220, easing: EASE_OUT }))
+        : withTiming(0, { duration: 160, easing: EASE_OUT }),
+    );
+  }, [label, visible, capturing, labelIn]);
 
   // Hidden at once for a screenshot (it mustn't be in the picture); otherwise
   // it fades in and out, never popping from nothing.
@@ -204,6 +276,7 @@ function Bubble({
   const save = useCallback(
     (right: boolean, top: number) => {
       const at = maxY > minY ? Math.min(1, Math.max(0, (top - minY) / (maxY - minY))) : DEFAULT_SPOT.at;
+      setOnRight(right);
       AsyncStorage.setItem(SPOT_KEY, JSON.stringify({ right, at })).catch(() => {});
     },
     [minY, maxY],
@@ -266,6 +339,13 @@ function Bubble({
     ],
   }));
 
+  const labelStyle = useAnimatedStyle(() => {
+    const t = labelIn.get();
+    if (reduced) return { opacity: t };
+    const from = onRight ? 8 : -8;
+    return { opacity: t, transform: [{ translateX: (1 - t) * from }, { scale: 0.96 + 0.04 * t }] };
+  });
+
   return (
     <GestureDetector gesture={gesture}>
       <Animated.View
@@ -273,6 +353,21 @@ function Bubble({
         accessibilityRole="button"
         accessibilityLabel={unread ? `Feedback, ${unread} new ${unread === 1 ? 'reply' : 'replies'}` : 'Send feedback'}
         style={[styles.bubble, style]}>
+        {label ? (
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.labelWrap,
+              onRight ? styles.labelLeft : styles.labelRight,
+              { transformOrigin: onRight ? 'right' : 'left' },
+              labelStyle,
+            ]}>
+            <View style={styles.label}>
+              <Text style={styles.labelTitle}>Tell us anything</Text>
+              <Text style={styles.labelText}>We read every message</Text>
+            </View>
+          </Animated.View>
+        ) : null}
         {/* The face carries the outline; the dot is its sibling so iOS doesn't paint the outline across it. */}
         <View style={styles.bubbleFace}>
           <Ionicons name="chatbubble-ellipses" size={24} color={colors.ink} />
@@ -301,12 +396,19 @@ function FeedbackSheet({
   open,
   screenshot,
   route,
+  bubbleOn,
+  onBubble,
+  onSent,
   onRead,
   onClose,
 }: {
   open: boolean;
   screenshot: Attachment | null;
   route: string;
+  /** Whether the floating bubble is on for her (she can hide it from here). */
+  bubbleOn: boolean;
+  onBubble: (hidden: boolean) => void;
+  onSent: () => void;
   onRead: () => void;
   onClose: () => void;
 }) {
@@ -396,6 +498,7 @@ function FeedbackSheet({
       try {
         const saved = await sendFeedback(item.body, item.attachments, feedbackContext(routeAtOpen.current));
         success();
+        onSent();
         setMessages((m) => [...(m ?? []), saved]);
         // The photo she just sent is on this phone already: show it from there.
         setUrls((u) => {
@@ -410,7 +513,7 @@ function FeedbackSheet({
         );
       }
     },
-    [],
+    [onSent],
   );
 
   const submit = () => {
@@ -484,6 +587,16 @@ function FeedbackSheet({
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={styles.title}>Feedback</Text>
                     <Text style={styles.subtitle}>Bugs, ideas, anything. We read every message.</Text>
+                    <View style={styles.bubbleRow}>
+                      {bubbleOn ? null : <Text style={styles.bubbleNote}>Bubble hidden. This chat stays in Account.</Text>}
+                      <Pressable
+                        onPress={() => onBubble(bubbleOn)}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
+                        <Text style={styles.bubbleLink}>{bubbleOn ? 'Hide bubble' : 'Show it'}</Text>
+                      </Pressable>
+                    </View>
                   </View>
                   <Pressable
                     onPress={onClose}
@@ -718,6 +831,18 @@ const styles = StyleSheet.create({
     boxShadow: clay.chip,
   },
   dotText: { ...font.body[800], fontSize: 12, lineHeight: 14, color: colors.onPrimary },
+  labelWrap: { position: 'absolute', top: 0, height: SIZE, width: 220, justifyContent: 'center' },
+  labelLeft: { right: SIZE + 10, alignItems: 'flex-end' },
+  labelRight: { left: SIZE + 10, alignItems: 'flex-start' },
+  label: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: radius.md,
+    backgroundColor: colors.card,
+    boxShadow: clay.float,
+  },
+  labelTitle: { ...font.body[800], fontSize: 15, color: colors.ink },
+  labelText: { ...font.body[600], fontSize: 13, color: colors.muted },
 
   scrim: { backgroundColor: 'rgba(58, 42, 32, 0.38)' },
   dock: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
@@ -736,6 +861,9 @@ const styles = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   title: { ...font.display[900], fontSize: 24, letterSpacing: -0.3, color: colors.ink },
   subtitle: { ...font.body[600], fontSize: 14, color: colors.muted },
+  bubbleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, marginTop: 4 },
+  bubbleNote: { ...font.body[600], fontSize: 13, color: colors.muted },
+  bubbleLink: { ...font.body[800], fontSize: 13, color: colors.primary, textDecorationLine: 'underline' },
   close: {
     width: 38,
     height: 38,

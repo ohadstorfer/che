@@ -34,7 +34,7 @@ import { colors, radius } from "@/lib/theme";
 
 type Rows = (DbRow & { published: boolean })[];
 
-type Params = { part?: string; source?: string; level?: string };
+type Params = { part?: string; source?: string; level?: string; resumed?: string };
 
 export default function FirstClassAdmin() {
   const params = useLocalSearchParams<Params>();
@@ -84,6 +84,7 @@ function Preview({ params }: { params: Params }) {
         level={level}
         source={playing}
         admin
+        resumed={params.resumed === "1"}
         onClose={() =>
           params.source || params.part ? close() : setPlaying(null)
         }

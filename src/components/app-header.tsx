@@ -22,6 +22,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/lib/auth";
+import { useFeedbackAccess } from "@/lib/feedback";
 import { localDateStr, WEEKDAY_INITIALS, weekDates } from "@/lib/dates";
 import { streakStatus, type StreakStatus } from "@/lib/streak";
 import { fetchStreakWeek, useStreakWeekValue } from "@/lib/streak-week";
@@ -290,6 +291,8 @@ export function AppHeader({
   // Lit only once today's round is in — until then the chip waits in cream
   // with an ash flame, the same as the widget.
   const lit = status?.kind === "alive" && status.today;
+  // A reply from the team she hasn't read: a dot on the way into Account.
+  const { unread } = useFeedbackAccess();
 
   return (
     <View style={[styles.header, { paddingTop: 12 + insets.top }]}>
@@ -379,7 +382,7 @@ export function AppHeader({
           <Pressable
             onPress={() => router.push("/account")}
             accessibilityRole="button"
-            accessibilityLabel="Account"
+            accessibilityLabel={unread > 0 ? "Account, new reply from the team" : "Account"}
             hitSlop={6}
             style={({ pressed }) => [
               { transform: [{ scale: pressed ? press.scale : 1 }] },
@@ -392,6 +395,7 @@ export function AppHeader({
               contentFit="cover"
               accessible={false}
             />
+            {unread > 0 ? <View style={styles.avatarDot} /> : null}
           </Pressable>
         </View>
         {/* The week in a clay tray on the oat — hidden for now (SHOW_WEEK).
@@ -541,6 +545,17 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     backgroundColor: pastel.butter,
     boxShadow: clay.surface,
+  },
+  avatarDot: {
+    position: "absolute",
+    top: -1,
+    right: -1,
+    width: 13,
+    height: 13,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: colors.bg,
+    backgroundColor: colors.primary,
   },
   tray: {
     paddingVertical: 12,

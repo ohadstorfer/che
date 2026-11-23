@@ -12,7 +12,7 @@ import { Button } from '@/components/ui';
 import { HiddenFromReplay } from '@/lib/analytics';
 import { versionLabel } from '@/lib/app-updates';
 import { useAuth } from '@/lib/auth';
-import { loadInbox } from '@/lib/feedback';
+import { feedbackStore, loadInbox, openFeedback, useFeedbackAccess } from '@/lib/feedback';
 import { isGuest } from '@/lib/guest';
 import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 import { goBack, resetTo } from '@/lib/nav';
@@ -67,8 +67,15 @@ function Account() {
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Testers' unread messages, shown on the Feedback row.
+  // Testers' unread messages, shown on the staff Feedback inbox row.
   const [unread, setUnread] = useState(0);
+  // Her own chat with the team (from day 2, or a tester): "Talk to the team".
+  const feedback = useFeedbackAccess();
+  useFocusEffect(
+    useCallback(() => {
+      void feedbackStore.refresh();
+    }, []),
+  );
   const [version, setVersion] = useState<string | null>(null);
   useEffect(() => {
     void versionLabel().then(setVersion);
@@ -163,6 +170,18 @@ function Account() {
               />
             </>
           ) : null}
+          {feedback.chat ? (
+            <>
+              <View style={styles.divider} />
+              <Row
+                icon="chatbubble-ellipses-outline"
+                tone="butter"
+                label="Talk to the team"
+                detail={feedback.unread > 0 ? `${feedback.unread} new` : undefined}
+                onPress={openFeedback}
+              />
+            </>
+          ) : null}
           <View style={styles.divider} />
           <Row icon="shield-checkmark-outline" tone="sage" label="Privacy policy" onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)} />
           <View style={styles.divider} />
@@ -177,7 +196,7 @@ function Account() {
               <Row
                 icon="chatbubbles-outline"
                 tone="sky"
-                label="Feedback"
+                label="Feedback inbox"
                 detail={unread > 0 ? `${unread} unread` : undefined}
                 onPress={() => router.push('/admin/feedback')}
               />

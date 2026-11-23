@@ -142,8 +142,19 @@ function signInInstead(error: Pick<AuthError, 'message'> & { code?: string }): b
   );
 }
 
-/** After signing in to an account she already had. */
-async function switched(): Promise<SaveResult> {
+/** Asked while she is still the guest, right before signing in elsewhere:
+ *  a one-time token the other account redeems for the guest's streak
+ *  (guest_handoff). Null when there is no guest session to hand off from. */
+async function handoff(): Promise<string | null> {
+  const { data, error } = await supabase.rpc('guest_handoff');
+  return error ? null : ((data as string | null) ?? null);
+}
+
+/** After signing in to another account (her own, or a brand-new one when
+ *  linking was refused): the guest's streak follows her unless that account
+ *  has one of its own (claim_guest_handoff). */
+async function switched(token: string | null): Promise<SaveResult> {
+  if (token) await supabase.rpc('claim_guest_handoff', { p_token: token }).then(() => {}, () => {});
   const { data } = await supabase.auth.getUser();
   return { status: 'switched', returning: !!data.user?.user_metadata?.onboarding };
 }
@@ -155,9 +166,10 @@ export async function saveWithApple(): Promise<SaveResult> {
     let result: SaveResult = { status: 'saved' };
     if (linked.error) {
       if (!signInInstead(linked.error)) return { status: 'error', message: linked.error.message };
+      const ticket = await handoff();
       const { error } = await supabase.auth.signInWithIdToken({ provider: 'apple', token, nonce });
       if (error) return { status: 'error', message: error.message };
-      result = await switched();
+      result = await switched(ticket);
     }
     if (name) void supabase.auth.updateUser({ data: { full_name: name } });
     return result;
@@ -169,8 +181,9 @@ export async function saveWithApple(): Promise<SaveResult> {
 
 export async function saveWithGoogle(): Promise<SaveResult> {
   const instead = async (): Promise<SaveResult> => {
+    const ticket = await handoff();
     const res = await signInWithGoogle();
-    if (res.status === 'ok') return switched();
+    if (res.status === 'ok') return switched(ticket);
     return res.status === 'cancel' ? res : { status: 'error', message: res.message };
   };
 

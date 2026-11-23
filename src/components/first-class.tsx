@@ -2,11 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { usePostHog } from 'posthog-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, type ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AppState, BackHandler, type ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
+  FadeInDown,
   FadeInRight,
+  FadeOut,
+  FadeOutUp,
   ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
@@ -21,7 +24,6 @@ import { ExerciseFrame, GentleContext, PageColorContext, type Verdict } from '@/
 import { Choices, Exercise, SentenceLine, SpeakerArtContext, WordMetContext,
   SpeechBubble, useWordPopover, WordBubble } from '@/components/exercises';
 import { POSE } from '@/components/mascot';
-import { QuitSheet } from '@/components/quit-sheet';
 import { Button } from '@/components/ui';
 import { WordIntro } from '@/components/word-intro';
 import { CultureOpener, SlangOpener } from '@/components/slang-opener';
@@ -253,9 +255,12 @@ export function FirstClassLesson({
   admin,
   level = 'none',
   source,
+  resumed,
   onFinish,
   onClose,
 }: {
+  /** Back after the app closed mid-class: a toast says so as the class reopens. */
+  resumed?: boolean;
   /** Opens the class at that part (slang, culture), or on its end screen (done), for reviewing it. */
   part?: string;
   /** Back after the app closed mid-class: the screen she was on, or its end screen. */
@@ -287,6 +292,7 @@ export function FirstClassLesson({
     onProgress,
     admin: !!admin,
     level,
+    resumed: !!resumed,
     onFinish,
     onClose,
   };
@@ -322,6 +328,7 @@ function Lesson({
   onProgress,
   admin,
   level,
+  resumed,
   onFinish,
   onClose,
 }: {
@@ -331,15 +338,26 @@ function Lesson({
   onProgress?: (at: number | 'done', script: string) => void;
   admin: boolean;
   level: Level;
+  resumed?: boolean;
   onFinish: () => void;
   onClose: () => void;
 }) {
   const SCREENS = script.screens;
+  // Back after a restart: "Picking up where you left off", for a moment.
+  const [welcomeBack, setWelcomeBack] = useState(!!resumed);
+  useEffect(() => {
+    if (!welcomeBack) return;
+    const t = setTimeout(() => setWelcomeBack(false), 2600);
+    return () => clearTimeout(t);
+  }, [welcomeBack]);
   // Its pictures, so they are in memory before their screen.
   useEffect(() => preloadWordArt(script.preload), [script]);
   const [at, setAt] = useState(() =>
     typeof startAt === 'number' && startAt < SCREENS.length ? startAt : Math.max(SCREENS.findIndex((x) => x.part === part), 0),
   );
+  // The screen she came back to never shows its part chip: the toast says
+  // where she is, and a chip popping in after it would push the page down.
+  const [resumedOn] = useState(resumed ? at : -1);
   const [done, setDone] = useState(part === 'done' || startAt === 'done');
   const progress = useRef(onProgress);
   progress.current = onProgress;
@@ -385,47 +403,56 @@ function Lesson({
     setDone(false);
     setRun((r) => r + 1);
   };
+  // Staff only: in onboarding the class has no way out but through it
+  // (2026-11-22: people left it seconds in and never came back).
   const close = () => {
     stopAudio();
-    setQuitting(false);
-    if (!admin && !done) posthog?.capture('first_class_quit', { screen: screen.id, index: at, step: Number(sub.toFixed(2)), level, source: script.source, row: script.rowId ?? null });
     onClose();
   };
-  // As in a real class: once she is past the first screen, the close button
-  // (or Android's back) asks first, because leaving throws the class away.
-  const [quitting, setQuitting] = useState(false);
-  const begun = at > 0 || sub > 0;
-  const askClose = () => (begun && !admin ? setQuitting(true) : close());
-  const askRef = useRef(askClose);
-  askRef.current = askClose;
-  const backState = useRef({ done, quitting });
-  backState.current = { done, quitting };
+  const closeRef = useRef(close);
+  closeRef.current = close;
   // Android's back, for the whole class including its end screen (onboarding
-  // leaves it to this handler): with the sheet up it closes the sheet, as in a
-  // real class; on "First class done!" it does nothing (Continue moves on).
+  // leaves it to this handler): does nothing in onboarding, closes for staff.
   useEffect(() => {
     const h = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (backState.current.done) return true;
-      if (backState.current.quitting) setQuitting(false);
-      else askRef.current();
+      if (admin) closeRef.current();
       return true;
     });
     return () => h.remove();
+  }, [admin]);
+  // Sent to the background mid-class: the voice stops, and the screen waits
+  // for her tap when she is back (a killed app reopens here too, from saveResume).
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') stopAudio();
+    });
+    return () => sub.remove();
+  }, []);
+  // Back after the app was killed mid-class: how many come back, and where.
+  useEffect(() => {
+    if (resumed && !admin) posthog?.capture('first_class_resumed', { screen: SCREENS[at].id, index: at, level, source: script.source, row: script.rowId ?? null });
+    // Once, as the class reopens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (done) return <Complete line={script.doneLine} onAgain={admin ? restart : undefined} onClose={close} onFinish={onFinish} />;
 
   // Slang and culture open with their own screens: no chip.
   const ownOpener = screen.step.kind === 'slang' || screen.step.kind === 'culture_intro';
-  const startsPart = (at === 0 || SCREENS[at - 1].part !== screen.part) && !ownOpener;
+  const startsPart = (at === 0 || SCREENS[at - 1].part !== screen.part) && !ownOpener && at !== resumedOn;
 
   return (
     <SafeAreaView style={[styles.safe, tint ? { backgroundColor: tint } : null]} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
-        <Pressable onPress={askClose} hitSlop={12} accessibilityLabel="Close" style={{ marginTop: -4 }}>
-          <Ionicons name="close" size={26} color={tint ? colors.ink : colors.muted} />
-        </Pressable>
+        {admin ? (
+          <Pressable onPress={close} hitSlop={12} accessibilityLabel="Close" style={{ marginTop: -4 }}>
+            <Ionicons name="close" size={26} color={tint ? colors.ink : colors.muted} />
+          </Pressable>
+        ) : null}
         <PartBar screens={SCREENS} at={at + sub} />
+      </View>
+      <View style={styles.toastDock} pointerEvents="none">
+        {welcomeBack ? <ResumeToast /> : null}
       </View>
       {startsPart ? <PartChip key={`chip-${at}-${run}`} part={screen.part} /> : null}
       <PageColorContext.Provider value={tint ?? colors.bg}>
@@ -437,7 +464,6 @@ function Lesson({
           </SpeakerArtContext.Provider>
         </GentleContext.Provider>
       </PageColorContext.Provider>
-      <QuitSheet open={quitting} test={false} onStay={() => setQuitting(false)} onQuit={close} />
     </SafeAreaView>
   );
 }
@@ -560,6 +586,23 @@ function BarFill({ color, share }: { color: string; share: number }) {
 }
 
 /** The part's name, stuck on when the part starts: EXERCISE, SLANG, CULTURE. */
+/** Floats under the bar, over the class, and touches nothing: she can keep
+ *  going while it shows. Drops in from the bar, lifts back into it. */
+function ResumeToast() {
+  const reduced = useReducedMotion();
+  return (
+    <Animated.View
+      entering={reduced ? FadeIn.duration(150) : FadeInDown.duration(260).easing(EASE_OUT).withInitialValues({ opacity: 0, transform: [{ translateY: -10 }] })}
+      exiting={reduced ? FadeOut.duration(150) : FadeOutUp.duration(180).easing(EASE_OUT)}
+      style={styles.toast}
+      accessibilityLiveRegion="polite"
+      accessibilityRole="alert">
+      <Ionicons name="play-forward" size={14} color={colors.onPrimary} />
+      <Text style={styles.toastText}>Picking up where you left off</Text>
+    </Animated.View>
+  );
+}
+
 function PartChip({ part }: { part: Part }) {
   const reduced = useReducedMotion();
   return (
@@ -806,6 +849,20 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   chipText: { ...font.body[800], fontSize: 12, letterSpacing: 1.4, color: colors.ink },
+  toastDock: { height: 0, zIndex: 10, alignItems: 'center' },
+  toast: {
+    position: 'absolute',
+    top: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.ink,
+    boxShadow: clay.chip,
+  },
+  toastText: { ...font.body[700], fontSize: 14, color: colors.onPrimary },
 
 
   doneFull: { flex: 1, backgroundColor: pastel.butter, overflow: 'hidden' },

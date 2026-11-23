@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
+import { useSyncExternalStore } from 'react';
 import { Dimensions, Platform } from 'react-native';
 
 import { startGuest } from './guest';
@@ -53,15 +54,92 @@ export interface Attachment {
 export const MAX_IMAGES = 4;
 const BUCKET = 'feedback';
 
-export async function feedbackAccess(): Promise<{ open: boolean; unread: number }> {
+/**
+ * What feedback_access() answers (migration 20261123000010):
+ * - chat: may use the chat at all (testers, or any account from its day 2)
+ * - bubble: the bubble floats (chat, and they haven't hidden it)
+ * - tester: floats on every screen; everyone else sees it on the tabs only
+ * - first: it has never appeared to them — show its label once
+ */
+export interface FeedbackAccess {
+  chat: boolean;
+  bubble: boolean;
+  tester: boolean;
+  first: boolean;
+  unread: number;
+}
+
+const CLOSED: FeedbackAccess = { chat: false, bubble: false, tester: false, first: false, unread: 0 };
+
+export async function feedbackAccess(): Promise<FeedbackAccess> {
   try {
     const { data, error } = await supabase.rpc('feedback_access');
-    if (error || !data) return { open: false, unread: 0 };
-    const a = data as { open?: boolean; unread?: number };
-    return { open: !!a.open, unread: a.unread ?? 0 };
+    if (error || !data) return CLOSED;
+    const a = data as Partial<FeedbackAccess> & { open?: boolean };
+    // Before the day-2 migration the answer only had `open`.
+    const chat = a.chat ?? !!a.open;
+    return {
+      chat,
+      bubble: a.bubble ?? chat,
+      tester: a.tester ?? !!a.open,
+      first: !!a.first,
+      unread: a.unread ?? 0,
+    };
   } catch {
-    return { open: false, unread: 0 };
+    return CLOSED;
   }
+}
+
+// --- one shared answer --------------------------------------------------------
+// The bubble, the avatar's dot and the Account row all read the same answer,
+// fetched in one place (FeedbackLayer polls it).
+
+let current: FeedbackAccess = CLOSED;
+const listeners = new Set<() => void>();
+const set = (next: FeedbackAccess) => {
+  current = next;
+  listeners.forEach((l) => l());
+};
+
+export const feedbackStore = {
+  get: () => current,
+  subscribe(l: () => void) {
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  },
+  async refresh() {
+    set(await feedbackAccess());
+  },
+  patch(p: Partial<FeedbackAccess>) {
+    set({ ...current, ...p });
+  },
+};
+
+export function useFeedbackAccess(): FeedbackAccess {
+  return useSyncExternalStore(feedbackStore.subscribe, feedbackStore.get, feedbackStore.get);
+}
+
+// Account asks the layer to open the chat (it owns the sheet).
+const openers = new Set<() => void>();
+export function onOpenFeedback(fn: () => void) {
+  openers.add(fn);
+  return () => void openers.delete(fn);
+}
+export function openFeedback() {
+  openers.forEach((fn) => fn());
+}
+
+/** Hide the bubble, or bring it back. The chat stays in Account either way. */
+export async function setBubbleHidden(hidden: boolean) {
+  feedbackStore.patch({ bubble: !hidden && current.chat, first: false });
+  const { error } = await supabase.rpc('feedback_set_bubble', { p_hidden: hidden });
+  if (error) void feedbackStore.refresh();
+}
+
+/** The bubble appeared for the first time; its label won't show again. */
+export function markBubbleSeen() {
+  feedbackStore.patch({ first: false });
+  supabase.rpc('feedback_bubble_seen').then(() => {}, () => {});
 }
 
 export async function loadThread(userId: string): Promise<FeedbackMessage[]> {

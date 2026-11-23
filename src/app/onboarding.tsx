@@ -53,7 +53,7 @@ import { useAuth } from '@/lib/auth';
 import { r } from '@/lib/cheer-deck';
 import { localDateStr } from '@/lib/dates';
 import { keepAnswers, type OnboardingStep, trackStep } from '@/lib/funnel';
-import { startGuest } from '@/lib/guest';
+import { isGuest, startGuest } from '@/lib/guest';
 import { success, tap } from '@/lib/haptics';
 import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 import {
@@ -89,7 +89,14 @@ import {
   WORDS_OF_DAY,
 } from '@/lib/onboarding';
 import { askNotifyPermission } from '@/lib/notify-permission';
-import { type SocialResult, signInWithApple, signInWithGoogle } from '@/lib/social-auth';
+import {
+  type SaveResult,
+  type SocialResult,
+  saveWithApple,
+  saveWithGoogle,
+  signInWithApple,
+  signInWithGoogle,
+} from '@/lib/social-auth';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { strikeLine } from '@/lib/strike-line';
 import { resetLearnedMore } from '@/lib/welcome-tour';
@@ -166,10 +173,11 @@ export default function Onboarding() {
     p.loop = true;
     p.audioMixingMode = 'mixWithOthers';
   });
+  // The clips play even with reduced motion or Low Power Mode: they carry the
+  // story, and a still screen read as broken.
   useEffect(() => {
-    if (reduced) pancho.pause();
-    else pancho.play();
-  }, [pancho, reduced]);
+    pancho.play();
+  }, [pancho]);
   // Dev only: ?step=streak opens on that step with sample answers, to try a
   // late screen without playing everything before it. ?step=class&part=done
   // opens the first class at a part (slang, culture, pancho) or its end screen.
@@ -438,7 +446,7 @@ export default function Onboarding() {
             );
           })()
         ) : step === 'offer' ? (
-          <OfferLoading player={pancho} reduced={reduced} onDone={() => goStep('feel')} />
+          <OfferLoading player={pancho} onDone={() => goStep('feel')} />
         ) : step === 'feel' ? (
           <FeelScreen onNext={() => goStep('proof')} />
         ) : step === 'proof' ? (
@@ -469,7 +477,7 @@ export default function Onboarding() {
   }
 
   return (
-    <PanchoPlayer.Provider value={reduced ? null : pancho}>
+    <PanchoPlayer.Provider value={pancho}>
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={[styles.header, !showChrome && { opacity: 0 }]} pointerEvents={showChrome ? 'auto' : 'none'}>
@@ -768,9 +776,9 @@ const POUR_FROM = 7;
 const POUR_TO = 10.2;
 const POUR_MS = (POUR_TO - POUR_FROM) * 1000;
 
-function OfferLoading({ player, reduced, onDone }: { player: VideoPlayer; reduced: boolean; onDone: () => void }) {
-  const [ready, setReady] = useState(reduced);
-  const shown = useSharedValue(reduced ? 1 : 0);
+function OfferLoading({ player, onDone }: { player: VideoPlayer; onDone: () => void }) {
+  const [ready, setReady] = useState(false);
+  const shown = useSharedValue(0);
   useEffect(() => {
     let finished = false;
     const finish = () => {
@@ -779,10 +787,6 @@ function OfferLoading({ player, reduced, onDone }: { player: VideoPlayer; reduce
       player.pause();
       onDone();
     };
-    if (reduced) {
-      const t = setTimeout(finish, 2000);
-      return () => clearTimeout(t);
-    }
     player.timeUpdateEventInterval = 0.05;
     player.currentTime = POUR_FROM;
     player.play();
@@ -809,16 +813,12 @@ function OfferLoading({ player, reduced, onDone }: { player: VideoPlayer; reduce
   return (
     <SafeAreaView style={styles.offer} edges={['top', 'bottom']}>
       <Animated.View style={[styles.offerArt, fade]} accessible accessibilityRole="image" accessibilityLabel={`${MASCOT_NAME} pouring his mate`}>
-        {reduced ? (
-          <Image source={PANCHO} style={StyleSheet.absoluteFill} contentFit="contain" />
-        ) : (
-          <VideoView allowsVideoFrameAnalysis={false} player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} allowsPictureInPicture={false} surfaceType="textureView" />
-        )}
+        <VideoView allowsVideoFrameAnalysis={false} player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} allowsPictureInPicture={false} surfaceType="textureView" />
       </Animated.View>
       <Text style={styles.offerTitle} accessibilityRole="header" accessibilityLiveRegion="polite">
         Getting your offer ready…
       </Text>
-      <OfferBar ms={(reduced ? 2000 : POUR_MS) - 150} start={ready} />
+      <OfferBar ms={POUR_MS - 150} start={ready} />
     </SafeAreaView>
   );
 }
@@ -1471,12 +1471,12 @@ const COURSE_REST = 0.6;
 const BUILD_CLOSED = 23.5;
 /** The result: the clip (23.67 s) has played through. */
 const BUILD_READY = 23.6;
+/** The clips are cut at 2.3× their recorded pace (2026-11-23), so the phone
+ *  plays them at 1× and decodes 30 frames a second, not 69. The beats above stay
+ *  in seconds of the recording: clip time × BUILD_RATE. */
 const BUILD_RATE = 2.3;
 /** Wall time after which the result shows whatever the clip did (the clip takes ~10.3 s). */
 const BUILD_HOLD_MAX = 14000;
-/** With reduced motion there is no clip to wait for: the still moments, and the result soon after. */
-const BUILD_REDUCED_MS = 1200;
-
 /** Within one part: fast as it starts, slowing all the way to its end without
  *  stopping, so the next part's kick (about 4× the speed it ended on) is what
  *  marks the change. A stronger ease stalls halfway and the kick looks late. */
@@ -1535,9 +1535,9 @@ function Building({ answers, reduced, onReady, onNext }: { answers: Answers; red
     p.muted = true;
     // Once through, then round into the Course tab and it rests there.
     p.loop = false;
-    p.playbackRate = BUILD_RATE;
+    p.playbackRate = 1;
     p.timeUpdateEventInterval = 0.05;
-    if (!reduced) p.play();
+    p.play();
   });
 
   // On a short phone the card shrinks so the headline and the button still fit.
@@ -1573,12 +1573,13 @@ function Building({ answers, reduced, onReady, onNext }: { answers: Answers; red
     // The clip's clock while it plays; the wall clock, at the clip's pace, when
     // it can't (reduced motion, no clip). A clip back at its start has played past ready.
     const sub = player.addListener('timeUpdate', ({ currentTime }) => {
-      if (reduced || failed) return;
-      at(currentTime < c.last - 1 ? 99 : currentTime);
+      if (failed) return;
+      const t = currentTime * BUILD_RATE;
+      at(t < c.last - 1 ? 99 : t);
     });
     const wall = setInterval(() => {
       const t = ((Date.now() - c.begun) / 1000) * BUILD_RATE;
-      if (Date.now() - c.begun > (reduced ? BUILD_REDUCED_MS : BUILD_HOLD_MAX)) at(99);
+      if (Date.now() - c.begun > BUILD_HOLD_MAX) at(99);
       else if (failed) at(t);
     }, 50);
     const status = player.addListener('statusChange', ({ status: st }) => {
@@ -1589,15 +1590,15 @@ function Building({ answers, reduced, onReady, onNext }: { answers: Answers; red
     // still the Culture scene fading out.
     let parking = false;
     const park = player.addListener('timeUpdate', ({ currentTime }) => {
-      if (parking && currentTime >= COURSE_REST) {
+      if (parking && currentTime * BUILD_RATE >= COURSE_REST) {
         parking = false;
         player.pause();
       }
     });
     const end = player.addListener('playToEnd', () => {
       parking = true;
-      // At its own pace, so the stop lands on the rest frame, not past it.
-      player.playbackRate = 1;
+      // At the recording's own pace, so the stop lands on the rest frame, not past it.
+      player.playbackRate = 1 / BUILD_RATE;
       player.currentTime = 0;
       player.play();
     });
@@ -1629,8 +1630,8 @@ function Building({ answers, reduced, onReady, onNext }: { answers: Answers; red
           <Text style={[styles.courseSub, !ready && { opacity: 0 }]}>Argentine Spanish, {answers.minutes} minutes a day.</Text>
         </View>
 
-        {failed || reduced ? (
-          // No connection, the clip isn't there, or reduced motion: the same moments, still.
+        {failed ? (
+          // The clip isn't there or won't play: the same moments, still.
           <Animated.View entering={rise(1, reduced)} style={[styles.moments, { paddingHorizontal: 24 }]}>
             <Moment tag="DAY 1" tone={pastel.sky} text={m.first} />
             <Moment tag="DAY 3 · FIRST CHAT" tone={pastel.lav}>
@@ -1712,6 +1713,10 @@ function explain(message: string): string {
   return message;
 }
 
+/** A guest save read as a sign-in: saved or switched both mean she is in. */
+const fromSave = (res: SaveResult): SocialResult =>
+  res.status === 'saved' || res.status === 'switched' ? { status: 'ok' } : res;
+
 const toPaywall = () => {
   clearResume();
   router.replace('/paywall?from=onboarding');
@@ -1727,10 +1732,18 @@ function Account({ answers, reduced }: { answers: Answers; reduced: boolean }) {
     tap();
     setBusy(which);
     setError(null);
-    const res: SocialResult = which === 'apple' ? await signInWithApple() : await signInWithGoogle();
+    // She is a guest by now (made while "Building your course" played): save
+    // that account, so the class's streak and anything she bought stay on it.
+    // With no guest session, a plain sign-in as before.
+    const { data } = await supabase.auth.getSession();
+    const saved = isGuest(data.session) ? await (which === 'apple' ? saveWithApple() : saveWithGoogle()) : null;
+    const res: SocialResult = saved ? fromSave(saved) : await (which === 'apple' ? signInWithApple() : signInWithGoogle());
     if (res.status === 'ok') {
-      // The answers go on the account, so the plan is there on any phone.
-      await supabase.auth.updateUser({ data: { onboarding: answers } }).catch(() => {});
+      // The answers go on the account, so the plan is there on any phone —
+      // unless it is an older account of hers with a plan of its own.
+      if (!(saved?.status === 'switched' && saved.returning)) {
+        await supabase.auth.updateUser({ data: { onboarding: answers } }).catch(() => {});
+      }
       setBusy(null);
       return toPaywall();
     }
