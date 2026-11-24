@@ -146,7 +146,9 @@ export default function Paywall() {
   // With the hard paywall there is no way out: no close button, not even out of
   // onboarding (the user, 2026-11-19, when "Learn more" went). The free week is
   // offered here from the next day instead (free-unit.tsx).
-  const offerReady = from === 'onboarding' && !!catalog?.winback && winbackDiscount(main, catalog.winback) != null;
+  // The gate too (2026-11-24): one who left before the X gets it there when she comes back.
+  const offerFrom = from === 'onboarding' || from === 'gate';
+  const offerReady = offerFrom && !!catalog?.winback && winbackDiscount(main, catalog.winback) != null;
   const locked = hardPaywall || from === 'gate' || (from === 'onboarding' && !configReady);
   // The hard paywall out of onboarding still gets a close button after a few
   // seconds (the user, 2026-11-19), but it only opens the one-time 40% offer,
@@ -156,11 +158,11 @@ export default function Paywall() {
     void winbackShown().then(setOfferSeen);
   }, []);
   const exitOffer =
-    from === 'onboarding' && hardPaywall && configReady && cfg?.close_offer !== false && offerReady && offerSeen === false && stage === 'plans';
+    offerFrom && hardPaywall && configReady && cfg?.close_offer !== false && offerReady && offerSeen === false && stage === 'plans';
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState<'buy' | 'restore' | 'tester' | 'code' | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [canClose, setCanClose] = useState(from !== 'onboarding');
+  const [canClose, setCanClose] = useState(!offerFrom);
   const showClose = (!locked || exitOffer) && canClose;
   const [purchasedTrial, setPurchasedTrial] = useState(0);
   // A discount code: Android types it here; iOS types it in Apple's own sheet.
@@ -219,8 +221,11 @@ export default function Paywall() {
   // herself — even if the store lists the monthly plan a moment before it.
   const picked = useRef(false);
   // The 40% offer she closed takes the regular yearly plan's place (the user,
-  // 2026-11-23): once seen out of onboarding, the yearly card is the offer.
-  const keptOffer = offerReady && offerSeen === true ? (catalog?.winback?.plans.find((p) => p.period === 'year') ?? null) : null;
+  // 2026-11-23): once seen out of onboarding, the yearly card is the offer —
+  // on every paywall after it too, the gate she meets on coming back included
+  // (2026-11-24: one came back, found the full price and hunted for the X).
+  const offerPriced = !!catalog?.winback && winbackDiscount(main, catalog.winback) != null;
+  const keptOffer = offerPriced && offerSeen === true ? (catalog?.winback?.plans.find((p) => p.period === 'year') ?? null) : null;
   const shownPlans = (main?.plans ?? [])
     .filter((p) => cfg?.show_monthly !== false || p.period !== 'month' || main!.plans.length === 1)
     .map((p) => (keptOffer && p.period === 'year' ? keptOffer : p));
@@ -287,11 +292,11 @@ export default function Paywall() {
     // Hard paywall: the free week opens now instead of tomorrow
     // (open_free_pass_now), and she goes straight to it. The plans stay
     // underneath, with no close button and "Try Unit 1 free" on them.
-    if (hardPaywall && from === 'onboarding') {
+    if (hardPaywall && offerFrom) {
       setStage('plans');
       // Back to the plans (2026-11-19: the X gives 40% off, not a free week);
       // the free week as before only if the dashboard asks for it.
-      if (cfg?.offer_decline === 'free_week') void openFreeNow();
+      if (cfg?.offer_decline === 'free_week' && from === 'onboarding') void openFreeNow();
       return;
     }
     leave();
