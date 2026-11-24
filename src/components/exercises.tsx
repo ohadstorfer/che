@@ -826,21 +826,29 @@ export function SpeechBubble({
 }
 
 /** A dialogue's English, one bubble a speaker; plain when it is one voice. */
-function EnglishBubble({ sentence }: { sentence: Sentence }) {
+function EnglishBubble({ sentence, bare }: { sentence: Sentence; bare?: boolean }) {
   const turns = turnsOfText(sentence.en, turnCount(sentence.tokens));
-  const line = (text: string) => (
-    <View style={styles.bubbleRow}>
-      <View style={styles.bubbleText}>
-        <Text style={styles.bubblePhraseEn}>{text}</Text>
+  // Bare, the bubble hugs its line: the flexing row would shrink it to nothing.
+  const line = (text: string) =>
+    bare ? (
+      <Text style={styles.bubblePhraseEn}>{text}</Text>
+    ) : (
+      <View style={styles.bubbleRow}>
+        <View style={styles.bubbleText}>
+          <Text style={styles.bubblePhraseEn}>{text}</Text>
+        </View>
       </View>
-    </View>
-  );
+    );
   const replies = turns?.slice(1).map((text, i) => (
     <Text key={i} style={styles.bubblePhraseEn}>
       {text}
     </Text>
   ));
-  return <SpeechBubble replies={replies}>{line(turns ? turns[0] : sentence.en)}</SpeechBubble>;
+  return (
+    <SpeechBubble replies={replies} bare={bare}>
+      {line(turns ? turns[0] : sentence.en)}
+    </SpeechBubble>
+  );
 }
 
 /** A sentence read in a bubble: a dialogue gets one a speaker. */
@@ -1636,6 +1644,9 @@ export function TileBuilder({
   setUsed,
   locked,
   ruled,
+  place,
+  wellTone,
+  capitalize = true,
 }: {
   tiles: string[];
   used: number[];
@@ -1643,6 +1654,14 @@ export function TileBuilder({
   locked: boolean;
   /** Sentence builds get writing lines to lay the words on. */
   ruled: boolean;
+  /** Puts the line somewhere else than above the bank — a clause's well, in
+   *  the sentence it belongs to. Given, the line is drawn as that well. */
+  place?: (line: React.ReactNode) => React.ReactNode;
+  /** The well's colour once the answer is graded. */
+  wellTone?: 'right' | 'wrong';
+  /** Whether the first word on the line takes a capital: not when the line
+   *  carries on from words already written before it. */
+  capitalize?: boolean;
 }) {
   const reduced = useReducedMotion();
   const dense = tiles.length >= DENSE_FROM;
@@ -1973,23 +1992,31 @@ export function TileBuilder({
     ],
   }));
 
-  return (
-    <View ref={rootRef} style={{ gap: dense ? 14 : 18 }}>
+  const well = !!place;
+  const line = (
       <View
         ref={hold('area')}
-        style={[
-          styles.answerArea,
-          ruled ? styles.answerAreaRuled : styles.answerAreaBoxed,
-          ruled && { minHeight: row * 2 + 4 },
-        ]}>
-        {ruled ? (
+        style={
+          well
+            ? [
+                styles.well,
+                wellTone === 'right' && styles.wellRight,
+                wellTone === 'wrong' && styles.wellWrong,
+              ]
+            : [
+                styles.answerArea,
+                ruled ? styles.answerAreaRuled : styles.answerAreaBoxed,
+                ruled && { minHeight: row * 2 + 4 },
+              ]
+        }>
+        {ruled && !well ? (
           <>
             <View style={[styles.answerRule, { top: row }]} />
             <View style={[styles.answerRule, { top: row * 2 }]} />
           </>
         ) : null}
-        <View style={[styles.answerTiles, dense && styles.tilesDense]}>
-          {used.length === 0 && !ruled ? (
+        <View style={[styles.answerTiles, dense && styles.tilesDense, well && styles.wellTiles]}>
+          {used.length === 0 && !ruled && !well ? (
             <Text style={styles.answerPlaceholder}>tap the tiles…</Text>
           ) : null}
           {used.map((tileIndex) => {
@@ -2021,7 +2048,7 @@ export function TileBuilder({
                   ]}>
                   {/* First on the line, a word takes its capital again. */}
                   <Text style={[styles.tileText, textStyle, flying && { opacity: 0 }]}>
-                    {tileIndex === firstOnLine
+                    {capitalize && tileIndex === firstOnLine
                       ? tiles[tileIndex].charAt(0).toLocaleUpperCase('es') + tiles[tileIndex].slice(1)
                       : tiles[tileIndex]}
                   </Text>
@@ -2031,6 +2058,11 @@ export function TileBuilder({
           })}
         </View>
       </View>
+  );
+
+  return (
+    <View ref={rootRef} style={{ gap: dense ? 14 : 18 }}>
+      {place ? place(line) : line}
 
       <View style={[styles.tileBank, dense && styles.tilesDense]}>
         {tiles.map((tile, i) => {
@@ -3126,7 +3158,8 @@ function SentenceBuild({
   // rest of it written out above. Everything below works on `asked` — the
   // clause, or the whole sentence when there is no clause to single out — so
   // the tiles, the marking and the blame all narrow together.
-  const asked = item.clause != null && side === 'es' ? clauseOf(sentence, item.clause) : sentence;
+  const clauseAsked = item.clause != null && side === 'es';
+  const asked = clauseAsked ? clauseOf(sentence, item.clause!) : sentence;
   const words = useWordPopover(lookupWith(lexicon, allForms));
   const testing = !!item.placementUnit;
   const [{ tiles }] = useState(() => sentenceTiles(asked, allForms, side, byEar, testing, testing ? undefined : lexicon?.values()));
@@ -3142,8 +3175,9 @@ function SentenceBuild({
           ? 'What does this say?'
           : byEar
             ? 'What does the audio say?'
-            : item.clause != null
-              ? 'Say the missing part'
+            : clauseAsked
+              ? // Said between the English and the Spanish, by the card itself.
+                null
               : 'Translate this sentence'
       }
       verdict={verdict}
@@ -3186,48 +3220,89 @@ function SentenceBuild({
           <WordBubble state={words.showing} onClose={words.close} />
         </>
       ) : (
-        <EnglishBubble sentence={sentence} />
+        // A clause asked: the English is a plain chat, no capybara — the
+        // Spanish card under it is where the two speakers are told apart.
+        <EnglishBubble sentence={sentence} bare={clauseAsked} />
       )}
-      {item.clause != null && side === 'es' ? <ClauseContext es={sentence.es} clause={item.clause} /> : null}
-      <TileBuilder tiles={tiles} used={used} setUsed={setUsed} locked={verdict !== null} ruled />
+      {clauseAsked ? (
+        <TileBuilder
+          tiles={tiles}
+          used={used}
+          setUsed={setUsed}
+          locked={verdict !== null}
+          ruled
+          capitalize={clauseStartsLine(sentence.es, item.clause!)}
+          wellTone={verdict ? (verdict.correct ? 'right' : 'wrong') : undefined}
+          place={(well) => (
+            <>
+              <Text style={styles.clausePrompt}>Fill in the Spanish</Text>
+              <ClauseContext es={sentence.es} clause={item.clause!} well={well} />
+            </>
+          )}
+        />
+      ) : (
+        <TileBuilder tiles={tiles} used={used} setUsed={setUsed} locked={verdict !== null} ruled />
+      )}
     </Frame>
   );
 }
 
-/**
- * The sentence around the clause she is building: the other clauses as written
- * Spanish, and a rule where hers goes. It is the half of the sentence she is not
- * being asked for, which is the whole point — six tiles in no marked order was
- * the exercise this replaces.
- */
-function ClauseContext({ es, clause }: { es: string; clause: number }) {
-  // A dialogue keeps a line a speaker, so the part she owes sits where its
-  // speaker says it: under the question, or over the answer.
+/** The sentence split into lines a speaker: a part starting with a dash opens
+ *  the next speaker's line, every other part carries on the line before it. */
+function clauseLines(es: string) {
   const parts = clausesOf(es);
   const lines: number[][] = [];
   parts.forEach((part, i) => {
     if (i === 0 || part.startsWith('—')) lines.push([i]);
     else lines.at(-1)!.push(i);
   });
+  return { parts, lines };
+}
+
+/** Whether the clause opens its line, and so its first word takes a capital. */
+function clauseStartsLine(es: string, clause: number) {
+  return clauseLines(es).lines.some((line) => line[0] === clause);
+}
+
+/**
+ * The Spanish around the clause she is building, on one card: a dialogue a
+ * line a speaker, each on its own side and in a wash of its English bubble's
+ * colour, so the line she owes is plainly someone's. The rest is written out,
+ * and where her clause goes sits the well her tiles drop into — she builds the
+ * answer where it will be read, not on a line of its own further down.
+ */
+function ClauseContext({ es, clause, well }: { es: string; clause: number; well: React.ReactNode }) {
+  const { parts, lines } = clauseLines(es);
+  const dialogue = lines.length > 1 && parts.some((p) => p.startsWith('—'));
+  // The dash is how the page marks a new speaker; here the side and colour do.
+  const written = (i: number) => parts[i].replace(/^—\s*/, '');
   return (
-    <View style={styles.clauseLines}>
-      {lines.map((line, n) => (
-        <View key={n} style={styles.clauseLine}>
-          {line.map((i) =>
-            i === clause ? (
-              <View key={i} style={styles.clauseRow}>
-                {parts[i].startsWith('—') ? <Text style={styles.clauseWritten}>—</Text> : null}
-                <View style={styles.clauseSlot} />
-              </View>
-            ) : (
-              <Text key={i} style={styles.clauseWritten}>
-                {parts[i]}
-              </Text>
-            ),
-          )}
-        </View>
-      ))}
-    </View>
+    <Panel style={styles.clauseCard}>
+      {lines.map((line, n) => {
+        const mine = line.includes(clause);
+        return (
+          <View
+            key={n}
+            style={[
+              styles.clauseLine,
+              dialogue && (n % 2 ? styles.clauseLineReply : styles.clauseLineFirst),
+              mine && dialogue && styles.clauseLineOwed,
+            ]}>
+            {line.map((i) =>
+              i === clause ? (
+                <View key={i} style={styles.clauseWell}>
+                  {well}
+                </View>
+              ) : (
+                <Text key={i} style={styles.clauseWritten}>
+                  {written(i)}
+                </Text>
+              ),
+            )}
+          </View>
+        );
+      })}
+    </Panel>
   );
 }
 
@@ -3241,20 +3316,60 @@ const FLAT = `0 0 0 ${OUTLINE}px ${colors.ink}`;
 const styles = StyleSheet.create({
   bigCard: { alignItems: 'center', gap: 10, paddingVertical: 26 },
 
-  // The sentence around a clause build: what is already written sits in the
-  // ink of a finished sentence, and the part she owes is an empty rule of the
-  // same height, so the line reads as one sentence with a hole in it.
-  clauseLines: { gap: 4 },
-  clauseLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  clauseRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  clauseWritten: { ...font.display[700], fontSize: 20, lineHeight: 30, color: colors.ink },
-  clauseSlot: {
-    width: 72,
-    height: 3,
-    borderRadius: radius.pill,
-    backgroundColor: colors.trough,
-    marginBottom: 6,
+  // The sentence around a clause build: one card, a line a speaker. What is
+  // written sits in the ink of a finished sentence; the part she owes is a
+  // dashed well, so the line reads as one sentence with a hole in it.
+  clausePrompt: { ...font.display[800], fontSize: 20, lineHeight: 26, color: colors.ink, textAlign: 'center', marginVertical: -4 },
+  // Outlined but not lifted: like the bubbles in it, it lies flat on the page.
+  clauseCard: { padding: 10, gap: 10, boxShadow: FLAT },
+  clauseLine: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 6,
+    rowGap: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 12,
   },
+  // A chat bubble like the speaker's English one — its colour, its side, its
+  // tucked corner and its outline — but lying flat on the card, without the
+  // hard shadow: the English above is what is said, this is what she writes.
+  clauseLineFirst: {
+    alignSelf: 'flex-start',
+    maxWidth: '90%',
+    backgroundColor: pastel.butter,
+    borderWidth: OUTLINE,
+    borderColor: colors.ink,
+    borderRadius: 14,
+    borderBottomLeftRadius: 5,
+  },
+  clauseLineReply: {
+    alignSelf: 'flex-end',
+    maxWidth: '90%',
+    backgroundColor: pastel.lav,
+    borderWidth: OUTLINE,
+    borderColor: colors.ink,
+    borderRadius: 14,
+    borderBottomRightRadius: 5,
+  },
+  // The owed line takes the room it may need for the well to wrap in.
+  clauseLineOwed: { width: '90%' },
+  clauseWell: { flexGrow: 1, flexBasis: 140 },
+  clauseWritten: { ...font.display[700], fontSize: 18, lineHeight: 26, color: colors.ink },
+  well: {
+    minHeight: TILE_ROW_DENSE + 8,
+    justifyContent: 'center',
+    padding: 5,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: colors.primary,
+    backgroundColor: colors.card,
+  },
+  wellRight: { borderStyle: 'solid', borderColor: colors.success, backgroundColor: colors.successSoft },
+  wellWrong: { borderStyle: 'solid', borderColor: colors.danger, backgroundColor: colors.dangerSoft },
+  wellTiles: { gap: 6 },
   introArt: { width: 132, height: 112, marginBottom: 4 },
   meetStage: { flex: 1 },
   meet: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 12 },

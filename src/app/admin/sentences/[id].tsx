@@ -16,6 +16,7 @@ import { type QueueItem } from '@/lib/round';
 import { toSentence } from '@/lib/sentences';
 import { supabase } from '@/lib/supabase';
 import { colors, font, radius } from '@/lib/theme';
+import { clausesOf } from '@/lib/course-rules/shape';
 import type { ExerciseMode, Form } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
@@ -48,6 +49,8 @@ export default function AdminSentence() {
   const [draft, setDraft] = useState({ es: '', en: '', en_alt: '', es_alt: '', note_en: '' });
   const [comment, setComment] = useState('');
   const [mode, setMode] = useState<ExerciseMode>('sentence_meaning');
+  /** "Say the missing part": the build narrowed to this clause. */
+  const [clause, setClause] = useState<number | null>(null);
   const [previewKey, setPreviewKey] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -58,8 +61,13 @@ export default function AdminSentence() {
       const s = data as SentenceRow;
       setRow(s);
       setDraft({ es: s.es, en: s.en, en_alt: lines(s.en_alt ?? []), es_alt: lines(s.es_alt ?? []), note_en: s.note_en ?? '' });
-      const [all, revs] = await Promise.all([loadForms(), loadReviews('sentences', s.id)]);
-      setForms(all);
+      // The whole lexicon comes back capped at a thousand rows, so the
+      // sentence's own words are asked for by id: without them the preview has
+      // no target and the tokens resolve to nothing.
+      const own = [...new Set([s.target_form_id, ...s.tokens.flatMap((t) => t.form_ids)])];
+      const [all, mine, revs] = await Promise.all([loadForms(), loadForms(own), loadReviews('sentences', s.id)]);
+      const seen = new Set(all.map((f) => f.id));
+      setForms([...all, ...mine.filter((f) => !seen.has(f.id))]);
       setReviews(revs);
     })();
   }, [id]);
@@ -110,9 +118,10 @@ export default function AdminSentence() {
     ? {
         form: target,
         state: null,
-        mode,
+        mode: clause != null ? 'sentence_build' : mode,
         direction: 'en_to_es',
         sentence,
+        ...(clause != null ? { clause } : {}),
         group: sentence.form_ids.map((fid) => formById.get(fid)).filter((f): f is Form => !!f),
       }
     : null;
@@ -189,14 +198,22 @@ export default function AdminSentence() {
             right={
               <View style={adminStyles.wrap}>
                 {PREVIEW_MODES.map((m) => (
-                  <SmallButton key={m} label={m.replace('sentence_', '')} tone={mode === m ? 'primary' : 'default'} onPress={() => { setMode(m); setPreviewKey((k) => k + 1); }} />
+                  <SmallButton key={m} label={m.replace('sentence_', '')} tone={clause == null && mode === m ? 'primary' : 'default'} onPress={() => { setMode(m); setClause(null); setPreviewKey((k) => k + 1); }} />
                 ))}
+
               </View>
             }>
+            {clausesOf(row.es).length > 1 ? (
+              <View style={adminStyles.wrap}>
+                {clausesOf(row.es).map((_, c) => (
+                  <SmallButton key={`c${c}`} label={`missing part ${c + 1}`} tone={clause === c ? 'primary' : 'default'} onPress={() => { setClause(c); setPreviewKey((k) => k + 1); }} />
+                ))}
+              </View>
+            ) : null}
             <View style={styles.preview}>
               {previewItem ? (
                 <Exercise
-                  key={`${mode}-${previewKey}-${row.es}`}
+                  key={`${mode}-${clause}-${previewKey}-${row.es}`}
                   item={previewItem}
                   allForms={deck}
                   allSentences={[]}

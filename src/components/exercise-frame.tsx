@@ -204,9 +204,9 @@ export function ExerciseFrame({
                 </View>
               )}
             </View>
-          ) : (
+          ) : prompt != null ? (
             <Text style={styles.prompt}>{prompt}</Text>
-          )}
+          ) : null}
           {children}
         </ScrollView>
         {/* Once the result sheet is up it covers the cut edge, and an arrow
