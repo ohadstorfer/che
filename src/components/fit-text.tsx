@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, TextProps, TextStyle } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, Text, TextProps, TextStyle, useWindowDimensions } from 'react-native';
 
 type Props = TextProps & {
   /** The most lines the text may take. */
@@ -22,11 +22,15 @@ export function FitText({ lines = 1, minScale = 0.6, style, children, onLayout, 
   /** How wide it was when it settled. */
   const settledWidth = useRef(0);
 
-  // New words: measure again from full size.
+  // The phone's text size setting: changed while the app is open, the old fit
+  // (worked out for bigger or smaller letters) no longer holds.
+  const { fontScale } = useWindowDimensions();
+
+  // New words, or a new text size: measure again from full size.
   useLayoutEffect(() => {
     setScale(1);
     setSettled(false);
-  }, [textOf(children), size, lines]);
+  }, [textOf(children), size, lines, fontScale]);
 
   const handleLayout = (e: LayoutChangeEvent) => {
     onLayout?.(e);

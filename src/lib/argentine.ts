@@ -6,6 +6,7 @@ import { loadLexicon } from './session';
 import { supabase } from './supabase';
 import { cultureTones } from './theme';
 import type { Form, Sentence, SentenceToken } from './types';
+import { packWordArt } from './word-art-map';
 
 // ---------------------------------------------------------------------------
 // Argentine vocabulary (the Words tab's second half): themed packs of words
@@ -94,7 +95,8 @@ const courseWordsLoading = new Map<string, Promise<Set<string>>>();
 /** The last set loaded for her, if any — for a screen's first frame. */
 export const cachedCourseWords = (userId: string) => courseWords.get(userId) ?? null;
 
-/** Every word she has met in the course, by its spelling and by its lemma.
+/** Every word she has learned in the course, by its spelling and by its
+ *  lemma — answered at least once, not merely skipped past by a placement.
  *  Fetches fresh (one fetch at a time per user) and keeps the answer. */
 export function loadCourseWords(userId: string): Promise<Set<string>> {
   const running = courseWordsLoading.get(userId);
@@ -122,14 +124,36 @@ async function fetchCourseWords(userId: string): Promise<Set<string>> {
     loadLexicon(),
   ]);
   const met = new Set(states.map((s) => s.form_id));
+  // Only the course words a Words pack also teaches matter here.
+  const ours = new Set(arPacks.flatMap((p) => p.words.map((w) => fold(w.es))));
+  const candidates = lexicon.filter((f) => met.has(f.id) && (ours.has(fold(f.form)) || ours.has(fold(f.lemma))));
+  // A placement that skips units writes a state for every word in them, words
+  // she has never seen. Learned means answered: a commit in a lesson, a
+  // practice or the test itself. Asked in small batches (the URL limit above);
+  // if the check fails, every state counts, as it did before.
+  const answered = new Set<string>();
+  try {
+    for (let i = 0; i < candidates.length; i += ANSWERED_BATCH) {
+      const ids = candidates.slice(i, i + ANSWERED_BATCH).map((f) => f.id);
+      const rows = await all<{ form_id: string }>(() =>
+        supabase.from('srs_commits').select('form_id').eq('user_id', userId).in('form_id', ids).order('form_id'),
+      );
+      for (const r of rows) answered.add(r.form_id);
+    }
+  } catch {
+    for (const f of candidates) answered.add(f.id);
+  }
   const out = new Set<string>();
-  for (const f of lexicon) {
-    if (!met.has(f.id)) continue;
+  for (const f of candidates) {
+    if (!answered.has(f.id)) continue;
     out.add(fold(f.form));
     out.add(fold(f.lemma));
   }
   return out;
 }
+
+/** Form ids per check of which words she has answered — well under the URL limit. */
+const ANSWERED_BATCH = 80;
 
 export const knownIn = (known: Set<string>, w: ArWord) => known.has(fold(w.es));
 
@@ -220,45 +244,206 @@ const BATCH = MATCH_SIZE;
 const exercise = (item: Omit<QueueItem, 'state'>): PackItem => ({ kind: 'exercise', item: { ...item, state: null } });
 
 /**
- * A play of a pack. The first time through, words are taught four at a time —
- * an intro card each, then a matching screen (or a quick meaning check for a
- * phrase, which matching leaves out) — and then every word comes back as a
- * fill-the-blank in its example. A replay skips the cards: a mix of meaning,
- * Spanish and blanks, with the matching screens between.
+ * A play of a pack, as long as a course lesson (about 13–17 screens for its
+ * four or five words) and never mixing in another pack's words.
+ *
+ * The first time through, the new words are taught four at a time — an intro
+ * card each, then a matching screen (or a quick meaning check for a phrase,
+ * which matching leaves out). Then every word comes round again in passes,
+ * each a little harder: find it in its example sentence, then pick the
+ * Spanish for the English (single words only). A replay skips the cards: a
+ * matching screen where the pack allows one, a pass picking each word's
+ * meaning, then the same two.
+ *
+ * `review` are the pack's words she already knows from the course. They get
+ * no card, but join the passes when the pack has too few new words to make a
+ * round of its own (a pack where the course taught her three of four words
+ * would otherwise be over in four screens).
+ *
+ * Only the Words tab's packs play the long way (`long`). The first class and
+ * a unit's slang class keep the short round: a taste, and a step on the road
+ * that carries on in /practice.
  */
-export function buildPackRound(words: ArWord[], firstTime: boolean): PackItem[] {
-  const out: PackItem[] = [];
-  const gap = (w: ArWord) =>
-    exercise({ form: toGapForm(w), mode: 'sentence_gap', direction: 'en_to_es', sentence: toSentence(w) });
-  const choice = (w: ArWord, direction: QueueItem['direction']) =>
-    exercise({ form: toForm(w), mode: 'multiple_choice', direction });
-  const match = (group: ArWord[]): PackItem[] => {
-    const forms = matchable(group.map(toForm));
-    const matched = new Set(forms.map((f) => f.id));
-    const rest = group.filter((w) => !matched.has(`ar:${w.id}`)).map((w) => choice(w, 'es_to_en'));
-    return forms.length >= 3
-      ? [exercise({ form: forms[0], mode: 'matching', direction: 'es_to_en', group: forms }), ...rest]
-      : group.map((w) => choice(w, 'es_to_en'));
-  };
-
+export function buildPackRound(
+  words: ArWord[],
+  firstTime: boolean,
+  { long = false, review = [] }: { long?: boolean; review?: ArWord[] } = {},
+): PackItem[] {
+  if (long) {
+    const known = words.length >= 3 || !review.length ? [] : review;
+    return firstTime ? buildLongRound(words, known) : buildLongRound([], [...words, ...known]);
+  }
   if (firstTime) {
+    const out: PackItem[] = [];
     for (let i = 0; i < words.length; i += BATCH) {
       const batch = words.slice(i, i + BATCH);
       for (const w of batch) out.push({ kind: 'intro', word: w });
-      out.push(...match(batch));
+      out.push(...askMatch(batch));
     }
-    out.push(...shuffle(words).map(gap));
+    out.push(...shuffle(words).map(askGap));
     return out;
   }
-
   const mixed = shuffle(words);
   const singles = mixed.map((w, i) =>
-    i % 3 === 0 ? gap(w) : choice(w, i % 3 === 1 || isPhrase(w.es) ? 'es_to_en' : 'en_to_es'),
+    i % 3 === 0 ? askGap(w) : askChoice(w, i % 3 === 1 || isPhrase(w.es) ? 'es_to_en' : 'en_to_es'),
   );
   const pairs = shuffle(words.filter((w) => !isPhrase(w.es))).slice(0, BATCH);
-  const block = pairs.length >= 3 ? match(pairs).slice(0, 1) : [];
+  const block = pairs.length >= 3 ? askMatch(pairs).slice(0, 1) : [];
   singles.splice(Math.floor(singles.length / 2), 0, ...block);
   return singles;
+}
+
+const askGap = (w: ArWord) =>
+  exercise({ form: toGapForm(w), mode: 'sentence_gap', direction: 'en_to_es', sentence: toSentence(w) });
+const askChoice = (w: ArWord, direction: QueueItem['direction']) =>
+  exercise({ form: toForm(w), mode: 'multiple_choice', direction });
+/** A matching screen for the words that can be paired, a meaning check for the rest (phrases). */
+const askMatch = (group: ArWord[]): PackItem[] => {
+  const forms = matchable(group.map(toForm));
+  const matched = new Set(forms.map((f) => f.id));
+  const rest = group.filter((w) => !matched.has(`ar:${w.id}`)).map((w) => askChoice(w, 'es_to_en'));
+  return forms.length >= 3
+    ? [exercise({ form: forms[0], mode: 'matching', direction: 'es_to_en', group: forms }), ...rest]
+    : group.map((w) => askChoice(w, 'es_to_en'));
+};
+const wordOf = (it: PackItem) => (it.kind === 'intro' ? it.word.id : it.item.form.id.replace(/^ar:/, ''));
+
+/** The words that have a picture (word-art-map), for the picture exercise. */
+const hasArt = (w: ArWord) => !!packWordArt[w.es];
+
+/** The meaning's words worth comparing: "money, cash" → money, cash. */
+const meaningWords = (en: string) =>
+  new Set(en.toLowerCase().split(/[^a-z]+/).filter((t) => t.length > 2 && !STOP.has(t)));
+const STOP = new Set(['the', 'and', 'for', 'with', 'something', 'someone', 'very', 'really', 'get', 'have']);
+
+/** Three other words with pictures to stand beside a word's own, from other
+ *  themes — a theme's pictures look alike (a bill, a wad of cash and a piggy
+ *  bank all read as "guita") — and never a rude word beside a clean one. None
+ *  may mean the same (guita, plata and mango are all "money"), and no two may
+ *  wear the same picture: two answers that look right is no question. */
+function pictureDecoys(w: ArWord): Form[] | null {
+  const home = arPacks.find((p) => p.words.some((x) => x.id === w.id));
+  const clean = (x: ArWord) => home?.vulgar || !arPacks.some((p) => p.vulgar && p.words.some((y) => y.id === x.id));
+  const own = meaningWords(w.en);
+  const ok = (x: ArWord) =>
+    x.id !== w.id && hasArt(x) && clean(x) && ![...meaningWords(x.en)].some((t) => own.has(t));
+  const away = arPacks.filter((p) => p.theme !== home?.theme).flatMap((p) => p.words).filter(ok);
+  const picked: ArWord[] = [];
+  const pictures = new Set([packWordArt[w.es]]);
+  const taken = new Set(own);
+  for (const x of shuffle(away)) {
+    if (picked.length === 3) break;
+    const words = meaningWords(x.en);
+    if (pictures.has(packWordArt[x.es]) || [...words].some((t) => taken.has(t))) continue;
+    picked.push(x);
+    pictures.add(packWordArt[x.es]);
+    for (const t of words) taken.add(t);
+  }
+  return picked.length === 3 ? picked.map(toForm) : null;
+}
+
+/**
+ * The lesson-length round, for any words: `fresh` ones are taught (a card
+ * each, four at a time, then matched up), `known` ones open on a matching
+ * screen where four can be paired and a pass asking each one's meaning. Then
+ * every word goes through the same two passes: find it in its example, then
+ * produce the Spanish for the English.
+ *
+ * The passes don't ask the same way every time — the way the course doesn't.
+ * A word met today gets the gentle forms; a word she has played before gets
+ * the harder ones, turn and turn about:
+ *   meaning   known: its picture (where it has one), by ear, or read
+ *   example   fresh: pick the word · known: from a bigger bank of tiles, or
+ *             with the sentence heard instead of translated
+ *   Spanish   fresh: build it from letters · known: build it, or type it.
+ *             Phrases skip this pass: for them it would be a third meaning
+ *             question.
+ * A pack, "Practice again" and a shuffle all play this.
+ */
+export function buildLongRound(fresh: ArWord[], known: ArWord[]): PackItem[] {
+  const out: PackItem[] = [];
+  const isFresh = new Set(fresh.map((w) => w.id));
+  // One pass: every word once, in a new order, never opening on the word the
+  // last screen just asked.
+  const pass = (ws: ArWord[], ask: (w: ArWord, i: number) => PackItem) => {
+    let order = shuffle(ws);
+    const last = out.length ? wordOf(out[out.length - 1]) : null;
+    if (order.length > 1 && order[0].id === last) order = [...order.slice(1), order[0]];
+    out.push(...order.map(ask));
+  };
+  // Where each word's turn starts, so the forms come round evenly rather
+  // than in the same order for every word.
+  const turn = Math.floor(Math.random() * 3);
+
+  const meaning = (w: ArWord, i: number): PackItem => {
+    const ways = ['picture', 'listen', 'read'] as const;
+    for (let k = 0; k < ways.length; k++) {
+      const way = ways[(i + turn + k) % ways.length];
+      if (way === 'picture' && hasArt(w)) {
+        const decoys = pictureDecoys(w);
+        if (decoys) return exercise({ form: toForm(w), mode: 'picture_pick', direction: 'es_to_en', decoys });
+      }
+      if (way === 'listen' && w.audio) return exercise({ form: toForm(w), mode: 'listen', direction: 'es_to_en' });
+      if (way === 'read') break;
+    }
+    return askChoice(w, 'es_to_en');
+  };
+  const example = (w: ArWord, i: number): PackItem => {
+    if (isFresh.has(w.id)) return askGap(w);
+    const sentence = toSentence(w);
+    const byEar = (i + turn) % 2 === 0 && !!sentence.audio_path;
+    return exercise({
+      form: toGapForm(w),
+      mode: byEar ? 'sentence_gap' : 'sentence_gap_tiles',
+      direction: 'en_to_es',
+      sentence,
+      ...(byEar ? { byEar: true } : null),
+    });
+  };
+  const spanish = (w: ArWord, i: number): PackItem =>
+    exercise({
+      form: toForm(w),
+      mode: isFresh.has(w.id) || (i + turn) % 2 === 0 ? 'word_build' : 'typing',
+      direction: 'en_to_es',
+    });
+
+  for (let i = 0; i < fresh.length; i += BATCH) {
+    const batch = fresh.slice(i, i + BATCH);
+    for (const w of batch) out.push({ kind: 'intro', word: w });
+    out.push(...askMatch(batch));
+  }
+  if (known.length) {
+    const opener = askMatch(shuffle(known).slice(0, BATCH));
+    if (opener[0]?.kind === 'exercise' && opener[0].item.mode === 'matching') out.push(opener[0]);
+    pass(known, meaning);
+  }
+  const all = [...fresh, ...known];
+  pass(all, example);
+  pass(all.filter((w) => !isPhrase(w.es)), spanish);
+  return spreadOut(out, wordOf);
+}
+
+/**
+ * The same word never asked twice in a row (its intro card and the question
+ * that follows it are fine): a repeat is moved to the nearest later spot
+ * between two other words, else to an earlier one past its card.
+ */
+function spreadOut(items: PackItem[], wordOf: (it: PackItem) => string): PackItem[] {
+  const out = [...items];
+  const asked = (i: number) => out[i]?.kind === 'exercise';
+  const clash = (i: number) => i > 0 && asked(i) && asked(i - 1) && wordOf(out[i]) === wordOf(out[i - 1]);
+  const fits = (at: number, it: PackItem) =>
+    (at === 0 || !asked(at - 1) || wordOf(out[at - 1]) !== wordOf(it)) && (at >= out.length || wordOf(out[at]) !== wordOf(it));
+  for (let i = 1; i < out.length; i++) {
+    if (!clash(i)) continue;
+    const [it] = out.splice(i, 1);
+    const card = out.findIndex((x) => x.kind === 'intro' && wordOf(x) === wordOf(it));
+    let at = -1;
+    for (let k = i + 1; k <= out.length && at < 0; k++) if (fits(k, it)) at = k;
+    for (let k = i - 1; k > card && at < 0; k--) if (out[k].kind === 'exercise' && fits(k, it)) at = k;
+    out.splice(at < 0 ? i : at, 0, it);
+  }
+  return out;
 }
 
 /** How many words the wrong answers are chosen among, at the least. */

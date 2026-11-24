@@ -794,9 +794,13 @@ export default function HablarChat() {
   };
 
   /** A typed line: on screen at once, stored and answered in one request. */
+  // `busy` is render state: two taps in one frame both see it false.
+  const lastTyped = useRef({ text: '', at: 0 });
   const submitTyped = () => {
     const text = typed.trim();
     if (!text || busy) return;
+    if (lastTyped.current.text === text && Date.now() - lastTyped.current.at < 1000) return;
+    lastTyped.current = { text, at: Date.now() };
     prime(); // inside the tap: Pancho's first sentence must be allowed to sound
     setTyped('');
     sendTurn(newTurnId(), text, { text });

@@ -686,9 +686,24 @@ export default function Practice() {
     return true;
   };
 
+  // The exercise on screen already answered: a second tap before the next one
+  // is up (Continue tapped twice) must not log the answer or grade the word
+  // again. Cleared once the next exercise is on screen.
+  const answered = useRef<number | null>(null);
+  useEffect(() => {
+    answered.current = null;
+  }, [index, queue]);
+
   const onAnswered = async (item: QueueItem, wrongFormIds: string[], extra?: AnswerExtra) => {
-    if (!queue) return;
-    const next = await round.answer(item, index, queue, wrongFormIds, extra);
+    if (!queue || answered.current === index) return;
+    answered.current = index;
+    let next: QueueItem[];
+    try {
+      next = await round.answer(item, index, queue, wrongFormIds, extra);
+    } catch (e) {
+      answered.current = null; // let her tap again
+      throw e;
+    }
     const cheered = countAnswer(item, wrongFormIds.length === 0, next);
     // A placement asks a section at a time: at the end of one, the walk
     // decides whether there is another to ask.

@@ -398,8 +398,11 @@ const PathStep = memo(function PathStep({
               <Ionicons name="play" size={26} color={path.litGlyph} style={styles.play} />
             </View>
             <View style={styles.startText}>
-              <Text style={styles.startTitle}>Start</Text>
-              <FitText style={styles.startSub} lines={1}>
+              {/* A fixed-size pill: the phone's text size may grow it only a little. */}
+              <FitText style={styles.startTitle} lines={1} maxFontSizeMultiplier={1.15}>
+                Start
+              </FitText>
+              <FitText style={styles.startSub} lines={1} maxFontSizeMultiplier={1.15}>
                 {sub}
               </FitText>
             </View>

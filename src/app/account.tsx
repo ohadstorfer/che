@@ -139,7 +139,11 @@ function Account() {
               {profile?.display_name || 'You'}
             </FitText>
             <FitText style={styles.email} lines={1}>
-              {guest ? 'Not saved yet' : (session?.user.email ?? '')}
+              {guest
+                ? 'Not saved yet'
+                : session?.user.email?.endsWith('@privaterelay.appleid.com')
+                  ? 'Signed in with Apple'
+                  : (session?.user.email ?? '')}
             </FitText>
           </LinearGradient>
         </Animated.View>

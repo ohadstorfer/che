@@ -1,10 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ExerciseFrame } from '@/components/exercise-frame';
+import { type Cheer, cheerFor, CheerUpContext, LessonCheer, makeCheer } from '@/components/lesson-cheer';
+import { PerfectLesson } from '@/components/perfect-lesson';
+import type { RoundStatsData } from '@/components/round-stats';
+import { StreakAlmost } from '@/components/streak-almost';
+import { StreakCelebration } from '@/components/streak-celebration';
+import { LessonEnd } from '@/components/unit-progress';
 import { Exercise } from '@/components/exercises';
 import { PathLessonDone } from '@/components/path-lesson-done';
 import { SlangOpener } from '@/components/slang-opener';
@@ -14,6 +19,7 @@ import {
   type ArPack,
   type ArWord,
   type PackItem,
+  buildLongRound,
   buildPackRound,
   decoyWords,
   findPack,
@@ -22,21 +28,30 @@ import {
   toForm,
   toGapForm,
 } from '@/lib/argentine';
-import { type PackScore, savePackScore } from '@/lib/argentine-scores';
+import { savePackScore, usePackScores } from '@/lib/argentine-scores';
+import { packOfWord, pickPractice, pickShuffle, saveWordTries } from '@/lib/argentine-words';
 import { useAuth } from '@/lib/auth';
 import { lessonWithUnit } from '@/lib/lesson';
 import { goBack } from '@/lib/nav';
 import type { FinishResult } from '@/lib/round';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { clay, colors, font, pastel } from '@/lib/theme';
-import { finishPathLesson, unitSlang, unitSlangCourse } from '@/lib/unit-extras';
+import { finishPathLesson, finishSideRound, unitSlang, unitSlangCourse } from '@/lib/unit-extras';
+import { holdAudio, releaseAudio } from '@/lib/audio';
+import { success } from '@/lib/haptics';
 import { preloadPackArt } from '@/lib/word-art';
 
 // ---------------------------------------------------------------------------
 // One play of an Argentine pack (?pack=<slug>). The course's own exercises,
-// graded here and nowhere else: nothing is scheduled, and all that is kept is
-// the share she got right on the first try. A miss comes back once at the end,
+// a round as long as a course lesson (buildPackRound, long), graded here and
+// nowhere else: nothing is scheduled, and all that is kept is the share she
+// got right on the first try. A miss comes back once at the end,
 // the way a lesson re-asks, without counting toward the score.
+//
+// The Words tab's two buttons play the same round over words from any pack
+// (?mode=practice: the learned words that need it most; ?mode=shuffle: any
+// words, the unlearned ones taught on the spot). Nothing is saved but each
+// word's first tries (argentine-words.ts), which every round here adds to.
 //
 // A unit's slang class on the road (?lesson=<id>) is the same round over the
 // unit's cards (unit-extras.ts), taught the first-time way; finishing it
@@ -49,13 +64,23 @@ import { preloadPackArt } from '@/lib/word-art';
 const uniqueWords = (words: ArWord[]) => [...new Map(words.map((w) => [w.id, w])).values()];
 
 export default function ArgentineRound() {
-  const { pack: slug, first, all, lesson: lessonId } = useLocalSearchParams<{
+  const { pack: slug, first, all, lesson: lessonId, mode: rawMode, adult: rawAdult } = useLocalSearchParams<{
     pack?: string;
     first?: string;
     all?: string;
     lesson?: string;
+    mode?: string;
+    /** The tab's 18+ switch, passed along: the stored one reads too late for the draw. */
+    adult?: string;
   }>();
   const pack = slug ? findPack(slug) : null;
+  const mode = rawMode === 'practice' || rawMode === 'shuffle' ? rawMode : null;
+  /** The words a practice or a shuffle drew; their packs give the wrong answers. */
+  const [drawn, setDrawn] = useState<ArWord[] | null>(null);
+  const scores = usePackScores();
+  const adult = rawAdult === '1';
+  /** Each word's first try this round, saved at the end. */
+  const wordTries = useRef<{ id: string; right: boolean }[]>([]);
   /** The unit's slang class, once its unit is known; null if it has none. */
   const [slang, setSlang] = useState<{ words: ArWord[]; packs: ArPack[] } | null | undefined>(undefined);
   const [ended, setEnded] = useState<{ result: FinishResult | null } | null>(null);
@@ -70,25 +95,57 @@ export default function ArgentineRound() {
   const [queue, setQueue] = useState<PackItem[] | null>(null);
   // Load the round's pictures while the opener is up, before the first card.
   useEffect(() => {
-    if (queue) preloadPackArt(queue.flatMap((it) => (it.kind === 'intro' ? [it.word.es] : [])));
+    if (!queue) return;
+    preloadPackArt(
+      queue.flatMap((it) => {
+        if (it.kind === 'intro') return [it.word.es];
+        if (it.item.mode === 'picture_pick') return [it.item.form.form, ...(it.item.decoys ?? []).map((d) => d.form)];
+        return [];
+      }),
+    );
   }, [queue]);
   const [index, setIndex] = useState(0);
-  const [done, setDone] = useState<{ score: number; saved: PackScore } | null>(null);
+  /** A Words round's end, the course's way: perfect screen, lesson end, streak. */
+  const [over, setOver] = useState<{ result: FinishResult | null; stats: RoundStatsData } | null>(null);
+  const [perfectSeen, setPerfectSeen] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const startedAt = useRef<number | null>(null);
+  const ending = useRef(false);
   /** First tries on graded screens: how the score is worked out. */
   const firstTries = useRef<boolean[]>([]);
   const retried = useRef(new Set<number>());
   /** Past the opener: the butter screen that says this round is slang. */
   const [started, setStarted] = useState(false);
-  const opening = !started && !done && !ended && !!queue?.length;
+  // The butter "Slang" opener belongs to a unit's slang class on the road,
+  // where it says what kind of step this is. A Words round goes straight in.
+  const opening = !!lessonId && !started && !over && !ended && !!queue?.length;
+  useEffect(() => {
+    if (!lessonId && queue?.length && startedAt.current == null) startedAt.current = Date.now();
+  }, [lessonId, queue]);
+
+  // Answers in a row, for the course's mid-lesson cheers (practice.tsx): at
+  // most one every 3 questions, never on the last one.
+  const inRow = useRef({ run: 0, comeback: false, lastAt: -10 });
+  const [cheer, setCheer] = useState<Cheer | null>(null);
+  const clearCheer = useCallback(() => {
+    setCheer(null);
+    releaseAudio();
+  }, []);
+  useEffect(() => () => releaseAudio(false), []);
 
   useStatusBarColor(opening ? pastel.butter : colors.bg);
 
   // Wrong answers come from the pack, its theme, then any clean word; the gap
   // draws from the same words as they appear in their examples.
-  const decoys = useMemo(
-    () => (pack ? decoyWords(pack) : slang ? uniqueWords(slang.packs.flatMap(decoyWords)) : []),
-    [pack, slang],
-  );
+  const decoys = useMemo(() => {
+    if (pack) return decoyWords(pack);
+    if (slang) return uniqueWords(slang.packs.flatMap(decoyWords));
+    if (drawn) {
+      const packs = [...new Set(drawn.map((w) => packOfWord(w.id)).filter((p): p is ArPack => !!p))];
+      return uniqueWords([...drawn, ...packs.flatMap(decoyWords)]);
+    }
+    return [];
+  }, [pack, slang, drawn]);
   const forms = useMemo(() => decoys.map(toForm), [decoys]);
   const gapForms = useMemo(() => decoys.map(toGapForm), [decoys]);
 
@@ -125,13 +182,35 @@ export default function ArgentineRound() {
         if (cancelled) return;
         // all=1: she knows every word from the course and chose to review the
         // pack anyway, so none are left out (and none are taught from zero).
-        const words = all === '1' ? pack.words : pack.words.filter((w) => !knownIn(known, w));
-        setQueue(buildPackRound(words.length ? words : pack.words, first === '1'));
+        const fresh = all === '1' ? pack.words : pack.words.filter((w) => !knownIn(known, w));
+        const words = fresh.length ? fresh : pack.words;
+        // The words the course taught her stay in the pack's passes when too
+        // few are left to learn — never another pack's.
+        const review = pack.words.filter((w) => !words.includes(w));
+        setQueue(buildPackRound(words, first === '1', { long: true, review }));
       });
     return () => {
       cancelled = true;
     };
   }, [pack, userId, first, all]);
+
+  // A practice or a shuffle draws its words once, on the scores the tab showed.
+  const drew = useRef(false);
+  useEffect(() => {
+    if (!mode || drew.current) return;
+    drew.current = true;
+    void (async () => {
+      if (mode === 'practice') {
+        const words = await pickPractice(scores, adult);
+        setDrawn(words);
+        setQueue(buildLongRound([], words));
+      } else {
+        const { words, fresh } = await pickShuffle(scores, adult);
+        setDrawn(words);
+        setQueue(buildLongRound(words.filter((w) => fresh.has(w.id)), words.filter((w) => !fresh.has(w.id))));
+      }
+    })();
+  }, [mode, scores, adult]);
 
   if (lessonId) {
     if (ended) return <PathLessonDone lessonId={lessonId} result={ended.result} />;
@@ -155,7 +234,7 @@ export default function ArgentineRound() {
         </SafeAreaView>
       );
     }
-  } else if (!pack) {
+  } else if (!pack && !mode) {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.center}>
@@ -167,6 +246,19 @@ export default function ArgentineRound() {
   }
 
   if (!queue) return <SafeAreaView style={styles.safe} />;
+
+  if (queue.length === 0 && mode) {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <View style={styles.center}>
+          <Text style={styles.emoji}>🧉</Text>
+          <Text style={styles.centerTitle}>Nothing to practice yet</Text>
+          <Text style={styles.centerText}>Finish a pack first, then come back here to go over its words.</Text>
+          <Button title="Back" onPress={() => goBack('/words')} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (queue.length === 0 && pack) {
     return (
@@ -181,17 +273,45 @@ export default function ArgentineRound() {
     );
   }
 
-  if (done && pack) {
+  // Where a Words round goes when it's over: back to the tab, or past a
+  // pack's own page (which would only offer it again) to where she picked it.
+  const leave = () => {
+    if (mode || !pack) return goBack('/words');
+    if (router.canDismiss()) router.dismiss(2);
+    else router.replace(`/argentine-theme?theme=${pack.theme}`);
+  };
+  const again = () =>
+    router.replace(mode ? `/argentine-round?mode=${mode}${adult ? '&adult=1' : ''}` : `/argentine-round?pack=${pack?.slug}`);
+
+  // The course's end, screen for screen (practice.tsx): a flawless round opens
+  // on PerfectLesson, then the lesson's end with how it went, then the streak
+  // celebration when this was the round that moved it.
+  if (over) {
+    const r = over.result;
+    const streak = r?.current_streak ?? 0;
+    const oneMore = r && r.recoverable_streak > 0 ? r.recoverable_streak : null;
+    const celebrate = !!r && (oneMore != null || (streak > 0 && streak !== r.previous_streak));
+    if (over.stats.accuracy === 100 && !perfectSeen) return <PerfectLesson onNext={() => setPerfectSeen(true)} />;
+    if (celebrating && oneMore != null) {
+      return <StreakAlmost lost={oneMore} moreLabel="One more round" onMore={again} onHome={leave} />;
+    }
+    if (celebrating && r) {
+      return (
+        <SafeAreaView style={styles.safe}>
+          <StreakCelebration previous={r.previous_streak} streak={streak} onDone={leave} />
+        </SafeAreaView>
+      );
+    }
     return (
-      <Finish
-        score={done.score}
-        saved={done.saved}
-        title={pack.title}
-        onAgain={() => router.replace(`/argentine-round?pack=${pack.slug}`)}
-        // Past the pack's own page, which would only offer this pack again: back
-        // to where she picked it (its theme, or the hub), with the next one up.
-        onDone={() => (router.canDismiss() ? router.dismiss(2) : router.replace(`/argentine-theme?theme=${pack.theme}`))}
-      />
+      <SafeAreaView style={styles.safe}>
+        <LessonEnd
+          lessonId={null}
+          streak={streak}
+          celebrate={celebrate}
+          stats={over.stats}
+          onNext={() => (celebrate ? setCelebrating(true) : leave())}
+        />
+      </SafeAreaView>
     );
   }
 
@@ -204,18 +324,54 @@ export default function ArgentineRound() {
     }
     const tries = firstTries.current;
     const score = tries.length ? Math.round((tries.filter(Boolean).length / tries.length) * 100) : 100;
+    void saveWordTries(wordTries.current);
+    wordTries.current = [];
     // The second half, where there is one, finishes the lesson.
     if (lessonId && goesOn) return void router.replace(`/practice?lesson=${lessonId}`);
     if (lessonId) return void finishPathLesson(lessonId, score).then((result) => setEnded({ result }));
-    if (!pack) return;
-    void savePackScore(pack.slug, score).then((saved) => setDone({ score, saved }));
+    if (!pack && !mode) return;
+    if (ending.current) return;
+    ending.current = true;
+    const stats: RoundStatsData = {
+      accuracy: tries.length ? score : null,
+      seconds: startedAt.current ? (Date.now() - startedAt.current) / 1000 : 0,
+      words: new Set(q.map((it) => (it.kind === 'intro' ? it.word.id : it.item.form.id.replace(/^ar:/, '')))).size,
+      newWords: q.filter((it) => it.kind === 'intro').length,
+    };
+    // The day counts like a lesson's (finish_lesson), so the streak moves and
+    // is celebrated the same way.
+    void Promise.all([finishSideRound(score), pack ? savePackScore(pack.slug, score) : null]).then(([result]) =>
+      setOver({ result, stats }),
+    );
   };
 
   const onAnswered = (wrongIds: string[]) => {
     if (current.kind !== 'exercise') return;
     const right = wrongIds.length === 0;
     let q = queue;
-    if (!current.item.isRetry) firstTries.current.push(right);
+    // A cheer for a run of right answers, the course's way.
+    const r = inRow.current;
+    if (!right) {
+      r.run = 0;
+      r.comeback = true;
+    } else {
+      r.run += 1;
+      const pick = cheerFor(r.run, r.comeback);
+      if (pick && index + 1 < queue.length && index - r.lastAt >= 3) {
+        r.lastAt = index;
+        if (pick === 'back') r.comeback = false;
+        success();
+        holdAudio();
+        setCheer(makeCheer(pick, r.run));
+      }
+    }
+    if (!current.item.isRetry) {
+      firstTries.current.push(right);
+      // Word by word: a matching screen asks each of its words at once.
+      const ids = current.item.group?.length ? current.item.group.map((f) => f.id) : [current.item.form.id];
+      for (const id of ids)
+        if (id.startsWith('ar:')) wordTries.current.push({ id: id.slice(3), right: !wrongIds.includes(id) });
+    }
     // A miss is asked again at the end — once.
     if (!right && !current.item.isRetry && !retried.current.has(index)) {
       retried.current.add(index);
@@ -245,7 +401,12 @@ export default function ArgentineRound() {
       </View>
 
       {opening ? (
-        <SlangOpener onStart={() => setStarted(true)} />
+        <SlangOpener
+          onStart={() => {
+            startedAt.current = Date.now();
+            setStarted(true);
+          }}
+        />
       ) : current.kind === 'intro' ? (
         <WordIntro
           key={`intro-${index}`}
@@ -253,72 +414,18 @@ export default function ArgentineRound() {
           onDone={() => next(queue)}
         />
       ) : (
-        <Exercise
-          key={`${current.item.form.id}-${index}`}
-          item={current.item}
-          allForms={current.item.mode === 'sentence_gap' ? gapForms : forms}
-          allSentences={[]}
-          onIntroDone={() => next(queue)}
-          onAnswered={onAnswered}
-        />
+        <CheerUpContext.Provider value={cheer !== null}>
+          <Exercise
+            key={`${current.item.form.id}-${index}`}
+            item={current.item}
+            allForms={current.item.mode.startsWith('sentence_gap') ? gapForms : forms}
+            allSentences={[]}
+            onIntroDone={() => next(queue)}
+            onAnswered={onAnswered}
+          />
+        </CheerUpContext.Provider>
       )}
-    </SafeAreaView>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Finish — the score, and the best one so far. It rises in once; it is seen at
-// the end of a pack, rarely enough to earn the motion.
-// ---------------------------------------------------------------------------
-function Finish({
-  score,
-  saved,
-  title,
-  onAgain,
-  onDone,
-}: {
-  score: number;
-  saved: PackScore;
-  title: string;
-  onAgain: () => void;
-  onDone: () => void;
-}) {
-  const enter = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.timing(enter, {
-      toValue: 1,
-      duration: 280,
-      easing: Easing.bezier(0.23, 1, 0.32, 1),
-      useNativeDriver: true,
-    }).start();
-  }, [enter]);
-
-  const newBest = saved.plays > 1 && score >= saved.best && score > 0;
-  const line = score >= 90 ? '¡Bárbaro!' : score >= 70 ? '¡Muy bien!' : score >= 50 ? 'Vas bien' : 'Dale, otra vez';
-
-  return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.center}>
-        <Animated.View
-          style={[
-            styles.finish,
-            {
-              opacity: enter,
-              transform: [{ scale: enter.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }],
-            },
-          ]}>
-          <Text style={styles.finishKicker}>{title}</Text>
-          <Text style={styles.finishLine}>{line}</Text>
-          <Text style={styles.finishScore}>{score}%</Text>
-          <Text style={styles.finishSub}>
-            {newBest ? 'New best!' : saved.plays > 1 ? `Best so far: ${saved.best}%` : 'right on the first try'}
-          </Text>
-        </Animated.View>
-        <View style={styles.finishButtons}>
-          <Button title="Continue" onPress={onDone} />
-          <Button title="Practice again" variant="secondary" onPress={onAgain} />
-        </View>
-      </View>
+      <LessonCheer cheer={cheer} onDone={clearCheer} />
     </SafeAreaView>
   );
 }
@@ -359,17 +466,4 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 56 },
   centerTitle: { ...font.display[800], fontSize: 22, color: colors.ink, textAlign: 'center' },
   centerText: { ...font.body[600], fontSize: 15, color: colors.muted, textAlign: 'center', lineHeight: 21 },
-
-  finish: { alignItems: 'center', gap: 4, marginBottom: 12 },
-  finishKicker: { ...font.body[800], fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.muted },
-  finishLine: { ...font.display[800], fontSize: 30, letterSpacing: -0.5, color: colors.ink, marginTop: 6 },
-  finishScore: {
-    ...font.display[800],
-    fontSize: 72,
-    lineHeight: 80,
-    color: colors.primary,
-    fontVariant: ['tabular-nums'],
-  },
-  finishSub: { ...font.body[600], fontSize: 15, color: colors.muted },
-  finishButtons: { alignSelf: 'stretch', gap: 10 },
 });

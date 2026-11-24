@@ -83,7 +83,7 @@ import { clay, colors, font, OUTLINE, pastel, PICKED, press, radius } from '@/li
 import Svg, { Path as SvgPath } from 'react-native-svg';
 import { type TipBlock, type TipSpan, tipSpans, tipSteps } from '@/lib/tip-layout';
 import type { Form, Sentence, Tip } from '@/lib/types';
-import { WORD_ART_CACHE, courseArt, markArtShown, pickCardArt } from '@/lib/word-art';
+import { WORD_ART_CACHE, courseArt, markArtShown, packArt, pickCardArt } from '@/lib/word-art';
 import { articleOf } from '@/lib/article';
 import { FitText } from '@/components/fit-text';
 
@@ -825,9 +825,11 @@ export function SpeechBubble({
   );
 }
 
-/** A dialogue's English, one bubble a speaker; plain when it is one voice. */
-function EnglishBubble({ sentence, bare }: { sentence: Sentence; bare?: boolean }) {
+/** A dialogue's English, one bubble a speaker; plain when it is one voice.
+ *  A dialogue is always a bare chat: the capybara would be a third speaker. */
+function EnglishBubble({ sentence, bare: bareAsked }: { sentence: Sentence; bare?: boolean }) {
   const turns = turnsOfText(sentence.en, turnCount(sentence.tokens));
+  const bare = bareAsked || !!turns;
   // Bare, the bubble hugs its line: the flexing row would shrink it to nothing.
   const line = (text: string) =>
     bare ? (
@@ -851,20 +853,23 @@ function EnglishBubble({ sentence, bare }: { sentence: Sentence; bare?: boolean 
   );
 }
 
-/** A sentence read in a bubble: a dialogue gets one a speaker. */
+/** A sentence read in a bubble: a dialogue gets one a speaker. A dialogue is
+ *  a plain two-bubble chat, no capybara — he would be a third person in it. */
 function SpanishBubble({ sentence, ...line }: React.ComponentProps<typeof SentenceLine>) {
   const turns = turnCount(sentence.tokens);
+  const dialogue = turns > 1;
   const first = (
     <View style={styles.bubbleRow}>
       {sentence.audio_path ? <PlayButton path={sentence.audio_path} /> : null}
-      <SentenceLine sentence={sentence} {...line} turn={turns > 1 ? 0 : undefined} />
+      <SentenceLine sentence={sentence} {...line} turn={dialogue ? 0 : undefined} hug={dialogue} />
     </View>
   );
-  if (turns < 2) return <SpeechBubble>{first}</SpeechBubble>;
+  if (!dialogue) return <SpeechBubble>{first}</SpeechBubble>;
   return (
     <SpeechBubble
+      bare
       replies={Array.from({ length: turns - 1 }, (_, i) => (
-        <SentenceLine key={i} sentence={sentence} {...line} turn={i + 1} />
+        <SentenceLine key={i} sentence={sentence} {...line} turn={i + 1} hug />
       ))}>
       {first}
     </SpeechBubble>
@@ -1205,7 +1210,8 @@ function PicturePick({ item, decoys, onAnswer }: { item: QueueItem; decoys: Form
   );
   const [images] = useState(() =>
     Object.fromEntries([form, ...decoys].flatMap((f) => {
-      const art = courseArt(f.lemma_id);
+      // A Words word (ar:…) has its picture under its Spanish, not a lemma.
+      const art = f.lemma_id.startsWith('ar:') ? packArt(f.form) : courseArt(f.lemma_id);
       return art ? [[f.id, art] as const] : [];
     })),
   );
@@ -1229,10 +1235,12 @@ function PicturePick({ item, decoys, onAnswer }: { item: QueueItem; decoys: Form
         <View style={styles.bubbleRow}>
           {form.audio_path ? <PlayButton path={form.audio_path} /> : null}
           <View style={styles.bubbleText}>
-            <Text style={styles.bubbleWord} numberOfLines={1} adjustsFontSizeToFit>
+            {/* FitText, not adjustsFontSizeToFit: on iOS that measures while the
+                screen slides in and leaves the word at a sliver of its size. */}
+            <FitText style={styles.bubbleWord} lines={1}>
               {article ? <Text style={{ color: colors.muted }}>{article} </Text> : null}
               {form.form}
-            </Text>
+            </FitText>
           </View>
         </View>
       </SpeechBubble>

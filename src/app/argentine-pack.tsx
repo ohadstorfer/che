@@ -15,26 +15,22 @@ import {
   packsOf,
 } from '@/lib/argentine';
 import { usePackScores } from '@/lib/argentine-scores';
+import { type Strength, strengthOf, useWordStats } from '@/lib/argentine-words';
 import { useAuth } from '@/lib/auth';
 import { goBack } from '@/lib/nav';
 import { useStatusBarColor } from '@/lib/status-bar-color';
-import { clay, colors, font, radius } from '@/lib/theme';
+import { clay, colors, font, pastel, radius } from '@/lib/theme';
 import { FitText } from '@/components/fit-text';
 
 // ---------------------------------------------------------------------------
 // One Argentine pack (?pack=<slug>), just before she plays it: what it is, how
 // she did last time, and every word in it — a tap opens a word's note and its
-// example. Words the course has already taught her are marked "known" and
+// example. Words she has already learned in the course (answered there, not
+// just skipped past by a placement) are marked "learned" and
 // left out of the play — unless she knows them all, and then the button
 // plays the whole pack as a review. The button stays pinned at the bottom,
 // however long the list, so starting is always one tap.
 // ---------------------------------------------------------------------------
-
-/** How common a pack's words are, said the way a learner would. */
-function levelLabel(words: ArWord[]) {
-  const avg = words.reduce((n, w) => n + w.level, 0) / Math.max(words.length, 1);
-  return avg <= 1.2 ? 'Everyone says these' : avg <= 1.8 ? 'Common words' : 'Less common words';
-}
 
 export default function ArgentinePack() {
   useStatusBarColor(colors.bg);
@@ -49,6 +45,7 @@ export default function ArgentinePack() {
     profile?.id ? cachedCourseWords(profile.id) : null,
   );
   const [open, setOpen] = useState<string | null>(null);
+  const stats = useWordStats();
 
   useEffect(() => {
     if (!profile?.id) return;
@@ -81,12 +78,12 @@ export default function ArgentinePack() {
   // Every word already known from the course: the pack is still hers to play,
   // as a quick review of all of it, never a button that does nothing.
   const allKnown = known !== null && toLearn === 0;
-  // A first play teaches every word and asks each one about twice; a replay
-  // (or a review of words she knows) is quicker. Roughly twenty and ten
-  // seconds a word.
-  const minutes = allKnown
-    ? Math.max(1, Math.round((pack.words.length * 10) / 60))
-    : Math.max(1, Math.round((toLearn * (score ? 10 : 20)) / 60));
+  // A play is about as long as a course lesson (13–17 screens) however many
+  // words are new: roughly two and a half minutes, a little less with no
+  // cards to read.
+  const minutes = score || allKnown ? 2 : 3;
+  // How she holds each word: her Words rounds first, the course second.
+  const strengths: Strength[] = pack.words.map((w) => strengthOf(stats?.[w.id], isKnown(w)));
   const play = () => {
     if (allKnown) router.push(`/argentine-round?pack=${pack.slug}&all=1`);
     else router.push(`/argentine-round?pack=${pack.slug}${score ? '' : '&first=1'}`);
@@ -98,32 +95,24 @@ export default function ArgentinePack() {
         <Pressable
           onPress={() => goBack(`/argentine-theme?theme=${pack.theme}`)}
           hitSlop={10}
-          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityLabel={`Back to ${theme?.title ?? 'Argentine'}`}
           style={styles.back}>
           <Ionicons name="chevron-back" size={24} color={colors.muted} />
-          <Text style={styles.backText}>{theme?.title ?? 'Argentine'}</Text>
+          <Text style={styles.backText}>
+            {theme?.title ?? 'Argentine'}
+            {siblings.length > 1 ? ` · Pack ${siblings.indexOf(pack) + 1} of ${siblings.length}` : ''}
+          </Text>
         </Pressable>
 
-        <View style={{ gap: 10 }}>
-          {siblings.length > 1 ? (
-            <Text style={styles.eyebrow}>
-              Pack {siblings.indexOf(pack) + 1} of {siblings.length}
-            </Text>
-          ) : null}
-          <Text style={styles.title}>{siblings.length > 1 ? pack.name : pack.title}</Text>
-          <View style={styles.chips}>
-            {pack.vulgar ? <Text style={[styles.chip, styles.chipAdult]}>18+ · Rude words</Text> : null}
-            <Text style={styles.chip}>{toLearn} new words</Text>
-            {knownCount ? <Text style={styles.chip}>{knownCount} you know</Text> : null}
-            <Text style={styles.chip}>{levelLabel(pack.words)}</Text>
-            {score ? <Text style={styles.chip}>Best {score.best}%</Text> : null}
-          </View>
-        </View>
+        {pack.vulgar ? <Text style={styles.adult}>18+ · Rude words</Text> : null}
+
+        <Guide strengths={strengths} />
 
         <View style={styles.list}>
           {pack.words.map((w, i) => {
             const expanded = open === w.id;
-            const wordKnown = isKnown(w);
+            const strength = strengths[i];
             return (
               <Pressable
                 key={w.id}
@@ -139,11 +128,14 @@ export default function ArgentinePack() {
                 ]}>
                 <View style={styles.rowTop}>
                   <View style={styles.rowWord}>
-                    <Text style={[styles.es, expanded && styles.esOpen, wordKnown && styles.dim]}>{w.es}</Text>
-                    {wordKnown ? <Text style={styles.known}>known</Text> : null}
+                    <View
+                      style={[styles.dot, { backgroundColor: STRENGTH_COLOR[strength] }]}
+                      accessibilityLabel={STRENGTH_LABEL[strength]}
+                    />
+                    <Text style={[styles.es, expanded && styles.esOpen]}>{w.es}</Text>
                   </View>
                   <FitText
-                    style={[styles.en, expanded && styles.enOpen, wordKnown && styles.dim]}
+                    style={[styles.en, expanded && styles.enOpen]}
                     lines={expanded ? 2 : 1}>
                     {w.en}
                   </FitText>
@@ -170,17 +162,58 @@ export default function ArgentinePack() {
             says it's checking (with its spinner) instead of offering a
             number it can't keep. */}
         <Button
-          title={allKnown || score ? 'Practice again' : `Learn ${toLearn} words`}
+          title={allKnown || score ? 'Practice this pack' : `Learn ${toLearn} new ${toLearn === 1 ? 'word' : 'words'}`}
           onPress={play}
           loading={known === null}
         />
         <Text style={styles.dockNote}>
-          {allKnown
-            ? `You know these from the course · about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`
-            : `About ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} · tap a word to see how it's used`}
+          {`About ${minutes} minutes`}
+          {score ? ` · Best ${score.best}%` : ' · tap a word to see how it\'s used'}
         </Text>
       </View>
     </SafeAreaView>
+  );
+}
+
+/** The deep sage of a word she holds well: the pastel is too pale for a dot. */
+const STRONG_GREEN = '#7FB98F';
+
+const STRENGTH_COLOR: Record<Strength, string> = {
+  strong: STRONG_GREEN,
+  practicing: pastel.peach,
+  new: colors.card,
+};
+const STRENGTH_LABEL: Record<Strength, string> = { strong: 'Strong', practicing: 'Practicing', new: 'New' };
+
+/**
+ * The pack at a glance: a segment per word in its colour, and how many of each
+ * underneath — the key to the dots in the list.
+ */
+function Guide({ strengths }: { strengths: Strength[] }) {
+  const count = (k: Strength) => strengths.filter((x) => x === k).length;
+  // All three, even at 0: the guide is the key to the colours, not just a tally.
+  const parts = ['strong', 'practicing', 'new'] as const;
+  return (
+    <View
+      style={styles.guide}
+      accessible
+      accessibilityLabel={parts.map((k) => `${count(k)} ${STRENGTH_LABEL[k].toLowerCase()}`).join(', ')}>
+      <View style={styles.bar}>
+        {strengths.map((k, i) => (
+          <View key={i} style={[styles.segment, { backgroundColor: STRENGTH_COLOR[k] }]} />
+        ))}
+      </View>
+      <View style={styles.legend}>
+        {parts.map((k) => (
+          <View key={k} style={styles.legendItem}>
+            <View style={[styles.dot, { backgroundColor: STRENGTH_COLOR[k] }]} />
+            <Text style={styles.legendText}>
+              {count(k)} {STRENGTH_LABEL[k].toLowerCase()}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -205,23 +238,24 @@ const styles = StyleSheet.create({
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 },
   missingText: { ...font.body[600], fontSize: 16, color: colors.muted },
 
-  eyebrow: { ...font.body[800], fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.primary },
-  title: { ...font.display[800], fontSize: 32, lineHeight: 36, letterSpacing: -0.5, color: colors.ink },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
+  adult: {
     ...font.body[800],
+    alignSelf: 'flex-start',
     fontSize: 13,
-    color: colors.ink,
-    backgroundColor: colors.card,
-    boxShadow: clay.surface,
+    color: colors.card,
+    backgroundColor: colors.dangerInk,
     borderRadius: radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     overflow: 'hidden',
-    fontVariant: ['tabular-nums'],
   },
-  chipAdult: { color: colors.card, backgroundColor: colors.dangerInk },
-
+  guide: { gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: colors.card, boxShadow: clay.surface },
+  bar: { flexDirection: 'row', gap: 6 },
+  segment: { flex: 1, height: 14, borderRadius: radius.pill, boxShadow: clay.trough },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6, columnGap: 12 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendText: { ...font.body[800], fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
+  dot: { width: 12, height: 12, borderRadius: 6, boxShadow: `0 0 0 1.5px ${colors.ink}` },
   list: { borderRadius: radius.lg, backgroundColor: colors.card, overflow: 'hidden', boxShadow: clay.surface },
   row: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 14, gap: 10, justifyContent: 'center' },
   rowRule: { borderTopWidth: 1, borderTopColor: colors.stone },
@@ -232,17 +266,6 @@ const styles = StyleSheet.create({
   esOpen: { ...font.display[800], fontSize: 20 },
   en: { ...font.body[600], fontSize: 15, color: colors.muted, flexShrink: 1, textAlign: 'right' },
   enOpen: { ...font.body[700], color: colors.primary },
-  dim: { opacity: 0.5 },
-  known: {
-    ...font.body[800],
-    fontSize: 11,
-    color: colors.success,
-    backgroundColor: colors.successSoft,
-    borderRadius: radius.pill,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    overflow: 'hidden',
-  },
   note: { ...font.body[600], fontSize: 14, lineHeight: 20, color: colors.ink, opacity: 0.8 },
   example: { gap: 2, paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.sm, backgroundColor: colors.stone },
   exEs: { ...font.body[600], fontSize: 15, lineHeight: 21, color: colors.ink },

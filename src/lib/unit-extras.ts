@@ -47,6 +47,18 @@ export function unitCulture(unitSlug: string) {
   return at ? findClass(at.section, at.class) : null;
 }
 
+/**
+ * Credits the day for a round outside the road — a Words pack, its practice or
+ * its shuffle: the same streak a lesson moves (finish_lesson with no lesson
+ * and no round row), so it can be celebrated the same way. Sent once; a call
+ * that fails only leaves the day uncounted and the celebration out.
+ */
+export async function finishSideRound(score: number | null): Promise<FinishResult | null> {
+  const { data, error } = await supabase.rpc('finish_lesson', { p_local_date: localDateStr(), p_score: score });
+  if (error) console.warn('finish_lesson (side round) failed', error);
+  return ((data as FinishResult[] | null)?.[0] ?? null) as FinishResult | null;
+}
+
 /** Finishes a lesson on the road that isn't a round of the course's exercises. */
 export async function finishPathLesson(lessonId: string, score: number | null): Promise<FinishResult | null> {
   const { data, error } = await supabase.rpc('finish_lesson', {

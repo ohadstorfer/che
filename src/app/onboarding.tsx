@@ -902,7 +902,7 @@ function NameStep({
           <Text style={styles.nameLabel}>Me llamo…</Text>
           <TextInput
             value={name}
-            onChangeText={(v) => onChange(v.slice(0, 40))}
+            onChangeText={(v) => onChange(Array.from(v).slice(0, 40).join(''))} // by character: an emoji at the limit stays whole
             placeholder="Your name"
             placeholderTextColor={colors.faint}
             autoComplete="given-name"

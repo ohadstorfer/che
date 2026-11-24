@@ -2,13 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { type ArPack, arPacks, arThemes, packTone, packsOf, prefetchCourseWords } from '@/lib/argentine';
 import { useAuth } from '@/lib/auth';
 import { themeObject } from '@/lib/argentine-art';
 import { type PackScore, useShowAdult } from '@/lib/argentine-scores';
+import { learnedCount } from '@/lib/argentine-words';
 import { clay, colors, font, gradients, pastel, pastelGrad, press, radius } from '@/lib/theme';
 import { FitText } from '@/components/fit-text';
 import { OutlinedHeadline, tiltAt, useSlap } from '@/components/sticker';
@@ -67,6 +68,12 @@ export function ArgentineHub({ scores }: { scores: Record<string, PackScore> }) 
       <Banner learned={learned} total={total} />
 
       {SHOW_KEEP && next ? <KeepGoing pack={next} /> : null}
+
+      <PracticeButtons scores={scores} adult={adult} />
+
+      <Text style={styles.sectionTitle} accessibilityRole="header">
+        Themes
+      </Text>
 
       <View style={styles.grid}>
         {themes.map((theme, i) => (
@@ -140,6 +147,94 @@ function ThemeTile({ theme, index, scores }: { theme: (typeof arThemes)[number];
         </View>
       </Pressable>
     </Animated.View>
+  );
+}
+
+/** Fewer learned words than this and "Practice again" would be a pack replay. */
+const PRACTICE_MIN = 4;
+
+/**
+ * The two ways to practise across packs (argentine-round, ?mode=): the
+ * learned words that need it most, and a shuffle of any words — new ones are
+ * taught on the spot, so it is there from the first visit. A finished pack
+ * stays "All done"; these are how its words come back.
+ */
+function PracticeButtons({ scores, adult }: { scores: Record<string, PackScore>; adult: boolean }) {
+  const [learned, setLearned] = useState(0);
+  useEffect(() => {
+    let cancelled = false;
+    void learnedCount(scores, adult).then((n) => !cancelled && setLearned(n));
+    return () => {
+      cancelled = true;
+    };
+  }, [scores, adult]);
+  const go = (mode: 'practice' | 'shuffle') =>
+    router.push(`/argentine-round?mode=${mode}${adult ? '&adult=1' : ''}`);
+
+  return (
+    <View style={styles.practice}>
+      {learned >= PRACTICE_MIN ? (
+        <PracticeButton
+          title="Practice again"
+          sub="The words you miss most and haven't seen lately"
+          art={require('@/assets/images/capybara/capybara-pesas-figure.webp')}
+          tone={pastel.lav}
+          icon="arrow-forward"
+          primary
+          onPress={() => go('practice')}
+        />
+      ) : null}
+      <PracticeButton
+        title="Shuffle practice"
+        sub="A random mix from every pack, new words too"
+        art={require('@/assets/images/capybara/capybara-tango-figure.webp')}
+        tone={pastel.sage}
+        icon="shuffle"
+        onPress={() => go('shuffle')}
+      />
+    </View>
+  );
+}
+
+function PracticeButton({
+  title,
+  sub,
+  art,
+  tone,
+  icon,
+  primary,
+  onPress,
+}: {
+  title: string;
+  sub: string;
+  art: number;
+  tone: string;
+  icon: 'arrow-forward' | 'shuffle';
+  primary?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${sub}`}
+      style={({ pressed }) => [
+        styles.practiceButton,
+        { backgroundColor: tone, transform: [{ scale: pressed ? press.scale : 1 }] },
+        webPress,
+      ]}>
+      <Image source={art} style={styles.practiceArt} contentFit="contain" accessible={false} />
+      <View style={styles.practiceText}>
+        <FitText style={styles.practiceTitle} lines={1}>
+          {title}
+        </FitText>
+        <Text style={styles.practiceSub}>{sub}</Text>
+      </View>
+      {/* Drawn, not pressable: the whole card is the tap. */}
+      <View style={[styles.practiceGo, { backgroundColor: primary ? colors.primary : colors.card }]}>
+        <Ionicons name={icon} size={22} color={primary ? colors.onPrimary : colors.ink} />
+      </View>
+    </Pressable>
   );
 }
 
@@ -218,6 +313,32 @@ function KeepGoing({ pack }: { pack: ArPack }) {
 
 
 const styles = StyleSheet.create({
+  practice: { gap: 14 },
+  practiceButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 104,
+    paddingVertical: 12,
+    paddingLeft: 10,
+    paddingRight: 16,
+    borderRadius: radius.lg,
+    boxShadow: clay.surface,
+  },
+  practiceArt: { width: 74, height: 84 },
+  practiceText: { flex: 1, gap: 3 },
+  practiceTitle: { ...font.display[800], fontSize: 21, lineHeight: 25, letterSpacing: -0.2, color: colors.onPastel },
+  practiceSub: { ...font.body[600], fontSize: 14, lineHeight: 19, color: colors.onPastel },
+  practiceGo: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: clay.button,
+  },
+  sectionTitle: { ...font.display[900], fontSize: 20, letterSpacing: -0.1, color: colors.ink, marginTop: 4, marginBottom: -6, paddingHorizontal: 2 },
+
   // The side padding is the scroller's own, not its parent's: a scroller clips
   // at its edge, and the tiles' outlines and shadows reach past their boxes.
   container: { gap: 20, padding: 20, paddingBottom: 32 },

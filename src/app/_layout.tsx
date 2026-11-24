@@ -1,5 +1,7 @@
 // First import: Sentry starts before anything else can throw.
 import { CrashReportUser, wrapRoot } from '@/lib/sentry';
+// Before anything renders: caps how far the phone's text size grows the app's text.
+import '@/lib/font-scale-cap';
 
 import {
   Figtree_500Medium,

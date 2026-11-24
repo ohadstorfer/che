@@ -56,7 +56,12 @@ async function fetchProfile(session: Session): Promise<Profile> {
   const { data, error } = await supabase.from('profiles').select('*').eq('user_id', userId).maybeSingle();
   if (error) throw error;
   if (data) return toProfile(data as ProfileRow);
-  const displayName = session.user.email?.split('@')[0] ?? '';
+  // Her first name as Apple or Google gave it, else none ("You", "Welcome!").
+  // Never the email: with Hide My Email it is a random string, and with
+  // Google it is a handle like "john.doe93".
+  const meta = session.user.user_metadata ?? {};
+  const given = String(meta.full_name ?? meta.name ?? '').trim();
+  const displayName = given.split(/\s+/)[0] ?? '';
   const { data: created, error: createError } = await supabase
     .from('profiles')
     .insert({ user_id: userId, display_name: displayName })

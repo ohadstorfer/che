@@ -27,7 +27,9 @@ export function streakStatus(streak: Streak | null, today = localDateStr()): Str
   if (!streak || !streak.last_practice_date) return { kind: 'none' };
   const last = streak.last_practice_date;
 
-  if (last === today) {
+  // A date after today is today too: she practised in a time zone ahead of
+  // this one (a flight west, a clock set back). Her run is alive, not frozen.
+  if (last >= today) {
     // `?? 0` so a row from before the course schema degrades to 'alive'.
     const banked = streak.recoverable_streak ?? 0;
     return banked > 0
@@ -51,7 +53,7 @@ function dayBefore(date: string): string {
  * else in the app would ever tell her — the chip just turns back into a 1.
  */
 export function lapsedRun(streak: Streak | null, today = localDateStr()): number | null {
-  if (!streak?.last_practice_date || streak.last_practice_date === today) return null;
+  if (!streak?.last_practice_date || streak.last_practice_date >= today) return null;
   const banked = streak.recoverable_streak ?? 0;
   return banked > 0 ? banked : null;
 }
