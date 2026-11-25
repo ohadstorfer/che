@@ -151,7 +151,7 @@ export function GiftScreen({ onNext }: { onNext: () => void }) {
   const month = trial?.noun === '1 month';
   const sub = trial
     ? `The whole course, daily speaking, slang and culture. ${month ? 'Your first month' : `${trial.noun[0].toUpperCase()}${trial.noun.slice(1)}`} on us.`
-    : 'The whole course, daily speaking, slang and culture. Free to start.';
+    : 'The whole course, daily speaking, slang and culture.';
   const cta = month ? 'Start my free month' : trial ? `Start my free ${trial.adj} trial` : 'Continue';
   // One tap only: a quick second one would open the paywall twice.
   const [sent, setSent] = useState(false);
@@ -169,7 +169,15 @@ export function GiftScreen({ onNext }: { onNext: () => void }) {
         </In>
         <In delay={160}>
           <Text style={styles.title} accessibilityRole="header">
-            We want you to try Posta <Text style={{ color: colors.primary }}>for free</Text>
+            {trial ? (
+              <>
+                We want you to try Posta <Text style={{ color: colors.primary }}>for free</Text>
+              </>
+            ) : (
+              <>
+                Posta is <Text style={{ color: colors.primary }}>ready for you</Text>
+              </>
+            )}
           </Text>
         </In>
         <In delay={220}>

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AiConsentSheet, giveAiConsent, hasAiConsent } from '@/components/ai-consent';
 import { LevelChip, StartButton, webPress } from '@/components/hablar-ui';
 import {
   type Band,
@@ -79,7 +80,13 @@ export default function HablarBrief() {
     if (!isBand(params.level)) void getDefaultLevel().then(setLevel);
   }, [params.level, lessonId]);
 
-  const begin = async () => {
+  // Who hears her, said and agreed to once before the first chat (5.1.2(i)).
+  // Read ahead so the tap stays synchronous up to prime() below.
+  const [askConsent, setAskConsent] = useState(false);
+  const [consented, setConsented] = useState(false);
+  useEffect(() => void hasAiConsent().then(setConsented), []);
+  const begin = async (agreed = false) => {
+    if (!consented && !agreed) return setAskConsent(true);
     // Inside the tap: the audio context has to be woken here for Pancho's
     // opener to be allowed to sound once the chat opens.
     prime();
@@ -162,12 +169,22 @@ export default function HablarBrief() {
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <StartButton
           label={starting ? (kind === 'unit' ? 'Setting the scene…' : 'Starting…') : 'Start talking'}
-          onPress={begin}
+          onPress={() => void begin()}
           busy={starting}
           disabled={starting}
           accessibilityState={{ busy: starting }}
         />
       </View>
+      <AiConsentSheet
+        open={askConsent}
+        onCancel={() => setAskConsent(false)}
+        onAgree={() => {
+          setAskConsent(false);
+          setConsented(true);
+          void giveAiConsent();
+          void begin(true);
+        }}
+      />
     </SafeAreaView>
   );
 }

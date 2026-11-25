@@ -387,8 +387,11 @@ export default function Paywall() {
   // onboarding used to ask, lib/creator-code.ts) is kept for her account; on
   // Android it also opens the creator offer. Any other code is the store's:
   // Android redeems it here, iOS opens the App Store's page with it filled in.
+  // On iOS there is no field of ours at all: App Review rejects any code box
+  // that isn't Apple's (3.1.1), so the link opens Apple's own offer-code sheet.
   const haveCode = () => {
     if (busy) return;
+    if (Platform.OS === 'ios') return void redeem();
     tap();
     setCodeError(null);
     setCodeOpen(true);
@@ -598,7 +601,7 @@ export default function Paywall() {
               disabled={!!busy}
             />
           ) : null}
-          {testerUnlock ? (
+          {testerUnlock && Platform.OS !== 'ios' ? (
             <Button
               title="Unlock as a tester"
               variant="secondary"
@@ -621,7 +624,14 @@ export default function Paywall() {
               : `${plan.priceString}/${perPeriod(plan)}. Renews automatically. Cancel anytime.`}
           </Text>
         ) : null}
-        <Legal onRestore={billing.available ? restore : undefined} restoring={busy === 'restore'} onCode={haveCode} />
+        <Legal
+          onRestore={billing.available ? restore : undefined}
+          restoring={busy === 'restore'}
+          onCode={haveCode}
+          // With no way past the paywall, Account (sign out, delete the
+          // account) must still be reachable from it: App Review 5.1.1(v).
+          onAccount={locked && Platform.OS !== 'web' ? () => router.push('/account') : undefined}
+        />
       </View>
 
       {stage === 'offer' && catalog?.winback ? (
@@ -737,7 +747,7 @@ function TrialSteps({ plan, tones }: { plan: Plan; tones?: PaywallConfig['timeli
   const steps: { when: string; what: string; icon: 'lock-open' | 'notifications' | 'star'; tone: string }[] = [
     { when: 'Today', what: 'The whole course, AI speaking practice, slang and culture. All yours.', icon: 'lock-open', tone: tone(0, pastel.sage) },
     // The reminder really goes out two days before (lib/trial-reminder).
-    { when: `In ${Math.max(1, days - 2)} days`, what: 'We’ll remind you that your free trial is ending.', icon: 'notifications', tone: tone(1, pastel.sky) },
+    { when: `In ${Math.max(1, days - 2)} days`, what: 'Get a reminder that your free trial is ending.', icon: 'notifications', tone: tone(1, pastel.sky) },
     {
       when: `In ${days} days`,
       what: plan.introPrice
@@ -772,7 +782,7 @@ function TrialSteps({ plan, tones }: { plan: Plan; tones?: PaywallConfig['timeli
 
 // --- the links the stores ask for wherever she can buy --------------------------
 
-function Legal({ onRestore, restoring, onCode }: { onRestore?: () => void; restoring?: boolean; onCode?: () => void } = {}) {
+function Legal({ onRestore, restoring, onCode, onAccount }: { onRestore?: () => void; restoring?: boolean; onCode?: () => void; onAccount?: () => void } = {}) {
   return (
     <View style={styles.legal}>
       <Text style={styles.legalLink} onPress={() => void WebBrowser.openBrowserAsync(TERMS_URL)}>
@@ -799,6 +809,14 @@ function Legal({ onRestore, restoring, onCode }: { onRestore?: () => void; resto
           <Text style={styles.legalDot}>·</Text>
           <Text style={[styles.legalLink, styles.legalCode]} onPress={onCode} accessibilityRole="button">
             Have a code?
+          </Text>
+        </>
+      ) : null}
+      {onAccount ? (
+        <>
+          <Text style={styles.legalDot}>·</Text>
+          <Text style={styles.legalLink} onPress={onAccount} accessibilityRole="button">
+            Account
           </Text>
         </>
       ) : null}

@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
+import { Platform } from 'react-native';
 
 import { supabase } from './supabase';
 import { pastel } from './theme';
@@ -61,6 +62,9 @@ export const NOTIFY_AT_DEFAULT: NotifyAt = 'after_class';
  *  update. Read with the anon key (there is no account yet); anything but
  *  "after_build" is the default. */
 export async function fetchNotifyAt(): Promise<NotifyAt> {
+  // iOS always asks after the class: the after_build screen draws the phone's
+  // alert with a "Don't Allow" of its own, which App Review rejects (5.1.1(iv)).
+  if (Platform.OS === 'ios') return NOTIFY_AT_DEFAULT;
   const { data } = await supabase.from('app_config').select('value').eq('key', 'onboarding_notify_at').maybeSingle();
   return data?.value === 'after_build' ? 'after_build' : NOTIFY_AT_DEFAULT;
 }

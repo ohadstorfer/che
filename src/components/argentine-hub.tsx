@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Animated, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { type ArPack, arPacks, arThemes, packTone, packsOf, prefetchCourseWords } from '@/lib/argentine';
 import { useAuth } from '@/lib/auth';
@@ -49,6 +49,20 @@ const SHOW_KEEP = false;
 
 export function ArgentineHub({ scores }: { scores: Record<string, PackScore> }) {
   const [adult, setAdult] = useShowAdult();
+  // Turning the 18+ packs on asks for her age first, every time: the age
+  // assurance App Review is told about (App Store Connect, In-App Controls).
+  const toggleAdult = (on: boolean) => {
+    if (!on) return setAdult(false);
+    const question = 'This pack has insults and swearing. Are you 18 or older?';
+    if (Platform.OS === 'web') {
+      if (window.confirm(question)) setAdult(true);
+      return;
+    }
+    Alert.alert('18+ packs', question, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'I’m 18 or older', onPress: () => setAdult(true) },
+    ]);
+  };
   // Which words she already knows takes a few seconds to work out; start now,
   // so a pack opens with its "known" marks and its button ready.
   const userId = useAuth().profile?.id;
@@ -98,7 +112,7 @@ export function ArgentineHub({ scores }: { scores: Record<string, PackScore> }) 
           </View>
           <Switch
             value={adult}
-            onValueChange={setAdult}
+            onValueChange={toggleAdult}
             accessibilityLabel="Show 18+ packs"
             trackColor={{ false: colors.border, true: colors.primary }}
             thumbColor={colors.card}

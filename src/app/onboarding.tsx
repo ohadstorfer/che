@@ -1406,6 +1406,10 @@ function DayOneAsk({ answers, reduced, onDone }: { answers: Answers; reduced: bo
                     {phase === 'allowed' ? 'Deal. I’ll knock tomorrow.' : 'Your next class will be waiting for you in the app.'}
                   </Text>
                 </Animated.View>
+              ) : Platform.OS === 'ios' ? (
+                // No drawn copy of iOS's own alert on iOS: App Review (5.1.1(iv))
+                // rejects pre-prompts that mimic it or point at Allow.
+                <View style={{ height: 18 }} />
               ) : (
                 <Animated.View entering={enter(300)} exiting={FadeOut.duration(180)} style={[styles.prompt, { marginTop: 18, marginBottom: 40 }]}>
                   <PhonePrompt reduced={reduced} at={600} />
