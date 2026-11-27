@@ -707,8 +707,13 @@ function spelledInEnglish(sentence: Sentence, form: Form) {
   return own.length > 0 && own.every((w) => said.has(w));
 }
 
-/** Whether a word can be the blank: the English under it doesn't answer it. */
-const fairBlank = (sentence: Sentence, form: Form) => !selfGlossed(form) && !spelledInEnglish(sentence, form);
+/** Whether a word can be the blank: the English under it doesn't answer it,
+ *  and some of the sentence is left standing around it. A sentence that is
+ *  only the phrase ("No te hagas problema.") blanked whole is no sentence to
+ *  complete: any phrase of hers fits the gap, "todo tranqui" as well as the
+ *  answer. Those are built instead (`fairGap`). */
+const fairBlank = (sentence: Sentence, form: Form) =>
+  !selfGlossed(form) && !spelledInEnglish(sentence, form) && scaffoldOf(sentence, form) > 0;
 
 /**
  * The word a gap blanks, and whether it stays a gap. A word the English spells
