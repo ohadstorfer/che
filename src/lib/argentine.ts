@@ -360,16 +360,32 @@ function pictureDecoys(w: ArWord): Form[] | null {
  *             question.
  * A pack, "Practice again" and a shuffle all play this.
  */
+/**
+ * Screens a Words round plans (cards and questions), so that with its re-asks
+ * (WORDS_RETRIES) it never passes WORDS_MAX — the course's own ceiling
+ * (round.ts ROUND_SCREENS_MAX).
+ */
+export const WORDS_MAX = 16;
+export const WORDS_RETRIES = 3;
+const WORDS_PLANNED = WORDS_MAX - WORDS_RETRIES;
+
 export function buildLongRound(fresh: ArWord[], known: ArWord[]): PackItem[] {
   const out: PackItem[] = [];
   const isFresh = new Set(fresh.map((w) => w.id));
+  // What a question may be given up for, when the round runs long: the lower,
+  // the sooner it goes (the opener match, then writing a known word, ...).
+  const rank = new Map<PackItem, number>();
   // One pass: every word once, in a new order, never opening on the word the
   // last screen just asked.
-  const pass = (ws: ArWord[], ask: (w: ArWord, i: number) => PackItem) => {
+  const pass = (ws: ArWord[], ask: (w: ArWord, i: number) => PackItem, worth: (w: ArWord) => number) => {
     let order = shuffle(ws);
     const last = out.length ? wordOf(out[out.length - 1]) : null;
     if (order.length > 1 && order[0].id === last) order = [...order.slice(1), order[0]];
-    out.push(...order.map(ask));
+    for (const [i, w] of order.entries()) {
+      const it = ask(w, i);
+      rank.set(it, worth(w));
+      out.push(it);
+    }
   };
   // Where each word's turn starts, so the forms come round evenly rather
   // than in the same order for every word.
@@ -414,12 +430,29 @@ export function buildLongRound(fresh: ArWord[], known: ArWord[]): PackItem[] {
   }
   if (known.length) {
     const opener = askMatch(shuffle(known).slice(0, BATCH));
-    if (opener[0]?.kind === 'exercise' && opener[0].item.mode === 'matching') out.push(opener[0]);
-    pass(known, meaning);
+    if (opener[0]?.kind === 'exercise' && opener[0].item.mode === 'matching') {
+      rank.set(opener[0], 0);
+      out.push(opener[0]);
+    }
+    pass(known, meaning, () => 3);
   }
   const all = [...fresh, ...known];
-  pass(all, example);
-  pass(all.filter((w) => !isPhrase(w.es)), spanish);
+  pass(all, example, () => 4);
+  pass(all.filter((w) => !isPhrase(w.es)), spanish, (w) => (isFresh.has(w.id) ? 2 : 1));
+
+  // Too many questions: give up the least needed, latest first. Intro cards
+  // and the matching that teaches new words are never given up.
+  // Screens, as the course counts them and the round's counter shows them:
+  // the new words' cards too.
+  let asked = out.length;
+  for (let worth = 0; worth <= 4 && asked > WORDS_PLANNED; worth++) {
+    for (let i = out.length - 1; i >= 0 && asked > WORDS_PLANNED; i--) {
+      if (rank.get(out[i]) === worth) {
+        out.splice(i, 1);
+        asked--;
+      }
+    }
+  }
   return spreadOut(out, wordOf);
 }
 

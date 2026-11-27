@@ -27,6 +27,8 @@ import {
   loadCourseWords,
   toForm,
   toGapForm,
+  WORDS_MAX,
+  WORDS_RETRIES,
 } from '@/lib/argentine';
 import { savePackScore, usePackScores } from '@/lib/argentine-scores';
 import { packOfWord, pickPractice, pickShuffle, saveWordTries } from '@/lib/argentine-words';
@@ -372,8 +374,15 @@ export default function ArgentineRound() {
       for (const id of ids)
         if (id.startsWith('ar:')) wordTries.current.push({ id: id.slice(3), right: !wrongIds.includes(id) });
     }
-    // A miss is asked again at the end — once.
-    if (!right && !current.item.isRetry && !retried.current.has(index)) {
+    // A miss is asked again at the end — once, and only while the round stays
+    // within the course's size: WORDS_RETRIES re-asks, WORDS_MAX screens.
+    if (
+      !right &&
+      !current.item.isRetry &&
+      !retried.current.has(index) &&
+      retried.current.size < WORDS_RETRIES &&
+      queue.length < WORDS_MAX
+    ) {
       retried.current.add(index);
       q = [...queue, { kind: 'exercise', item: { ...current.item, isRetry: true } }];
       setQueue(q);
