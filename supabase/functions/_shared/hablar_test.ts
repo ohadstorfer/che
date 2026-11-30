@@ -20,6 +20,7 @@ import {
   nearestBand,
   nextUserIdx,
   pastLastLine,
+  phoneDate,
   resolveLevel,
   MarkerStripper,
   soundsLikeGoodbye,
@@ -134,6 +135,23 @@ Deno.test("local date follows the time zone", () => {
   assertEquals(localDate("America/Argentina/Buenos_Aires", late), "2026-09-25");
   assertEquals(localDate("UTC", late), "2026-09-26");
   assertEquals(localDate("Not/AZone", late), "2026-09-25");
+});
+
+Deno.test("the phone's day is believed when it is today somewhere", () => {
+  // A learner ahead of Buenos Aires, where it is still the 29th.
+  const now = new Date("2026-11-30T00:18:00Z");
+  assertEquals(localDate("America/Argentina/Buenos_Aires", now), "2026-11-29");
+  assertEquals(phoneDate("2026-11-30", now), "2026-11-30");
+  assertEquals(phoneDate("2026-11-29", now), "2026-11-29"); // Los Angeles
+  // Nowhere yet, nowhere any more.
+  assertEquals(phoneDate("2026-12-01", now), null);
+  assertEquals(phoneDate("2026-11-28", now), null);
+  assertEquals(phoneDate("2026-02-30", now), null);
+  assertEquals(phoneDate("2026-13-01", now), null);
+  assertEquals(phoneDate(undefined, now), null);
+  // The far ends of the clock: UTC+14 is already tomorrow, UTC-12 still yesterday.
+  assertEquals(phoneDate("2026-12-01", new Date("2026-11-30T10:00:00Z")), "2026-12-01");
+  assertEquals(phoneDate("2026-11-29", new Date("2026-11-30T11:59:00Z")), "2026-11-29");
 });
 
 Deno.test("silence hallucinations are dropped", () => {

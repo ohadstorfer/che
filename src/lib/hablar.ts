@@ -284,6 +284,8 @@ export async function start(args: {
       topic_id: args.topic_id ?? null,
       ...(args.lesson_id ? { lesson_id: args.lesson_id } : {}),
       level_override: args.level,
+      // The day the chat counts toward is the phone's, the one todaysChats reads.
+      local_date: localDateStr(),
     });
     startCache.set(res.session_id, res);
     return res;

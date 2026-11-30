@@ -1,13 +1,15 @@
 // Edge function: POST /functions/v1/hablar-start
 // Opens a chat with Pancho (docs/hablar-hld.md §4.3).
 //
-// Body: { kind: 'scenario'|'free', topic_id?, level_override? }, or
-// { kind: 'unit', lesson_id, level_override? } for a unit's Speaking lesson on
+// Body: { kind: 'scenario'|'free', topic_id?, level_override?, local_date? }, or
+// { kind: 'unit', lesson_id, level_override?, local_date? } for a unit's Speaking lesson on
 // the road (hablar-unit.ts). Culture chats are closed to new starts; old ones
 // still load through topicOf.
 //
 // The limits (20261016000001_hablar_chat_limits.sql, staff excepted from all):
-//  - CHATS_PER_DAY chats per local day, Course and Speaking together.
+//  - CHATS_PER_DAY chats per local day, Course and Speaking together. The day
+//    is the phone's (local_date), the one the app counts with; an app that
+//    doesn't send it gets the profile's timezone.
 //  - The Speaking tab: one open at a time. A start while one is open gets 409
 //    `open` with that session; past the day's last gets 429 `daily_limit`. The database gives each chat its slot
 //    of the day, so the limit holds even if two starts race. Each chat takes
@@ -36,6 +38,7 @@ import {
   isUuid,
   hablarEnv,
   localDate,
+  phoneDate,
   profileTimezone,
   publicAudioUrl,
   resolveLevel,
@@ -55,7 +58,7 @@ Deno.serve(reported("hablar-start", async (req) => {
   // Every read below is a round trip to the database, so they go in as few
   // rounds as the checks allow: the caller with the body, then everything
   // about her and the lesson at once, then the day's refusal with the scene.
-  type Body = { kind?: string; topic_id?: string | null; lesson_id?: string | null; level_override?: string | null };
+  type Body = { kind?: string; topic_id?: string | null; lesson_id?: string | null; level_override?: string | null; local_date?: unknown };
   const [who, body] = await Promise.all([
     caller(req, env),
     req.json().then((b) => (b && typeof b === "object" ? b : {}) as Body, () => null),
@@ -95,7 +98,7 @@ Deno.serve(reported("hablar-start", async (req) => {
   } else if (!unlimited && !premium && (count ?? 0) >= (typeof allowed === "number" ? allowed : 0)) {
     return json({ error: "paywall", paywall: true }, { status: 402 });
   }
-  const today = localDate(tz);
+  const today = phoneDate(body.local_date) ?? localDate(tz);
   // A unit chat is pitched at the unit's own level, not wherever she is now.
   const asked = resolveLevel(unit ? unit.cefr : courseCefr as string | null, body.level_override);
   // The scene is read alongside the refusal. When the scene is missing it is

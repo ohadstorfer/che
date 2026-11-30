@@ -257,6 +257,21 @@ export function localDate(timeZone: string | null | undefined, now = new Date())
   }
 }
 
+/**
+ * The day it is on her phone, as the app sent it: every other screen counts in
+ * the phone's days, and a profile's timezone stays Buenos Aires wherever she
+ * lives. Believed only when it is today somewhere on Earth right now (UTC-12 to
+ * UTC+14); else null, and the caller falls back to the profile's timezone.
+ */
+export function phoneDate(sent: unknown, now = new Date()): string | null {
+  if (typeof sent !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(sent)) return null;
+  const utcDay = (hours: number) => new Date(now.getTime() + hours * 3600_000).toISOString().slice(0, 10);
+  const day = Date.parse(`${sent}T00:00:00Z`);
+  // Rejects a day the calendar doesn't have (2026-02-30): it would not parse back to itself.
+  if (Number.isNaN(day) || new Date(day).toISOString().slice(0, 10) !== sent) return null;
+  return sent >= utcDay(-12) && sent <= utcDay(14) ? sent : null;
+}
+
 // ---------------------------------------------------------------------------
 // Decilo: say the fixed version again (§4.4 step 5). No model involved.
 // ---------------------------------------------------------------------------
