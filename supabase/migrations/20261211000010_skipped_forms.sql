@@ -32,4 +32,5 @@ as $$
 $$;
 
 revoke all on function public.my_skipped_forms() from public;
+revoke execute on function public.my_skipped_forms() from anon;
 grant execute on function public.my_skipped_forms() to authenticated;
