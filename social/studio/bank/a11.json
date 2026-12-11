@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-D8ILVZc9i_Y",
+  "texto": "*speaks his language*",
+  "visual": "entrevista callejera con micrófono, subtítulo",
+  "tipo": "desafio",
+  "patron": "Street interview: [foreigner] tries speaking [language] to strangers",
+  "slug": "ask-strangers-x",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698193403221265678",
+  "texto": "¿Cómo se dice 'money' en Español?",
+  "visual": "chico llorando",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-wJO4gQfum6I",
+  "texto": "DIFFERENT TYPES OF LAUGHING",
+  "visual": "tabla de tipos de risa con mano escribiendo",
+  "tipo": "prueba",
+  "patron": "Chart filled in by hand: [type] and what it sounds like",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7681833852993604885",
+  "texto": "Celulares en el 2000",
+  "visual": "celular viejo en agujero en el piso",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-THt4CAZt4-U",
+  "texto": "USA / UK / AU: SHRIMP",
+  "visual": "tres cocineros con banderas diferentes",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": "Prawns, shrimp, camarones: Argentines say langostinos"
+ },
+ {
+  "key": "tiktok-7697798952963345684",
+  "texto": "ISSO É BUENOS AIRES",
+  "visual": "vista aérea de basura en la calle",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-wcFXNG2tqG4",
+  "texto": "I can't stop playing this slang game 😭",
+  "visual": "mujer con celular mostrando \"IDK\"",
+  "tipo": "curiosidad",
+  "patron": "I can't stop [doing X] — app/game on my phone",
+  "slug": "cant-stop-using-this-app",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-9nuzSJgb4f4",
+  "texto": "Lift / Elevator 🇬🇧 🇺🇸",
+  "visual": "dos mujeres con la palabra de cada país",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-37Oy-jbcv0c",
+  "texto": "आलू बम",
+  "visual": "dos personas con petardos en la mesa (hindi)",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7662865174960917773",
+  "texto": "How do you say \"Water\" in Spanish? 🇪🇸",
+  "visual": "mujer con anteojos",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7710430567459753229",
+  "texto": "Things I ONLY say in Spanish 🇪🇸",
+  "visual": "mujer en el auto con la mano arriba",
+  "tipo": "lista",
+  "patron": "Things I ONLY say in [language]",
+  "slug": "things-i-only-say-in-x",
+  "tema": "espanol",
+  "posta": "Things I only say in Argentine Spanish"
+ },
+ {
+  "key": "youtube-cPFfA4GjRJc",
+  "texto": "Cookies 🇺🇸 / Biscuits 🇬🇧",
+  "visual": "dos hombres con banderas y fotos de galletitas",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-49g2cp-PgyI",
+  "texto": "des-ti-na-tion?",
+  "visual": "mujer en oficina de correo con bandera UK",
+  "tipo": "error",
+  "patron": "Pronunciation fail: [word] said syllable by syllable",
+  "slug": "mispronounced-word",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-KVi-MNE3er4",
+  "texto": "STOP SOUNDING RUDE IN ENGLISH \"I need the bill.\" / \"Can we get the check?\"",
+  "visual": "chico con dos frases en cajas negras",
+  "tipo": "contra",
+  "patron": "Stop sounding [rude] in [language]: [wrong sentence] vs [right sentence]",
+  "slug": "rude-vs-polite-same-sentence",
+  "tema": "idioma",
+  "posta": "Stop sounding like a textbook in Argentina: say vos"
+ },
+ {
+  "key": "tiktok-7710327299110866190",
+  "texto": "\"I'll just translate it in my head\" spanish: Soy aburrido = I'm boring / Estoy aburrido = I'm bored… one verb and now I'm insulting myself 😭",
+  "visual": "hombre en la cama con texto largo y app Parrot",
+  "tipo": "error",
+  "patron": "\"I'll just [shortcut]\" — then one word changes the whole meaning",
+  "slug": "one-word-changes-the-meaning",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-nz1u9wT4lBs",
+  "texto": "B1 But, So, Bad / B2 However, Therefore / C1 Nonetheless, Thus",
+  "visual": "mujer con tres nubes de niveles",
+  "tipo": "lista",
+  "patron": "Same idea at [level A] vs [level B] vs [level C]",
+  "slug": "basic-vs-advanced-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-uyl-XM6XO-s",
+  "texto": "*shocked*",
+  "visual": "dos chicos en videollamada, uno sorprendido",
+  "tipo": "escena",
+  "patron": "Reaction split screen: *shocked*",
+  "slug": "reaction-split-screen",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-MLiPP3b9x_Q",
+  "texto": "CHINA 🇨🇳",
+  "visual": "dos chicos caminando con bandera china",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-4xbo71qEKSc",
+  "texto": "HERE'S WHAT I LIKE ABOUT POLISH PEOPLE.",
+  "visual": "humorista en escenario",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7704547921101884703",
+  "texto": "How do you say \"passport\" in Spanish? 🇪🇸",
+  "visual": "mujer llorando con luz roja",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ }
+]

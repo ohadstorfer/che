@@ -1,0 +1,111 @@
+{
+ "key": "tiktok-7698465158015880462",
+ "resumen": "Una chica al borde del llanto le pregunta a un tutor de voz cómo se dicen cinco palabras distintas, siempre le contesta «Seguro», y termina pidiendo una oración que las junta todas.",
+ "hook": {
+  "visual": "Primer plano de una cara a punto de llorar, sin texto en el segundo 0; a los 0,5 s entra la pregunta.",
+  "texto": "How do you say “sure” in Spanish?",
+  "dicho": "How do you say “sure” in Spanish?",
+  "tipo": "pregunta",
+  "concreto": 5,
+  "promesa_en": 0.5,
+  "por_que_frena": "La cara llorosa no pega con una pregunta tan fácil: queda la duda de qué le pasa, y la respuesta la puede decir cualquiera."
+ },
+ "valor": {
+  "promesa": "Ver por qué una palabra tan simple la hace llorar; de paso, contestar antes que la app.",
+  "paga_en": 23.2,
+  "ritmo": [
+   {
+    "t": 0.2,
+    "que": "pregunta «sure»"
+   },
+   {
+    "t": 3.2,
+    "que": "respuesta: Seguro"
+   },
+   {
+    "t": 4.6,
+    "que": "«confident»: Seguro"
+   },
+   {
+    "t": 7.7,
+    "que": "«safe»: Seguro, y «What?»"
+   },
+   {
+    "t": 11.3,
+    "que": "«lock»: Seguro"
+   },
+   {
+    "t": 13.8,
+    "que": "«insurance»: Seguro, se ve la tablet"
+   },
+   {
+    "t": 17.1,
+    "que": "pide la oración que junta todo"
+   },
+   {
+    "t": 23.2,
+    "que": "la app la dice toda con «seguro»; cierra con la cara deshecha"
+   }
+  ],
+  "tension": "Desde la tercera respuesta igual se espera hasta dónde llega; se resuelve con la oración final a los 23 s.",
+  "motivo": [
+   "risa",
+   "asombro",
+   "identidad"
+  ],
+  "a_quien_se_lo_mandas": "A tu amigo hispanohablante, para reírte de su idioma, o al que está aprendiendo con vos."
+ },
+ "cta": {
+  "pedido": "ninguno",
+  "texto": null,
+  "en": null,
+  "donde": "ninguno",
+  "producto_en_contenido": true
+ },
+ "contraste": {
+  "tiene_y_los_normales_no": [
+   "Una sola respuesta repetida cinco veces, que escala hasta una oración imposible",
+   "La pregunta se entiende sin saber español",
+   "El chiste es del idioma, no de un error de pronunciación de ella",
+   "El remate está al final y es una frase entera para repetir",
+   "Compartidos 8,05 veces lo usual por vista; en los normales, 0,9 y 1"
+  ],
+  "igual_en_los_normales": [
+   "Misma chica, misma cara de frustración, sin producción",
+   "Un tutor de voz en una tablet o un teléfono",
+   "Texto chico tipo subtítulo sobre video casero",
+   "Un control (el sobrino) también abre con «how do you say…» en pantalla",
+   "Todos bromean con lo difícil que es el español"
+  ],
+  "formato_en_controles": [
+   false,
+   false
+  ]
+ },
+ "otras_explicaciones": [
+  "«Seguro» le sirve a cualquiera que hable español, no solo al que aprende: público mucho más grande",
+  "La cara de llanto en la portada",
+  "El chiste de una palabra con muchos sentidos ya circulaba",
+  "suerte"
+ ],
+ "formato": {
+  "slug": "escalera-a-trabalenguas",
+  "nombre": "Escalera que termina en trabalenguas",
+  "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+ },
+ "posta": {
+  "sirve": "alta",
+  "por_que": "Es corto, se entiende sin saber español, el remate da motivo para mandarlo, y el argentino tiene verbos así («bancar»). Pelearse con el tutor lo tenían los normales también; lo distinto es la escalera de una sola palabra.",
+  "hook_en": "How do you say “wait for me” in Argentina?",
+  "valor": [
+   "“Wait for me” → Bancame",
+   "“I've got your back” → Te banco",
+   "“I can't stand him” → No lo banco (la cara de Pancho se va cayendo)",
+   "Remate: «Bancame un toque: a él no lo banco, pero a vos te banco.»"
+  ],
+  "cta_en": "Send this to someone who says Spanish is easy",
+  "se_hace_con": "Grabación de Hablar con Pancho que contesta siempre lo mismo + selfie IA o Pancho llorando",
+  "prueba": "Cambiar solo el remate: con oración final contra la lista sin oración; mirar compartidos por vista."
+ },
+ "nota": "D"
+}

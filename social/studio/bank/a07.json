@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-KahLdXYnaBo",
+  "texto": "YOUR BIRTH MONTH vs. YOUR BAD HABIT",
+  "visual": "Tabla de meses con una mano escribiendo",
+  "tipo": "lista",
+  "patron": "Table with blanks, answers appear one by one",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-yxI-mxEuYsM",
+  "texto": "yeah perfect / evet mükemmel",
+  "visual": "Hombre de perfil con subtítulos en dos idiomas",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-rNBMYllLBCk",
+  "texto": "Millennial English — Gen Z English — He got very angry.",
+  "visual": "Dos chicas con pantalla dividida",
+  "tipo": "comparacion",
+  "patron": "Two generations say the same thing differently",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-lsJPSQZn4s4",
+  "texto": "I wish I had this app earlier💔",
+  "visual": "Mujer con una app abierta, cara de arrepentida",
+  "tipo": "resultado",
+  "patron": "I wish I had this app earlier",
+  "slug": "i-wish-i-had-this-app",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7699567258091162932",
+  "texto": "MILAGRE MILEI? COMERCIANTE ARGENTINO FALA A VERDADE",
+  "visual": "Dos hombres en la calle con un algodón de azúcar",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-Nmi8YVhoYJI",
+  "texto": "values",
+  "visual": "Hombre con sombrero y pintura, bandera de Níger",
+  "tipo": "escena",
+  "patron": "[Flag] + [language] word over a street clip",
+  "slug": "language-challenge-by-country",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7704475616191499533",
+  "texto": "HOW DO YOU SAY? What are you doing later? ¿Qué harás más tarde?",
+  "visual": "Dos hombres en una galería",
+  "tipo": "pregunta",
+  "patron": "How do you say [phrase]? Spanish answer follows",
+  "slug": "como-se-dice",
+  "tema": "argentina",
+  "posta": "How do you say “what are you doing later?” in Argentina? ¿Qué hacés más tarde?"
+ },
+ {
+  "key": "youtube-ehdn1_W3ZBA",
+  "texto": null,
+  "visual": "Un papa y un cardenal con la Virgen",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-WywXXCEiEUE",
+  "texto": "O LA ERE — COSTA RICA",
+  "visual": "Hombre con gorra y micrófono",
+  "tipo": "curiosidad",
+  "patron": "[Country] — [sound or word]",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7649552014128499982",
+  "texto": "La palabra MÁS difícil de traducir del Español Argentino",
+  "visual": "Chico de remera hablando a cámara",
+  "tipo": "pregunta",
+  "patron": "The hardest word to translate from [dialect]",
+  "slug": "hardest-word-to-translate",
+  "tema": "argentina",
+  "posta": "The one Argentine word you can’t translate."
+ },
+ {
+  "key": "tiktok-7707405225065254157",
+  "texto": "“it’s basically the same word” — cabello = hair, caballo = horse",
+  "visual": "Chico envuelto en una manta con listas de palabras",
+  "tipo": "error",
+  "patron": "“It’s basically the same word.” One-letter pairs with different meanings",
+  "slug": "basically-the-same-word",
+  "tema": "espanol",
+  "posta": "One letter apart: pero (but) and perro (dog)."
+ },
+ {
+  "key": "tiktok-7710652660596133142",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico mirando arriba, fotos de un cantante y un escritor",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-mTuLPDVpl4Q",
+  "texto": "IDIOM — It’s all Greek to me / BASIC — I don’t understand it",
+  "visual": "Mujer rubia con el cartel Idiom y Basic",
+  "tipo": "comparacion",
+  "patron": "Idiom vs basic way to say the same thing",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7600873372045692182",
+  "texto": null,
+  "visual": "Mujer con las manos abiertas, sorprendida",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-TLXVJy4K9u0",
+  "texto": "What Your OK Text Really Means!",
+  "visual": "Tabla de ok/okay con significados, una mano escribe",
+  "tipo": "lista",
+  "patron": "Table with blanks, answers appear one by one",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712039682363706638",
+  "texto": "How do you say ? One Two Three…",
+  "visual": "Cuaderno con números y manos",
+  "tipo": "lista",
+  "patron": "Notebook list of [category] phrases, a pen points to each",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-vTsXhR1Okx0",
+  "texto": "LO QUE EL MUNDO NO QUIERE QUE SEPAS DE ARGENTINA",
+  "visual": "Dos recuadros de youtubers",
+  "tipo": "curiosidad",
+  "patron": "What the world doesn’t want you to know about [country]",
+  "slug": "what-they-dont-tell-you-about-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7696793397440433439",
+  "texto": null,
+  "visual": "Mujer de pelo largo en una oficina, estilo anime",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-06x-uFuKN8U",
+  "texto": "Fluently makes you realize how much English you don’t know😭",
+  "visual": "Mujer con el celular y la app",
+  "tipo": "resultado",
+  "patron": "[App] makes you realize how much [language] you don’t know",
+  "slug": "app-makes-you-realize",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698403855255555329",
+  "texto": "A ARGENTINA DE MILEI",
+  "visual": "Chico mirando a la distancia, texto grande",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ }
+]

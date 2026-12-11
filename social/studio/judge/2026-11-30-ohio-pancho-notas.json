@@ -1,0 +1,728 @@
+{
+ "notas-en-la-heladera": {
+  "para": 3,
+  "termina": 2,
+  "manda": 3,
+  "por": "Gracioso lo del 10/10, pero hay que leer gramática"
+ },
+ "lamina-4-para-tu-ex": {
+  "para": 4,
+  "termina": 2,
+  "manda": 3,
+  "por": "Salto a la 4; el resto, frases sueltas"
+ },
+ "me-esta-amenazando": {
+  "para": 4,
+  "termina": 3,
+  "manda": 3,
+  "por": "Te mato engancha; el final se ve venir"
+ },
+ "numero-equivocado": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "Quiero saber en qué fiesta termina este tarado"
+ },
+ "menos-palabras-mas-cafe": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Clase de cómo pedir café; chau"
+ },
+ "cinco-jas": {
+  "para": 3,
+  "termina": 2,
+  "manda": 3,
+  "por": "Los ja son universales, la captura da ganas"
+ },
+ "elegi-tu-mate": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "No sé qué es el mate y hay instrucciones"
+ },
+ "bandera-roja-o-argentino": {
+  "para": 3,
+  "termina": 3,
+  "manda": 2,
+  "por": "Lindo test, pero no salgo con ningún argentino"
+ },
+ "facturas-contra-la-policia": {
+  "para": 4,
+  "termina": 3,
+  "manda": 2,
+  "por": "Desayuno que insulta policías: buen gancho, muchas palabras"
+ },
+ "tu-numero-argentino": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "Busco mi cumpleaños y mando el de mi amiga"
+ },
+ "no-deslices-es-la-siesta": {
+  "para": 5,
+  "termina": 4,
+  "manda": 4,
+  "por": "Me prohíben deslizar, obvio que deslizo"
+ },
+ "una-mano-cinco-frases": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "El gesto italiano con traducciones; lo conozco"
+ },
+ "seis-caras-iguales": {
+  "para": 5,
+  "termina": 5,
+  "manda": 4,
+  "por": "Misma cara siempre; soy yo, lo mando"
+ },
+ "los-siete-del-equipo": {
+  "para": 3,
+  "termina": 3,
+  "manda": 3,
+  "por": "Formato viejo pero siempre hay alguien"
+ },
+ "estornude-una-vez": {
+  "para": 3,
+  "termina": 4,
+  "manda": 4,
+  "por": "Mi tía igual; escala bien"
+ },
+ "todo-bien": {
+  "para": 3,
+  "termina": 3,
+  "manda": 4,
+  "por": "Triste y simple; se lo mando a alguien"
+ },
+ "la-ultima-empanada": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "Acertijo, y el culpable soy yo: buena trampa"
+ },
+ "le-cambie-el-nombre": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Lista de vocabulario disfrazada"
+ },
+ "si-sin-entender-arquero": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Capibara volando en el arco sin entender nada"
+ },
+ "no-parpadea-desde-entonces": {
+  "para": 4,
+  "termina": 2,
+  "manda": 2,
+  "por": "La mirada frena; el final es gramática"
+ },
+ "se-olvido-la-palabra": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Adivinanza simpática, era la heladera, bueno"
+ },
+ "constipado-en-la-farmacia": {
+  "para": 4,
+  "termina": 3,
+  "manda": 3,
+  "por": "Humor de baño; se ve venir"
+ },
+ "todavia-en-la-palabra-tres": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "Entender el chiste ocho días después, muy yo"
+ },
+ "hacer-la-plancha-en-el-trabajo": {
+  "para": 5,
+  "termina": 4,
+  "manda": 5,
+  "por": "Flota en el trabajo: directo al grupo"
+ },
+ "nadie-dijo-que-fue-el": {
+  "para": 4,
+  "termina": 3,
+  "manda": 3,
+  "por": "Migas en la cara y grita; cola incendiada"
+ },
+ "una-letra-y-uruguay": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Necesito saber dónde queda Uruguay"
+ },
+ "su-nombre-es-pancho-hot-dog": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Capibara descubre que se llama salchicha"
+ },
+ "a-mitad-de-la-frase": {
+  "para": 1,
+  "termina": 1,
+  "manda": 1,
+  "por": "Subjuntivo. Deslizo sin culpa"
+ },
+ "pasto-para-los-camellos": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Tierno, pero no conozco los Reyes"
+ },
+ "un-kilo-de-hojas-en-la-aduana": {
+  "para": 5,
+  "termina": 5,
+  "manda": 3,
+  "por": "Suda en la aduana y el oficial se suma"
+ },
+ "hacelo-llorar-al-asador": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Todos conocemos al papá de la parrilla llorando"
+ },
+ "el-edificio-grito-primero": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "El stream atrasado es real; la cucaracha sorprende"
+ },
+ "el-psicologo-del-psicologo": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Terapeutas infinitos, entra en bucle, muy mandable"
+ },
+ "cuatro-cucharitas": {
+  "para": 4,
+  "termina": 5,
+  "manda": 5,
+  "por": "Cuatro cucharas, vivo sola: me vieron"
+ },
+ "cena-para-uno-vivo-aca": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Capibara viviendo sobre una milanesa, raro y lindo"
+ },
+ "se-recibio-de-medico": {
+  "para": 3,
+  "termina": 3,
+  "manda": 2,
+  "por": "Dato curioso, sin remate"
+ },
+ "ganamos-y-sigue-arriba": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Vive en un semáforo; el fútbol no me toca"
+ },
+ "cirugia-del-pan-dulce": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Todos odian la fruta abrillantada; cirugía absurda"
+ },
+ "esperando-que-salga-el-vecino": {
+  "para": 5,
+  "termina": 5,
+  "manda": 5,
+  "por": "Hago esto todos los días, qué vergüenza"
+ },
+ "tu-nombre-y-un-dato": {
+  "para": 5,
+  "termina": 5,
+  "manda": 5,
+  "por": "Tengo una nariz. Me muero, lo mando"
+ },
+ "nueve-cuadras-igual": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Me pasó, y encima el mismo piso"
+ },
+ "k-tarjeta-amarilla": {
+  "para": 5,
+  "termina": 4,
+  "manda": 4,
+  "por": "La k merece roja; a mi amiga ya"
+ },
+ "arreglo-de-diez-minutos": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "Nada en el living, paso 2; es papá"
+ },
+ "ganando-una-discusion-de-2019": {
+  "para": 5,
+  "termina": 5,
+  "manda": 5,
+  "por": "Discusión en la ducha, Brenda, ok sorry"
+ },
+ "sobran-tres-tornillos": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "Guests first, cuatro tornillos: remate redondo"
+ },
+ "el-amigo-con-camioneta": {
+  "para": 4,
+  "termina": 4,
+  "manda": 5,
+  "por": "Etiqueto al de la camioneta, obligado"
+ },
+ "jubilado-mirando-un-pozo": {
+  "para": 4,
+  "termina": 4,
+  "manda": 5,
+  "por": "Es mi papá, se lo mando"
+ },
+ "no-tengo-hambre-cuatro-minutos": {
+  "para": 4,
+  "termina": 4,
+  "manda": 5,
+  "por": "Es mi novia con las papas; visto pero va"
+ },
+ "p-polite-deadlock": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "Atrapados hasta las 7 por educados, me encanta"
+ },
+ "p-london-or-buenos-aires": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Quiz de fotos; ya sé que todo es trampa"
+ },
+ "p-fight-or-pizza": {
+  "para": 4,
+  "termina": 3,
+  "manda": 3,
+  "por": "Pelea o pizza, juego y pierdo"
+ },
+ "p-nonno-portrait": {
+  "para": 3,
+  "termina": 3,
+  "manda": 2,
+  "por": "Retrato que se cae: divertido sin saber nada"
+ },
+ "p-money-under-gnocchi": {
+  "para": 3,
+  "termina": 3,
+  "manda": 2,
+  "por": "Costumbre simpática, sin gran final"
+ },
+ "p-santa-sigilo-argentina": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "Videojuego de Santa con Ohio: 6 segundos"
+ },
+ "p-resumen-del-ano-amigo-argentino": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Tengo ese amigo tarde, pero mucha placa"
+ },
+ "p-no-le-muestres-esto": {
+  "para": 4,
+  "termina": 3,
+  "manda": 4,
+  "por": "Se lo mando a mi papá del ahumador"
+ },
+ "p-decis-ingles-y-funciona": {
+  "para": 2,
+  "termina": 3,
+  "manda": 1,
+  "por": "Vocabulario con chiste de smoking; no"
+ },
+ "p-el-lunes-arranco": {
+  "para": 3,
+  "termina": 3,
+  "manda": 3,
+  "por": "Empiezo el lunes; lo veo venir"
+ },
+ "p-pedi-entender-todo": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Parecía pasión y era el gas; buen giro"
+ },
+ "p-bombacha-rosa-navidad": {
+  "para": 5,
+  "termina": 4,
+  "manda": 4,
+  "por": "¿La abuela regaló ropa interior? Explicame"
+ },
+ "p-conta-los-boludos": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Audio en español que no entiendo, contar qué"
+ },
+ "p-toshota": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Shankis da risa; es pronunciación igual"
+ },
+ "p-traductor-por-palabra": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "El traductor cínico funciona; mucho texto"
+ },
+ "p-chau-del-medio-oeste": {
+  "para": 5,
+  "termina": 5,
+  "manda": 5,
+  "por": "¡Ohio, welp, cuidado con los ciervos! Mi familia"
+ },
+ "p-tu-cumple-tiene-nombre": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Busco el mío y me voy; tabla eterna"
+ },
+ "p-la-playa-que-aplaude": {
+  "para": 4,
+  "termina": 5,
+  "manda": 4,
+  "por": "¿Por qué aplauden? La respuesta me hizo llorar"
+ },
+ "p-que-hace-esto-aca": {
+  "para": 4,
+  "termina": 4,
+  "manda": 2,
+  "por": "Quería saber lo de la botella; bien"
+ },
+ "p-denuncian-al-carpincho": {
+  "para": 5,
+  "termina": 5,
+  "manda": 5,
+  "por": "Capibaras contra la HOA, y es verdad"
+ },
+ "p-treinta-segundos-callado": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "El callado y el ansioso; es mi pareja"
+ },
+ "p-perdon-por-ser-puntual": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Mucho monólogo para leer"
+ },
+ "p-tenemos-que-juntarnos": {
+  "para": 3,
+  "termina": 5,
+  "manda": 5,
+  "por": "2051 y por fin el viernes; duele"
+ },
+ "p-el-pajaro-interprete": {
+  "para": 3,
+  "termina": 4,
+  "manda": 2,
+  "por": "Pájaro que traduce pip: dijo que no"
+ },
+ "p-recursos-humanos": {
+  "para": 4,
+  "termina": 2,
+  "manda": 2,
+  "por": "Capibara en RRHH; las quejas son texto"
+ },
+ "p-seis-emociones": {
+  "para": 5,
+  "termina": 4,
+  "manda": 3,
+  "por": "Misma cara seis veces; Messi ya me da igual"
+ },
+ "p-le-preguntaste-como-esta": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Fila infinita, simpático pero largo"
+ },
+ "p-saco-tu-foto": {
+  "para": 3,
+  "termina": 1,
+  "manda": 1,
+  "por": "Sacó mi foto, ¿por qué? Chiste interno"
+ },
+ "p-a-dolar-la-palabra": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Contador bueno; final muro de español"
+ },
+ "p-el-mismo-boludo": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "La palabra no me dice nada"
+ },
+ "p-siempre-es-argentina": {
+  "para": 3,
+  "termina": 4,
+  "manda": 2,
+  "por": "Adivino países; el giro de Washington está bien"
+ },
+ "p-pronostico-para-dormir": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Bebé que duerme con shh; frases ilegibles"
+ },
+ "p-a-todo-que-si": {
+  "para": 2,
+  "termina": 3,
+  "manda": 2,
+  "por": "Dice sí y termina casado; predecible"
+ },
+ "p-nota-corregida": {
+  "para": 2,
+  "termina": 2,
+  "manda": 1,
+  "por": "Cortito, se comió la comida; gramática"
+ },
+ "p-una-letra-y-enviar": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Cansado casado: lección disfrazada"
+ },
+ "p-decis-butter": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Digo butter una vez y deslizo"
+ },
+ "p-sandwich-con-velitas": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Velitas al sándwich, ya entendí"
+ },
+ "p-dos-abuelas": {
+  "para": 3,
+  "termina": 3,
+  "manda": 4,
+  "por": "Abuela que grita abrigo es amor; se lo mando"
+ },
+ "p-tres-palabras-y-atendes": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Ejercicio de idioma con botones"
+ },
+ "p-palabra-para-ella": {
+  "para": 4,
+  "termina": 3,
+  "manda": 5,
+  "por": "Soy la del suéter en la playa"
+ },
+ "p-te-contesto-ja": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Tabla de jajas; ya está visto"
+ },
+ "p-nombre-denegado": {
+  "para": 4,
+  "termina": 2,
+  "manda": 1,
+  "por": "¿Mi nombre denegado? Después sólo reglas"
+ },
+ "p-monstruo-de-las-dos": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Sombra da miedo, padres mentirosos; bien"
+ },
+ "p-no-llueve": {
+  "para": 5,
+  "termina": 4,
+  "manda": 4,
+  "por": "Asco: bichos haciendo pis, y lengua afuera"
+ },
+ "p-conta-los-perros": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Cuento perros y hay un capibara"
+ },
+ "p-si-llega-a-100": {
+  "para": 3,
+  "termina": 1,
+  "manda": 1,
+  "por": "Temperatura del mate, no me importa"
+ },
+ "p-paren-al-abuelo": {
+  "para": 4,
+  "termina": 3,
+  "manda": 3,
+  "por": "Hielo al vino caro: mi abuelo también"
+ },
+ "p-lee-los-horarios": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "¿Postre 1:30? Tengo 34 y quiero dormir"
+ },
+ "p-dos-puntos-un-pais": {
+  "para": 2,
+  "termina": 1,
+  "manda": 1,
+  "por": "Geografía, deslizo"
+ },
+ "p-no-se-puede-mover": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Superstición deportiva la entiende cualquiera"
+ },
+ "p-que-sea-helado": {
+  "para": 4,
+  "termina": 5,
+  "manda": 5,
+  "por": "El pote de helado con costura: toda abuela"
+ },
+ "p-uno-por-ciento": {
+  "para": 3,
+  "termina": 3,
+  "manda": 2,
+  "por": "Estrés real, audio de seis minutos"
+ },
+ "p-aguanta-el-aire": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Reto breve; gol se adivina"
+ },
+ "p-mano-abrazo-o-que": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Saludo incómodo siempre; el beso al perro"
+ },
+ "p-no-se-como-se-llama": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "No sé el nombre del vecino; buen remate"
+ },
+ "p-ruidos-de-papa": {
+  "para": 4,
+  "termina": 4,
+  "manda": 5,
+  "por": "Ruidos de papá, directo al grupo familiar"
+ },
+ "p-no-la-termines": {
+  "para": 4,
+  "termina": 2,
+  "manda": 1,
+  "por": "Los termino sin querer; luego refrán ajeno"
+ },
+ "todo-se-dice-mate": {
+  "para": 2,
+  "termina": 3,
+  "manda": 2,
+  "por": "Mate, mate, mate: amigo me hizo reír"
+ },
+ "ito-es-enorme": {
+  "para": 2,
+  "termina": 3,
+  "manda": 2,
+  "por": "Diminutivos en español; mudanza al final"
+ },
+ "mejor-del-mundo-en": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Humildad gana; se ve desde el título"
+ },
+ "mudanza-a-la-playa": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Mi mamá en la playa y faltó algo"
+ },
+ "la-bandera-que-no": {
+  "para": 2,
+  "termina": 2,
+  "manda": 1,
+  "por": "No sé qué pasó en 1990"
+ },
+ "ya-quiere-decir-now": {
+  "para": 1,
+  "termina": 1,
+  "manda": 1,
+  "por": "Clase de una palabra, adiós"
+ },
+ "que-esta-mal-en-la-foto": {
+  "para": 3,
+  "termina": 2,
+  "manda": 2,
+  "por": "Busco el error; cenar 6:30 es normal"
+ },
+ "poema-o-cancha": {
+  "para": 2,
+  "termina": 2,
+  "manda": 2,
+  "por": "Poema o canto; buen quiz, poco mío"
+ },
+ "la-abuela-te-cura": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "Marta cura por teléfono, el doctor llama"
+ },
+ "con-cuanta-gente-hable": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "Cero personas y la caja automática: soy yo"
+ },
+ "ocho-paises-un-anana": {
+  "para": 3,
+  "termina": 3,
+  "manda": 3,
+  "por": "Pineapple no es ni pino ni manzana, meme viejo"
+ },
+ "castellano-de-cavernicola": {
+  "para": 3,
+  "termina": 4,
+  "manda": 3,
+  "por": "Adivino, y sky-scraper me da vuelta"
+ },
+ "cancelar-planes": {
+  "para": 4,
+  "termina": 4,
+  "manda": 4,
+  "por": "Menos mal, yo tampoco quería: amistad verdadera"
+ },
+ "inmobiliaria-epecuen": {
+  "para": 5,
+  "termina": 4,
+  "manda": 3,
+  "por": "Pueblo bajo agua real; quiero verlo entero"
+ },
+ "es-caramelo-no": {
+  "para": 3,
+  "termina": 2,
+  "manda": 1,
+  "por": "Se ofende por caramelo, y listo"
+ },
+ "un-mosquito-chiquito": {
+  "para": 4,
+  "termina": 4,
+  "manda": 3,
+  "por": "Quema el edificio por un mosquito, sin leer"
+ }
+}

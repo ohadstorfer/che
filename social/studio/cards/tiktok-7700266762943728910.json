@@ -1,0 +1,121 @@
+{
+  "key": "tiktok-7700266762943728910",
+  "resumen": "Quiz de voz con diez huecos en pantalla (fácil, medio, difícil) sobre un video de drone en loop: te preguntan cómo se dice una palabra, hay barra de tiempo y aparece la respuesta.",
+  "hook": {
+    "visual": "Vuelo de drone sobre una cascada con título «LEARN SPANISH», bandera de España y lista numerada vacía en fácil, medio y difícil.",
+    "texto": "LEARN SPANISH / EASY / Medium / Hard (1–10 vacíos)",
+    "dicho": "How well can you speak Spanish?",
+    "tipo": "desafio",
+    "concreto": 4,
+    "promesa_en": 1.8,
+    "por_que_frena": "La lista vacía muestra todo lo que falta y la primera pregunta la contesta cualquiera."
+  },
+  "valor": {
+    "promesa": "Saber cuánto español sabés, con puntaje.",
+    "paga_en": 6.5,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "«How well can you speak Spanish?»"
+      },
+      {
+        "t": 1.8,
+        "que": "hello → Hola (6,5)"
+      },
+      {
+        "t": 10.9,
+        "que": "No"
+      },
+      {
+        "t": 15.6,
+        "que": "Gracias, y «Like the video if you got the first 3 right»"
+      },
+      {
+        "t": 22.5,
+        "que": "Madre, Padre"
+      },
+      {
+        "t": 28.8,
+        "que": "«¿quién habla mejor, vos o el primero que aparece al tocar compartir?»"
+      },
+      {
+        "t": 36.8,
+        "que": "Sí, Adiós"
+      },
+      {
+        "t": 41.4,
+        "que": "pide guardarlo"
+      },
+      {
+        "t": 49,
+        "que": "mi nombre es"
+      },
+      {
+        "t": 54.2,
+        "que": "pide comentar el puntaje"
+      },
+      {
+        "t": 57.5,
+        "que": "please; termina al borde de la respuesta 10"
+      }
+    ],
+    "tension": "Los huecos de la lista y la dificultad que promete subir; el 10 no se llega a ver escrito en los cuadros.",
+    "motivo": [
+      "desafio",
+      "identidad",
+      "utilidad"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo que aparece primero en compartir: el propio video lo pide como desafío."
+  },
+  "cta": {
+    "pedido": "comentar",
+    "texto": "Can you prove you can speak Spanish by commenting your score?",
+    "en": 54.2,
+    "donde": "contenido",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Arranca con lo más sabido del idioma: hola, no, gracias (los normales: adiós/amigo/mañana y papel/tienda/cocinar)",
+      "Hasta el «Hard» lo acierta un principiante (mi nombre es, quién, please)",
+      "Compartidos 1,8 y comentarios 1,41 sobre lo usual; en los normales compartidos 1,2 y 1,29, comentarios 0,81 y 0,94"
+    ],
+    "igual_en_los_normales": [
+      "Mismo título, misma plantilla, drone, barra de tiempo, voz",
+      "La misma pregunta inicial y los mismos pedidos de like, compartir, guardar y comentar puntaje, en los mismos segundos",
+      "Misma duración y corte antes de terminar",
+      "Lista 1–10 fácil/medio/difícil"
+    ],
+    "formato_en_controles": [
+      true,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "La plantilla sale muchas veces: alguna tenía que pegarla",
+    "Palabras que hasta el que nunca estudió conoce agrandan el público",
+    "El pedido de comentar el puntaje infla comentarios",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "quiz-que-podes-contestar",
+    "nombre": "Examen que podés contestar",
+    "jugada": "Preguntas cortas con tiempo para responder; al final contás tu puntaje."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "Los dos normales usan la misma plantilla: el quiz no es lo que lo separó; lo único distinto que se ve es lo fácil. Sirve la frase que hace mandar el video y empezar por algo que todos saben, pero 62 s es mucho para nuestra retención.",
+    "hook_en": "Can you go 5 for 5 in Argentine Spanish?",
+    "valor": [
+      "1: hello → Hola (la aciertan todos)",
+      "2: friend → Amigo",
+      "3: «you» con un amigo en Argentina → Vos",
+      "4: bus in Buenos Aires → Bondi",
+      "5: cool → Copado; puntaje en pantalla"
+    ],
+    "cta_en": "Who'd score higher: you or the first friend in your share list?",
+    "se_hace_con": "grabación de la app o plantilla con Pancho y barra de tiempo, 20 s",
+    "prueba": "Solo la primera pregunta: «hola» contra «bondi»; mirar retención a los 5 s."
+  },
+  "nota": "C"
+}

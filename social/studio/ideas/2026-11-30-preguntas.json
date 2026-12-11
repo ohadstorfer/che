@@ -1,0 +1,737 @@
+[
+ {
+  "id": "a-dolar-la-palabra",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "comentario",
+  "titulo": "A dólar la palabra",
+  "en_una": "Cada palabra cuesta un dólar: el yanqui gasta 33 en pedir un café, el argentino pide todo con las manos y gasta 0, hasta que tiene que despedirse y pierde por un solo chau.",
+  "hook": {
+   "visual": "Café, pantalla partida: a la izquierda un tipo hablando con el contador en rojo que ya corre ($1, $2, $3…); a la derecha otro que sólo levanta la mano, contador verde clavado en $0",
+   "texto": "Every word costs $1. American vs Argentine.",
+   "dicho": "Hi! Excuse me, is this table taken?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El yanqui habla, cada palabra suma un dólar con ruido de caja",
+    "texto": "“Hi! Excuse me, is this table taken?” $7"
+   },
+   {
+    "t": 2.5,
+    "que": "Sigue, amable, imparable",
+    "texto": "“Could I please get a small coffee with a little bit of milk, and also the check whenever you get a chance? Thank you so much!” $33"
+   },
+   {
+    "t": 7,
+    "que": "El argentino: mira al mozo, señala la silla y sube las cejas. El mozo asiente",
+    "texto": "$0 (is it free?)"
+   },
+   {
+    "t": 9,
+    "que": "Gesto de café chico con el índice y el pulgar",
+    "texto": "$0 (one small coffee)"
+   },
+   {
+    "t": 11,
+    "que": "Por la ventana pasa un amigo: montoncito desde la mesa. El amigo contesta frotando los dedos",
+    "texto": "$0 (what are you up to? / making money)"
+   },
+   {
+    "t": 14,
+    "que": "Palma para abajo, firma en el aire",
+    "texto": "$0 (relax, I’ll get it)"
+   },
+   {
+    "t": 16,
+    "que": "Se para para irse. El contador tiembla. El yanqui mira y sonríe",
+    "texto": "Now he has to say goodbye."
+   },
+   {
+    "t": 17,
+    "que": "Se despide del amigo caminando hacia atrás, sin respirar; el contador vuela",
+    "texto": "Bueno, chau, loco. Dale, nos vemos. Chau, chau. Mandale un beso a tu vieja. Dale, dale. Chau, después te escribo. Che, saludos a todos. Avisá cuando llegues. Dale, abrazo. Chau, chau, chau, chau."
+   },
+   {
+    "t": 24,
+    "que": "Empate en $33. Cierra la puerta. Silencio. La puerta se abre de nuevo, asoma la cabeza",
+    "texto": "“…chau.” $34"
+   }
+  ],
+  "variantes": [
+   "This Argentinian ordered coffee without saying one word",
+   "Talking costs $1 a word. Who goes broke first?",
+   "He hasn’t spent a cent. Then he says goodbye."
+  ],
+  "episodios": [],
+  "por_que": "El contador se entiende sin sonido y abre una carrera; a los 16 segundos parece resuelta y la despedida la da vuelta por un dólar. El que mira sin audio está en la misma que el argentino: sólo lee manos.",
+  "a_quien": "Al amigo que no termina nunca de despedirse: “you, every single time”.",
+  "pruebas": [
+   "comentario: “You speak more in general regardless of what language” (40.089 likes)",
+   "comentario: “As an American who doesn’t like people talking too much, we talk way too much bro” (19.514 likes)",
+   "comentario: “As a customer I always just point at the menu item” (11.218 likes)",
+   "tiktok-7704098241997966605",
+   "tiktok-7676478988633656609"
+  ],
+  "que_cambia": "Queda la plata por idioma y el choque con el mozo; cambia que acá hablar cuesta, gana el que se calla, y el que iba ganando pierde por costumbre.",
+  "se_hace": "grabar",
+  "con": "El fundador con el celular hace los tres papeles en un café o en la cocina; contador y subtítulos en Remotion. Contar las palabras al editar.",
+  "duracion": 26,
+  "cta": "ninguno",
+  "verificar": [
+   "Contar las palabras que se digan de verdad al grabar: tienen que dar 7, 33 y 34"
+  ],
+  "revisado": "ok",
+  "riesgo": "Que el tramo mudo se sienta largo: cada gesto, 2 segundos y subtítulo en el mismo lugar.",
+  "prueba": {
+   "variable": "Arrancar con la pantalla partida o con el yanqui solo",
+   "numero": "% que llega al segundo 16 y compartidos cada mil, contra 3,9 s de media y 0,6"
+  }
+ },
+ {
+  "id": "real-o-de-pelicula",
+  "area": "general",
+  "tipo": "formato",
+  "lente": "pregunta",
+  "titulo": "¿Real o de película?",
+  "en_una": "En la calle, argentinos deciden si cosas comunes de Estados Unidos (el micro amarillo, los vasos rojos, el casillero) existen de verdad o son utilería de Hollywood.",
+  "hook": {
+   "visual": "Una señora de Buenos Aires mira seria la foto impresa de un micro escolar amarillo, con dos carteles en las manos: REAL y MOVIE. Duda y levanta uno",
+   "texto": "Real, or just in movies? I asked Argentinians",
+   "dicho": "Esto… no, esto es de película."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Foto del micro amarillo contra la cara de la señora; levanta su cartel",
+    "texto": "REAL or MOVIE?"
+   },
+   {
+    "t": 3,
+    "que": "Otros dos votan la misma foto y se pelean entre ellos",
+    "texto": "MOVIE / REAL"
+   },
+   {
+    "t": 7,
+    "que": "Le dicen que es real. Cara de ella, y la palabra que sale sola",
+    "texto": "“¿Posta?” (For real?)"
+   },
+   {
+    "t": 9,
+    "que": "Vasos rojos, el triturador en la pileta, el baile con limusina: una cara por foto, 2 segundos",
+    "texto": "“¿Posta?” ×2 … ×3 … ×4 (contador)"
+   },
+   {
+    "t": 19,
+    "que": "La más discutida, votada por un grupo entero: el casillero propio en la escuela",
+    "texto": "3 MOVIE – 2 REAL"
+   },
+   {
+    "t": 24,
+    "que": "La señora da vuelta el juego: le muestra a cámara la foto de un paseador con ocho perros y te apunta con los dos carteles",
+    "texto": "Your turn. Real or movie?"
+   },
+   {
+    "t": 28,
+    "que": "Corte al video real del paseador cruzando la avenida",
+    "texto": "Real. Any Tuesday."
+   }
+  ],
+  "variantes": [
+   "Argentinians rate American things: real or movie prop?",
+   "I showed Argentinians a yellow school bus",
+   "She does not believe this exists in America",
+   "Which part of your life looks fake to Argentinians?"
+  ],
+  "episodios": [
+   "La escuela: micro amarillo, casilleros, porristas, baile de graduación",
+   "La casa: buzón con banderita, jardín sin reja, triturador en la pileta",
+   "La comida: vasos rojos, heladera que da hielo, queso en aerosol, pavo entero",
+   "Las fiestas: puesto de limonada, casas con mil luces en diciembre, nieve en Navidad",
+   "Al revés: yanquis votan el paseador con ocho perros, cenar a las once, el mate en el colectivo"
+  ],
+  "por_que": "La gente busca qué piensan los argentinos de los yanquis esperando un insulto, y recibe otra cosa: su vida aburrida parece mentira vista de afuera. Cada foto es un voto que hacés antes que la persona.",
+  "a_quien": "A quien creció con eso: “they think your school bus was a prop”.",
+  "pruebas": [
+   "pregunta: what do argentinians think of americans",
+   "tiktok-7701059639709863181",
+   "tiktok-7705751777899007254",
+   "tiktok-7704428760874962198",
+   "tiktok-7701781107410341133"
+  ],
+  "que_cambia": "Queda la entrevista callejera con fotos y voto; cambia que no hay nada que saber: se juzga la vida del que mira, y al final le devuelven la pregunta.",
+  "se_hace": "grabar",
+  "con": "El fundador en la calle, seis fotos impresas con licencia, dos carteles, permiso de cada persona. Subtítulos y contador de “¿posta?” en Remotion.",
+  "duracion": 30,
+  "cta": "La palabra “¿posta?” sale sola en las reacciones y se traduce en pantalla: el nombre de la app queda adentro del chiste, sin mencionarla.",
+  "verificar": [
+   "Reacciones y votos reales, sin guionar; si casi todos dicen REAL, cambiar las fotos",
+   "Ocho perros es el máximo legal por paseador en la Ciudad: que el video coincida con la foto"
+  ],
+  "revisado": "ok",
+  "riesgo": "Con fotos obvias no hay pelea; probar diez y quedarse con las seis que dividen. Sin fotos con marcas ni fotogramas de películas.",
+  "prueba": {
+   "variable": "Primera foto: micro amarillo contra vasos rojos",
+   "numero": "Compartidos cada mil contra 0,6 y comentarios que nombran otra cosa “de película”"
+  }
+ },
+ {
+  "id": "el-mismo-boludo",
+  "area": "espanol",
+  "tipo": "video",
+  "lente": "pregunta",
+  "titulo": "El mismo boludo",
+  "en_una": "Cinco escenas con un “boludo” de amor, bronca, pánico, pena y gol; al final las cinco se ven juntas y es exactamente la misma grabación: el sentido lo pusiste vos.",
+  "hook": {
+   "visual": "Pancho, primer plano, cara neutra, boca abierta, globo grande “BOLUDO”; al lado una aguja que oscila entre LOVE y FIGHT",
+   "texto": "He says one word. Love or fight?",
+   "dicho": "Boludo."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Primer plano: lo dice una vez. La aguja oscila sin decidir",
+    "texto": "He says one word. Love or fight?"
+   },
+   {
+    "t": 2,
+    "que": "Puerta del aeropuerto, otro Pancho con valija. Corte al primer plano",
+    "texto": "“Boludo.” → I missed you"
+   },
+   {
+    "t": 5,
+    "que": "Un celular cayendo al inodoro. Mismo primer plano",
+    "texto": "“Boludo.” → we are dead"
+   },
+   {
+    "t": 8,
+    "que": "Alguien se come la última empanada. Mismo primer plano",
+    "texto": "“Boludo.” → this is war"
+   },
+   {
+    "t": 11,
+    "que": "El amigo en el cordón, llorando, con una caja de sus cosas",
+    "texto": "“Boludo.” → come here"
+   },
+   {
+    "t": 14,
+    "que": "Pelota al ángulo, minuto 90",
+    "texto": "“Boludo.” → I can’t breathe"
+   },
+   {
+    "t": 17,
+    "que": "Pantalla en cinco cuadros, los cinco Panchos hablan a la vez: misma boca, mismo audio, una sola voz",
+    "texto": "Same recording. All five times."
+   },
+   {
+    "t": 20,
+    "que": "Vuelve el primer plano solo, la aguja sigue oscilando: empalma con el segundo 0",
+    "texto": "So… love or fight?"
+   }
+  ],
+  "variantes": [
+   "I never changed his voice. Watch his friend.",
+   "Five emotions. One word.",
+   "You’ll swear he says it differently each time",
+   "What does “boludo” mean? It depends who’s crying."
+  ],
+  "episodios": [],
+  "por_que": "El que busca qué quiere decir boludo tiene miedo de que lo estén insultando. Acá juzga cinco veces, está seguro, y le muestran que el que oyó la diferencia fue él: dan ganas de volver a mirar para comprobarlo.",
+  "a_quien": "Al que te dice boludo todo el día: “so which one was mine?”",
+  "pruebas": [
+   "pregunta: what does boludo mean in argentina",
+   "pregunta: why do argentinians say boludo",
+   "tiktok-7696153942970928405",
+   "tiktok-7652061071175388434",
+   "comentario: “She did the two characters so well, I forgot they were the same person” (3.389 likes)"
+  ],
+  "que_cambia": "Queda la palabra con muchos sentidos; cambia que nadie explica y que no hay tonos: un truco viejo de montaje de cine prueba que el contexto hace todo.",
+  "se_hace": "hoy",
+  "con": "Pancho con lip-sync en un solo plano, cinco dibujos de situación, una grabación neutra (usar una que ya exista o pedir permiso para grabar una).",
+  "duracion": 21,
+  "cta": "ninguno",
+  "verificar": [
+   "Oír si el mismo 'Boludo' neutro sirve en las cinco escenas, sobre todo en la del gol"
+  ],
+  "revisado": "ok",
+  "riesgo": "Si la grabación sale con emoción, el truco no funciona: tiene que ser chata. El audio de veras no se puede tocar ni un decibel.",
+  "prueba": {
+   "variable": "Decir antes que es siempre la misma grabación, o revelarlo al final",
+   "numero": "Repeticiones y tiempo medio contra 3,9 s"
+  }
+ },
+ {
+  "id": "siempre-es-argentina",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "pregunta",
+  "titulo": "Adiviná el país (es Argentina)",
+  "en_una": "Un juego de adivinar el país en el que la respuesta es siempre Argentina, y cuando ya lo descubriste aparece un obelisco, decís Buenos Aires y es Washington.",
+  "hook": {
+   "visual": "Foto: casa de té galesa con jardín y una bandera con un dragón rojo; tres casillas tildándose solas: WALES ✓ ENGLAND ✓ IRELAND ✓, y las tres se ponen rojas",
+   "texto": "Guess the country. You’ll be wrong.",
+   "dicho": "Where is this?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Casa de té galesa con dragón; las tres opciones se tachan",
+    "texto": "Wales? England? Ireland?"
+   },
+   {
+    "t": 3,
+    "que": "Zoom en el mapa hasta la Patagonia",
+    "texto": "Argentina. (Gaiman)"
+   },
+   {
+    "t": 4.5,
+    "que": "Calle de casas alpinas y jarras de cerveza",
+    "texto": "Germany? → Argentina. (Villa General Belgrano)"
+   },
+   {
+    "t": 7,
+    "que": "Playa llena de pingüinos",
+    "texto": "Antarctica? → Argentina. (Punta Tombo)"
+   },
+   {
+    "t": 9,
+    "que": "Cascadas en la selva",
+    "texto": "Brazil? → Argentina. (Iguazú, this side)"
+   },
+   {
+    "t": 11,
+    "que": "Desierto blanco de sal",
+    "texto": "Utah? → Argentina. (Salinas Grandes, Jujuy)"
+   },
+   {
+    "t": 13,
+    "que": "Cada vez más rápido, la palabra llega antes que la foto; suena la misma nota",
+    "texto": "Argentina. Argentina. Argentina."
+   },
+   {
+    "t": 16,
+    "que": "Obelisco blanco contra el cielo, sin nada alrededor; 2 segundos para que lo digas",
+    "texto": "Easy now. ______"
+   },
+   {
+    "t": 19,
+    "que": "La foto se abre: el Mall, el espejo de agua",
+    "texto": "Washington, D.C."
+   },
+   {
+    "t": 21,
+    "que": "Al lado aparece el Obelisco de Buenos Aires, idéntico recorte",
+    "texto": "It’s ok. They look alike."
+   }
+  ],
+  "variantes": [
+   "Bet you miss the last one",
+   "This is not Wales. This is not Germany.",
+   "Name the country. The last one will hurt.",
+   "Where was this photo taken? Wrong."
+  ],
+  "episodios": [
+   "Paisajes: pingüinos, sal, selva, glaciar, y al final Washington",
+   "Ciudad: palacios de Buenos Aires que parecen París, y al final el hotel de Las Vegas que sí es París de mentira",
+   "Navidad: 35 grados, pileta, fuegos a medianoche, parque navideño en Alem, y al final una playa de Florida",
+   "Pasar lista: Jones, Rossi, Schmidt, Kowalski, y al final una clase de Texas",
+   "Bichos: flamencos, orcas, carpinchos en un barrio con canchita, y al final un zoológico de Ohio"
+  ],
+  "por_que": "Empieza como examen y enseguida es otra cosa: aprendés que la respuesta es siempre la misma, te confiás, y fallás justo el monumento de tu propia capital. Se quiere ver si el otro cae.",
+  "a_quien": "Al amigo que se cree bueno en geografía, sin avisarle: “get the last one”.",
+  "pruebas": [
+   "pregunta: why does argentina look like europe",
+   "tiktok-7711026882598423829",
+   "tiktok-7711718710658059542",
+   "tiktok-7704428760874962198",
+   "tiktok-7705751777899007254",
+   "comentario: “Is Portugal a neighbor of yours? - No, I am from Spain!” y las peleas de geografía debajo (1.253 likes)"
+  ],
+  "que_cambia": "Queda adivinar el país con foto; cambia que la respuesta no varía, y que la trampa es haber aprendido el patrón.",
+  "se_hace": "hoy",
+  "con": "Fotos con licencia, mapa animado y texto en Remotion; una nota de piano repetida.",
+  "duracion": 23,
+  "cta": "ninguno",
+  "verificar": [
+   "Que cada foto sea de ese lugar exacto y con licencia",
+   "Que los dos obeliscos, recortados, se parezcan de verdad"
+  ],
+  "revisado": "ok",
+  "riesgo": "Si la última foto muestra algo de contexto, se cae la trampa. Hablar sólo de lugares, nunca de cómo se ve la gente.",
+  "prueba": {
+   "variable": "Con la trampa del obelisco o terminando en otra de Argentina",
+   "numero": "% que termina y compartidos cada mil contra 0,6"
+  }
+ },
+ {
+  "id": "cuantos-hasta-tango",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "pregunta",
+  "titulo": "¿Cuántos hasta que…?",
+  "en_una": "Con un contador en pantalla, le tiende la mano a un desconocido tras otro en la calle hasta encontrar un argentino que sepa bailar tango; la música sólo arranca cuando aparece.",
+  "hook": {
+   "visual": "Esquina porteña, alguien le tiende la mano a un pibe con auriculares; contador enorme en 0 que salta a 1 cuando el pibe niega con la cabeza",
+   "texto": "How many Argentinians until one can tango?",
+   "dicho": "¿Bailás tango?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mano tendida, primer no",
+    "texto": "0 → 1"
+   },
+   {
+    "t": 2,
+    "que": "Ráfaga de no: risa, susto, uno que sale corriendo, una parada de colectivo entera",
+    "texto": "2, 3, 4, 5, 6…"
+   },
+   {
+    "t": 7,
+    "que": "Uno dice que sí, muy seguro, y hace cualquier cosa. El contador piensa y sigue",
+    "texto": "Nope. 9"
+   },
+   {
+    "t": 11,
+    "que": "Un turista con mapa pide que lo cuenten",
+    "texto": "Doesn’t count."
+   },
+   {
+    "t": 14,
+    "que": "El contador ya es grande, se hace de tarde; alguien aconseja a quién preguntarle",
+    "texto": "“Preguntale al del puesto de diarios” (ask the newsstand guy)"
+   },
+   {
+    "t": 19,
+    "que": "Uno que nadie esperaba se saca el delantal y toma la mano. Arranca la música por primera vez",
+    "texto": "(el número real)"
+   },
+   {
+    "t": 21,
+    "que": "Diez segundos de baile en la vereda, sin texto, la gente se para a mirar",
+    "texto": null
+   },
+   {
+    "t": 31,
+    "que": "Le pregunta dónde aprendió; una frase suya",
+    "texto": "(lo que diga)"
+   }
+  ],
+  "variantes": [
+   "Asking every Argentinian to tango until one says yes",
+   "Do Argentinians actually tango? Let’s count.",
+   "Person number one said no. Let’s keep counting.",
+   "Movies said they all dance. I’m counting."
+  ],
+  "episodios": [
+   "Hasta que uno sepa bailar tango",
+   "Hasta que uno tenga un tatuaje de Messi",
+   "Hasta que uno le convide un mate a un desconocido",
+   "Hasta que uno haya cenado antes de las nueve",
+   "Hasta que uno NO haya llorado el 18 de diciembre de 2022",
+   "Hasta que uno explique “boludo” sin usar las manos"
+  ],
+  "por_que": "Es una sospecha que todos tienen (¿es verdad o es para turistas?) y se contesta con un número que nadie sabe de antemano: no podés irte antes de que arranque la música. Diez segundos de baile sin texto son el premio.",
+  "a_quien": "Al que te dijo que va a Buenos Aires a ver tango: “guess the number before it ends”.",
+  "pruebas": [
+   "pregunta: argentina culture music",
+   "pregunta: why do argentines love tattoos",
+   "tiktok-7685846253049072917",
+   "tiktok-7705375903903157506",
+   "tiktok-7710349051161627926",
+   "comentario: “Level 1: not approved, Level 2: arguing, Level 3: APPROVED” (8.225 likes)"
+  ],
+  "que_cambia": "Quedan la calle, el número y la espera; cambia que no hay examen ni burla: se busca a alguien, y lo que cuesta encontrarlo es la historia.",
+  "se_hace": "grabar",
+  "con": "El fundador y alguien con el celular, una tarde en el centro, permiso de los que aparecen; tango con licencia o sin derechos.",
+  "duracion": 34,
+  "cta": "ninguno",
+  "verificar": [
+   "El número y los textos salen de lo filmado, sin saltear a nadie",
+   "Permiso de cada persona y licencia de la música"
+  ],
+  "revisado": "ojo: es en la calle y sin guion: si el segundo ya baila o no aparece nadie, no hay video.",
+  "riesgo": "Si el segundo ya baila, no hay video: se repite en otro barrio y se dice en cuál. Si nunca aparece, el final es quién se anima a aprender un paso.",
+  "prueba": {
+   "variable": "Contador desde el segundo 0 contra sin contador",
+   "numero": "% que llega a la música, contra 3,9 s de media"
+  }
+ },
+ {
+  "id": "pronostico-para-dormir",
+  "area": "general",
+  "tipo": "video",
+  "lente": "pregunta",
+  "titulo": "El pronóstico que duerme bebés",
+  "en_una": "Nada duerme al bebé salvo un argentino leyendo el pronóstico, porque cada “ll” y cada “y” suenan “sh”; hasta que dice “buenas noches”, que no tiene ninguna, y todo vuelve a empezar.",
+  "hook": {
+   "visual": "Bebé carpincho a los gritos, rojo, con un medidor de ruido al tope; Pancho papá, ojeroso, abre el diario en la página del clima. El medidor empieza a caer",
+   "texto": "Our baby only sleeps to Argentine weather reports",
+   "dicho": "Ya llega la lluvia."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Grito, medidor en rojo, Pancho lee la primera frase",
+    "texto": "“Ya llega la lluvia.” SHa SHega SHuvia"
+   },
+   {
+    "t": 2.5,
+    "que": "El bebé abre un ojo, baja a naranja",
+    "texto": "“Llueve en Villa Allende.” SH ×6"
+   },
+   {
+    "t": 5,
+    "que": "Bosteza; contador de SH subiendo",
+    "texto": "“Allá, en la calle Callao, llovizna.” SH ×10"
+   },
+   {
+    "t": 8.5,
+    "que": "Se duerme. También el perro, también el vecino en la ventana",
+    "texto": "“Yo ya llevo la llave.” SH ×14"
+   },
+   {
+    "t": 11,
+    "que": "Silencio total, medidor en 0. Pancho cierra el diario en cámara lenta",
+    "texto": "14 SH. No lullaby."
+   },
+   {
+    "t": 13,
+    "que": "En puntas de pie hasta la puerta. Se da vuelta, tierno",
+    "texto": "“Buenas noches.” SH ×0"
+   },
+   {
+    "t": 15,
+    "que": "Medidor al tope, grito. Corte al mismo cuadro del comienzo, abriendo el diario: empalma",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "Why do Argentinians say “sho”? Ask this baby.",
+   "14 shushes hidden in one weather report",
+   "Don’t say good night to an Argentine baby",
+   "Forget the white noise machine. Get an Argentine dad."
+  ],
+  "episodios": [],
+  "por_que": "Contesta por qué suenan “sho” sin explicar nada: ves un medidor que baja y querés saber si se duerme. Le habla a cualquiera que haya dormido a un bebé, y el final obliga a volver al principio.",
+  "a_quien": "A los que acaban de tener un hijo: “read this to him tonight”.",
+  "pruebas": [
+   "pregunta: why do argentinians say sho",
+   "pregunta: why do argentinians pronounce ll as sh",
+   "comentario: “The way she says Mama, no. With such authority” (10.051 likes)",
+   "comentario: “Learning French from a toddler” (2.897 likes)",
+   "tiktok-7612149471069146382"
+  ],
+  "que_cambia": "Del bebé bilingüe queda la ternura y quién manda; la regla de pronunciación pasa a ser una máquina de ruido blanco con un botón de falla.",
+  "se_hace": "hoy",
+  "con": "Pancho y un Pancho bebé dibujados, medidor y letras SH en Remotion, voz de Pancho leyendo bajito (pedir permiso para grabar). De paso, un video largo para YouTube con diez horas del mismo pronóstico.",
+  "duracion": 16,
+  "cta": "ninguno",
+  "verificar": [
+   "Dar el OK para grabar la voz"
+  ],
+  "revisado": "ok",
+  "riesgo": "Sin sonido se pierde la mitad: las SH tienen que encenderse grandes, sobre la boca. No decir que funciona con bebés de verdad.",
+  "prueba": {
+   "variable": "Primer cuadro: bebé gritando contra Pancho con el diario",
+   "numero": "Repeticiones y tiempo medio contra 3,9 s"
+  }
+ },
+ {
+  "id": "a-todo-que-si",
+  "area": "espanol",
+  "tipo": "video",
+  "lente": "comentario",
+  "titulo": "A todo que sí",
+  "en_una": "En la mesa de la suegra argentina entiende todo y piensa respuestas perfectas, pero las palabras se le caen al plato y sólo le sale “sí”, hasta que le preguntan si se casan.",
+  "hook": {
+   "visual": "La frase enorme sobre la mesa familiar; las palabras se sueltan y caen una por una sobre una milanesa, hasta que arriba queda una sola",
+   "texto": "I understand Spanish but I can’t speak it",
+   "dicho": "¿Y vos, querido? ¿Comiste bien?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La frase se desarma y cae al plato. La suegra pregunta",
+    "texto": "¿Comiste bien? (Did you eat well?)"
+   },
+   {
+    "t": 2.5,
+    "que": "Pensamiento flotando, completo; abre la boca y caen todas menos una",
+    "texto": "“It was incredible, but I’m about to explode, thank you” → “Sí.”"
+   },
+   {
+    "t": 6,
+    "que": "Otra milanesa en el plato, encima de las palabras",
+    "texto": "¿Un poquito más? (A little more?)"
+   },
+   {
+    "t": 7.5,
+    "que": "Piensa NO en letras gigantes; la N cae, la O rueda por el mantel",
+    "texto": "“NO. PLEASE. NO.” → “Sí.”"
+   },
+   {
+    "t": 10,
+    "que": "Torre de milanesas. Pregunta el suegro",
+    "texto": "¿El asado del domingo lo hacés vos? (You’re doing Sunday’s barbecue?)"
+   },
+   {
+    "t": 12.5,
+    "que": "La mesa se calla. Se le cae hasta la pinza imaginaria",
+    "texto": "“I have never lit a fire in my life” → “Sí.”"
+   },
+   {
+    "t": 15,
+    "que": "Lo aplauden, le ponen el delantal. La abuela se inclina, primer plano",
+    "texto": "¿Entonces se casan? (So you two are getting married?)"
+   },
+   {
+    "t": 18,
+    "que": "Por primera vez no se cae nada: las palabras quedan quietas en el aire",
+    "texto": "“I was going to ask her tonight.”"
+   },
+   {
+    "t": 20,
+    "que": "Mira a la novia. Sonríe. Una palabra, la única que hacía falta",
+    "texto": "“Sí.”"
+   },
+   {
+    "t": 21.5,
+    "que": "La mesa explota; la suegra le sirve otra milanesa",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "The sentence in my head vs what came out",
+   "I said “sí” to everything at my girlfriend’s mom’s house",
+   "My Spanish: one word. I’m now cooking for 14.",
+   "Every time I can’t answer, they feed me"
+  ],
+  "episodios": [],
+  "por_que": "La frase es la que la gente escribe en Google con vergüenza, y acá se rompe delante de tus ojos. Cada “sí” sube la apuesta y se ve en el plato; al final la única palabra que tiene era la correcta, y eso emociona.",
+  "a_quien": "Al novio o la novia que en lo de tu familia contesta “sí” a todo: “this is you at my mom’s”.",
+  "pruebas": [
+   "pregunta: i understand spanish but can't speak it",
+   "comentario: “Wasn’t understanding a single word but kept smiling and agreed on everything they said” (1.523 likes)",
+   "comentario: “I love the fact that this happens to everyone and not just me” (4.425 likes)",
+   "youtube-DGJBJ_XvgvE",
+   "tiktok-7616140768247287070",
+   "tiktok-7696587669106625824"
+  ],
+  "que_cambia": "Quedan el que no puede contestar y el pánico con sonrisa; cambia que la vergüenza se ve (palabras que caen, plato que sube) y que termina bien.",
+  "se_hace": "hoy",
+  "con": "Pancho y su familia dibujados en una mesa, texto que cae con física en Remotion, voces de Pancho ya existentes (grabar las cinco preguntas con permiso).",
+  "duracion": 23,
+  "cta": "ninguno; a lo sumo, en el pie: “practice the next word with Pancho”",
+  "verificar": [
+   "Dar el OK para grabar las cinco preguntas"
+  ],
+  "revisado": "ok",
+  "riesgo": "Demasiado texto junto: nunca pensamiento y subtítulo en la misma altura.",
+  "prueba": {
+   "variable": "Final tierno (se casan) contra final de chiste (queda a cargo del asado)",
+   "numero": "Compartidos y guardados cada mil contra 0,6"
+  }
+ },
+ {
+  "id": "informe-del-accidente",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "comentario",
+  "titulo": "Informe del accidente",
+  "en_una": "Un error social chiquito en Argentina, como llegar puntual a un asado, contado con reloj, cámara de portero y voz grave como si fuera la investigación de un accidente aéreo.",
+  "hook": {
+   "visual": "Imagen de cámara de portero, gran angular, hora 21:00:00 en rojo: un Pancho turista peinado, con un vino, apretando el timbre; círculo rojo en el dedo, se congela",
+   "texto": "9:00 PM. He arrives on time. Big mistake.",
+   "dicho": "At nine p.m. exactly, he rings the bell."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Se congela en el timbre, círculo rojo",
+    "texto": "21:00:00 — FIRST ERROR"
+   },
+   {
+    "t": 3,
+    "que": "Abre el dueño de casa en toalla, con champú. Nadie habla",
+    "texto": "21:00:09 — Host is in the shower."
+   },
+   {
+    "t": 6,
+    "que": "El turista solo en el patio, sentado derecho. Parrilla apagada. Grillos",
+    "texto": "21:20 — No fire. No guests. He compliments a plant."
+   },
+   {
+    "t": 9,
+    "que": "Llega el segundo invitado y se sorprende de ver a alguien",
+    "texto": "22:05 — “¿Ya llegaste?” (You’re here already?)"
+   },
+   {
+    "t": 12,
+    "que": "Plano aéreo: catorce sillas se llenan en cámara rápida",
+    "texto": "23:10 — Dinner."
+   },
+   {
+    "t": 15,
+    "que": "Se para, saluda a todos con la mano y va a la puerta. Se congela, círculo rojo en la mano",
+    "texto": "00:40 — SECOND ERROR: one wave for 14 people."
+   },
+   {
+    "t": 18,
+    "que": "Esquema técnico: línea de puntos con los catorce besos que faltan",
+    "texto": "Required: 14 kisses."
+   },
+   {
+    "t": 21,
+    "que": "La puerta, él con el saco puesto, todos hablando en el umbral; el reloj corre",
+    "texto": "01:35 — Still at the door."
+   },
+   {
+    "t": 24,
+    "que": "Placa de conclusiones, seria",
+    "texto": "Findings: he is invited again Sunday. Arrive 9:45."
+   }
+  ],
+  "variantes": [
+   "17:30. She says “thank you.” No more mate.",
+   "At 4:12 PM, he moved the straw",
+   "Reconstructing the worst asado guest in history",
+   "What went wrong: he washed the yerba"
+  ],
+  "episodios": [
+   "21:00 — llegó puntual al asado",
+   "16:12 — movió la bombilla",
+   "17:30 — dijo “gracias” y no le dieron más mate",
+   "00:40 — saludó con la mano a catorce personas",
+   "13:05 — le puso ketchup a la milanesa antes de probarla",
+   "18:00 — tiró agua hirviendo en la yerba",
+   "23:15 — se fue sin el aplauso para el asador"
+  ],
+  "por_que": "El que busca si es grosero llegar a horario tiene miedo de quedar mal; acá el miedo se trata con la seriedad de una catástrofe. El reloj obliga a esperar el segundo error, y cada país discute cuánto tarde es tarde.",
+  "a_quien": "Al amigo que llega siempre a horario (o al que llega siempre tarde): “Argentina would break you” / “Argentina is your home”.",
+  "pruebas": [
+   "pregunta: is it rude to be on time in argentina",
+   "comentario: “Soy argentino y al ver este video casi me da un infarto” (237 likes, video de lavar la yerba)",
+   "comentario: “Y aunque nunca domine el beso” (73 likes)",
+   "youtube-xQn-7MwoZMM",
+   "youtube-obAEktYv3hU",
+   "tiktok-7226681990513184027",
+   "tiktok-7673875639765699872"
+  ],
+  "que_cambia": "Queda el choque cultural con hora; cambia el género: nadie opina a cámara, es un documental de catástrofe que se entiende por el reloj y el círculo rojo.",
+  "se_hace": "hoy",
+  "con": "Panchos dibujados con filtro de cámara de portero, reloj y placas en Remotion, voz en inglés yanqui de narrador (pedir permiso para grabarla). También se puede filmar con un portero real.",
+  "duracion": 27,
+  "cta": "ninguno",
+  "verificar": [
+   "Dar el OK para grabar la voz del narrador"
+  ],
+  "revisado": "ojo: misma culpa (llegar puntual) que argentine-911 y perdon-por-ser-puntual; salir con otro error. Nada de sonidos ni imágenes de accidentes reales.",
+  "riesgo": "Que se lea como burla a los argentinos: el que se equivoca es siempre el visitante, y siempre lo vuelven a invitar.",
+  "prueba": {
+   "variable": "Primer cuadro: cámara de portero con hora contra Pancho en la mesa",
+   "numero": "Tiempo medio contra 3,9 s y comentarios con una hora adentro"
+  },
+  "parecida": "perdon-por-ser-puntual"
+ }
+]

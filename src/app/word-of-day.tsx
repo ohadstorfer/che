@@ -9,6 +9,7 @@ import { arPacks } from '@/lib/argentine';
 import { useAuth } from '@/lib/auth';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { colors, font } from '@/lib/theme';
+import { useStudyTime } from '@/lib/study-time';
 
 // ---------------------------------------------------------------------------
 // Where the home screen widget's word of the day lands (posta://word-of-day?id=…):
@@ -18,6 +19,8 @@ import { colors, font } from '@/lib/theme';
 // ---------------------------------------------------------------------------
 
 export default function WordOfDay() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('words');
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { session, loading } = useAuth();
   useStatusBarColor(colors.bg);

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posta Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;900&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--oat:#F7EFE6;--canvas:#EFE4D8;--surf:#FFF9F3;--ink:#3A2A20;--ink2:#7A6556;--line:#E2D4C6;--rosa:#B44A60;--salvia:#3F7A57;--coral:#C9553E;--butter:#FFE08A;
+  --ease-out:cubic-bezier(.23,1,.32,1);--display:"Gabarito",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--oat);color:var(--ink);font:15px/1.45 var(--body)}
+header{position:sticky;top:0;z-index:5;background:var(--oat);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+h1{font:900 26px var(--display);margin:0}h2{font:900 20px var(--display);margin:28px 0 10px}h3{font:700 16px var(--display);margin:0}
+a{color:var(--rosa);font-weight:600;text-decoration:none}
+button,select,input{font:600 14px var(--body);color:var(--ink)}
+button{border:1px solid var(--line);background:var(--surf);border-radius:99px;padding:8px 15px;cursor:pointer;transition:transform 140ms var(--ease-out)}
+button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.main{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.grow{flex:1}
+main{padding:18px 24px 100px;max-width:1440px;margin:auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select,input{border:1px solid var(--line);background:var(--surf);border-radius:99px;padding:8px 14px}
+.muted{color:var(--ink2)}.note{background:var(--butter);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.post{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.post img,.post .nocover{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:var(--canvas)}
+.nocover{padding:14px;font-weight:700;color:var(--ink2);overflow:hidden}
+.post .b{padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.x{font:900 19px var(--display);color:var(--salvia)}
+.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font:700 11px var(--body);background:var(--canvas);margin-right:4px}
+.pill.ok{background:var(--salvia);color:#fff}.pill.warn{background:var(--coral);color:#fff}.pill.hot{background:var(--butter)}
+table{border-collapse:collapse;width:100%;background:var(--surf);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line)}th:first-child,td:first-child,td.l,th.l{text-align:left}th{font:700 12px var(--body);color:var(--ink2)}
+.scroll{overflow-x:auto}
+details.f{background:var(--surf);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+details.f>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+details.f>summary::-webkit-details-marker{display:none}
+.card{border-top:1px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:150px 1fr;gap:18px}
+.card img{width:150px;border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:10px 0}
+.cols>div{background:var(--oat);border-radius:12px;padding:12px}.cols b.h{display:block;font:700 12px var(--body);color:var(--rosa);margin-bottom:4px}
+.cols p{margin:0 0 6px}
+.posta{border:2px solid var(--rosa);border-radius:14px;padding:12px 14px}
+.job{position:fixed;right:20px;bottom:20px;width:360px;max-width:calc(100vw - 40px);max-height:40vh;overflow:auto;background:var(--ink);color:#fff;border-radius:16px;padding:14px;font-size:13px}
+.job[hidden]{display:none}.job ol{margin:6px 0 0;padding-left:18px;opacity:.85}
+dialog{border:0;border-radius:18px;padding:12px;background:#fff;max-width:94vw;max-height:94vh}dialog::backdrop{background:rgba(20,14,10,.7)}dialog img{max-width:100%;display:block}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.chan>div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px}.chan b{font:900 26px var(--display);display:block}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.idea{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px}
+.idea .hook{font:900 22px/1.2 var(--display);margin:10px 0 8px;text-wrap:balance}.idea p{margin:0 0 8px}
+.idea summary{cursor:pointer;font-weight:700;color:var(--rosa);margin:6px 0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:8px;margin-bottom:6px}.idea .step b{color:var(--ink2);font-variant-numeric:tabular-nums}
+.src{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.src a{flex:0 0 78px;font-size:12px;color:var(--ink)}.src img,.src .nocover{width:78px;height:112px;object-fit:cover;border-radius:10px;background:var(--canvas);display:block;padding:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts button[aria-pressed=true]{background:var(--salvia);color:#fff;border-color:var(--salvia)}.acts button.no[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.why{width:100%;margin-top:8px}
+.board{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:8px 0;scroll-snap-type:x proximity}
+.fr{flex:0 0 126px;height:224px;border:2px solid var(--ink);border-radius:14px;position:relative;overflow:hidden;background:var(--bg,#FFE9A6);scroll-snap-align:start;display:flex;flex-direction:column}
+.fr.sq{height:158px}.fr .tx{font:900 12px/1.15 var(--display);padding:8px 8px 4px;text-align:center;text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+.fr .im{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 4px 6px}.fr .im img{max-width:100%;max-height:100%;min-width:0;object-fit:contain}.fr .im img+img{max-width:42%}
+.fr .tt{position:absolute;left:6px;bottom:5px;font:700 10px var(--body);background:rgba(255,255,255,.85);border-radius:99px;padding:1px 7px}
+.fr .mk{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;padding:8px;color:var(--ink2)}
+.fr.ph .tx{position:relative;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;-webkit-line-clamp:7}.fr .pics{position:absolute;inset:0;display:grid}.fr .pics.n2{grid-template-rows:1fr 1fr}.fr .pics img{width:100%;height:100%;object-fit:cover;min-height:0}.fr.ph .mk{background:#6b5a4e;color:#fff;align-items:flex-end;padding-bottom:26px}.fr.ph .im{position:relative;margin-top:auto;flex:0 0 46%}
+.pideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;align-items:start}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 12px}.chips button[aria-pressed=true]{background:var(--butter);border-color:var(--butter)}
+@media (max-width:640px){.card{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Posta Studio</h1>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="ideas">Ideas</button><button role="tab" data-t="pancho">Pancho</button><button role="tab" data-t="ugc">UGC + Argentina</button><button role="tab" data-t="hooks">Hooks</button><button role="tab" data-t="radar">Radar</button><button role="tab" data-t="formatos">Formatos</button><button role="tab" data-t="nuestros">Nuestros</button><button role="tab" data-t="cola">Cola</button>
+  </div>
+  <span class="grow"></span><a href="/">← Biblioteca</a>
+</header>
+<main id="main" aria-live="polite"></main>
+<aside class="job" id="job" hidden></aside>
+<dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+// everything read from a network is text from strangers: always escaped, and links only to http(s)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=u=>/^https?:\/\//.test(u??'')?esc(u):'#';
+const n=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+' M':v>=1e4?Math.round(v/1e3)+' mil':Math.round(v).toLocaleString('es-AR');
+const x=v=>v==null?'—':(v>=10?Math.round(v):v.toFixed(1))+'x';
+const pct=v=>v==null?'—':Math.round(v*100)+'%', seg=v=>v==null?'—':v.toFixed(1)+' s';
+const day=t=>new Date(t*1000).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
+const api=async(p,body)=>{const r=await fetch('/studio/api/'+p,body&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok&&r.status!==409)throw new Error(j.error||r.status);return {...(Array.isArray(j)?{list:j}:j),status:r.status}};
+let tab=location.hash.slice(1)||'ideas',data=null,f={grp:'',q:'',sort:'x',plat:'',only:''},g={area:'',tipo:'',hace:'',voto:'0'},k={es:'',esfuerzo:'',voz:'',kit:'',voto:'0'};
+
+async function show(){
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  $('main').innerHTML='<p class="muted">Cargando…</p>';
+  try{data=await api(tab==='ugc'?'pancho':tab);draw()}catch(e){$('main').innerHTML=`<p class="note">No se pudo leer: ${esc(e.message)}</p>`}
+}
+const draw=()=>({ideas,pancho,ugc,hooks,radar,formatos,nuestros,cola}[tab])();
+const why=p=>{const r=p.r||{},o=[];if(r.shares>=1.5)o.push(`se manda ${x(r.shares)}`);if(r.saves>=1.5)o.push(`se guarda ${x(r.saves)}`);if(r.comments>=1.5)o.push(`se comenta ${x(r.comments)}`);return o.map(t=>`<span class="pill hot">${t}</span>`).join('')};
+const postHtml=p=>`<article class="post">${p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:`<div class="nocover">${esc(p.title.slice(0,120))||'sin texto'}</div>`}
+  <div class="b"><div><span class="x">${x(p.x)}</span> <span class="muted">lo usual (${n(p.baseViews)})</span></div>
+  <div><b>@${esc(p.handle)}</b> · ${esc(p.platform)} · ${day(p.published)}</div><div class="t">${esc(p.title)}</div>
+  <div class="muted">${p.perDay?(p.medido?'':'≈ ')+n(p.perDay)+' por día · ':''}${n(p.views)} vistas · ${n(p.shares)} envíos · ${n(p.saves)} guardados</div>
+  <div>${why(p)}${p.boost?'<span class="pill warn">¿pago?</span>':''}${p.card?'<span class="pill ok">con ficha</span>':''}</div>
+  <a href="${link(p.url)}" target="_blank" rel="noreferrer">Ver ↗</a></div></article>`;
+
+const JUEZ={ohio:'Alguien de Ohio que no te sigue',pareja:'Pareja de un argentino'};
+const AREA={espanol:'Español',argentina:'Argentina',general:'General'},TIPO={hook:'Hook',formato:'Formato',video:'Video'},HACE={hoy:'Con lo que tenemos',grabar:'Hay que grabar',pago:'Cuesta plata'};
+const chips=(k,o,all)=>`<span class="chips">${[['',all],...Object.entries(o)].map(([v,t])=>`<button data-chip="${k}" data-v="${v}" aria-pressed="${g[k]===v}">${t}</button>`).join('')}</span>`;
+function ideas(){
+  const l=data.ideas.filter(i=>(!g.area||i.area===g.area)&&(!g.tipo||i.tipo===g.tipo)&&(!g.hace||i.se_hace===g.hace)&&(g.voto===''||String(i.voto)===g.voto)).sort((a,b)=>!!a.parecida-!!b.parecida||(b.rank?.score??0)-(a.rank?.score??0)),c=v=>data.ideas.filter(i=>i.voto===v).length;
+  $('main').innerHTML=`<div class="bar"><button class="main" id="mas">Pedir ideas nuevas</button><input id="tema" aria-label="Tema para las ideas nuevas" placeholder="Tema (opcional): mate, citas, fútbol…" style="min-width:270px"></div>
+    <div class="bar">${chips('area',AREA,'Todos los temas')}${chips('tipo',TIPO,'Todos los tipos')}${chips('hace',HACE,'Todo')}<span class="chips">${[['0',`Sin votar (${c(0)})`],['1',`Me gustan (${c(1)})`],['-1',`No (${c(-1)})`]].map(([v,t])=>`<button data-chip="voto" data-v="${v}" aria-pressed="${g.voto===v}">${t}</button>`).join('')}</span></div>
+    ${data.backtest?`<p class="muted">${esc(data.backtest.texto)}</p>`:''}<p class="muted">Tu voto entra en la próxima tanda: lo que marcás como «No», con el motivo, no vuelve.</p>
+    <div class="ideas">${l.map(idea).join('')||'<p>Nada con ese filtro.</p>'}</div>`;
+}
+const idea=i=>`<article class="idea" data-id="${esc(i.id)}"><div><span class="pill hot">${AREA[i.area]}</span><span class="pill">${TIPO[i.tipo]}</span><span class="pill ${i.se_hace==='hoy'?'ok':i.se_hace==='pago'?'warn':''}">${HACE[i.se_hace]}</span>${i.duracion?`<span class="pill">${esc(i.duracion)} s</span>`:''}${i.rank?`<span class="pill" title="Ganó ${i.rank.ganados} de ${i.rank.duelos} duelos a ciegas">puesto ${i.rank.puesto} de ${i.de} ${i.tipo==='hook'?'hooks':i.tipo+'s'}</span>`:''}</div>${i.rank?.por?`<p class="muted" style="margin:6px 0 0">${Object.entries(i.rank.por).map(([j,[a,b]])=>`${JUEZ[j]||esc(j)}: ${a} de ${b}`).join(' · ')}</p>`:''}${i.parecida?`<p class="muted" style="margin:6px 0 0">Se parece a «${esc(data.ideas.find(o=>o.id===i.parecida)?.titulo)}», que quedó mejor.</p>`:''}
+  <div class="hook">${esc(i.hook.texto||'“'+i.hook.dicho+'”')}</div><p><b>${esc(i.titulo)}${/[?!]$/.test(i.titulo)?'':'.'}</b> ${esc(i.en_una)}</p><p class="muted">${esc(i.hook.visual)}</p>
+  <details><summary>Ver entera</summary>
+  ${i.guion?.length?`<p>${i.guion.map(s=>`<span class="step"><b>${esc(s.t)} s</b><span>${esc(s.que)}${s.texto?` <b>“${esc(s.texto)}”</b>`:''}</span></span>`).join('')}</p>`:''}
+  ${i.variantes?.length?`<p><b>Otras aperturas</b></p>${li(i.variantes)}`:''}${i.episodios?.length?`<p><b>Más episodios</b></p>${li(i.episodios)}`:''}
+  <p><b>Por qué:</b> ${esc(i.por_que)}</p><p><b>Se lo mandás a:</b> ${esc(i.a_quien)}</p><p><b>Qué cambia:</b> ${esc(i.que_cambia)}</p><p><b>Con:</b> ${esc(i.con)}</p><p><b>Posta entra:</b> ${esc(i.cta)}</p>
+  ${i.verificar?.length?`<p><b>Verificar:</b> ${esc(i.verificar.join('; '))}</p>`:''}${i.revisado?.startsWith('ojo')?`<p class="note">${esc(i.revisado)}</p>`:''}${i.riesgo?`<p><b>Riesgo:</b> ${esc(i.riesgo)}</p>`:''}<p><b>Prueba:</b> ${esc(i.prueba.variable)} → ${esc(i.prueba.numero)}</p></details>
+  <p><b>De dónde sale</b></p><div class="src">${i.fuentes.map(s=>s.url?`<a href="${link(s.url)}" target="_blank" rel="noreferrer">${s.cover?`<img src="${s.cover}" alt="" loading="lazy">`:'<span class="nocover"></span>'}${x(s.x)} @${esc(s.handle.slice(0,14))}</a>`:'').join('')}</div>${i.fuentes.filter(s=>s.texto&&!/^(tiktok|youtube)-/.test(s.texto)).map(s=>`<p class="muted">${esc(s.texto)}</p>`).join('')}
+  <div class="acts"><button data-vote="1" aria-pressed="${i.voto===1}">Me gusta</button><button class="no" data-vote="-1" aria-pressed="${i.voto===-1}">No</button><button class="main" data-do="${esc(i.id)}">Hacerla</button></div>
+  <input class="why" data-why aria-label="Por qué sí o por qué no" placeholder="Por qué sí o no (opcional)" value="${esc(i.voto_por)}"></article>`;
+const ES={reel:'Reel',carrusel:'Carrusel',hook:'Hook'},ESF={listo:'Plantilla lista',medio:'Plantilla nueva, dibujos que ya hay',mucho:'Faltan dibujos'},VOZ={sin:'Sin voz',app:'Audios de la app',nueva:'Voz nueva (paga)'};
+const BGS=['#FFE9A6','#BDE0F8','#BDE1CB','#FFC4A3','#F6DDD5','#EFE4D8'];
+const pchips=(key,o,all)=>`<span class="chips">${[['',all],...Object.entries(o)].map(([v,t])=>`<button data-pchip="${key}" data-v="${v}" aria-pressed="${k[key]===v}">${t}</button>`).join('')}</span>`;
+const isU=i=>i.archivo.startsWith('ugc');
+const producir=()=>tab==='ugc'?ugc():pancho();
+function pancho(){mostrar(data.items.filter(i=>!isU(i)),{...data.kit.reel,...data.kit.carrusel},'Lo que funciona afuera, pasado a lo que podemos hacer nosotros: Pancho, sus dibujos, texto y la app. Sin actores y sin personas hechas con IA.')}
+function ugc(){const B=Object.values(data.broll),U=Object.values(data.ugc);mostrar(data.items.filter(isU),data.kit.ugc,`Una cara en los primeros segundos (los 14 clips recortados o una selfie hecha con IA) y después lo que ya tenemos o es gratis: ${B.length} videos elegidos (${B.filter(b=>b.arg==='si').length} de Argentina), Pancho, la app, chats. Una selfie nueva cuesta unos US$0,18.`,true)}
+function mostrar(items,all,intro,u){
+  const ok=items.filter(i=>i.sirve!=='no'),no=items.filter(i=>i.sirve==='no'),S={alta:3,media:2,baja:1},E={listo:3,medio:2,mucho:1},c=v=>ok.filter(i=>i.voto===v).length;
+  const l=ok.filter(i=>(u||!k.es||i.es===k.es)&&(!k.esfuerzo||i.esfuerzo===k.esfuerzo)&&(!k.voz||i.voz===k.voz)&&(!k.kit||i.kit.includes(k.kit))&&(k.voto===''||String(i.voto)===k.voto)).sort((a,b)=>!!a.parecida-!!b.parecida||(b.pararia||0)-(a.pararia||0)||S[b.sirve]-S[a.sirve]||E[b.esfuerzo]-E[a.esfuerzo]);
+  $('main').innerHTML=`<p class="muted">${intro}</p>
+    ${u?'':`<div class="bar">${pchips('es',ES,'Reels, carruseles y hooks')}</div>`}<div class="bar">${pchips('esfuerzo',u?{listo:'Plantilla lista',medio:'Hay que adaptar una plantilla',mucho:'Más trabajo'}:ESF,'Cualquier esfuerzo')}</div><div class="bar">${pchips('voz',VOZ,'Con o sin voz')}<select id="kit" aria-label="Con qué se hace"><option value="">Con cualquier plantilla</option>${Object.entries(all).map(([v,t])=>`<option value="${v}" ${k.kit===v?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select>
+    <span class="chips">${[['0',`Sin votar (${c(0)})`],['1',`Me gustan (${c(1)})`],['-1',`No (${c(-1)})`]].map(([v,t])=>`<button data-pchip="voto" data-v="${v}" aria-pressed="${k.voto===v}">${t}</button>`).join('')}</span></div>
+    <p class="muted">${l.length} de ${ok.length}. ${u?'Las fotos son de los clips reales que se usarían; borde punteado = selfie o parte por hacer.':'El storyboard usa los dibujos que ya existen; un cuadro con borde punteado es un dibujo que falta.'}</p>
+    <div class="pideas">${l.map(pcard).join('')||'<p>Nada con ese filtro.</p>'}</div>
+    ${no.length?`<h2>Qué no conviene copiar (${no.length})</h2><p class="muted">${u?'Necesitan algo que no tenemos o no sería honesto.':'Funcionan por una cara o una reacción real.'} Queda anotado para no intentarlo.</p><div class="scroll"><table><tr><th>Qué</th><th class="l">Qué se pierde</th></tr>${no.map(i=>`<tr><td><b>${esc(i.nombre)}</b><br><span class="muted">${esc(i.original)}</span></td><td class="l">${esc(i.que_se_pierde)}</td></tr>`).join('')}</table></div>`:''}
+    <h2>Con qué contamos</h2><div class="scroll"><table><tr><th>Plantilla</th><th class="l">Estado</th><th class="l">Qué hace</th><th class="l">Límite</th></tr>${Object.values(all).map(t=>`<tr><td><b>${esc(t.nombre)}</b></td><td class="l">${{lista:'Lista',adaptar:'Hay que adaptarla',nueva:'Hay que escribirla'}[t.estado]}</td><td class="l">${esc(t.hace)}</td><td class="l">${esc(t.limite||'')}</td></tr>`).join('')}</table></div>
+    ${u?`<h2>Selfies</h2><p class="muted">${esc(data.ugcnota)}</p><div class="grid">${Object.entries(data.ugc).map(([id,v])=>`<div class="post">${v.pic?`<img src="/studio/ugc/${id}.jpg" alt="" loading="lazy">`:''}<div class="b"><b>${esc(v.nombre)}</b><span class="pill ${['tengo','recortado'].includes(v.estado)?'ok':''}">${{recortado:'Recortada: '+String(v.s).replace('.',',')+' s, gratis',tengo:'La tenemos',foto:'Foto lista: falta animarla (US$0,18)',generar:'Por hacer (US$0,18)'}[v.estado]}</span></div></div>`).join('')}</div>
+    <h2>Videos gratis elegidos</h2><div class="grid">${Object.entries(data.broll).sort((a,b)=>(b[1].arg==='si')-(a[1].arg==='si')).slice(0,120).map(([id,v])=>`<div class="post"><img src="/studio/broll/${id}.jpg" alt="" loading="lazy"><div class="b"><span>${esc(v.muestra)}</span><div><span class="pill ${v.arg==='si'?'ok':''}">${v.arg==='si'?'Argentina':'genérico'}</span><span class="pill">${esc(v.s)} s</span></div><a href="${link(v.url)}" target="_blank" rel="noreferrer">Pexels ${id} ↗</a></div></div>`).join('')}</div>`:''}`;
+  $('kit').onchange=e=>{k.kit=e.target.value;producir()};
+}
+const APPS={clase:'una clase',palabras:'palabras',cultura:'cultura',llamada:'llamada con Pancho',correccion:'la corrección',racha:'la racha',cierre:'cierre de Posta'};
+const frame=(s,i,sq)=>{const im=[s.pose,s.objeto].filter(Boolean),full=[...[s.broll,s.broll2].filter(Boolean).map(b=>`<img src="/studio/broll/${esc(b)}.jpg" alt="${esc(data.broll[b]?.muestra)}" loading="lazy">`),s.ugc&&(data.ugc[s.ugc]?.pic?`<img src="/studio/ugc/${esc(s.ugc)}.jpg" alt="${esc(data.ugc[s.ugc].nombre)}" loading="lazy">`:`<div class="mk">Selfie: ${esc(data.ugc[s.ugc]?.nombre)}</div>`)].filter(Boolean);
+  const tx=s.texto?`<div class="tx">${esc(s.texto)}</div>`:'',tt=`<span class="tt">${s.n?s.n:esc(s.t)+' s'}</span>`;
+  if(full.length)return `<div class="fr ph" style="${s.ugc&&!data.ugc[s.ugc]?.pic?'border-style:dashed':''}" title="${esc(s.que||'')}"><div class="pics n${full.length}">${full.join('')}</div>${tx}${im.length?`<div class="im">${im.map(n=>`<img src="/studio/draw/${esc(n)}" alt="${esc(n)}">`).join('')}</div>`:''}${tt}</div>`;
+  return `<div class="fr ${sq?'sq':''}" style="--bg:${BGS[i%BGS.length]};${im.length||s.app?'':'border-style:dashed'}" title="${esc(s.que||'')}">${tx}${im.length?`<div class="im">${im.map(n=>`<img src="/studio/draw/${esc(n)}" alt="${esc(n)}" loading="lazy">`).join('')}</div>`:`<div class="mk">${s.app?'<b>App: '+esc(APPS[s.app]||s.app)+'</b>':esc(s.que||'')}</div>`}${tt}</div>`};
+const pcard=i=>`<article class="idea" data-pid="${esc(i.id)}"><div><span class="pill hot">${ES[i.es]}</span><span class="pill ${i.esfuerzo==='listo'?'ok':i.esfuerzo==='mucho'?'warn':''}">${isU(i)?{listo:'Plantilla lista',medio:'Adaptar una plantilla',mucho:'Más trabajo'}[i.esfuerzo]:ESF[i.esfuerzo]}</span>${i.costo!=null?`<span class="pill">${i.costo?'US$'+String(i.costo).replace('.',','):'gratis'}</span>`:''}<span class="pill ${i.voz==='nueva'?'warn':''}">${VOZ[i.voz]}</span>${i.pararia?`<span class="pill">nota ${String(i.pararia).replace('.',',')} de 5</span>`:''}</div>${i.pararia?`<p class="muted" style="margin:6px 0 0">Alguien de Ohio que no nos conoce: pararía ${i.para}, lo termina ${i.termina}, lo manda ${i.manda}. ${esc(i.pararia_por)}.</p>`:''}
+  <div class="hook">${esc(i.hook.texto)}</div><p><b>${esc(i.nombre)}${/[?!]$/.test(i.nombre)?'':'.'}</b> ${esc(i.en_una)}</p>
+  <div class="board">${(i.laminas||i.guion||[]).map((s,n)=>frame(s,n,i.es==='carrusel')).join('')}</div>
+  ${i.parecida?`<p class="muted">Se parece a «${esc(data.items.find(o=>o.id===i.parecida)?.nombre)}», que quedó mejor.</p>`:''}${i.misma?`<p class="muted">La misma idea en ${i.es==='carrusel'?'reel':'carrusel'}: «${esc(data.items.find(o=>o.id===i.misma)?.nombre)}». Conviene hacer una sola.</p>`:''}${i.revisado?.startsWith('ojo')?`<p class="note">${esc(i.revisado)}</p>`:''}
+  <p class="muted">Viene de: ${i.viene.url?`<a href="${link(i.viene.url)}" target="_blank" rel="noreferrer">@${esc(i.viene.handle)} ${x(i.viene.x)}</a>`:esc(i.viene.texto)+(i.viene.cuentas?` · ${i.viene.cuentas} ${i.viene.cuentas===1?'cuenta':'cuentas'}, mediana ${x(i.viene.x)}`:'')+(i.viene.rank?` · puesto ${i.viene.rank.puesto} en su tipo`:'')}</p>
+  <details><summary>Ver entera</summary><p><b>El original:</b> ${esc(i.original)}</p><p><b>Qué sobrevive:</b> ${esc(i.sobrevive)}</p>${i.que_se_pierde?`<p><b>Qué se pierde:</b> ${esc(i.que_se_pierde)}</p>`:''}<p><b>Se hace con:</b> ${i.kit.map(x=>esc((data.kit.reel[x]||data.kit.carrusel[x]||data.kit.ugc[x])?.nombre)).join(' + ')}</p>${i.nuevo.length?`<p><b>Falta hacer:</b> ${esc(i.nuevo.map(n=>data.ugc[n]?.nombre||n).join('; '))}</p>`:'<p><b>Falta hacer:</b> nada</p>'}
+  ${(i.laminas||i.guion||[]).some(s=>s.que)?(i.laminas||i.guion).map(s=>s.que?`<span class="step"><b>${s.n?'lám. '+s.n:esc(s.t)+' s'}</b><span>${esc(s.que)}</span></span>`:'').join(''):''}
+  ${i.variantes?.length?`<p><b>Otras versiones</b></p>${li(i.variantes)}`:''}${i.sonido?`<p><b>Sonido:</b> ${esc(i.sonido)}</p>`:''}${i.episodios?.length?`<p><b>Más episodios</b></p>${li(i.episodios)}`:''}<p><b>Posta entra:</b> ${esc(i.cta)}</p>${i.verificar?.length?`<p><b>Verificar:</b> ${esc(i.verificar.join('; '))}</p>`:''}<p><b>Prueba:</b> ${esc(typeof i.prueba==='string'?i.prueba:Object.values(i.prueba).join(' → '))}</p></details>
+  <div class="acts"><button data-pvote="1" aria-pressed="${i.voto===1}">Me gusta</button><button class="no" data-pvote="-1" aria-pressed="${i.voto===-1}">No</button><button class="main" data-pdo>Hacerla</button></div>
+  <input class="why" data-pwhy aria-label="Por qué sí o por qué no" placeholder="Por qué sí o no (opcional)" value="${esc(i.voto_por)}"></article>`;
+function hooks(){
+  $('main').innerHTML=`<p class="muted">${data.total} aperturas leídas de posteos que pasaron 3 veces lo usual de su cuenta. Arriba, las que se repiten en más cuentas. Que se repita no prueba que sea la causa.</p>`+(data.patrones.length?'':'<p class="note">Todavía no hay hooks leídos.</p>')+
+  data.patrones.map((p,i)=>`<details class="f" ${i<3?'open':''}><summary><h3>${esc(p.patron)}</h3><span class="muted">${p.cuentas} ${p.cuentas===1?'cuenta':'cuentas'} · mediana ${x(p.x)} · ${esc(p.grupos.join(', '))}</span></summary>${p.hooks.map(h=>`<div class="card" style="grid-template-columns:78px 1fr">${h.cover?`<img src="${h.cover}" alt="" loading="lazy" style="width:78px">`:'<span></span>'}<div><p style="margin:0 0 4px"><span class="x">${x(h.x)}</span> @${esc(h.handle)} · ${n(h.views)} vistas · <a href="${link(h.url)}" target="_blank" rel="noreferrer">Ver ↗</a></p>${h.texto?`<p style="margin:0 0 4px">“${esc(h.texto)}”</p>`:''}<p class="muted" style="margin:0 0 4px">${esc(h.visual)}</p>${h.posta?`<p style="margin:0"><b>Para Posta:</b> “${esc(h.posta)}”</p>`:''}</div></div>`).join('')}</details>`).join('');
+}
+function radar(){
+  let l=(f.only?data.rising:data.posts).filter(p=>(!f.grp||p.grp===f.grp)&&(!f.plat||p.platform===f.plat)&&(!f.q||(p.title+p.handle).toLowerCase().includes(f.q)));
+  const by={x:p=>p.views/Math.max(p.baseViews,data.rules.floor),new:p=>p.published,shares:p=>p.r?.shares??0,saves:p=>p.r?.saves??0}[f.sort];l=l.sort((a,b)=>(a.boost-b.boost)||by(b)-by(a));
+  const opt=(v,t,cur)=>`<option value="${v}" ${v===cur?'selected':''}>${t}</option>`;
+  const keep=document.activeElement?.id==='q';
+  $('main').innerHTML=`<div class="bar"><button class="main" data-run="radar">Actualizar radar</button><button data-run="prepare">Preparar los 24 mejores para fichas</button><button data-run="discover">Buscar Shorts por tema</button><button data-run="signals">Leer preguntas y comentarios</button><button data-run="bank">Preparar hooks para leer</button>
+    <select id="only" aria-label="Qué mirar">${opt('','Todos los éxitos',f.only)}${opt('1','Despegando ahora (menos de 10 días)',f.only)}</select>
+    <select id="grp" aria-label="Grupo">${opt('','Todos los grupos',f.grp)}${[['aprende','Gente que aprende'],['profe','Profes'],['argentina','Argentina'],['app','Apps'],['ingles','Profes de inglés'],['idiomas','Otros idiomas'],['general','General']].map(g=>opt(...g,f.grp)).join('')}</select>
+    <select id="plat" aria-label="Red">${opt('','Todas las redes',f.plat)}${['tiktok','youtube','instagram'].map(v=>opt(v,v,f.plat)).join('')}</select>
+    <select id="sort" aria-label="Orden">${[['x','Más sobre lo usual'],['new','Más nuevos'],['shares','Lo que más se manda'],['saves','Lo que más se guarda']].map(g=>opt(...g,f.sort)).join('')}</select>
+    <input id="q" aria-label="Buscar" placeholder="Buscar" value="${esc(f.q)}"></div>
+    <p class="muted">${f.grp||f.plat||f.q?l.length+' con ese filtro, de ':''}${data.found} posteos a ${data.rules.collect}x o más, de ${n(data.total)} leídos en ${data.accounts} cuentas. Última lectura: ${data.last?new Date(data.last*1000).toLocaleString('es-AR'):'nunca'}.</p>
+    ${data.failed.length?`<details class="muted"><summary>${data.failed.length} cuentas no se pudieron leer</summary>${data.failed.map(r=>`<div>${esc(r.what)}: ${esc(r.note)}</div>`).join('')}</details><br>`:''}
+    <div class="grid">${l.slice(0,120).map(postHtml).join('')||'<p>Nada con ese filtro.</p>'}</div>`;
+  for(const id of ['grp','plat','sort','only'])$(id).onchange=e=>{f[id]=e.target.value;radar()};
+  $('q').oninput=e=>{f.q=e.target.value.toLowerCase();radar()};if(keep){$('q').focus();$('q').setSelectionRange(f.q.length,f.q.length)}
+}
+const NOTA={B:'Se repite en 3 cuentas o más y es raro en los posteos normales',C:'Varias veces, pero pocas cuentas o también en posteos normales',D:'Un solo posteo'};
+function formatos(){
+  const l=data.list;
+  $('main').innerHTML=(l.length?`<p class="muted">Cada ficha compara el posteo con posteos normales de la misma cuenta. La nota dice cuánta evidencia hay, no cuánto te va a rendir.</p>`:'<p class="note">Todavía no hay fichas. En Radar: «Preparar los 24 mejores» y después pedile a Claude que escriba las fichas con social/studio/CARD.md.</p>')+
+  l.map((g,i)=>`<details class="f" ${i?'':'open'}><summary><span class="pill ${g.nota==='B'?'ok':''}" title="${NOTA[g.nota]}">Nota ${g.nota}</span><h3>${esc(g.nombre)}</h3><span class="muted">${g.cuentas} ${g.cuentas===1?'cuenta':'cuentas'} · mediana ${x(g.x)} · en posteos normales ${pct(g.enNormales)}</span><span style="flex-basis:100%">${esc(g.jugada)}</span></summary>${g.cards.map(card).join('')}</details>`).join('');
+}
+const li=a=>(a||[]).map(t=>`<p>• ${esc(t)}</p>`).join('');
+const card=c=>`<div class="card"><div><img src="/studio/media/${esc(c.key)}/cover.jpg" alt="" loading="lazy"><p><span class="x">${x(c.x)}</span><br>@${esc(c.handle)}<br>${n(c.views)} vistas</p><button data-sheet="${esc(c.key)}">Cuadro por cuadro</button></div>
+  <div><h3>${esc(c.resumen)}</h3><div class="cols">
+  <div><b class="h">HOOK · ${esc(c.hook.tipo)} · se entiende a los ${esc(c.hook.promesa_en)} s</b><p>${esc(c.hook.visual)}</p>${c.hook.texto?`<p><b>Texto:</b> “${esc(c.hook.texto)}”</p>`:''}${c.hook.dicho?`<p><b>Dice:</b> “${esc(c.hook.dicho)}”</p>`:''}<p>${esc(c.hook.por_que_frena)}</p></div>
+  <div><b class="h">VALOR · paga a los ${esc(c.valor.paga_en)} s · ${esc((c.valor.motivo||[]).join(', '))}</b><p>${esc(c.valor.promesa)}</p>${(c.valor.ritmo||[]).map(r=>`<p><b>${esc(r.t)} s</b> ${esc(r.que)}</p>`).join('')}<p><b>Se lo mandás a:</b> ${esc(c.valor.a_quien_se_lo_mandas)}</p></div>
+  <div><b class="h">CTA · ${esc(c.cta.pedido)} · ${esc(c.cta.donde)}</b><p>${c.cta.texto?`“${esc(c.cta.texto)}”`:'No pide nada'}</p>${c.cta.producto_en_contenido?'<p>El producto está adentro del contenido.</p>':''}</div>
+  <div><b class="h">LO QUE LOS NORMALES NO TIENEN</b>${li(c.contraste.tiene_y_los_normales_no)}<b class="h">IGUAL EN LOS NORMALES</b>${li(c.contraste.igual_en_los_normales)}</div>
+  <div><b class="h">OTRAS EXPLICACIONES</b>${li(c.otras_explicaciones)}</div></div>
+  <div class="posta"><b>Nuestra versión</b> <span class="pill ${c.posta.sirve==='alta'?'ok':''}">sirve: ${esc(c.posta.sirve)}</span><p>${esc(c.posta.por_que)}</p><p><b>Hook:</b> “${esc(c.posta.hook_en)}”</p>${li(c.posta.valor)}<p><b>CTA:</b> ${esc(c.posta.cta_en)}</p><p><b>Prueba:</b> ${esc(c.posta.prueba)}</p>
+  <button class="main" data-make="${esc(c.key)}">Hacer nuestra versión</button></div></div></div>`;
+function nuestros(){
+  const names={tiktok:'TikTok',youtube:'YouTube Shorts',instagram:'Instagram',facebook:'Facebook',x:'X'};
+  $('main').innerHTML=`<div class="bar"><button class="main" data-run="own">Actualizar nuestros números</button></div>
+    ${data.failed.length?`<p class="note">${data.failed.map(r=>esc(r.note)).join('<br>')}</p>`:''}
+    <div class="chan">${Object.entries(data.channels).map(([c,v])=>`<div>${names[c]}<b>${v.n?n(v.views):'—'}</b><span class="muted">${v.n?`vistas típicas · ${v.n} posteos${c==='tiktok'?` · los miran ${seg(v.watch)} · ${v.shares} envíos en total`:''}`:'sin datos'}</span></div>`).join('')}</div>
+    ${['tiktok','youtube','instagram','facebook','x'].map(c=>{const k=data.kinds.filter(r=>r.platform===c);return k.length?`<h2>${names[c]} por tipo</h2><div class="scroll"><table><tr><th>Tipo</th><th>Posteos</th><th>Vistas típicas</th><th>Contra lo usual</th><th>Mejor</th><th>Lo miran</th><th>Del video</th><th>Envíos</th><th>Guardados</th><th>Comentarios</th></tr>${k.map(r=>`<tr><td>${esc(r.kind)}${r.n<8?' <span class="pill">pocos</span>':''}</td><td>${r.n}</td><td>${n(r.views)}</td><td>${x(r.x)}</td><td>${n(r.max)}</td><td>${seg(r.watch)}</td><td>${pct(r.hold)}</td><td>${r.shares}</td><td>${r.saves}</td><td>${r.comments}</td></tr>`).join('')}</table></div>`:''}).join('')}
+    <h2>Los que más pasaron lo usual</h2><p class="muted">Con pocas vistas un multiplicador alto puede ser azar.</p><div class="grid">${data.posts.filter(p=>p.x>=2&&!p.early&&p.views>=100).slice(0,24).map(postHtml).join('')}</div>`;
+}
+function cola(){
+  $('main').innerHTML=`<h2>Ideas</h2>${data.ideas.length?`<div class="scroll"><table><tr><th>Idea</th><th class="l">Estado</th></tr>${data.ideas.map(i=>`<tr><td><b>${esc(i.title)}</b><br><span class="muted">${esc(i.note)}</span></td><td class="l"><select data-idea="${i.id}" aria-label="Estado">${['idea','haciendo','lista','publicada','no'].map(s=>`<option ${s===i.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`:'<p class="muted">Se suman con «Hacer nuestra versión».</p>'}
+  <h2>Programado en Buffer (${data.cola.length})</h2><p class="muted">TikTok, YouTube y X. Instagram y Facebook salen directo, no figuran acá.</p><div class="scroll"><table><tr><th>Cuándo</th><th class="l">Red</th><th class="l">Texto</th></tr>${data.cola.map(p=>`<tr><td>${new Date(p.dueAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="l">${esc(p.channelService)}</td><td class="l">${esc((p.text||'').slice(0,110))}</td></tr>`).join('')}</table></div>`;
+}
+async function copiar(b,text){let ok=true;const was=b.textContent;try{await navigator.clipboard.writeText(text)}catch{ok=false}
+  if(ok){b.textContent='Copiado: pegalo en Claude Code';setTimeout(()=>{b.textContent=was},4000)}
+  else{$('dlg').innerHTML=`<p><b>Copiá esto y pegalo en Claude Code</b></p><textarea readonly rows="12" style="width:min(640px,86vw);font:14px/1.4 var(--body)">${esc(text)}</textarea>`;$('dlg').showModal();$('dlg').querySelector('textarea').select()}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;k.kit='';history.replaceState(0,'','#'+tab);show()};
+$('main').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pchip){k[b.dataset.pchip]=b.dataset.v;producir()}
+  const pa=b.closest('[data-pid]'),pi=pa&&data.items.find(i=>i.id===pa.dataset.pid);
+  if(b.dataset.pvote){pi.voto=pi.voto===+b.dataset.pvote?0:+b.dataset.pvote;pi.voto_por=pa.querySelector('[data-pwhy]').value;await api('vote',{id:'pancho:'+pi.id,vote:pi.voto,why:pi.voto_por});pa.querySelectorAll('[data-pvote]').forEach(v=>v.setAttribute('aria-pressed',pi.voto===+v.dataset.pvote))}
+  if('pdo' in b.dataset){await api('idea',{post:'pancho:'+pi.id,title:pi.hook.texto,note:pi.nombre});copiar(b,pi.pedido)}
+  if(b.dataset.chip){g[b.dataset.chip]=b.dataset.v;ideas()}
+  if(b.dataset.vote){const a=b.closest('[data-id]'),i=data.ideas.find(i=>i.id===a.dataset.id);i.voto=i.voto===+b.dataset.vote?0:+b.dataset.vote;i.voto_por=a.querySelector('[data-why]').value;
+    await api('vote',{id:i.id,vote:i.voto,why:i.voto_por});a.querySelectorAll('[data-vote]').forEach(v=>v.setAttribute('aria-pressed',i.voto===+v.dataset.vote))}
+  if(b.id==='mas'){const t=$('tema').value.trim();copiar(b,`Posta Studio: tirame una tanda nueva de ideas${t?' sobre '+t:''}. Seguí social/studio/IDEAS.md (antes corré: node ideas.mjs brief) y después ponelas a competir con JUDGE.md. Tené en cuenta mis votos.`)}
+  if(b.dataset.do){const i=data.ideas.find(i=>i.id===b.dataset.do);await api('idea',{post:i.id,title:i.hook.texto||i.hook.dicho,note:i.titulo});copiar(b,i.pedido)}
+  if(b.dataset.run){const r=await api('run',{what:b.dataset.run});if(r.status===409)alert('Ya hay algo corriendo; esperá que termine.');watch(true)}
+  if(b.dataset.sheet){$('dlg').innerHTML=`<img src="/studio/media/${esc(b.dataset.sheet)}/sheet.jpg" alt="Cuadros del video con su segundo">`;$('dlg').showModal()}
+  if(b.dataset.make){const c=data.list.flatMap(g=>g.cards).find(c=>c.key===b.dataset.make);
+    await api('idea',{post:c.key,title:c.posta.hook_en,note:c.formato.nombre});copiar(b,c.pedido)}
+});
+$('main').addEventListener('change',e=>{const pw=e.target.closest('[data-pwhy]');if(pw){const i=data.items.find(i=>i.id===pw.closest('[data-pid]').dataset.pid);i.voto_por=pw.value;api('vote',{id:'pancho:'+i.id,vote:i.voto,why:pw.value})}const w=e.target.closest('[data-why]');if(w){const a=w.closest('[data-id]'),i=data.ideas.find(i=>i.id===a.dataset.id);i.voto_por=w.value;api('vote',{id:i.id,vote:i.voto,why:w.value})}const s=e.target.closest('[data-idea]');if(s)api('idea',{id:+s.dataset.idea,status:s.value})});
+$('dlg').onclick=e=>{if(e.target.tagName!=='TEXTAREA')$('dlg').close()};
+let timer;function watch(force){clearInterval(timer);const tick=async()=>{const j=await api('job').catch(()=>null);if(!j)return;
+  if(!j.running&&!force){clearInterval(timer);return}
+  $('job').hidden=false;$('job').innerHTML=`<b>${j.running?'Leyendo…':'Listo'}</b><ol>${j.log.slice(-8).map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`;
+  if(!j.running){clearInterval(timer);force=false;setTimeout(()=>{$('job').hidden=true},5000);show()}else force=true};tick();timer=setInterval(tick,1500)}
+show();watch(false);
+</script>
+</body>
+</html>

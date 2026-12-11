@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7656838928804089120",
+  "texto": "My english teacher: You can learn english from songs / How I hear songs: MANVICHADORALITUA",
+  "visual": "Hombre tatuado con tablet",
+  "tipo": "contra",
+  "patron": "My [language] teacher: you can learn from songs. How I hear songs: [gibberish]",
+  "slug": "how-i-hear-songs",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7699555477067418902",
+  "texto": null,
+  "visual": "Hombre con bata de Spider-Man y mujer cocinando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7703192924946713878",
+  "texto": null,
+  "visual": "Chica sonriendo con micrófono rojo",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7672521295900331284",
+  "texto": "ESCUCHASTE a WANDA HABLAR de la CHINA?",
+  "visual": "Pareja y dos fotos de famosas",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711026882598423829",
+  "texto": "Argentina tiene su ciudad de la Navidad!!",
+  "visual": "Hombre con árboles de Navidad enormes",
+  "tipo": "curiosidad",
+  "patron": "[Country] has its own [surprising thing]!!",
+  "slug": "country-has-its-own-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7713309018332171541",
+  "texto": "Yeah, vamos a probar este plato",
+  "visual": "Hombre en el pasto con un plato",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7689858544501296415",
+  "texto": "So how do you ask someone out?",
+  "visual": "Chica con vincha en podcast",
+  "tipo": "pregunta",
+  "patron": "So how do you [ask someone out] in [language]?",
+  "slug": "how-do-you-ask-someone-out",
+  "tema": "idioma",
+  "posta": "How do you ask someone out in Argentina?"
+ },
+ {
+  "key": "tiktok-7698043765981711637",
+  "texto": null,
+  "visual": "Power Rangers bailando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7706584247812754710",
+  "texto": "how come nothing on Ryanair is free?",
+  "visual": "Avión de Ryanair con láser",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7707292142791609614",
+  "texto": "Making new friends in Tokyo",
+  "visual": "Chico sonriendo en podcast",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7606398934705032470",
+  "texto": "Mexican dance",
+  "visual": "Pareja bailando de noche",
+  "tipo": "escena",
+  "patron": "[Nationality] dance (clip of dancers, flag in caption)",
+  "slug": "x-dance-by-country",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7670277278177316104",
+  "texto": null,
+  "visual": "Mujer borrosa con texto de chisme",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708727054635781398",
+  "texto": "NO LIES!!! When do you \"normally\" stop?",
+  "visual": "Mujer entrevistada y cinco huesos de pollo",
+  "tipo": "desafio",
+  "patron": "Street interview: [simple brain-teaser] with numbered answers on screen",
+  "slug": "street-quiz-brain-teaser",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7688331798216068383",
+  "texto": null,
+  "visual": "Tres personas en Times Square, una vestida de M&M",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7673875639765699872",
+  "texto": "POV: You order a cappuccino after 11am in Italy",
+  "visual": "Hombre con anteojos y libreta",
+  "tipo": "escena",
+  "patron": "POV: you [break a local rule] in [country]",
+  "slug": "pov-break-local-rule",
+  "tema": "paises",
+  "posta": "POV: you say no to mate in Argentina"
+ },
+ {
+  "key": "tiktok-7700065458854087956",
+  "texto": "A little piece of France in the heart of Santiago de Chile",
+  "visual": "Edificio clásico en Santiago",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7534858578428005637",
+  "texto": "From heartbreak leaving Argentina...",
+  "visual": "Chica con gesto dramático",
+  "tipo": "escena",
+  "patron": "From heartbreak leaving [country]…",
+  "slug": "heartbreak-leaving-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7604944879407353091",
+  "texto": "Italy dance",
+  "visual": "Mujer bailando de noche en la calle",
+  "tipo": "escena",
+  "patron": "[Nationality] dance (clip of dancers, flag in caption)",
+  "slug": "x-dance-by-country",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7695535547321765141",
+  "texto": "DRUNK AND YOU'RE",
+  "visual": "Hombre con anteojos rojos de noche",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7688468934747589908",
+  "texto": "CHISME CON GUARI",
+  "visual": "Dos chicos y foto de pareja",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ }
+]

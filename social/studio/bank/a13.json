@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-LwaBvsV6-yc",
+  "texto": "HOW OFTEN DO YOU SHOWER? 🚿 0 showers FERAL … FIVE?",
+  "visual": "chico con escala de números con etiquetas",
+  "tipo": "prueba",
+  "patron": "How [often/many] do you [X]? number scale with a label each",
+  "slug": "number-scale-find-yourself",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-tMq9FcUcltU",
+  "texto": "Amazigh as well?",
+  "visual": "pantalla dividida con dos chicos",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-FA3nWvvyiD0",
+  "texto": "Saturday / Sadurday",
+  "visual": "dos hombres con banderas UK y US",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-FrRmJTsCGTo",
+  "texto": "YOUR FIRST LETTER REVEALS YOUR HABIT",
+  "visual": "tabla con letras y hábitos, mano escribiendo",
+  "tipo": "prueba",
+  "patron": "Your [first letter] reveals your [habit]: chart written by hand",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-GZ6-RGTSJDU",
+  "texto": "that you're from the country of one of my favorite cities",
+  "visual": "entrevista callejera con micrófono",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7656947572233325854",
+  "texto": "Reto de pronunciación 🙌",
+  "visual": "chico mirando a cámara",
+  "tipo": "desafio",
+  "patron": "Pronunciation challenge",
+  "slug": "pronunciation-challenge",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-n17RS5SAbvo",
+  "texto": "HOW DO YOU ASK FOR WATER? 1 word RUDE … 15 words",
+  "visual": "chico con escala de palabras y etiquetas",
+  "tipo": "prueba",
+  "patron": "How do you ask for [X]? scale from [rude] to [polite]",
+  "slug": "number-scale-find-yourself",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7713365172370361614",
+  "texto": "\"El Pendejo Argentino\"",
+  "visual": "dos hombres abrazándose en la calle",
+  "tipo": "curiosidad",
+  "patron": "\"The [word]\" of [country] — what it really means",
+  "slug": "local-word-explained",
+  "tema": "argentina",
+  "posta": "\"Pendejo\" means something very different in Argentina"
+ },
+ {
+  "key": "youtube-IQP0NUwLRYY",
+  "texto": "VENEZOLANO EXPLICA LO QUE PASA AL PISAR ARGENTINA",
+  "visual": "streamer con micrófono",
+  "tipo": "curiosidad",
+  "patron": "[Foreigner] explains what happens when you step into [country]",
+  "slug": "foreigner-explains-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7707688794643844366",
+  "texto": null,
+  "visual": "mujer asiática en negocio de electrónica",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-8vgazoCCSqg",
+  "texto": "AMERICANS SKIP THE L 🤔 SHOULD / Shoul-d",
+  "visual": "chico con palabra escrita",
+  "tipo": "curiosidad",
+  "patron": "[Group] skip the [letter] in [words]",
+  "slug": "sounds-x-people-drop",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7596795008892620040",
+  "texto": "LA PLAYA DE LOS POBRES",
+  "visual": "tres jóvenes en la playa",
+  "tipo": "curiosidad",
+  "patron": "[Place] of the [group]",
+  "slug": "local-word-explained",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7690718387273485588",
+  "texto": "ESPAÑA",
+  "visual": "hombre con anteojos y un papel",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-Xw7YrQCySMM",
+  "texto": "It will be ok 🇬🇧 / She'll be right 🇦🇺",
+  "visual": "dos hombres con banderas",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-bA_h6t9ERfQ",
+  "texto": "LA ACTRIZ DE AVENGERS QUE TOMA MATE TODOS LOS DÍAS",
+  "visual": "streamer arriba y actriz abajo",
+  "tipo": "curiosidad",
+  "patron": "[Famous person] who drinks [mate] every day",
+  "slug": "famous-person-does-argentine-thing",
+  "tema": "argentina",
+  "posta": "This Avengers actress drinks mate every day"
+ },
+ {
+  "key": "youtube-Mc39pJNbL3g",
+  "texto": "*shocked*",
+  "visual": "pantalla dividida con dos chicos",
+  "tipo": "escena",
+  "patron": "Reaction split screen: *shocked*",
+  "slug": "reaction-split-screen",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711433887829757197",
+  "texto": "\"i know enough spanish to order\" Quiero pollo = i want chicken / Quiero un pollito = i want a little chicken … came for dinner left with a whole storyline",
+  "visual": "hombre con texto largo y app Parrot",
+  "tipo": "error",
+  "patron": "\"I know enough [language] to [X]\" — one word and it changes everything",
+  "slug": "one-word-changes-the-meaning",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-UU0qK9WtVqo",
+  "texto": "Millennial English / Gen Z English — Ohio",
+  "visual": "dos mujeres con cartel de cada generación",
+  "tipo": "comparacion",
+  "patron": "[Group A] English vs [group B] English",
+  "slug": "basic-vs-advanced-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7689262769635462420",
+  "texto": "PARAGUAY *Empieza a hablar Guaraní*",
+  "visual": "chico con mate y bandera de Paraguay",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-npOmY8ktR-g",
+  "texto": "WHAT'S INSIDE YOUR BODY? 🇬🇧 1-HEART … OVER 600",
+  "visual": "chico con lista de números",
+  "tipo": "prueba",
+  "patron": "Number scale: what's inside [X]?",
+  "slug": "number-scale-find-yourself",
+  "tema": "general",
+  "posta": null
+ }
+]

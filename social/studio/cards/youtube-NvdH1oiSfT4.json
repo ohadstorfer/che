@@ -1,0 +1,104 @@
+{
+  "key": "youtube-NvdH1oiSfT4",
+  "resumen": "Dos profes invitadas, una por España y otra por Colombia, dicen cómo se llama lo mismo en su país (patata/papa, coche, ordenador/computador, móvil/celular) mientras un tercero con anteojos de sol muestra el objeto en la remera.",
+  "hook": {
+    "visual": "Dos mujeres sentadas bajo la bandera de España y la de Colombia, y un hombre adelante con anteojos de sol; todavía sin palabras",
+    "texto": null,
+    "dicho": null,
+    "tipo": "curiosidad",
+    "concreto": 3,
+    "promesa_en": 0,
+    "por_que_frena": "Dos banderas sobre dos personas se entienden como duelo sin leer nada; la remera lisa queda como pantalla vacía."
+  },
+  "valor": {
+    "promesa": "Ver cómo cambia la palabra de un país al otro.",
+    "paga_en": 6,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "presentación: banderas, una de ellas habla y gesticula"
+      },
+      {
+        "t": 4.5,
+        "que": "aparece una papa en la remera: \"Patata\""
+      },
+      {
+        "t": 6,
+        "que": "\"Papa\""
+      },
+      {
+        "t": 8,
+        "que": "\"Enciende la luz\"; a los 9 s \"Prende la luz\""
+      },
+      {
+        "t": 10.3,
+        "que": "auto: \"Coche\" (no se llega a ver el de Colombia en los cuadros)"
+      },
+      {
+        "t": 12.6,
+        "que": "computadora: \"Ordenador\", después \"Computador\""
+      },
+      {
+        "t": 17.1,
+        "que": "teléfono: \"Móvil\" y \"Celular\""
+      }
+    ],
+    "tension": "Cada objeto aparece antes que las palabras: un segundo para pensar la propia, cinco veces.",
+    "motivo": [
+      "identidad",
+      "utilidad"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo del otro país con el que siempre discutís cómo se llama algo."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Dos países y dos caras que los representan",
+      "Cinco objetos con respuesta inmediata, casi sin explicación",
+      "Colaboración con otra creadora (nombrada en el título)",
+      "El objeto aparece en la remera de alguien que está ahí serio: un chiste visual",
+      "Título en español, para hispanohablantes también; los normales están en inglés",
+      "No se ve la placa de los cursos hasta los 18,3 s (los normales terminan con ella)"
+    ],
+    "igual_en_los_normales": [
+      "Las mismas dos caras de la cuenta (salvo la invitada), textos blancos sobre fondo oscuro",
+      "Largo parecido: 20 s contra 18 y 28",
+      "Vocabulario corto, una palabra por vez (el control de \"quizás\" también da una lista)"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Público de la otra creadora",
+    "Es de 2022 y acumuló vistas durante años; likes (0,31) y comentarios (0,1) por vista muy por debajo de lo habitual: llegó a gente de afuera que miró y no participó",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "misma-cosa-dos-paises",
+    "nombre": "Misma cosa, una palabra por país",
+    "jugada": "La misma foto u objeto bajo dos banderas: primero la palabra de un país, un hueco, y después la del otro; varias rondas rápidas sin explicar nada."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Segunda cuenta con la misma jugada; el objeto antes que la palabra es el hueco que hace jugar, y con España contra Argentina tenemos muchísimos pares seguros. Ojo: acá trajo vistas, no participación.",
+    "hook_en": "Learned Spanish in Spain? Say this in Argentina",
+    "valor": [
+      "Dos Panchos con bandera; en el medio aparece la foto sola, un segundo de silencio",
+      "Coche / auto, móvil / celular, ordenador / computadora",
+      "Fresa / frutilla, aguacate / palta, autobús / colectivo",
+      "El último par rompe el ritmo: el de Argentina dice dos (colectivo, bondi) y el otro lo mira"
+    ],
+    "cta_en": "Which word do you use? Country in the comments.",
+    "se_hace_con": "Versus de Pancho con las fotos de palabras de la app en el medio.",
+    "prueba": "Foto sola 1 s antes de las palabras contra foto y palabra juntas; mirar retención a los 6 s y comentarios por vista."
+  },
+  "nota": "C"
+}

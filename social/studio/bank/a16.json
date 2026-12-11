@@ -1,0 +1,52 @@
+[
+ {
+  "key": "tiktok-7707131857933995278",
+  "texto": "Spanish filler words to help you sound more like a native spanish speaker: a ver = let's see, es que = it's just that…",
+  "visual": "mujer con lista de muletillas",
+  "tipo": "lista",
+  "patron": "[N] filler words to sound like a native [language] speaker",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7651061656772037901",
+  "texto": "Inglés del libro 🚫 Versus Inglés nativo ✅",
+  "visual": "chico con título y subtítulo \"EN INGLÉS NO\"",
+  "tipo": "contra",
+  "patron": "Textbook [language] vs native [language]",
+  "slug": "textbook-vs-native",
+  "tema": "idioma",
+  "posta": "Textbook Spanish vs how Argentines really talk"
+ },
+ {
+  "key": "tiktok-7709623031320169742",
+  "texto": "HOW DO LAST NAMES WORK IN SPANISH? — INCLUDING SEVERAL LAST NAMES",
+  "visual": "hombre con micrófono y cajas de texto",
+  "tipo": "pregunta",
+  "patron": "How do [thing] work in [country/language]?",
+  "slug": "how-does-x-work",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7709664848958835999",
+  "texto": "te ayudo",
+  "visual": "mujer en auto con subtítulo",
+  "tipo": "escena",
+  "patron": "Phrase on screen said in a real situation",
+  "slug": "frases-en-una-escena",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7683598736580267272",
+  "texto": null,
+  "visual": "mujer con filtro naranja hablando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ }
+]

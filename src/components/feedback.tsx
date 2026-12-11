@@ -118,7 +118,7 @@ export function FeedbackLayer() {
     };
   }, [refresh, userId]);
 
-  const openSheet = useCallback(async (withScreenshot: boolean, source: 'bubble' | 'account' | 'push') => {
+  const openSheet = useCallback(async (withScreenshot: boolean, source: 'bubble' | 'account' | 'checkin' | 'push') => {
     if (busy.current) return;
     busy.current = true;
     tap();
@@ -136,7 +136,7 @@ export function FeedbackLayer() {
     busy.current = false;
   }, [posthog]);
 
-  useEffect(() => onOpenFeedback(() => void openSheet(false, 'account')), [openSheet]);
+  useEffect(() => onOpenFeedback((from) => void openSheet(false, from)), [openSheet]);
 
   useEffect(
     () =>

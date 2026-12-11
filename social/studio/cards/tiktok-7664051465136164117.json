@@ -1,0 +1,110 @@
+{
+  "key": "tiktok-7664051465136164117",
+  "resumen": "Un actor hace de argentino y de español que escriben letras: el argentino saca una de cancha emotiva y el himno; el español solo llega a 'yo soy español' sobre una melodía rusa y a un himno que quedó sin letra.",
+  "hook": {
+    "visual": "Hombre con camiseta de Argentina, birome y cuaderno, pensando",
+    "texto": "LETRAS ARGENTINAS VS LETRAS ESPAÑOLAS",
+    "dicho": "Por Malvinas, por el Diego…",
+    "tipo": "identidad",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "El 'vs' de dos países se lee de una y la camiseta dice de qué lado está cada uno."
+  },
+  "valor": {
+    "promesa": "Ver quién queda peor en la comparación",
+    "paga_en": 5,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Argentino: letra cargada (Malvinas, Diego, Leo)"
+      },
+      {
+        "t": 4.5,
+        "que": "Español con anteojos y cejas postizas: 'yo soy español'"
+      },
+      {
+        "t": 19,
+        "que": "El argentino escribe concentrado"
+      },
+      {
+        "t": 30,
+        "que": "Video real de hinchas españoles cantando"
+      },
+      {
+        "t": 52,
+        "que": "'Esa melodía es rusa, tío'"
+      },
+      {
+        "t": 63,
+        "que": "Placa '200 años antes': himnos"
+      },
+      {
+        "t": 96,
+        "que": "El concurso para ponerle letra al himno"
+      },
+      {
+        "t": 118,
+        "que": "Recorte de prensa: el himno sigue sin letra"
+      }
+    ],
+    "tension": "Cada vuelta hace más pobre la letra española; al final el dato real confirma el chiste.",
+    "motivo": [
+      "risa",
+      "identidad",
+      "debate"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo español para cargarlo, o al grupo de fútbol."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Comparación entre dos países con orgullo de por medio",
+      "Título fijo 'X vs Y' que explica el juego",
+      "Vestuario que se entiende sin sonido (camisetas, anteojos con cejas)",
+      "Material real intercalado: hinchada y recorte de prensa",
+      "Mucho más largo: 119 s contra 42 y 51 s"
+    ],
+    "igual_en_los_normales": [
+      "El mismo actor haciendo dos personajes (en el de celulares)",
+      "Humor argentino con subtítulo corto blanco",
+      "Placa de salto de tiempo (en el de celulares)",
+      "Sin pedido al final"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "tema del momento: publicado el 19 de julio de 2026, día de la final del Mundial",
+    "público argentino y español enorme, no el que aprende español",
+    "comediante ya conocido",
+    "las compartidas están en 0,79 de lo habitual: no es un video que se mande más que los suyos"
+  ],
+  "formato": {
+    "slug": "cultura-comparada",
+    "nombre": "Nosotros vs ustedes",
+    "jugada": "La misma situación en dos países o grupos, con el gesto exagerado que cada uno reconoce."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "El 'vs' ya existe en Posta y se entiende en medio segundo, pero el público acá es nativo y el momento era el Mundial; las compartidas no subieron. Sirve el vestuario y el remate con algo real.",
+    "hook_en": "Your team just lost. Spain vs. Argentina.",
+    "valor": [
+      "Pancho con camiseta roja: 'Joder, tío…' (suave)",
+      "Pancho con camiseta celeste y blanca: catarata dramática ('¡No te puedo creer, boludo!')",
+      "Segunda vuelta: uno dice 'vale', el otro 'dale'",
+      "Remate: el argentino sigue hablando del partido tres días después"
+    ],
+    "cta_en": "Tag the friend who talks like the second one.",
+    "se_hace_con": "Versus con dos Panchos y camisetas distintas",
+    "prueba": "Versus con situación actuada vs versus de una sola palabra; mirar retención al segundo 3 y comentarios por vista."
+  },
+  "nota": "D"
+}

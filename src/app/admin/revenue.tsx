@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 import Svg, { Line, Rect } from 'react-native-svg';
 
 import { AdminScreen, Muted, Section, SmallButton, adminStyles } from '@/components/admin';
-import { type Revenue, type RevenueDay, loadRevenue, pct, usd } from '@/lib/admin-revenue';
+import { type Revenue, type RevenueDay, type RunningTrial, loadRevenue, pct, usd } from '@/lib/admin-revenue';
 import { useAuth } from '@/lib/auth';
 import { clay, colors, font, pastel, press, radius } from '@/lib/theme';
 
@@ -82,7 +82,7 @@ export default function AdminRevenue() {
           <Tile
             label="Active subscribers"
             value={data ? String(data.active_subs) : '…'}
-            hint={data ? `${data.by_plan.yearly ?? 0} yearly · ${data.by_plan.monthly ?? 0} monthly` : undefined}
+            hint={data ? `${data.by_plan.yearly ?? 0} yearly · ${data.by_plan.monthly ?? 0} monthly${data.by_plan.weekly ? ` · ${data.by_plan.weekly} weekly` : ''}` : undefined}
           />
           <Tile
             label="Active trials"
@@ -148,6 +148,22 @@ export default function AdminRevenue() {
         ) : null}
       </Section>
 
+      <Section title={`Trials running${data?.trials ? ` · ${data.trials.length}` : ''}`}>
+        {!data ? (
+          <Muted>Loading…</Muted>
+        ) : !data.trials ? (
+          <Muted>The server doesn't send the trial list yet (admin_revenue update pending).</Muted>
+        ) : !data.trials.length ? (
+          <Muted>No trial running right now.</Muted>
+        ) : (
+          <View style={styles.table}>
+            {data.trials.map((t, i) => (
+              <TrialRow key={`${t.who}-${t.ends_at}`} t={t} first={i === 0} />
+            ))}
+          </View>
+        )}
+      </Section>
+
       <Section title="Latest from the stores">
         {!data ? (
           <Muted>Loading…</Muted>
@@ -164,11 +180,17 @@ export default function AdminRevenue() {
                     {EVENT_LABEL[r.event] ?? r.event}
                     {r.from_trial ? ' · after trial' : ''}
                   </Text>
+                  <Text style={styles.meta}>
+                    {[storeName(r.store), plan(r.product_id), r.event === 'trial_started' ? trialLength(r.at, r.trial_ends_at) : null]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
                   <Text style={styles.sub} numberOfLines={1}>
-                    {r.who} · {plan(r.product_id)} · {r.store === 'apple' ? 'App Store' : r.store === 'google' ? 'Play' : r.store ?? ''}
+                    {r.who}
                   </Text>
                 </View>
                 <View style={{ alignItems: 'flex-end' }}>
+                  {r.trial_ends_at ? <Text style={styles.left}>{left(r.trial_ends_at)}</Text> : null}
                   <Text style={[styles.money, r.event === 'subscription_refunded' && { color: colors.dangerInk }]}>
                     {PAID.has(r.event) || r.event === 'subscription_refunded' ? `${r.event === 'subscription_refunded' ? '−' : ''}${usd(r.usd)}` : ''}
                   </Text>
@@ -193,6 +215,27 @@ export default function AdminRevenue() {
 }
 
 // ---------------------------------------------------------------------------
+
+function TrialRow({ t, first }: { t: RunningTrial; first: boolean }) {
+  const ms = new Date(t.ends_at).getTime() - Date.now();
+  const soon = ms < 2 * DAY;
+  return (
+    <View style={[styles.tr, !first && styles.trLine]}>
+      <View style={[adminStyles.cellGrow, { minWidth: 160 }]}>
+        <Text style={styles.meta}>
+          {[storeName(t.store), plan(t.product_id), trialLength(t.started_at, t.ends_at)].filter(Boolean).join(' · ')}
+        </Text>
+        <Text style={styles.sub} numberOfLines={1}>
+          {t.who}
+        </Text>
+      </View>
+      <View style={{ alignItems: 'flex-end' }}>
+        <Text style={[styles.left, soon && { color: colors.dangerInk }]}>{left(t.ends_at)}</Text>
+        <Text style={styles.sub}>{t.cancelling ? 'auto-renew off' : `ends ${when(t.ends_at)}`}</Text>
+      </View>
+    </View>
+  );
+}
 
 function Tile({ label, value, hint, big, tone }: { label: string; value: string; hint?: string; big?: boolean; tone?: 'bad' }) {
   return (
@@ -273,7 +316,28 @@ function chartTotal(days: RevenueDay[], metric: Metric) {
 }
 
 const plan = (id: string | null) =>
-  id === 'posta_premium_monthly' ? 'monthly' : id === 'posta_premium_annual_offer' ? 'yearly (offer)' : id === 'posta_premium_annual' ? 'yearly' : id ?? '';
+  id === 'posta_premium_monthly' ? 'monthly' : id === 'posta_premium_weekly' ? 'weekly' : id === 'posta_premium_annual_offer' ? 'yearly (offer)' : id === 'posta_premium_annual' ? 'yearly' : id ?? '';
+
+const DAY = 86_400_000;
+
+const storeName = (s: string | null) =>
+  s === 'apple' || s === 'APP_STORE' ? 'App Store' : s === 'google' || s === 'PLAY_STORE' ? 'Google Play' : s ?? '';
+
+/** "7-day trial", from when it started to when it ends. */
+function trialLength(from: string | null, to: string | null | undefined) {
+  if (!from || !to) return 'trial';
+  const d = Math.round((new Date(to).getTime() - new Date(from).getTime()) / DAY);
+  return d > 0 ? `${d}-day trial` : 'trial';
+}
+
+/** "5d 3h left", "7h left", "ended". */
+function left(iso: string) {
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 0) return 'ended';
+  const d = Math.floor(ms / DAY);
+  const h = Math.floor((ms % DAY) / 3_600_000);
+  return d > 0 ? `${d}d ${h}h left` : h > 0 ? `${h}h left` : `${Math.max(1, Math.round(ms / 60_000))}m left`;
+}
 
 const short = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
@@ -317,5 +381,7 @@ const styles = StyleSheet.create({
   when: { fontSize: 13, color: colors.muted, width: 104, fontVariant: ['tabular-nums'] },
   dot: { width: 8, height: 8, borderRadius: 4 },
   ev: { fontSize: 15, ...font.body[700], color: colors.ink },
+  meta: { fontSize: 13, ...font.body[700], color: colors.ink },
+  left: { fontSize: 15, ...font.body[700], color: colors.ink, fontVariant: ['tabular-nums'] },
   money: { fontSize: 15, ...font.body[700], color: colors.ink, fontVariant: ['tabular-nums'] },
 });

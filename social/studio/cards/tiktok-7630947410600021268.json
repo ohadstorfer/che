@@ -1,0 +1,104 @@
+{
+  "key": "tiktok-7630947410600021268",
+  "resumen": "Un profe argentino compara cómo se nombra a la gente en España y en Argentina con la misma foto bajo cada bandera: niño y nene/pibe, papá y viejo, chica y mina, chico y chabón/pibe.",
+  "hook": {
+    "visual": "Dos fotos iguales arriba con banderas de España y Argentina; debajo de España dice \"Niño\", debajo de Argentina no hay nada; el profe mira a cámara",
+    "texto": "🇪🇸 Niño / 🇦🇷 (vacío)",
+    "dicho": null,
+    "tipo": "curiosidad",
+    "concreto": 5,
+    "promesa_en": 0,
+    "por_que_frena": "El hueco debajo de la bandera argentina se lee en un cuadro y pide ser llenado."
+  },
+  "valor": {
+    "promesa": "La palabra argentina de cada cosa, una atrás de otra.",
+    "paga_en": 2,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "\"Niño\" con el lado argentino vacío"
+      },
+      {
+        "t": 2,
+        "que": "aparece \"Nene / Pibe\""
+      },
+      {
+        "t": 4.5,
+        "que": "\"Niña\" y hueco; a los 6 s \"Nena / Piba\""
+      },
+      {
+        "t": 8,
+        "que": "\"Mamá\" y hueco (en los cuadros no se llega a ver la respuesta)"
+      },
+      {
+        "t": 10.9,
+        "que": "\"Papá\" y hueco; a los 12,3 s \"Viejo\""
+      },
+      {
+        "t": 13.8,
+        "que": "\"Chica\" y hueco; a los 15,2 s \"Mina\""
+      },
+      {
+        "t": 16.6,
+        "que": "\"Chico\" y hueco; a los 18,1 s \"Chabon / Pibe\", queda hasta el final con un gesto de cara"
+      }
+    ],
+    "tension": "Un hueco nuevo cada 2 a 3 segundos, que se llena enseguida; siempre hay uno abierto.",
+    "motivo": [
+      "identidad",
+      "utilidad",
+      "debate"
+    ],
+    "a_quien_se_lo_mandas": "Al español o al argentino con el que discutís palabras, o al amigo que se va a Buenos Aires."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Seis pares de palabras en 23 s; los normales dan una sola palabra en 35 a 42 s",
+      "Se entiende sin sonido y sin inglés: fotos, banderas y una palabra",
+      "Dos países: le habla también al hispanohablante, que puede reconocerse o discutir",
+      "Primera respuesta a los 2 s; en el control del colectivo llega a los 7 s",
+      "No dice \"está mal\"; muestra la diferencia"
+    ],
+    "igual_en_los_normales": [
+      "Mismo profe, misma pared blanca, mismo plano fijo",
+      "Vocabulario argentino contra español neutro",
+      "La bandera argentina arriba o en el centro desde el segundo 0"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Los controles son de cinco meses antes (nov. y dic. 2025), con la cuenta más chica",
+    "Público argentino y español que entra a opinar (comentarios 1,5x)",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "misma-cosa-dos-paises",
+    "nombre": "Misma cosa, una palabra por país",
+    "jugada": "La misma foto u objeto bajo dos banderas: primero la palabra de un país, un hueco, y después la del otro; varias rondas rápidas sin explicar nada."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Es exactamente nuestro tema, se entiende sin audio en el segundo 0 y tiene shares 1,7x y saves 1,85x. Ya tenemos el versus de Panchos: falta el hueco y meter más pares por video.",
+    "hook_en": "Spain says “niño.” Argentina says ___?",
+    "valor": [
+      "Dos Panchos, dos banderas, la misma foto; el lado argentino queda vacío un segundo y medio",
+      "Cinco o seis pares de un solo tema (gente): nene, piba, viejo, mina, chabón",
+      "Cada palabra entra con su audio y la foto, sin explicación",
+      "Último par, el más raro para un extranjero, queda en pantalla y vuelve a empezar"
+    ],
+    "cta_en": "Which one did you learn? Tell us your country.",
+    "se_hace_con": "Versus (dos Panchos con boca) más las fotos de palabras que ya tiene la app; después carrusel con los mismos pares.",
+    "prueba": "Mismo versus con hueco de 1,5 s contra los dos lados llenos desde el cuadro 0; mirar retención a los 3 s y shares por vista."
+  },
+  "nota": "C"
+}

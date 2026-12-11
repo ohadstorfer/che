@@ -12,12 +12,21 @@ export const HIGHLIGHTS = {src: 'end/app-highlights.mp4', seconds: 8};
 
 // seconds: how long her clip stays on (4.5 unless set); speed slows it down; hookTop moves the text off her face.
 // highlights: the phone plays the classes highlights once (and the card lasts long enough) instead of the looping demo.
-export type Ugc = {id: string; hook: string; girl: string; seconds?: number; speed?: number; hookTop?: number; highlights?: boolean};
+// box: [top, height, left, width] of the text that was in the clip before; the hook is centered in that same spot.
+export type Ugc = {id: string; hook: string; girl: string; seconds?: number; skip?: number; // skip: frames cut off the clip's start (h03's frame 0 is the old post's cover)
+  speed?: number; hookTop?: number; box?: number[]; mirror?: boolean; highlights?: boolean;
+  // close 'canvas': the end as laid out on the "Posta demo final de UGC" Design canvas (no circles, smaller phone,
+  // the cut classes video; it had a "Comment APP" last screen until 2026-12-08, now it ends on the phone).
+  close?: 'canvas'};
+export const CUT_DEMO = {src: 'end/app-highlights-cut.mp4', seconds: 6.1};
 
 export const girlFrames = (reel: Ugc) => Math.round((reel.seconds ?? 4.5) * FPS);
 const STORE = Math.round((HIGHLIGHTS.seconds + 0.5) * FPS);
 const LINK = 1 * FPS; // the "Link in bio" screen after the App Store close
-export const cardFrames = (reel: Ugc) => reel.highlights ? STORE + LINK : CARD;
+const storeFrames = (reel: Ugc) => reel.close === 'canvas' ? Math.round((CUT_DEMO.seconds + 0.3) * FPS) : STORE;
+// 'canvas' has no last screen since 2026-12-08: the user took the "Comment APP" close out, the reel ends on the phone.
+const linkFrames = (reel: Ugc) => reel.close === 'canvas' ? 0 : LINK;
+export const cardFrames = (reel: Ugc) => reel.highlights ? storeFrames(reel) + linkFrames(reel) : CARD;
 
 if (typeof document !== 'undefined') {
   const wait = delayRender('ugc fonts');
@@ -27,29 +36,36 @@ if (typeof document !== 'undefined') {
   ].map(face => face.load().then(l => document.fonts.add(l)))).then(() => continueRender(wait), () => continueRender(wait));
 }
 
-const INK = '#3A2A20', SURFACE = '#FFF9F3', ROSA = '#B44A60';
+export const INK = '#3A2A20', SURFACE = '#FFF9F3', ROSA = '#B44A60';
 // The app's sticker depth (theme.ts `clay`), scaled from phone points to the 1080 frame.
-const STICK = `0 0 0 7px ${INK}, 9px 11px 0 7px ${INK}`;
-const CHIP = `0 0 0 5px ${INK}, 6px 8px 0 5px ${INK}`;
+export const STICK = `0 0 0 7px ${INK}, 9px 11px 0 7px ${INK}`;
+export const CHIP = `0 0 0 5px ${INK}, 6px 8px 0 5px ${INK}`;
 
 // A thin round black outline, the way Instagram's "Classic" text style draws it.
-const outline = (r: number) => Array.from({length: 16}, (_, k) => `${(Math.cos(k * Math.PI / 8) * r).toFixed(1)}px ${(Math.sin(k * Math.PI / 8) * r).toFixed(1)}px 0 #000`).join(', ');
+export const outline = (r: number) => Array.from({length: 16}, (_, k) => `${(Math.cos(k * Math.PI / 8) * r).toFixed(1)}px ${(Math.sin(k * Math.PI / 8) * r).toFixed(1)}px 0 #000`).join(', ');
 
 /** The hook the way it's typed in the Instagram editor: Classic style, white with a black edge, in the middle of the screen. */
-const Hook: React.FC<{text: string; top?: number}> = ({text, top = 640}) => (
+export const Hook: React.FC<{text: string; top?: number; box?: number[]}> = ({text, top = 640, box}) => box ? (
+  <div style={{position: 'absolute', top: box[0], height: box[1], left: Math.max(70, box[2] + box[3] / 2 - Math.max(box[3], 820) / 2), width: Math.min(Math.max(box[3], 820), 940),
+    display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{textAlign: 'center', whiteSpace: 'pre-line', textWrap: 'balance', fontFamily: '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif', fontWeight: 700,
+      fontSize: 56, lineHeight: 1.18, letterSpacing: -0.3, color: '#fff', textShadow: `${outline(2.5)}, 0 2px 6px rgba(0,0,0,0.45)`}}>{text}</div>
+  </div>
+) : (
   <div style={{position: 'absolute', left: 110, right: 110, top, textAlign: 'center', fontFamily: '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif', fontWeight: 700,
     fontSize: 66, lineHeight: 1.16, letterSpacing: -0.5, color: '#fff', textShadow: `${outline(3)}, 0 2px 6px rgba(0,0,0,0.5)`}}>{text}</div>
 );
 
 const Girl: React.FC<{reel: Ugc}> = ({reel}) => (
   <AbsoluteFill style={{background: '#111'}}>
-    <OffthreadVideo src={staticFile(reel.girl)} muted playbackRate={reel.speed ?? 1} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-    <Hook text={reel.hook} top={reel.hookTop} />
+    {/* mirror flips her clip only; the hook stays readable and moves with the spot where the old text was. */}
+    <OffthreadVideo src={staticFile(reel.girl)} startFrom={reel.skip ?? 0} muted playbackRate={reel.speed ?? 1} style={{width: '100%', height: '100%', objectFit: 'cover', transform: reel.mirror ? 'scaleX(-1)' : undefined}} />
+    <Hook text={reel.hook} top={reel.hookTop} box={reel.box && reel.mirror ? [reel.box[0], reel.box[1], 1080 - reel.box[2] - reel.box[3], reel.box[3]] : reel.box} />
   </AbsoluteFill>
 );
 
 /** A sticker slapped down: drops in a little big and tilted, then settles. */
-const useSlap = (delay: number, tilt: number) => {
+export const useSlap = (delay: number, tilt: number) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = spring({frame: frame - delay, fps, config: {damping: 12, stiffness: 180}});
@@ -130,6 +146,45 @@ const StoreCard: React.FC = () => {
   );
 };
 
+/** The App Store-style close as edited on the Design canvas: no circles, the phone smaller and lower, the cut video. */
+export const StoreCardCanvas: React.FC = () => {
+  const title = useSlap(2, -1.5);
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const rise = spring({frame: frame - 6, fps, config: {damping: 16, stiffness: 120}});
+  const W = 534, H = 1127, BEZEL = 9;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, #F7EFE6, #EFE4D8)', fontFamily: 'Gabarito, sans-serif', color: INK, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', fontWeight: 900, fontSize: 84, lineHeight: 1.0, letterSpacing: -1.5, ...title}}>
+        There’s an app for learning <span style={{color: ROSA}}>Argentinian Spanish!</span>
+      </div>
+      <div style={{position: 'absolute', left: 273, top: 657, width: W, height: H, borderRadius: 80, background: '#1E1612',
+        boxShadow: '0 50px 80px -30px rgba(20,15,10,0.6)', overflow: 'hidden', transform: `translateY(${interpolate(rise, [0, 1], [260, 0])}px)`}}>
+        <div style={{position: 'absolute', left: BEZEL, top: BEZEL, right: BEZEL, bottom: BEZEL, borderRadius: 71, overflow: 'hidden', background: '#F7EFE6'}}>
+          <OffthreadVideo src={staticFile(CUT_DEMO.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        </div>
+        <div style={{position: 'absolute', left: '28.3%', top: '1.5%', width: '41.7%', height: '4.7%', borderRadius: 999, background: '#0E0A08'}} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** The last screen as edited on the Design canvas: icon + "Comment APP and I'll send you the link". */
+const CommentApp: React.FC = () => {
+  const icon = useSlap(0, -3);
+  const label = useSlap(4, 2);
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, #F7EFE6, #EFE4D8)', fontFamily: 'Gabarito, sans-serif', color: INK, overflow: 'hidden',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 70}}>
+      <Img src={staticFile('ugc/icon-manteca.png')} style={{width: 300, height: 300, borderRadius: 66, boxShadow: STICK, ...icon}} />
+      <div style={{background: SURFACE, borderRadius: 56, boxShadow: STICK, padding: '44px 64px', maxWidth: 760, textAlign: 'center', fontWeight: 900, fontSize: 88,
+        lineHeight: 1.05, letterSpacing: -1.5, textWrap: 'balance', ...label} as React.CSSProperties}>
+        Comment <span style={{color: ROSA}}>“APP”</span> and I’ll send you the link 👇
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** One last second: the app icon and "Link in bio", slapped down like the other stickers. */
 export const LinkInBio: React.FC = () => {
   const icon = useSlap(0, -3);
@@ -150,7 +205,11 @@ export const LinkInBio: React.FC = () => {
 export const UgcReel: React.FC<{reel: Ugc}> = ({reel}) => (
   <AbsoluteFill>
     <Sequence durationInFrames={girlFrames(reel)}><Girl reel={reel} /></Sequence>
-    {reel.highlights
+    {reel.close === 'canvas'
+      ? <>
+          <Sequence from={girlFrames(reel)} durationInFrames={storeFrames(reel)}><StoreCardCanvas /></Sequence>
+        </>
+      : reel.highlights
       ? <>
           <Sequence from={girlFrames(reel)} durationInFrames={STORE}><StoreCard /></Sequence>
           <Sequence from={girlFrames(reel) + STORE}><LinkInBio /></Sequence>

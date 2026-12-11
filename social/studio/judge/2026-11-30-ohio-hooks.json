@@ -1,0 +1,650 @@
+[
+ {
+  "a": "tres-palabras-y-atendes",
+  "b": "money-under-gnocchi",
+  "gana": "money-under-gnocchi",
+  "motivo": "billete bajo el plato se ve sin leer"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "palabra-para-ella",
+  "gana": "no-le-muestres-esto",
+  "motivo": "cordero entero al fuego frena el dedo solo"
+ },
+ {
+  "a": "te-contesto-ja",
+  "b": "bombacha-rosa-navidad",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "bombacha frente a la abuela, vergüenza que engancha"
+ },
+ {
+  "a": "nota-corregida",
+  "b": "nombre-denegado",
+  "gana": "nombre-denegado",
+  "motivo": "sello DENIED rápido y busco mi nombre"
+ },
+ {
+  "a": "monstruo-de-las-dos",
+  "b": "una-letra-y-enviar",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "monstruo de las dos intriga; el chat exige leer"
+ },
+ {
+  "a": "decis-butter",
+  "b": "no-llueve",
+  "gana": "decis-butter",
+  "motivo": "lo digo en voz alta y la sorpresa llega"
+ },
+ {
+  "a": "conta-los-perros",
+  "b": "sandwich-con-velitas",
+  "gana": "conta-los-perros",
+  "motivo": "contar perros es juego inmediato con premio"
+ },
+ {
+  "a": "dos-abuelas",
+  "b": "si-llega-a-100",
+  "gana": "dos-abuelas",
+  "motivo": "grito igual a cariño, se la mando a mamá"
+ },
+ {
+  "a": "paren-al-abuelo",
+  "b": "tres-palabras-y-atendes",
+  "gana": "paren-al-abuelo",
+  "motivo": "soda en vino caro duele ya mismo"
+ },
+ {
+  "a": "palabra-para-ella",
+  "b": "lee-los-horarios",
+  "gana": "palabra-para-ella",
+  "motivo": "todos conocemos a la friolenta; invitación es puro texto"
+ },
+ {
+  "a": "dos-puntos-un-pais",
+  "b": "te-contesto-ja",
+  "gana": "dos-puntos-un-pais",
+  "motivo": "mapa con trampa; las jajas en español no me importan"
+ },
+ {
+  "a": "nombre-denegado",
+  "b": "no-se-puede-mover",
+  "gana": "no-se-puede-mover",
+  "motivo": "cuadro congelado raro, quiero ver quién se mueve"
+ },
+ {
+  "a": "que-sea-helado",
+  "b": "monstruo-de-las-dos",
+  "gana": "que-sea-helado",
+  "motivo": "helado que es lentejas, me pasó en casa"
+ },
+ {
+  "a": "no-llueve",
+  "b": "uno-por-ciento",
+  "gana": "no-llueve",
+  "motivo": "no mires arriba y son bichos meando"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "conta-los-perros",
+  "gana": "conta-los-perros",
+  "motivo": "contar perros dura poco y paga; respirar cansa"
+ },
+ {
+  "a": "si-llega-a-100",
+  "b": "mano-abrazo-o-que",
+  "gana": "mano-abrazo-o-que",
+  "motivo": "choque incómodo de saludo lo viví mil veces"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "paren-al-abuelo",
+  "gana": "no-se-como-se-llama",
+  "motivo": "olvidarse el nombre del vecino es mi pesadilla"
+ },
+ {
+  "a": "lee-los-horarios",
+  "b": "ruidos-de-papa",
+  "gana": "ruidos-de-papa",
+  "motivo": "ruidos de papá se ríen sin leer"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "dos-puntos-un-pais",
+  "gana": "no-la-termines",
+  "motivo": "me obliga a completar la frase en mi cabeza"
+ },
+ {
+  "a": "no-se-puede-mover",
+  "b": "money-under-gnocchi",
+  "gana": "no-se-puede-mover",
+  "motivo": "congelado en una pata es más raro que ñoquis"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "que-sea-helado",
+  "gana": "que-sea-helado",
+  "motivo": "rogar que sea helado es de todos; sorpresa rápida"
+ },
+ {
+  "a": "uno-por-ciento",
+  "b": "bombacha-rosa-navidad",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "regalo vergonzoso promete más que un audio largo"
+ },
+ {
+  "a": "nota-corregida",
+  "b": "aguanta-el-aire",
+  "gana": "aguanta-el-aire",
+  "motivo": "boca gigante con reloj frena; la nota hay que leerla"
+ },
+ {
+  "a": "mano-abrazo-o-que",
+  "b": "una-letra-y-enviar",
+  "gana": "mano-abrazo-o-que",
+  "motivo": "desastre físico sin leer le gana al chat"
+ },
+ {
+  "a": "decis-butter",
+  "b": "no-se-como-se-llama",
+  "gana": "decis-butter",
+  "motivo": "me hace hablar solo y cumple rápido"
+ },
+ {
+  "a": "ruidos-de-papa",
+  "b": "sandwich-con-velitas",
+  "gana": "ruidos-de-papa",
+  "motivo": "papás reales dan más risa que la torta"
+ },
+ {
+  "a": "dos-abuelas",
+  "b": "no-la-termines",
+  "gana": "dos-abuelas",
+  "motivo": "contraste claro desde el primer segundo"
+ },
+ {
+  "a": "money-under-gnocchi",
+  "b": "si-llega-a-100",
+  "gana": "money-under-gnocchi",
+  "motivo": "billete escondido da más curiosidad que termómetro"
+ },
+ {
+  "a": "paren-al-abuelo",
+  "b": "no-le-muestres-esto",
+  "gana": "no-le-muestres-esto",
+  "motivo": "cordero entero sobre brasas, imagen imposible de saltear"
+ },
+ {
+  "a": "bombacha-rosa-navidad",
+  "b": "lee-los-horarios",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "abuela y bombacha ganan a leer horarios"
+ },
+ {
+  "a": "dos-puntos-un-pais",
+  "b": "nota-corregida",
+  "gana": "nota-corregida",
+  "motivo": "venganza con birome es chisme; mapa suena a clase"
+ },
+ {
+  "a": "una-letra-y-enviar",
+  "b": "no-se-puede-mover",
+  "gana": "no-se-puede-mover",
+  "motivo": "congelado en una pata se entiende sin leer"
+ },
+ {
+  "a": "que-sea-helado",
+  "b": "decis-butter",
+  "gana": "que-sea-helado",
+  "motivo": "lentejas en pote de helado, risa inmediata"
+ },
+ {
+  "a": "sandwich-con-velitas",
+  "b": "uno-por-ciento",
+  "gana": "uno-por-ciento",
+  "motivo": "batería al uno por ciento da ansiedad propia"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "dos-abuelas",
+  "gana": "dos-abuelas",
+  "motivo": "dos abuelas pagan en segundos; respirar es largo"
+ },
+ {
+  "a": "tres-palabras-y-atendes",
+  "b": "mano-abrazo-o-que",
+  "gana": "mano-abrazo-o-que",
+  "motivo": "saludo torpe se entiende mudo; llamada tiene reglas"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "palabra-para-ella",
+  "gana": "no-se-como-se-llama",
+  "motivo": "el pánico del vecino es más mío y divertido"
+ },
+ {
+  "a": "te-contesto-ja",
+  "b": "ruidos-de-papa",
+  "gana": "ruidos-de-papa",
+  "motivo": "ranking de papás; la regla del ja confunde"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "nombre-denegado",
+  "gana": "nombre-denegado",
+  "motivo": "sello veloz con mi nombre en juego"
+ },
+ {
+  "a": "monstruo-de-las-dos",
+  "b": "money-under-gnocchi",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "monstruo a pleno sol deja pregunta abierta"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "no-llueve",
+  "gana": "no-llueve",
+  "motivo": "bichos meando, asco con remate; el cordero se calma"
+ },
+ {
+  "a": "conta-los-perros",
+  "b": "bombacha-rosa-navidad",
+  "gana": "conta-los-perros",
+  "motivo": "contar contra reloj me atrapa antes de pensar"
+ },
+ {
+  "a": "nota-corregida",
+  "b": "si-llega-a-100",
+  "gana": "nota-corregida",
+  "motivo": "nota pasivo-agresiva de roomies le gana a la pava"
+ },
+ {
+  "a": "paren-al-abuelo",
+  "b": "una-letra-y-enviar",
+  "gana": "paren-al-abuelo",
+  "motivo": "el chorro al vino duele sin leer"
+ },
+ {
+  "a": "decis-butter",
+  "b": "lee-los-horarios",
+  "gana": "decis-butter",
+  "motivo": "juego en voz alta; la invitación es mucho texto"
+ },
+ {
+  "a": "dos-puntos-un-pais",
+  "b": "sandwich-con-velitas",
+  "gana": "sandwich-con-velitas",
+  "motivo": "velitas por un sándwich es absurdo visible"
+ },
+ {
+  "a": "dos-abuelas",
+  "b": "no-se-puede-mover",
+  "gana": "no-se-puede-mover",
+  "motivo": "la casa congelada por fútbol da risa"
+ },
+ {
+  "a": "que-sea-helado",
+  "b": "tres-palabras-y-atendes",
+  "gana": "que-sea-helado",
+  "motivo": "helado falso paga rápido; llamada pide aprender palabras"
+ },
+ {
+  "a": "palabra-para-ella",
+  "b": "uno-por-ciento",
+  "gana": "palabra-para-ella",
+  "motivo": "veo a mi amiga envuelta, se la mando"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "te-contesto-ja",
+  "gana": "aguanta-el-aire",
+  "motivo": "boca roja y desafío; ja exige leer reglas"
+ },
+ {
+  "a": "nombre-denegado",
+  "b": "mano-abrazo-o-que",
+  "gana": "nombre-denegado",
+  "motivo": "sellos rápidos y bronca por mi nombre"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "monstruo-de-las-dos",
+  "gana": "no-se-como-se-llama",
+  "motivo": "olvidé el nombre, situación universal con remate"
+ },
+ {
+  "a": "no-llueve",
+  "b": "ruidos-de-papa",
+  "gana": "no-llueve",
+  "motivo": "asco de lluvia falsa sorprende más"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "conta-los-perros",
+  "gana": "conta-los-perros",
+  "motivo": "contar perros es visual; frases son texto negro"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "money-under-gnocchi",
+  "gana": "aguanta-el-aire",
+  "motivo": "desafío y boca enorme frenan más que calendario"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "mano-abrazo-o-que",
+  "gana": "no-le-muestres-esto",
+  "motivo": "carne al fuego frena; el saludo ya lo vi"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "bombacha-rosa-navidad",
+  "gana": "no-se-como-se-llama",
+  "motivo": "vergüenza del vecino es mía y remata doble"
+ },
+ {
+  "a": "nota-corregida",
+  "b": "ruidos-de-papa",
+  "gana": "ruidos-de-papa",
+  "motivo": "ruidos de papá sin leer, nota exige leer"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "una-letra-y-enviar",
+  "gana": "no-la-termines",
+  "motivo": "completo la frase sin querer; el chat no"
+ },
+ {
+  "a": "decis-butter",
+  "b": "money-under-gnocchi",
+  "gana": "decis-butter",
+  "motivo": "digo butter y quedo sorprendido"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "sandwich-con-velitas",
+  "gana": "no-le-muestres-esto",
+  "motivo": "cordero en cruz pega más que una torta"
+ },
+ {
+  "a": "dos-abuelas",
+  "b": "bombacha-rosa-navidad",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "bombacha y aplausos, situación loca y clara"
+ },
+ {
+  "a": "nota-corregida",
+  "b": "tres-palabras-y-atendes",
+  "gana": "nota-corregida",
+  "motivo": "nota corregida se entiende; llamada obliga a estudiar"
+ },
+ {
+  "a": "palabra-para-ella",
+  "b": "una-letra-y-enviar",
+  "gana": "palabra-para-ella",
+  "motivo": "conozco a esa persona; casado-cansado pide explicación"
+ },
+ {
+  "a": "decis-butter",
+  "b": "te-contesto-ja",
+  "gana": "decis-butter",
+  "motivo": "me hace hablar; el ja no me toca"
+ },
+ {
+  "a": "nombre-denegado",
+  "b": "sandwich-con-velitas",
+  "gana": "nombre-denegado",
+  "motivo": "negar Carter me provoca comentar al toque"
+ },
+ {
+  "a": "dos-abuelas",
+  "b": "monstruo-de-las-dos",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "monstruo al mediodía intriga; abuelas son más tiernas"
+ },
+ {
+  "a": "no-llueve",
+  "b": "tres-palabras-y-atendes",
+  "gana": "no-llueve",
+  "motivo": "no mires arriba engancha; llamada tiene deberes"
+ },
+ {
+  "a": "palabra-para-ella",
+  "b": "conta-los-perros",
+  "gana": "conta-los-perros",
+  "motivo": "juego de contar gana a mirar mantas"
+ },
+ {
+  "a": "si-llega-a-100",
+  "b": "te-contesto-ja",
+  "gana": "si-llega-a-100",
+  "motivo": "perder amigos por una pava tiene tensión visible"
+ },
+ {
+  "a": "nombre-denegado",
+  "b": "paren-al-abuelo",
+  "gana": "paren-al-abuelo",
+  "motivo": "vino arruinado se siente antes que los sellos"
+ },
+ {
+  "a": "lee-los-horarios",
+  "b": "monstruo-de-las-dos",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "calle vacía y monstruo, invitación se lee despacio"
+ },
+ {
+  "a": "no-llueve",
+  "b": "dos-puntos-un-pais",
+  "gana": "no-llueve",
+  "motivo": "lluvia rara con remate; mapa es geografía"
+ },
+ {
+  "a": "no-se-puede-mover",
+  "b": "conta-los-perros",
+  "gana": "no-se-puede-mover",
+  "motivo": "casa congelada es más extraña que contar perros"
+ },
+ {
+  "a": "si-llega-a-100",
+  "b": "que-sea-helado",
+  "gana": "que-sea-helado",
+  "motivo": "rogar por helado es mío; mate no conozco"
+ },
+ {
+  "a": "uno-por-ciento",
+  "b": "paren-al-abuelo",
+  "gana": "paren-al-abuelo",
+  "motivo": "el vino se ve; el audio hay que leerlo"
+ },
+ {
+  "a": "lee-los-horarios",
+  "b": "aguanta-el-aire",
+  "gana": "aguanta-el-aire",
+  "motivo": "boca gigante frena; la invitación pide leer lento"
+ },
+ {
+  "a": "mano-abrazo-o-que",
+  "b": "dos-puntos-un-pais",
+  "gana": "mano-abrazo-o-que",
+  "motivo": "choque incómodo en vivo le gana al mapa"
+ },
+ {
+  "a": "no-se-puede-mover",
+  "b": "no-se-como-se-llama",
+  "gana": "no-se-puede-mover",
+  "motivo": "por qué no se mueve es intriga inmediata"
+ },
+ {
+  "a": "ruidos-de-papa",
+  "b": "que-sea-helado",
+  "gana": "que-sea-helado",
+  "motivo": "abrir potes tiene suspenso; el ranking necesita sonido"
+ },
+ {
+  "a": "uno-por-ciento",
+  "b": "no-la-termines",
+  "gana": "uno-por-ciento",
+  "motivo": "batería muriendo da tensión; frases en negro no"
+ },
+ {
+  "a": "money-under-gnocchi",
+  "b": "nota-corregida",
+  "gana": "nota-corregida",
+  "motivo": "nota de compañeros de piso la entiendo ya"
+ },
+ {
+  "a": "una-letra-y-enviar",
+  "b": "no-le-muestres-esto",
+  "gana": "no-le-muestres-esto",
+  "motivo": "imagen de fuego sin leer gana al chat"
+ },
+ {
+  "a": "bombacha-rosa-navidad",
+  "b": "decis-butter",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "regalo absurdo con cara de pánico; chisme"
+ },
+ {
+  "a": "sandwich-con-velitas",
+  "b": "nota-corregida",
+  "gana": "sandwich-con-velitas",
+  "motivo": "velitas por error se ve sin leer"
+ },
+ {
+  "a": "una-letra-y-enviar",
+  "b": "dos-abuelas",
+  "gana": "dos-abuelas",
+  "motivo": "dos abuelas se entienden y emocionan"
+ },
+ {
+  "a": "tres-palabras-y-atendes",
+  "b": "decis-butter",
+  "gana": "decis-butter",
+  "motivo": "butter cumple en segundos; la llamada es larga"
+ },
+ {
+  "a": "sandwich-con-velitas",
+  "b": "palabra-para-ella",
+  "gana": "palabra-para-ella",
+  "motivo": "la friolenta la etiqueto; lo mexicano no me suena"
+ },
+ {
+  "a": "te-contesto-ja",
+  "b": "dos-abuelas",
+  "gana": "dos-abuelas",
+  "motivo": "abuelas en paralelo; contar jajas no me importa"
+ },
+ {
+  "a": "tres-palabras-y-atendes",
+  "b": "nombre-denegado",
+  "gana": "nombre-denegado",
+  "motivo": "sellos rojos rápidos; llamada con vocabulario"
+ },
+ {
+  "a": "monstruo-de-las-dos",
+  "b": "palabra-para-ella",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "monstruo intriga más que mantas"
+ },
+ {
+  "a": "te-contesto-ja",
+  "b": "no-llueve",
+  "gana": "no-llueve",
+  "motivo": "lluvia con sol frena más que un chat"
+ },
+ {
+  "a": "conta-los-perros",
+  "b": "nombre-denegado",
+  "gana": "conta-los-perros",
+  "motivo": "juego con reloj y capibara escondido"
+ },
+ {
+  "a": "monstruo-de-las-dos",
+  "b": "si-llega-a-100",
+  "gana": "monstruo-de-las-dos",
+  "motivo": "misterio con giro de padres supera a la pava"
+ },
+ {
+  "a": "paren-al-abuelo",
+  "b": "no-llueve",
+  "gana": "no-llueve",
+  "motivo": "no mirar arriba me hace mirar, remate asqueroso"
+ },
+ {
+  "a": "conta-los-perros",
+  "b": "lee-los-horarios",
+  "gana": "conta-los-perros",
+  "motivo": "contar perros es instantáneo, invitación es lectura"
+ },
+ {
+  "a": "dos-puntos-un-pais",
+  "b": "si-llega-a-100",
+  "gana": "si-llega-a-100",
+  "motivo": "pava con número subiendo promete desastre"
+ },
+ {
+  "a": "paren-al-abuelo",
+  "b": "no-se-puede-mover",
+  "gana": "no-se-puede-mover",
+  "motivo": "hombre congelado es más raro que soda"
+ },
+ {
+  "a": "que-sea-helado",
+  "b": "lee-los-horarios",
+  "gana": "que-sea-helado",
+  "motivo": "potes con sorpresa, cero lectura"
+ },
+ {
+  "a": "dos-puntos-un-pais",
+  "b": "uno-por-ciento",
+  "gana": "uno-por-ciento",
+  "motivo": "uno por ciento angustia; el mapa suena escolar"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "no-se-puede-mover",
+  "gana": "no-se-puede-mover",
+  "motivo": "congelado en una pata intriga y paga antes"
+ },
+ {
+  "a": "que-sea-helado",
+  "b": "mano-abrazo-o-que",
+  "gana": "que-sea-helado",
+  "motivo": "potes de abuela, suspenso chiquito que paga"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "uno-por-ciento",
+  "gana": "no-se-como-se-llama",
+  "motivo": "nombre olvidado me da vergüenza y risa"
+ },
+ {
+  "a": "aguanta-el-aire",
+  "b": "ruidos-de-papa",
+  "gana": "ruidos-de-papa",
+  "motivo": "ranking de papás más corto que aguantar aire"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "mano-abrazo-o-que",
+  "gana": "mano-abrazo-o-que",
+  "motivo": "saludo torpe se ve; frases son texto"
+ },
+ {
+  "a": "no-se-como-se-llama",
+  "b": "money-under-gnocchi",
+  "gana": "no-se-como-se-llama",
+  "motivo": "vecino sin nombre soy yo; ñoquis no"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "ruidos-de-papa",
+  "gana": "no-le-muestres-esto",
+  "motivo": "cordero frena con sonido apagado; ranking lo pierde"
+ },
+ {
+  "a": "no-la-termines",
+  "b": "bombacha-rosa-navidad",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "abuela y bombacha prometen historia"
+ }
+]

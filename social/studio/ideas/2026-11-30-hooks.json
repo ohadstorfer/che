@@ -1,0 +1,1571 @@
+[
+ {
+  "id": "nota-corregida",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "contraste",
+  "titulo": "La nota con nota",
+  "en_una": "Un yanqui le deja a su compañero argentino una nota furiosa pegada en la heladera y el otro se la devuelve corregida con birome roja, con puntaje.",
+  "hook": {
+   "visual": "Nota amarilla en la heladera, letra enojada; una birome roja entra en cuadro y ya está tachando una palabra",
+   "texto": "I left an angry note. He graded it.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La birome roja tacha sobre la nota",
+    "texto": "I left an angry note. He graded it."
+   },
+   {
+    "t": 2,
+    "que": "La nota entera: «Por favor, tú no comes mi comida». Tacha «tú no comes» y arriba escribe la corrección",
+    "texto": "tú no comes → no te comas"
+   },
+   {
+    "t": 5,
+    "que": "Al pie, la nota y una carita",
+    "texto": "4/10. Good anger. 🙂"
+   },
+   {
+    "t": 7.5,
+    "que": "La heladera por dentro: el táper vacío, lavado, con otra nota adentro",
+    "texto": "Estaba buenísimo. (It was really good.)"
+   }
+  ],
+  "variantes": [
+   "My ex replied to my breakup text. With corrections.",
+   "My complaint to the landlord came back with a grade.",
+   "My 8-year-old neighbor corrected my lost-dog poster.",
+   "She left a note. I only understood “never.”"
+  ],
+  "por_que": "La birome roja sobre algo escrito con bronca se entiende sin sonido y deja dos preguntas: qué decía y qué contestó. La corrección es la clase, sin que nadie dé clase.",
+  "a_quien": "A tu compañero de casa que se come todo: «this is us».",
+  "pruebas": [
+   "tiktok-7704610373424483598",
+   "tiktok-7701639970838121742",
+   "tendencia: «Why are you looking at me? It’s your kids», plantilla de virlo, 29 M"
+  ],
+  "que_cambia": "Dejamos la lapicera que señala sobre un papel escrito a mano. Nuevo: el papel es una pelea y el que escribe en rojo es el acusado.",
+  "se_hace": "hoy",
+  "con": "Papel y birome (foto real o texto cinético), mano de Pancho",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "Si la nota es larga no se llega a leer: máximo siete palabras.",
+  "prueba": {
+   "variable": "Primer cuadro: la nota ya tachada contra la nota limpia y la birome que entra",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "una-letra-y-enviar",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "contraste",
+  "titulo": "Una letra y enviar",
+  "en_una": "Un pulgar está por mandar «estoy muy casado» cuando quería decir «cansado»: falta una letra y la cita cree que está casado.",
+  "hook": {
+   "visual": "Un chat a pantalla llena, el mensaje escrito y un pulgar a un centímetro del botón Enviar; una letra que falta titila",
+   "texto": "One missing letter. DON’T hit send.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El pulgar baja en cámara lenta hacia Enviar. En el cuadro: «Hoy no puedo, estoy muy casado»",
+    "texto": "One missing letter. DON’T hit send."
+   },
+   {
+    "t": 2,
+    "que": "El mensaje se divide: lo que cree que dice / lo que dice",
+    "texto": "He means: I’m so tired. He wrote: I’m very married."
+   },
+   {
+    "t": 4.5,
+    "que": "Enviado. Tres puntitos, desaparecen, vuelven",
+    "texto": "Ah. Felicitaciones. (Oh. Congratulations.)"
+   },
+   {
+    "t": 7,
+    "que": "Entra la N, tarde, caminando: ca-N-sado",
+    "texto": "cansado = tired · casado = married"
+   }
+  ],
+  "variantes": [
+   "She’s about to text her boss. One letter is wrong.",
+   "Read it again before you send it to his mom.",
+   "He’s about to order for the whole table. Stop him.",
+   "This birthday card is already in the envelope. Oh no."
+  ],
+  "por_que": "El dedo sobre Enviar es una acción sin terminar que todos vivieron, y la falla está a la vista para quien sabe y escondida para quien no. La respuesta de ella paga a los cuatro segundos.",
+  "a_quien": "A quien está saliendo con alguien que habla español: «check your texts».",
+  "pruebas": [
+   "tiktok-7711433887829757197",
+   "tiktok-7707405225065254157",
+   "tiktok-7684293766961761550"
+  ],
+  "que_cambia": "De los pares de una letra dejamos la diferencia mínima. Nuevo: no es una lista, es un solo mensaje que todavía se puede frenar.",
+  "se_hace": "hoy",
+  "con": "Chat dibujado propio (sin logos), texto cinético, mano",
+  "duracion": 9,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "Ojo con caer en la lista de falsos amigos que hace todo el mundo: un solo mensaje por video.",
+  "prueba": {
+   "variable": "El primer cuadro: el pulgar ya bajando contra el mensaje quieto",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "decis-butter",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "pregunta",
+  "titulo": "Decí “butter”",
+  "en_una": "Te hace decir «butter» en voz alta y te avisa que el sonido del medio, el que jurás que no te sale, es la R suave del castellano: ya la hacés todo el día.",
+  "hook": {
+   "visual": "La palabra BUTTER enorme; la TT late como si alguien la tocara con la lengua y el resto de la pantalla está vacío",
+   "texto": "Say “butter.” You just made a Spanish R.",
+   "dicho": "Say “butter.” Out loud. I’ll wait."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "BUTTER, la TT late. Un segundo de espera para que lo digas",
+    "texto": "Say “butter.” You just made a Spanish R."
+   },
+   {
+    "t": 2,
+    "que": "TERRACOTTA; se cae TERRA y queda COTTA, que se da vuelta y es CARA",
+    "texto": "Say “terracotta.” Now lose the “terra.”"
+   },
+   {
+    "t": 5,
+    "que": "CARA sobre una foto de una cara",
+    "texto": "cara = face. You just said it."
+   },
+   {
+    "t": 8,
+    "que": "POT O’ → PARA; Pancho te alcanza un mate",
+    "texto": "“Pot o’” → para = for. Para vos = for you."
+   }
+  ],
+  "variantes": [
+   "Say “water” like an American. That’s not a T.",
+   "Say “show.” That’s how Argentines say “yo.”",
+   "Whisper “she.” You’re halfway to Buenos Aires.",
+   "Can’t do the Spanish R? Say “ladder.” Done."
+  ],
+  "por_que": "Pide algo que el cuerpo hace solo al leerlo y enseguida dice que ya te salía lo que creías imposible. La prueba la tenés en la boca a los cinco segundos.",
+  "a_quien": "A quien siempre dice «I can’t do the R»: «say it. out loud. right now».",
+  "pruebas": [
+   "tiktok-7461022185310735622",
+   "youtube-PQGSLHQ44Iw",
+   "youtube-wY7PmEQk3os",
+   "pregunta: is argentinian spanish hard to understand"
+  ],
+  "que_cambia": "De los videos de la T que se traga el yanqui dejamos la palabra enorme con una letra marcada. Nuevo: no corrige el inglés, lo usa para probar que ya hablás.",
+  "se_hace": "hoy",
+  "con": "Texto cinético, voz en inglés de Pancho, foto de palabra «cara»",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [
+   "La voz dice «butter», «terracotta» y «pot o’» con acento yanqui; el truco es la R simple de «cara», no la doble de «perro»"
+  ],
+  "riesgo": "Un británico lo dice y no funciona: conviene aclarar «American accent» en el texto del post.",
+  "prueba": {
+   "variable": "La palabra del primer cuadro: butter contra ladder",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s; comentarios por 1.000 vistas"
+  },
+  "revisado": "ojo: sólo funciona con acento yanqui y con la R simple; decirlo en el texto del post."
+ },
+ {
+  "id": "sandwich-con-velitas",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "contraste",
+  "titulo": "Pedí un sándwich",
+  "en_una": "Alguien pide una torta como aprendió en México, y en Buenos Aires el mozo le trae una torta de verdad, con velitas prendidas y toda la mesa de al lado cantando.",
+  "hook": {
+   "visual": "Pancho con la servilleta al cuello y cara de hambre; le apoyan adelante una torta de cumpleaños con velitas prendidas",
+   "texto": "I ordered a sandwich. They lit the candles.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Baja la torta. Cara de Pancho",
+    "texto": "I ordered a sandwich. They lit the candles."
+   },
+   {
+    "t": 2,
+    "que": "Media hora antes: pide, muy seguro",
+    "texto": "“Una torta, por favor.” (Mexico: a sandwich)"
+   },
+   {
+    "t": 4,
+    "que": "El mozo, emocionado",
+    "texto": "¿Torta? ¡Feliz cumple! (Cake? Happy birthday!)"
+   },
+   {
+    "t": 6.5,
+    "que": "Todo el restaurante canta. Pancho sopla. Pide un deseo",
+    "texto": "I wished for a sánguche. (a sandwich)"
+   }
+  ],
+  "variantes": [
+   "I asked for a straw. I got a light bulb.",
+   "I ordered butter. They brought me lard.",
+   "I asked for a pen. She handed me a feather.",
+   "I said “bus.” They handed me a baby."
+  ],
+  "por_que": "Una velita prendida donde tendría que haber comida es una cosa que está mal y se ve en un segundo; la explicación es una sola palabra.",
+  "a_quien": "Al amigo que aprendió español con mexicanos y viaja a Buenos Aires: «don’t order a torta».",
+  "pruebas": [
+   "tiktok-7684293766961761550",
+   "tiktok-7630947410600021268",
+   "youtube-DGJBJ_XvgvE"
+  ],
+  "que_cambia": "De «me pidieron limas y traje otra cosa» queda la confusión con el objeto en la mano. Nuevo: el error se festeja y nadie lo corrige.",
+  "se_hace": "hoy",
+  "con": "Pancho dibujado, restaurante, torta con velitas",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "Cada variante dice de qué país viene: bombilla (España), manteca y pluma (México), guagua (Caribe contra noroeste argentino y Chile)"
+  ],
+  "riesgo": "La torta tiene que aparecer antes del medio segundo.",
+  "prueba": {
+   "variable": "El texto del primer cuadro con «sandwich» contra uno sin texto",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "dos-abuelas",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "contraste",
+  "titulo": "Dos abuelas, el mismo segundo",
+  "en_una": "Dos abuelas despiden a un nieto en el mismo segundo: una dice «I love you» y la otra le grita que se abrigue y avise cuando llega, y las dos dijeron exactamente lo mismo.",
+  "hook": {
+   "visual": "Pantalla partida, un solo cronómetro arriba: una abuela abraza sonriendo; la otra apunta con una cuchara de madera y grita",
+   "texto": "Two grandmas. Same second. Both said “I love you.”",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Las dos hablan a la vez. Arriba 00:03, sin hora: Ohio y Rosario no tienen la misma",
+    "texto": "Two grandmas. Same second. Both said “I love you.”"
+   },
+   {
+    "t": 2,
+    "que": "Izquierda (Ohio)",
+    "texto": "I love you, sweetie."
+   },
+   {
+    "t": 3.5,
+    "que": "Derecha (Rosario), a los gritos, la cuchara en el aire",
+    "texto": "¡Abrigate! ¡Y avisame cuando llegues!"
+   },
+   {
+    "t": 6,
+    "que": "Abajo, la traducción que se va corrigiendo sola",
+    "texto": "Put a coat on! Text me when you get home! → I love you."
+   },
+   {
+    "t": 9,
+    "que": "Le mete un táper en la mano",
+    "texto": "Llevate esto. (Take this.) → I love you VERY much."
+   }
+  ],
+  "variantes": [
+   "Two dads. Same second. Both are crying.",
+   "Two bosses. Both just said “you’re fired.” One is smiling.",
+   "Two friends. Same second. Both said “congratulations.”",
+   "Two moms. Both saw your new haircut."
+  ],
+  "por_que": "La cuchara en alto y el cartel «I love you» se contradicen y hay que esperar la traducción. Cada cual reconoce a la suya.",
+  "a_quien": "A tu abuela, a tu mamá o al primo: «which one is ours?».",
+  "pruebas": [
+   "tiktok-7687274820421160214",
+   "tiktok-7632011161776475412",
+   "tiktok-7712931640007281933"
+  ],
+  "que_cambia": "De la comparación de dos países queda el mismo instante partido en dos. Nuevo: no compara palabras, compara qué se quiere decir.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos con pañuelo y anteojos, voz de Martina, formato versus que ya existe",
+  "duracion": 12,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "Cerca del juego de «pelea o pizza»: acá no se adivina nada, se traduce cariño. No publicarlos la misma semana.",
+  "prueba": {
+   "variable": "El cartel con «I love you» contra «One of them is angry. Which?»",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "tres-palabras-y-atendes",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "personaje",
+  "titulo": "Atendé con tres frases",
+  "en_una": "Te llama alguien que sólo habla castellano y la apuesta es aguantar la llamada entera con tres frases que sirven para todo: «dale», «mirá vos» y «y bueno».",
+  "hook": {
+   "visual": "Pantalla de llamada entrante que tiembla, el verde y el rojo listos; arriba, un medidor «phrases: 3»",
+   "texto": "Incoming call. You get three phrases. Survive.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Tiembla la llamada. Tres casilleros vacíos",
+    "texto": "Incoming call. You get three phrases. Survive."
+   },
+   {
+    "t": 2,
+    "que": "Atiende. Se llenan los casilleros",
+    "texto": "dale = ok · mirá vos = no way · y bueno = oh well"
+   },
+   {
+    "t": 4,
+    "que": "Pancho cuenta algo larguísimo a velocidad real; el otro sólo aprieta los tres botones",
+    "texto": "— ¡Se me rompió el termo! — Mirá vos. — ¿Salimos igual? — Dale. (My thermos broke! No way. Still going? Ok.)"
+   },
+   {
+    "t": 11,
+    "que": "Cae la pregunta que no encaja; el medidor titila",
+    "texto": "— ¿Y vos, qué me contás? (So what’s new with you?)"
+   },
+   {
+    "t": 13,
+    "que": "Pausa larguísima",
+    "texto": "— Y bueno… — ¡Claro, te entiendo! (Oh well… — Totally, I get you!)"
+   }
+  ],
+  "variantes": [
+   "He faked a whole dinner with two phrases.",
+   "You’re on speaker with her dad. Three buttons. Go.",
+   "I understood nothing and they invited me to the wedding.",
+   "Only these three phrases work. Pick up."
+  ],
+  "por_que": "Una llamada entrante en la pantalla del teléfono propio da un sobresalto antes de pensar, y un medidor con tres frases cuenta las reglas sin sonido.",
+  "a_quien": "A quien le tiene pánico a hablar por teléfono en español: «three phrases. you’re fine».",
+  "pruebas": [
+   "tiktok-7704098241997966605",
+   "youtube-xfhUywg4crM",
+   "tiktok-7704370301781462294",
+   "comentario: I feel so bilingual I understood everything without reading (3.635 me gusta)"
+  ],
+  "que_cambia": "De «cuánto chino hablaría por $1» queda la regla que limita cuánto se habla. Nuevo: es una llamada que sigue, y el otro queda contento.",
+  "se_hace": "hoy",
+  "con": "Grabación de una llamada real con Pancho en la app; botones superpuestos",
+  "duracion": 15,
+  "cta": "adentro: la pantalla de la llamada es la app",
+  "verificar": [
+   "Los diálogos son de ejemplo: van los de la llamada real grabada en la app"
+  ],
+  "riesgo": "Una notificación falsa muy parecida al sistema puede caer mal: que se vea que es Pancho.",
+  "prueba": {
+   "variable": "El medidor visible desde el segundo 0 contra la llamada sola",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s; nuevos seguidores por 1.000 vistas"
+  },
+  "revisado": "ojo: si la llamada es real, lo que dice Pancho sale de la grabación y no del guion."
+ },
+ {
+  "id": "palabra-para-ella",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Hay una palabra para ella",
+  "en_una": "En un living con todos de remera hay una envuelta en cuatro mantas, y en castellano esa persona tiene nombre: friolenta, la que siempre tiene frío.",
+  "hook": {
+   "visual": "Todos de remera y abanico en el sillón; en la punta, un bulto de cuatro mantas del que sólo salen dos ojos",
+   "texto": "English has no word for her. You know her.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El bulto de mantas tiembla al lado de un ventilador prendido",
+    "texto": "English has no word for her. You know her."
+   },
+   {
+    "t": 2,
+    "que": "La mano de ella sale, sube el aire a 80 °F y vuelve a entrar",
+    "texto": "She wears a sweater to the beach."
+   },
+   {
+    "t": 4.5,
+    "que": "La palabra sube letra por letra, también con bufanda",
+    "texto": "FRIOLENTA: the one who’s always cold."
+   },
+   {
+    "t": 6.5,
+    "que": "Al lado aparece él, en cuero, abriendo la ventana",
+    "texto": "CALUROSO: always hot. She married him."
+   }
+  ],
+  "variantes": [
+   "Dad’s up at 5 on Sundays? Spanish has a verb.",
+   "Too sweet to finish? Spanish has a verb for that.",
+   "Wearing new shoes today? Spanish has a verb.",
+   "That friend who can’t sleep after coffee? There’s a word."
+  ],
+  "por_que": "No pregunta por una palabra: muestra una persona que todos tienen y dice que le falta el nombre. El segundo personaje hace que se lo mandes a la pareja.",
+  "a_quien": "A la amiga de las mantas o a tu pareja: «found your word».",
+  "pruebas": [
+   "tiktok-7649552014128499982",
+   "tiktok-7649208715924589838",
+   "tiktok-7712931640007281933"
+  ],
+  "que_cambia": "De «la palabra más difícil de traducir» queda el hueco del inglés. Nuevo: primero está la persona, dibujada, y la palabra llega como apodo.",
+  "se_hace": "hoy",
+  "con": "Pancho y tres amigos dibujados, mantas, texto cinético",
+  "duracion": 9,
+  "cta": "ninguno",
+  "verificar": [
+   "En el sur de Estados Unidos algunos dicen «cold-natured»: si lo comentan, darles la razón"
+  ],
+  "riesgo": "No decir que la palabra existe sólo en Argentina: es de todo el español.",
+  "prueba": {
+   "variable": "El cartel: «You know her» contra «Tag her»",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "te-contesto-ja",
+  "area": "espanol",
+  "tipo": "hook",
+  "lente": "comentario",
+  "titulo": "Contestó “ja”",
+  "en_una": "Ella contesta el mejor chiste del mundo con un solo «ja», y hay que contar las letras de la risa escrita para saber qué tan mal estás.",
+  "hook": {
+   "visual": "Un chat: tu chiste de cinco renglones y abajo una única burbuja chiquita: «ja»; una lupa encima cuenta 2 letras",
+   "texto": "She texted “ja.” Two letters. You’re in trouble.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La lupa sobre «ja»: 2",
+    "texto": "She texted “ja.” Two letters. You’re in trouble."
+   },
+   {
+    "t": 2,
+    "que": "La regla aparece al costado, de 2 a 20 letras",
+    "texto": "In Spanish, ja = ha. Count the letters."
+   },
+   {
+    "t": 3.5,
+    "que": "Se llenan los escalones",
+    "texto": "ja: it wasn’t funny · jaja: she’s being nice · jajaja: ok, funny · JAJAJAJA: she showed her friends"
+   },
+   {
+    "t": 8,
+    "que": "Llega otra burbuja",
+    "texto": "jsjsjsjs = she’s laughing too hard to type"
+   },
+   {
+    "t": 10,
+    "que": "Y al final, la peor",
+    "texto": "jaja dale = this conversation is over"
+   }
+  ],
+  "variantes": [
+   "He put a period after “ok.” Here’s what it means.",
+   "She typed for 4 minutes and sent “dale.”",
+   "My boss texted “mmm.” Should I pack?",
+   "She’s laughing in German? No. Look closer."
+  ],
+  "por_que": "La burbuja mínima abajo de un chiste largo se entiende en cualquier idioma como un desastre. Después es una escala donde cada uno busca su última respuesta.",
+  "a_quien": "A quien te contesta siempre «haha»: «what level is this».",
+  "pruebas": [
+   "youtube-TLXVJy4K9u0",
+   "youtube-LwaBvsV6-yc",
+   "youtube-RxcRXI72ps8",
+   "comentario: JAJAJAJAJAJA, ni Netflix se animó a tanta serie"
+  ],
+  "que_cambia": "De la tabla de lo que quiere decir tu «ok» queda medir una respuesta mínima. Nuevo: el sistema es contar letras y sirve para leer mensajes de verdad.",
+  "se_hace": "hoy",
+  "con": "Chat dibujado propio, regla con números, texto cinético",
+  "duracion": 12,
+  "cta": "ninguno",
+  "verificar": [
+   "La escala es humor: no presentarla como regla"
+  ],
+  "riesgo": "Quien no sabe que la J suena H necesita el segundo 2 para entrar.",
+  "prueba": {
+   "variable": "Primer cuadro: «ja» solo contra «ja» con el chiste largo arriba",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s; comentarios por 1.000 vistas"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "nombre-denegado",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Nombre: denegado",
+  "en_una": "Un sello cae sobre nombres yanquis, Carter, Parker, Mason, porque en Argentina la ley no deja usar un apellido como nombre de pila.",
+  "hook": {
+   "visual": "Partida de nacimiento con el nombre CARTER y un sello rojo que cae en seco: DENIED",
+   "texto": "Baby name: CARTER. DENIED. Is yours next?",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sello sobre CARTER",
+    "texto": "Baby name: CARTER. DENIED. Is yours next?"
+   },
+   {
+    "t": 1.2,
+    "que": "Sellos rápidos: PARKER, MASON, COOPER",
+    "texto": "DENIED. DENIED. DENIED."
+   },
+   {
+    "t": 3.5,
+    "que": "La mano muestra el renglón de la ley",
+    "texto": "Argentine law, on paper: no last names as first names."
+   },
+   {
+    "t": 6,
+    "que": "Más reglas, con su sello",
+    "texto": "4 first names? DENIED (max 3). Same name as your sister? DENIED."
+   },
+   {
+    "t": 9,
+    "que": "JUAN. El sello duda… APPROVED. Entran quince Juanes a la fila",
+    "texto": "Juan. Next. Juan. Next."
+   }
+  ],
+  "variantes": [
+   "This passport photo got rejected. Guess why.",
+   "Your dog’s name: APPROVED. Yours: not so much.",
+   "The judge read the baby’s name twice.",
+   "They wanted to name him after a car. Stamp."
+  ],
+  "por_que": "El sello rojo cae sobre un nombre que está en todas las salitas de Estados Unidos, y todos esperan ver si cae sobre el suyo. La regla llega a los tres segundos.",
+  "a_quien": "Al Carter, el Cooper o el Mason que conocés: «you’re illegal in Argentina lol».",
+  "pruebas": [
+   "tiktok-7707614308506570016",
+   "tiktok-7709623031320169742",
+   "pregunta: argentinian women names",
+   "pregunta: why do argentinians have italian names"
+  ],
+  "que_cambia": "Del sketch del examen de ciudadanía queda la ventanilla que decide. Nuevo: la regla es real y el que mira busca su nombre.",
+  "se_hace": "hoy",
+  "con": "Texto cinético, papel y sello; Pancho empleado público",
+  "duracion": 12,
+  "cta": "ninguno",
+  "verificar": [
+   "Vigente: art. 63 inc. b del Código Civil y Comercial de 2015 (hasta tres prenombres, sin apellidos, sin repetir el primero de un hermano vivo). La lista vieja ya no existe y cada registro decide: no sacar «on paper»"
+  ],
+  "riesgo": "Un argentino puede comentar que conoce a un Mason: contestar con el artículo y «on paper».",
+  "prueba": {
+   "variable": "El nombre del primer sello: CARTER contra PARKER",
+   "numero": "Comentarios por 1.000 vistas y envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ojo: la regla está vigente pero cada registro la aplica a su manera; dejar «on paper» en pantalla."
+ },
+ {
+  "id": "monstruo-de-las-dos",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "El monstruo de las dos de la tarde",
+  "en_una": "En el Litoral argentino hay un monstruo que sólo sale a la siesta, a pleno sol, a buscar chicos que no duermen, y el final explica a quién le convenía inventarlo.",
+  "hook": {
+   "visual": "Calle de pueblo a pleno sol, todas las persianas bajas, nadie; reloj 2:00 PM y una sombra larga de ala ancha que dobla la esquina",
+   "texto": "This monster only comes out at 2 p.m.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La sombra avanza sola por la vereda vacía",
+    "texto": "This monster only comes out at 2 p.m."
+   },
+   {
+    "t": 2,
+    "que": "Una cortina: dos ojos de nene; una mano grande lo baja de un tirón",
+    "texto": "It takes kids who won’t nap."
+   },
+   {
+    "t": 4.5,
+    "que": "El nombre, en letra de cuento de terror",
+    "texto": "LA SOLAPA. Northeast Argentina."
+   },
+   {
+    "t": 7,
+    "que": "Adentro: los padres roncando, felices; la mamá abre un ojo y sonríe",
+    "texto": "Who started the legend? Yeah."
+   }
+  ],
+  "variantes": [
+   "There’s a light on this road that follows you home.",
+   "Don’t whistle at night here. Grandma’s rule, not mine.",
+   "Every full moon, the seventh son gets nervous.",
+   "The scariest hour in this town is nap time."
+  ],
+  "por_que": "Un monstruo de día da vuelta lo que uno espera, y el pueblo vacío a pleno sol se ve raro sin sonido. El remate es el de cualquier padre cansado.",
+  "a_quien": "A un amigo con hijos chicos: «we need this monster».",
+  "pruebas": [
+   "tiktok-7708134931821513997",
+   "tiktok-7705924292466232597",
+   "pregunta: argentina culture and traditions"
+  ],
+  "que_cambia": "Del «lugar que nadie conoce» queda la leyenda señalada en un lugar real. Nuevo: un monstruo con horario y un motivo de padres.",
+  "se_hace": "hoy",
+  "con": "Pancho y pueblo dibujados, sombra, tipografía de terror",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "Es leyenda sobre todo de Entre Ríos y cambia según quién la cuenta (señora de sombrero grande, a veces hasta protectora); el final es chiste"
+  ],
+  "riesgo": "Si asusta en serio, se pierde el chiste: el reloj de las 2 tiene que verse siempre.",
+  "prueba": {
+   "variable": "«monster» contra «ghost» en el primer cartel",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "no-llueve",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "No está lloviendo",
+  "en_una": "Día de sol, Pancho con paraguas abajo de los árboles y gotas que caen igual: no llueve, son las tipas de Buenos Aires, y lo que gotea es peor de lo que pensás.",
+  "hook": {
+   "visual": "Vereda seca y sol, pero bajo los árboles la gente corre con un diario en la cabeza y las gotas caen sobre un auto",
+   "texto": "It’s not raining. Do NOT look up.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sol al fondo, gotas en primer plano; Pancho saca la lengua para probar",
+    "texto": "It’s not raining. Do NOT look up."
+   },
+   {
+    "t": 2,
+    "que": "La cámara sube por el tronco hasta las flores amarillas",
+    "texto": "It’s the trees. Every spring, in Buenos Aires."
+   },
+   {
+    "t": 4.5,
+    "que": "Zoom a la rama: espuma blanca",
+    "texto": "Except… it’s not the trees."
+   },
+   {
+    "t": 6,
+    "que": "Bichito que saluda",
+    "texto": "It’s tiny bugs. Peeing."
+   },
+   {
+    "t": 7.5,
+    "que": "Pancho, con la lengua todavía afuera, muy quieto",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "Smells like rain. It’s sunny. Something’s wrong.",
+   "That’s not snow. It’s 95°F.",
+   "Everyone here parks in the sun on purpose. Why?",
+   "Don’t stand under this tree. Ask him why."
+  ],
+  "por_que": "Dos cosas que no van juntas, sol y gotas, y una orden de no mirar. La respuesta llega en dos escalones y el segundo da asco y risa.",
+  "a_quien": "A quien se sienta siempre abajo de un árbol: «never again».",
+  "pruebas": [
+   "tiktok-7669519069644606741",
+   "tiktok-7705924292466232597",
+   "tiktok-7708075521271205151"
+  ],
+  "que_cambia": "De «sin contexto» queda la imagen que no cierra. Nuevo: hay una explicación real y empeora.",
+  "se_hace": "hoy",
+  "con": "Pancho dibujado; si hay celular en Buenos Aires entre fines de octubre y diciembre, mejor el plano real de una calle de tipas",
+  "duracion": 9,
+  "cta": "ninguno",
+  "verificar": [
+   "El bicho es la chicharrita de la espuma, octubre a diciembre: «peeing» es forma de decir, larga savia casi agua"
+  ],
+  "riesgo": "Estacional: sirve hasta fines de diciembre, vuelve en octubre.",
+  "prueba": {
+   "variable": "«Do NOT look up» contra «Why is everyone running?»",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "conta-los-perros",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "trasplante",
+  "titulo": "Contá los perros",
+  "en_una": "Un paseador de Buenos Aires cruza la pantalla con un montón de correas: contá los perros en tres segundos, porque uno no es un perro.",
+  "hook": {
+   "visual": "Un paseador tirado por un abanico de correas cruza la vereda al trote; arriba, un cronómetro 3-2-1",
+   "texto": "Count the dogs. One of them isn’t.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El grupo entra y cruza en tres segundos, sin parar",
+    "texto": "Count the dogs. One of them isn’t."
+   },
+   {
+    "t": 3,
+    "que": "Pantalla vacía, quedan las correas",
+    "texto": "7? 8? 9?"
+   },
+   {
+    "t": 4.5,
+    "que": "Vuelve el cuadro congelado, los números caen sobre cada uno; el 8 es Pancho, con la lengua afuera",
+    "texto": "7 dogs. 1 capybara. He’s here for the walk."
+   },
+   {
+    "t": 7.5,
+    "que": "El paseador, tranquilo",
+    "texto": "In Buenos Aires this is a job. The limit is 8 dogs per person."
+   },
+   {
+    "t": 9,
+    "que": "Pancho se esconde atrás del galgo: se achica un poco",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "Find the one who isn’t Argentine. 3 seconds.",
+   "Nine people at this table. One isn’t family.",
+   "Count the empanadas. Now count again.",
+   "12 leashes. 11 dogs. Who’s holding the other end?"
+  ],
+  "por_que": "Contar es una tarea que el ojo empieza sola, y «uno no es» obliga a mirar de nuevo. La respuesta cae congelada y con números, así que se puede discutir.",
+  "a_quien": "A quien se cree observador: «how many, no cheating».",
+  "pruebas": [
+   "tiktok-7710349051161627926",
+   "tiktok-7705751777899007254"
+  ],
+  "que_cambia": "De las naranjas queda contar algo obvio y errar. Nuevo: se mueve, dura tres segundos y el intruso tiene cara.",
+  "se_hace": "hoy",
+  "con": "Siete perros dibujados y Pancho; animación de una pasada",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "El máximo de 8 sale del decreto porteño 1972/2001; había otra ley en trámite en 2026: mirar antes de publicar"
+  ],
+  "riesgo": "Si Pancho se ve enseguida no hay juego: lo tapa el perro más grande.",
+  "prueba": {
+   "variable": "Con la trampa en el cartel («One of them isn’t») contra «Count the dogs» solo",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s; comentarios por 1.000 vistas"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "si-llega-a-100",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Si llega a 212 pierdo cinco amigos",
+  "en_una": "Una pava en el fuego con un termómetro gigante que sube grado por grado: si hierve, los cinco que esperan mate se levantan y se van.",
+  "hook": {
+   "visual": "Pava en la hornalla, número enorme subiendo 158… 159… 160 °F; detrás, cinco caras mirando fijo",
+   "texto": "If this hits 212°F, I lose five friends.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El número sube, las caras se inclinan",
+    "texto": "If this hits 212°F, I lose five friends."
+   },
+   {
+    "t": 2,
+    "que": "Zona verde en el termómetro",
+    "texto": "165–175: perfect for mate."
+   },
+   {
+    "t": 4,
+    "que": "Suena el teléfono. Él atiende y se da vuelta. El número acelera",
+    "texto": "180… 190… 200…"
+   },
+   {
+    "t": 7,
+    "que": "Silbido. 212. Se abre el plano: cinco sillas vacías todavía moviéndose",
+    "texto": "Boiled water burns the mate."
+   },
+   {
+    "t": 9,
+    "que": "Vuelve uno. Trae su propio termo",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "If this timer hits zero, nobody comes back on Sunday.",
+   "8 seconds left before the whole asado blames him.",
+   "This cup gets passed to 6 people. It’s at 5.",
+   "The ice is melting and he’s still telling the story."
+  ],
+  "por_que": "Un número que sube hacia un límite con castigo anunciado no se deja a la mitad. Las caras atrás cuentan sin sonido que es grave.",
+  "a_quien": "Al que hierve el agua del café y se olvida: «this is why».",
+  "pruebas": [
+   "youtube-xQn-7MwoZMM",
+   "tiktok-7685846253049072917",
+   "youtube-OVKo0zEu4bI",
+   "pregunta: what do argentinians drink with a straw"
+  ],
+  "que_cambia": "De «lavar la yerba es pecado» queda la falta contra el mate. Nuevo: se ve venir grado por grado y el castigo son sillas vacías.",
+  "se_hace": "hoy",
+  "con": "Pancho y amigos dibujados, pava, número animado",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "«Yerba» no aparece: en inglés, mate"
+  ],
+  "riesgo": "Con grados Celsius no lo entiende el público: todo en Fahrenheit.",
+  "prueba": {
+   "variable": "El castigo del cartel: «five friends» contra «I’m out of the family»",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "paren-al-abuelo",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Que alguien frene al abuelo",
+  "en_una": "Una mano llena una copa de buen vino tinto y otra mano, con un sifón, le apunta: en Argentina el vino con soda es de domingo, y cada chorro le duele a alguien.",
+  "hook": {
+   "visual": "Primer plano: copa de tinto y la punta de un sifón a dos centímetros; el dedo empieza a apretar",
+   "texto": "Someone stop Grandpa. That’s a $40 wine.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El dedo aprieta: cámara lenta",
+    "texto": "Someone stop Grandpa. That’s a $40 wine."
+   },
+   {
+    "t": 2,
+    "que": "Chorro. Espuma rosa. Cara del que la trajo de regalo",
+    "texto": "Too late."
+   },
+   {
+    "t": 3.5,
+    "que": "Cae un cubito de hielo",
+    "texto": "Oh no. Ice."
+   },
+   {
+    "t": 5,
+    "que": "El abuelo prueba, asiente, sirve a todos",
+    "texto": "Vino con soda: wine and seltzer. Every Sunday lunch."
+   },
+   {
+    "t": 8,
+    "que": "El del regalo prueba. Larga pausa. Extiende la copa otra vez",
+    "texto": "…ok."
+   }
+  ],
+  "variantes": [
+   "He’s cutting the spaghetti. Look at his wife’s face.",
+   "She put a banana on the milanesa. Keep watching.",
+   "He’s about to put a chickpea pancake on that pizza.",
+   "Grandma just poured cola into her fernet. On purpose."
+  ],
+  "por_que": "Es una acción sin terminar que a medio mundo le parece un crimen, con el precio a la vista. El arrepentido del final le da la razón al abuelo.",
+  "a_quien": "Al amigo que gira la copa y huele: «don’t watch this».",
+  "pruebas": [
+   "tiktok-7676478988633656609",
+   "tiktok-7675111179131424020",
+   "tiktok-7326578449840164128"
+  ],
+  "que_cambia": "De la gente que le pone lo prohibido a la comida queda el horror del testigo. Nuevo: el testigo termina pidiendo más.",
+  "se_hace": "grabar",
+  "con": "Sifón de soda, una copa, vino tinto, dos manos; celular apoyado en la mesa",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "La banana es la de la suprema Maryland; la fainá va arriba de la pizza"
+  ],
+  "riesgo": "No mostrar marcas ni gente tomando de más; algunas plataformas bajan el alcance a lo que muestra alcohol.",
+  "prueba": {
+   "variable": "El precio en el cartel contra el cartel sin precio",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "lee-los-horarios",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Leé los horarios",
+  "en_una": "Una invitación de casamiento elegante cuyo programa parece normal hasta que leés los horarios: cena a las once de la noche, carnaval a las tres, desayuno a las cinco y media.",
+  "hook": {
+   "visual": "Invitación de casamiento, letra cursiva; un dedo baja por los horarios y se frena en uno",
+   "texto": "Read this wedding invitation. Slowly. Check the times.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El dedo se frena en «Dinner 11:00 PM»",
+    "texto": "Read this wedding invitation. Slowly. Check the times."
+   },
+   {
+    "t": 2.5,
+    "que": "Baja",
+    "texto": "1:30 AM: dessert. 3:00 AM: carnival (hats provided)."
+   },
+   {
+    "t": 5,
+    "que": "Corte al salón: la abuela con peluca de colores y silbato, a las 3:07",
+    "texto": "A pretty normal Argentine wedding."
+   },
+   {
+    "t": 7.5,
+    "que": "Último renglón",
+    "texto": "5:30 AM: breakfast. Then you may go."
+   },
+   {
+    "t": 9.5,
+    "que": "RSVP: dos casilleros",
+    "texto": "☐ I’ll be there ☐ I’m 34 and I need sleep"
+   }
+  ],
+  "variantes": [
+   "The ice cream shop delivers. It’s 1 a.m.",
+   "This 15th birthday invitation ends at 6 a.m.",
+   "Find what’s wrong with this restaurant’s hours.",
+   "It’s 11 p.m. Who brought a toddler? Everyone."
+  ],
+  "por_que": "La orden de leer despacio convierte un papel en un juego y el error está en un número que se ve sin sonido. Sirve para decidir con quién irías.",
+  "a_quien": "A tu pareja o a quien se duerme a las diez: «would you survive this?».",
+  "pruebas": [
+   "tiktok-7713209573527538958",
+   "youtube-obAEktYv3hU",
+   "pregunta: argentina culture and traditions"
+  ],
+  "que_cambia": "De «mi primer cumple argentino» queda el asombro del invitado. Nuevo: no lo cuenta nadie, está escrito en la invitación.",
+  "se_hace": "hoy",
+  "con": "Tarjeta en texto cinético, Pancho abuela con peluca",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [
+   "Horarios de casamiento de noche; hay cada vez más de día: no decir «all»"
+  ],
+  "riesgo": "Los números tienen que verse enormes o es un papel más.",
+  "prueba": {
+   "variable": "«Slowly» con dedo que baja contra la tarjeta entera quieta",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "dos-puntos-un-pais",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "tendencia",
+  "titulo": "Dos puntos, un país",
+  "en_una": "Un mapa con un punto en Cuba y otro en Irlanda del Norte: a esas dos distancias del ecuador, pero para el otro lado, empieza y termina Argentina.",
+  "hook": {
+   "visual": "Mapa del Atlántico norte; caen dos chinches, una en Cuba y otra en Irlanda del Norte, de cada una sale una línea horizontal y un hilo rojo vertical mide de una línea a la otra",
+   "texto": "One country is this tall. Flip the map.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Las chinches, las dos líneas y el hilo vertical",
+    "texto": "One country is this tall. Flip the map."
+   },
+   {
+    "t": 2,
+    "que": "El globo gira cabeza abajo; el hilo cae sobre Sudamérica",
+    "texto": "Cuba’s latitude to Northern Ireland’s, but south: Argentina."
+   },
+   {
+    "t": 5,
+    "que": "Arriba: Pancho en ojotas. Abajo: Pancho con gorro de lana",
+    "texto": "Top: flip-flops. Bottom: penguins."
+   },
+   {
+    "t": 7.5,
+    "que": "Dos números",
+    "texto": "About 2,300 miles. Same flag. Same “che.”"
+   }
+  ],
+  "variantes": [
+   "This glacier and this jungle have the same flag.",
+   "Three cities, one beach. Guess how far apart.",
+   "Snow here. Toucans here. Same passport.",
+   "Bottom of the world. Someone’s having a croissant there."
+  ],
+  "por_que": "El hilo entre dos alturas imposibles parece un error del mapa y se entiende sin sonido. La vuelta del globo lo resuelve en dos segundos.",
+  "a_quien": "Al que dice «Argentina is basically Mexico, right?»: «look at the size of it».",
+  "pruebas": [
+   "tiktok-7708075521271205151",
+   "youtube-ukg1ZnhfWNg",
+   "tiktok-7711718710658059542"
+  ],
+  "que_cambia": "De la geografía que se vuelve viral queda la chinche en el mapa. Nuevo: se da vuelta el mundo y se mide con lugares que el yanqui ubica.",
+  "se_hace": "hoy",
+  "con": "Globo simple animado, dos chinches, Pancho en dos climas",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "Es latitud: el hilo va vertical, porque de Cuba a Irlanda en diagonal hay más de 4.000 millas",
+   "Arriba va la selva de Salta (Salvador Mazza, 22° S), no La Quiaca, que es puna y fría; abajo, Ushuaia (54,8° S)",
+   "El mapa no dibuja fronteras ni islas del Atlántico sur"
+  ],
+  "riesgo": "Cualquier mapa con islas abre una pelea política: sólo puntos.",
+  "prueba": {
+   "variable": "Cuba–Irlanda contra otro par que se entienda (Havana–Alaska)",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ojo: es latitud y no distancia; con el hilo en diagonal sería falso."
+ },
+ {
+  "id": "no-se-puede-mover",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "No se puede mover",
+  "en_una": "Alguien lleva 84 minutos parado en una pata con un sándwich en el aire porque así estaba cuando su equipo metió el gol, y nadie de la casa tiene permitido moverse.",
+  "hook": {
+   "visual": "Pancho congelado en una pata, sándwich a medio morder, transpirando, frente a una tele que no se ve; cronómetro 84:12 que cuenta desde el gol",
+   "texto": "He hasn’t moved in 84 minutes. We’re winning.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Le tiembla la pata. Nadie lo toca",
+    "texto": "He hasn’t moved in 84 minutes. We’re winning."
+   },
+   {
+    "t": 2,
+    "que": "Se abre el plano: la tía trabada en la puerta del baño, el abuelo con la sopa en el aire, el perro sentado raro",
+    "texto": "Nobody moves. That’s how we scored."
+   },
+   {
+    "t": 4.5,
+    "que": "La palabra, en voz muy baja",
+    "texto": "Argentina calls it a cábala: a lucky ritual you can’t break."
+   },
+   {
+    "t": 7,
+    "que": "Una mosca se le para en la nariz a Pancho. Pestañea. Grito de la tele. Todos lo miran",
+    "texto": "…it was you."
+   }
+  ],
+  "variantes": [
+   "She’s been in the bathroom since the goal. She stays.",
+   "Nobody sits in that chair. It has 3 trophies.",
+   "He’s worn the same socks since June. They work.",
+   "Don’t wake him up. We score when he sleeps."
+  ],
+  "por_que": "Un cuerpo quieto en una pose imposible y un reloj piden una explicación, y el que mira deporte se reconoce al instante. La mosca amenaza todo el tiempo.",
+  "a_quien": "Al que usa la misma camiseta todos los partidos: «don’t move».",
+  "pruebas": [
+   "tiktok-7685846253049072917",
+   "tiktok-7704059356794375438",
+   "comentario: he’s supposed to not move 😭 (2.112 me gusta)"
+  ],
+  "que_cambia": "De pagarle a alguien para que aguante un minuto queda el cuerpo contra el reloj. Nuevo: nadie paga, aguanta por superstición y hay una casa entera en riesgo.",
+  "se_hace": "hoy",
+  "con": "Pancho y familia dibujados en pose fija, reloj, mosca",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "La tele no se muestra y no se nombra ningún equipo ni partido real.",
+  "prueba": {
+   "variable": "El reloj: 84 minutos contra 12 minutos",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "que-sea-helado",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Por favor, que sea helado",
+  "en_una": "Una mano saca del freezer un pote de helado, lo abre de a poco rogando que sea helado, y es la mentira que hay en todas las casas.",
+  "hook": {
+   "visual": "Pote de helado de freezer con escarcha, dos manos que empiezan a levantar la tapa, muy despacio",
+   "texto": "Please be ice cream. Please be ice cream.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La tapa cruje, sube un centímetro",
+    "texto": "Please be ice cream. Please be ice cream."
+   },
+   {
+    "t": 2.5,
+    "que": "Se abre: un bloque de lentejas con una cinta de papel escrita a mano",
+    "texto": "Lentejas. (Lentils.) 2023."
+   },
+   {
+    "t": 4,
+    "que": "Segundo pote. Más rápido",
+    "texto": "Salsa. (Sauce.)"
+   },
+   {
+    "t": 5.5,
+    "que": "Lata de galletitas sin marca: hilos y agujas. Cajón: otro pote",
+    "texto": "Every grandma. Every country."
+   },
+   {
+    "t": 7.5,
+    "que": "Último pote, chiquito, al fondo. Es helado. Con un cartel",
+    "texto": "No tocar. (Don’t touch.)"
+   }
+  ],
+  "variantes": [
+   "That’s a cookie tin. You already know.",
+   "Please be my size. Please be my size.",
+   "It says “butter.” It has never been butter.",
+   "Please be a person. Please be a person. (customer service)"
+  ],
+  "por_que": "La tapa sube y todos ya perdieron esa apuesta alguna vez. El ruego escrito es lo que uno piensa, no un título.",
+  "a_quien": "A tus hermanos: «mom’s freezer».",
+  "pruebas": [
+   "tiktok-7692242333890252063",
+   "tiktok-7709298837269024021",
+   "tendencia: «it’s finally full! Time to open it up!», 3,4 M (virlo, noviembre)"
+  ],
+  "que_cambia": "De «por fin se abre» queda la tapa en primer plano. Nuevo: adentro está lo que todos temen y al final gana uno.",
+  "se_hace": "grabar",
+  "con": "Dos potes de helado, lentejas, una lata, cinta de papel",
+  "duracion": 9,
+  "cta": "ninguno",
+  "verificar": [
+   "Pote y lata sin marca, ni parecidos a una"
+  ],
+  "riesgo": "Sin escarcha y sin luz de heladera parece publicidad de helado.",
+  "prueba": {
+   "variable": "La velocidad de la tapa: 2,5 s contra 1,2 s hasta ver qué hay",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "uno-por-ciento",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "1 % y un audio de seis minutos",
+  "en_una": "Estás perdido en la calle con 1 % de batería y la dirección está adentro de un audio de seis minutos de una amiga que arranca por otro lado.",
+  "hook": {
+   "visual": "Teléfono en la mano, noche, lluvia en la pantalla: batería 1 % en rojo y un mensaje de voz de 6:12",
+   "texto": "1% battery. The address is in this voice note.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El dedo duda sobre el play: 6:12",
+    "texto": "1% battery. The address is in this voice note."
+   },
+   {
+    "t": 2.3,
+    "que": "Play. Voz alegre, velocidad 2x",
+    "texto": "Uh, no sabés lo que me pasó. (You won’t believe what happened.)"
+   },
+   {
+    "t": 4.5,
+    "que": "Adelanta a 3:00",
+    "texto": "…y ahí mi prima, ¿te acordás de mi prima? (remember my cousin?)"
+   },
+   {
+    "t": 7,
+    "que": "Adelanta a 6:05",
+    "texto": "Bueno, la dirección es… (so, the address is…)"
+   },
+   {
+    "t": 8.5,
+    "que": "Negro. En el reflejo, tu cara. Se prende la luz de la puerta que tenías atrás",
+    "texto": null
+   }
+  ],
+  "variantes": [
+   "2 minutes of parking left. He’s telling the long version.",
+   "The password is somewhere in this 40-message rant.",
+   "One bar of signal. She sent a video. Not text.",
+   "Your stop is next. “Wait, here’s the best part.”"
+  ],
+  "por_que": "Dos números que no pueden convivir, 1 % y 6:12, cuentan el problema entero sin sonido, y todos tienen a esa persona en el teléfono.",
+  "a_quien": "A la amiga de los audios eternos: «this will be your fault».",
+  "pruebas": [
+   "tiktok-7709298837269024021",
+   "youtube-DGJBJ_XvgvE",
+   "tendencia: «The type of stuff that only happens when you’re already mad» (virlo, 39 M)"
+  ],
+  "que_cambia": "De «cuando te pasa esto» queda la molestia chica reconocible. Nuevo: tiene reloj y el castellano entra como la voz de la amiga.",
+  "se_hace": "hoy",
+  "con": "Pantalla de teléfono dibujada, voz de Martina, texto cinético",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "Chat sin logos ni parecido a una app"
+  ],
+  "riesgo": "Que los subtítulos no tapen la batería, que es el reloj.",
+  "prueba": {
+   "variable": "El segundo número: 6:12 contra 2:40",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "aguanta-el-aire",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "trasplante",
+  "titulo": "Aguantá el aire",
+  "en_una": "Te desafía a no respirar hasta que se calle un tipo que está gritando una sola vocal, que recién a los dieciséis segundos resulta ser un gol.",
+  "hook": {
+   "visual": "Boca abierta enorme, cara cada vez más colorada, una fila de letras O que sale y da vueltas por la pantalla; cronómetro",
+   "texto": "Hold your breath until he stops.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Las O ya están saliendo. Cronómetro desde 0",
+    "texto": "Hold your breath until he stops."
+   },
+   {
+    "t": 2,
+    "que": "Las O hacen un nudo en la pantalla",
+    "texto": "You can still quit."
+   },
+   {
+    "t": 8,
+    "que": "Cronómetro en 8: alguien le alcanza agua, la toma sin parar",
+    "texto": "00:08. Your grandma would’ve quit."
+   },
+   {
+    "t": 16,
+    "que": "La cámara retrocede por la fila de O hasta la primera letra: una G",
+    "texto": "GOOOOOOOL"
+   },
+   {
+    "t": 19,
+    "que": "Toma aire. Todos respiran. Vuelve a abrir la boca",
+    "texto": "Replay. Oh no."
+   }
+  ],
+  "variantes": [
+   "Don’t blink until the dog does.",
+   "Hold a note with him. He’s been going since Tuesday.",
+   "Keep a straight face until the kettle screams.",
+   "Match his speed. It’s only one sentence."
+  ],
+  "por_que": "Le da al cuerpo algo que hacer en la primera palabra, se puede ganar o perder y no hace falta saber nada. Saber qué grita llega al final.",
+  "a_quien": "Al que siempre compite: «I got 19. beat it».",
+  "pruebas": [
+   "tiktok-7685846253049072917",
+   "tiktok-7710349051161627926",
+   "tiktok-7705751777899007254"
+  ],
+  "que_cambia": "Del desafío con cronómetro queda aguantar algo. Nuevo: lo hacés vos del otro lado y el final descubre la palabra.",
+  "se_hace": "grabar",
+  "con": "Voz del fundador gritando 18–20 s (no la de un relator), Pancho con la boca abierta, letras animadas",
+  "duracion": 20,
+  "cta": "ninguno",
+  "verificar": [
+   "El cronómetro en pantalla corre igual que el video",
+   "Nada de audio de relatores ni de partidos reales"
+  ],
+  "riesgo": "Si el grito se corta o suena repetido se nota: hace falta una toma entera.",
+  "prueba": {
+   "variable": "Duración del grito: 12 s contra 20 s",
+   "numero": "% que llega al final y comentarios con un número, por 1.000 vistas"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "mano-abrazo-o-que",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "contraste",
+  "titulo": "¿Mano, abrazo o qué?",
+  "en_una": "Dos personas se acercan, una con la mano extendida y la otra con los brazos abiertos, y el cuadro se congela un segundo antes del desastre para que elijas.",
+  "hook": {
+   "visual": "Dos personajes a medio metro, uno con la mano, otro con los brazos abiertos; todo congelado y un cursor que titila en el medio",
+   "texto": "Handshake or hug? You have one second. Wrong.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Congelado; las dos opciones titilan",
+    "texto": "Handshake or hug? You have one second. Wrong."
+   },
+   {
+    "t": 2,
+    "que": "Se descongela: la mano se clava en una panza, la frente en una pera. Repetición en tres ángulos, como un deporte",
+    "texto": "Attempt 1"
+   },
+   {
+    "t": 5,
+    "que": "Otro intento: los dos cambian a la vez",
+    "texto": "Attempt 2"
+   },
+   {
+    "t": 7,
+    "que": "Entra un tercero, argentino: un beso en la mejilla a cada uno y sigue",
+    "texto": "Argentina solved this. One kiss. Everyone. Next."
+   },
+   {
+    "t": 10,
+    "que": "Beso al perro y al que traía la pizza",
+    "texto": "Chau. (Bye.)"
+   }
+  ],
+  "variantes": [
+   "Same door. Both said “after you.” It’s been an hour.",
+   "He waved. It wasn’t at him. Watch the save.",
+   "Left or right? They’ve both picked left 4 times.",
+   "She said “you too.” To the waiter. Who said “enjoy.”"
+  ],
+  "por_que": "El instante antes del choque es una vergüenza que todo el cuerpo recuerda, y el cartel dice que elegiste mal antes de contarte por qué.",
+  "a_quien": "A tu amigo más torpe saludando: «you at every wedding».",
+  "pruebas": [
+   "youtube-6pitW2nADRA",
+   "tiktok-7712467888384363790",
+   "tiktok-7709298837269024021"
+  ],
+  "que_cambia": "De «cómo se saluda en cada país» queda el saludo. Nuevo: empieza por el accidente que le pasa a cualquiera y Argentina llega como solución.",
+  "se_hace": "hoy",
+  "con": "Tres Panchos dibujados, repetición tipo deporte",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [
+   "Entre amigos y familia; en un trámite o en el trabajo a veces va la mano"
+  ],
+  "riesgo": "Que el choque no parezca golpe doloroso.",
+  "prueba": {
+   "variable": "«Wrong» en el cartel contra sin «Wrong»",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "no-se-como-se-llama",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "Tres años y no sé cómo se llama",
+  "en_una": "Un vecino te saluda por tu nombre desde hace tres años y vos ya no podés preguntarle el suyo; el castellano tiene cinco palabras para zafar.",
+  "hook": {
+   "visual": "Una puerta se abre: un vecino contentísimo con los brazos en alto; enfrente, Pancho sonríe con los ojos llenos de terror",
+   "texto": "Three years. He knows my name. I don’t know his.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El vecino grita «¡Pancho!»; Pancho traga",
+    "texto": "Three years. He knows my name. I don’t know his."
+   },
+   {
+    "t": 2,
+    "que": "Globo de pensamiento: ¿Mike? ¿Matt? ¿Mark?",
+    "texto": "It’s too late to ask."
+   },
+   {
+    "t": 4,
+    "que": "Se prende una lamparita: lista",
+    "texto": "Argentina has names for this: maestro, genio, capo, crack, querido."
+   },
+   {
+    "t": 6.5,
+    "que": "Pancho, feliz",
+    "texto": "¡¿Qué hacés, genio?! (How’s it going, genius?)"
+   },
+   {
+    "t": 8.5,
+    "que": "La señora: «how do you know his name?». El vecino, cerrando la puerta",
+    "texto": "…I read it on his mailbox."
+   }
+  ],
+  "variantes": [
+   "I’ve called my barber “man” for nine years.",
+   "We’ve shared a desk since 2021. Who is she?",
+   "I introduced him. I said “and this is…” and stopped.",
+   "She’s in my phone as “Dog Mom Blue Coat.”"
+  ],
+  "por_que": "Es una confesión que casi todos tienen y que se lee en una cara antes que en el texto. Da una salida que se puede usar mañana.",
+  "a_quien": "A quien te presentó mal en una fiesta: «this is you».",
+  "pruebas": [
+   "tiktok-7616140768247287070",
+   "tiktok-7709298837269024021",
+   "tiktok-7712931640007281933"
+  ],
+  "que_cambia": "De la confesión a cámara queda admitir algo chico y triste. Nuevo: se actúa, trae una salida y al final el vecino tampoco lo sabía: lo leyó en el buzón.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos, puerta, texto cinético",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "Si la lista queda en pantalla menos de dos segundos no se lee.",
+  "prueba": {
+   "variable": "«three years» contra «nine years»",
+   "numero": "Envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "ruidos-de-papa",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "tendencia",
+  "titulo": "Los ruidos de papá al pararse",
+  "en_una": "Un ranking por niveles de los ruidos que hace un papá al levantarse del sillón, con el de cada uno medido, y el primer puesto es de un papá argentino.",
+  "hook": {
+   "visual": "Pancho hundido en un sillón, a mitad de pararse y trabado; al costado una tabla S-A-B-C vacía y una onda de sonido",
+   "texto": "Ranking the sounds dads make getting off the couch",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Se traba a mitad de camino; la onda salta",
+    "texto": "Ranking the sounds dads make getting off the couch"
+   },
+   {
+    "t": 2,
+    "que": "Cae en C",
+    "texto": "C: the silent wince"
+   },
+   {
+    "t": 3.5,
+    "que": "B y A, uno por segundo, cada uno con su envión",
+    "texto": "B: “hrrngh” · A: “Alrighty” + both knees"
+   },
+   {
+    "t": 6,
+    "que": "Redoble; papá argentino, un solo intento",
+    "texto": "S: “La puuucha…” (Oh, shoot.)"
+   },
+   {
+    "t": 8.5,
+    "que": "Desde el piso, buscando el control remoto, otro papá",
+    "texto": "New entry: he didn’t get up."
+   }
+  ],
+  "variantes": [
+   "Ranking moms’ sighs by how much trouble you’re in",
+   "Ranking the ways your dad says “we’ll see”",
+   "Ranking dogs’ sighs. Number 1 is rent-related.",
+   "Ranking sneezes by how scared the baby got"
+  ],
+  "por_que": "La tabla vacía promete un orden y un papá trabado es graciosísimo sin sonido; cada uno busca el ruido del suyo y discute el puesto.",
+  "a_quien": "A tu papá, sin una palabra. O al hermano: «dad is an A».",
+  "pruebas": [
+   "youtube-LwaBvsV6-yc",
+   "youtube-OVKo0zEu4bI",
+   "tiktok-7709298837269024021",
+   "comentario: “Italian noises” gets me every time (824 me gusta)"
+  ],
+  "que_cambia": "De las escalas con niveles queda la lista que se llena. Nuevo: se puntúan ruidos y el castellano gana con uno que se puede copiar.",
+  "se_hace": "grabar",
+  "con": "Pancho en el sillón dibujado; los tres ruidos los graba el fundador",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [
+   "«La pucha»: de gente grande, suave, sin grosería"
+  ],
+  "riesgo": "Es fácil de copiar: la gracia está en la cara de Pancho a mitad de camino.",
+  "prueba": {
+   "variable": "El primer cuadro: el papá trabado contra la tabla vacía",
+   "numero": "Comentarios por 1.000 vistas y envíos por 1.000 vistas, contra nuestro 0,6"
+  },
+  "revisado": "ok"
+ },
+ {
+  "id": "no-la-termines",
+  "area": "general",
+  "tipo": "hook",
+  "lente": "trasplante",
+  "titulo": "No la termines",
+  "en_una": "Te pide que NO completes una frase hecha que se corta en la mitad; no podés, y después te muestra una en la que ahora te falta a vos el final.",
+  "hook": {
+   "visual": "Pantalla negra, letras blancas que se escriben solas y se cortan: «When life gives you», cursor que titila",
+   "texto": "Try NOT to finish this: “When life gives you…”",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El cursor titila medio segundo de más",
+    "texto": "Try NOT to finish this: “When life gives you…”"
+   },
+   {
+    "t": 2.2,
+    "que": "Aparece un limón, rodando",
+    "texto": "You lost. Again: “If it walks like a…”"
+   },
+   {
+    "t": 4.5,
+    "que": "Asoma un pato con la cara de Pancho",
+    "texto": "You lost. Ok, last one."
+   },
+   {
+    "t": 6,
+    "que": "Se escribe otra y se corta",
+    "texto": "“The guy who went to Seville…”"
+   },
+   {
+    "t": 8.5,
+    "que": "Silencio. Nada. Una silla vacía",
+    "texto": "Every Argentine just finished it."
+   },
+   {
+    "t": 10,
+    "que": "La silla corre",
+    "texto": "El que se fue a Sevilla perdió su silla. (You left. It’s my seat now.)"
+   }
+  ],
+  "variantes": [
+   "Do NOT hear this in your dad’s voice: “Money doesn’t…”",
+   "Try not to sing the next word.",
+   "Don’t read the last line. Just don’t.",
+   "Try NOT to answer: “Knock knock.”"
+  ],
+  "por_que": "El cerebro la completa solo antes de terminar de leer y la orden convierte eso en perder. El último corte da vuelta quién sabe y quién no.",
+  "a_quien": "Al que termina las frases de los demás: «you can’t do it».",
+  "pruebas": [
+   "tiktok-7629092198717459726",
+   "youtube-ImPtYg0P6m0",
+   "tiktok-7705751777899007254"
+  ],
+  "que_cambia": "De las frases que se revelan de a poco queda el corte antes del final. Nuevo: ganás si no lo completás, y el castellano entra como la única que no podés.",
+  "se_hace": "hoy",
+  "con": "Texto cinético, limón, pato, silla",
+  "duracion": 12,
+  "cta": "ninguno",
+  "verificar": [],
+  "riesgo": "Si el corte llega después del segundo 1,5 no se siente la trampa.",
+  "prueba": {
+   "variable": "«Try NOT to» contra «Finish this»",
+   "numero": "% que pasa el segundo 3, contra nuestro promedio visto de 3,9 s"
+  },
+  "revisado": "ok"
+ }
+]

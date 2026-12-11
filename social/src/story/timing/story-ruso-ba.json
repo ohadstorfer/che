@@ -1,0 +1,123 @@
+{
+ "scenes": [
+  {
+   "img": "story/ruso-ba/arrive.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s0-l0.wav",
+     "dur": 1.198277,
+     "text": "Meet Dmitri.",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s0-l1.wav",
+     "dur": 3.086531,
+     "text": "He just moved from Moscow to Buenos Aires.",
+     "es": false
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/study.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s1-l0.wav",
+     "dur": 2.78254,
+     "text": "He studied Spanish for two whole years.",
+     "es": false
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/neighbor.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s2-l0.wav",
+     "dur": 2.318549,
+     "text": "On day one, his neighbor said:",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s2-l1.wav",
+     "dur": 2.168617,
+     "text": "Che, ¿todo bien? ¿Qué onda?",
+     "es": true
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/confused.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s3-l0.wav",
+     "dur": 1.981179,
+     "text": "Dmitri understood nothing.",
+     "es": false
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/mate.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s4-l0.wav",
+     "dur": 1.854649,
+     "text": "Then they passed him a mate.",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s4-l1.wav",
+     "dur": 1.086531,
+     "text": "He said",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s4-l2.wav",
+     "dur": 0.974104,
+     "text": "gracias.",
+     "es": true
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/skipped.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s5-l0.wav",
+     "dur": 2.590522,
+     "text": "In Argentina, that means \"I'm done.\"",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s5-l1.wav",
+     "dur": 1.98254,
+     "text": "He never got another one.",
+     "es": false
+    }
+   ]
+  },
+  {
+   "img": "story/ruso-ba/local.jpg",
+   "lines": [
+    {
+     "file": "story/ruso-ba/vo/s6-l0.wav",
+     "dur": 3.086803,
+     "text": "Six months later, he speaks like a local.",
+     "es": false
+    },
+    {
+     "file": "story/ruso-ba/vo/s6-l1.wav",
+     "dur": 1.150113,
+     "text": "¡Dale, che!",
+     "es": true
+    },
+    {
+     "file": "story/ruso-ba/vo/s6-l2.wav",
+     "dur": 3.246349,
+     "text": "Learn the Spanish they really speak, with Posta.",
+     "es": false
+    }
+   ]
+  }
+ ]
+}

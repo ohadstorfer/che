@@ -1,0 +1,108 @@
+{
+ "key": "tiktok-7698148646969298206",
+ "resumen": "Una chica con cara llorosa le pregunta a un tutor de IA cuatro palabras sueltas (poop, coconut, I eat, how), le hace juntarlas en un trabalenguas asqueroso y la IA se ríe y la insulta.",
+ "hook": {
+  "visual": "Primer plano de ella llorando, cara roja y lágrimas (parece filtro), boca abierta, mirando a cámara",
+  "texto": "How do you say “poop” in Spanish?",
+  "dicho": "How do you say poop in Spanish?",
+  "tipo": "pregunta",
+  "concreto": 5,
+  "promesa_en": 0.5,
+  "por_que_frena": "El llanto exagerado no pega con una pregunta de nene de cinco años: querés saber por qué llora."
+ },
+ "valor": {
+  "promesa": "Saber cómo se dice y adónde va con una palabra tan tonta",
+  "paga_en": 17.8,
+  "ritmo": [
+   {
+    "t": 0,
+    "que": "Pregunta 1: poop"
+   },
+   {
+    "t": 3,
+    "que": "Pantalla de la app: caca"
+   },
+   {
+    "t": 4.5,
+    "que": "Coconut → coco"
+   },
+   {
+    "t": 6.5,
+    "que": "I eat → como; how → cómo"
+   },
+   {
+    "t": 12.9,
+    "que": "Pide la frase entera: “I eat poop with coconut but how do I eat coconut with poop?”"
+   },
+   {
+    "t": 17.8,
+    "que": "La IA dice “Como caca con coco pero cómo como coco con caca”"
+   },
+   {
+    "t": 22.6,
+    "que": "La IA se ríe"
+   },
+   {
+    "t": 27.5,
+    "que": "Remate en inglés: “Why the fuck are you eating shit without me?”"
+   }
+  ],
+  "tension": "No se sabe para qué junta esas palabras hasta el segundo 12.9; y qué va a contestar la IA, hasta el 27–30.",
+  "motivo": [
+   "risa",
+   "asombro"
+  ],
+  "a_quien_se_lo_mandas": "Al amigo que estudia español o al que habla español y se ríe con chistes de caca."
+ },
+ "cta": {
+  "pedido": "ninguno",
+  "texto": null,
+  "en": null,
+  "donde": "ninguno",
+  "producto_en_contenido": true
+ },
+ "contraste": {
+  "tiene_y_los_normales_no": [
+   "Las cuatro palabras son casi el mismo sonido (caca, coco, como, cómo): al juntarlas sale un trabalenguas que se disfruta sin saber español",
+   "Palabras de dos sílabas que un principiante ya conoce o adivina",
+   "El remate está en inglés y se entiende con el sonido apagado",
+   "Frase final más corta: en los controles la frase es larga y el video la tiene que leer con calma"
+  ],
+  "igual_en_los_normales": [
+   "Misma cara llorando en el segundo 0 y mismo texto “How do you say … in Spanish?”",
+   "Misma escalera: palabra, palabra, palabra, frase entera, la IA contesta",
+   "Misma app a la vista (Tooter) y duración parecida (33–35 s)",
+   "El humor de cuerpo: el control de “feet / fart” también lo tiene y quedó en 0,7x"
+  ],
+  "formato_en_controles": [
+   true,
+   true
+  ]
+ },
+ "otras_explicaciones": [
+  "Serie con personaje ya conocido: la cuenta repite la misma cara y la misma app",
+  "Formato de moda en varias cuentas a la vez (hay al menos una más en este lote que lo usa)",
+  "El trabalenguas “como coco” ya circula y se reconoce",
+  "Suerte: con la misma jugada los controles quedaron en 0,7x, así que la jugada sola no marca la diferencia"
+ ],
+ "formato": {
+  "slug": "escalera-a-trabalenguas",
+  "nombre": "Escalera que termina en trabalenguas",
+  "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+ },
+ "posta": {
+  "sirve": "media",
+  "por_que": "La escalera da motivo para quedarse y mandarlo (mandados 3,94 y guardados 2,28 por vista frente a lo normal de la cuenta), y se graba con Hablar. Pero los dos controles hacen lo mismo y no pasaron: todo depende de que las palabras suenen casi iguales. Hay que escribir la nuestra, sin caca ni coco.",
+  "hook_en": "How do you say “milk” in Argentina?",
+  "valor": [
+   "Milk → leche; eight → ocho; “hey” → che, una por una, dos segundos cada una",
+   "Se pide todo junto: “Hey, pour in eight glugs of milk”",
+   "Pancho lo dice rápido: “Che, echale ocho chorros de leche”",
+   "Remate en inglés de Pancho: “Now say it three times or I hang up”"
+  ],
+  "cta_en": "Send this to someone who can’t say it three times fast.",
+  "se_hace_con": "grabación de Hablar con Pancho + selfie IA muda para el primer plano",
+  "prueba": "Cambiar solo las palabras (que rimen frente a que no rimen) con el mismo armado; mirar mandados por mil vistas y segundos vistos."
+ },
+ "nota": "D"
+}

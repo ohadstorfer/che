@@ -1,0 +1,103 @@
+{
+ "key": "tiktok-7612149471069146382",
+ "resumen": "Una chica le pregunta al tutor de IA cómo se dice \"sure\", \"confident\", \"safe\", \"insurance\" y \"lock\", y siempre le contesta \"seguro\"; al final le pide una frase con todas y sale un trabalenguas.",
+ "hook": {
+  "visual": "Selfie de cerca en un dormitorio oscuro, cara de duda, pregunta escrita en el centro",
+  "texto": "How do you say “sure” in Spanish? 🇪🇸🗣️",
+  "dicho": "How do you say sure in Spanish?",
+  "tipo": "pregunta",
+  "concreto": 5,
+  "promesa_en": 0.5,
+  "por_que_frena": "Es una pregunta que cualquiera con algo de español puede contestar antes de que conteste el bot."
+ },
+ "valor": {
+  "promesa": "Saber la palabra; recién en la segunda pregunta se entiende que el chiste es que la palabra se repite.",
+  "paga_en": 32,
+  "ritmo": [
+   {
+    "t": 0,
+    "que": "pregunta por \"sure\""
+   },
+   {
+    "t": 4.5,
+    "que": "el bot contesta \"seguro\", cartel sobre la tablet"
+   },
+   {
+    "t": 6,
+    "que": "pregunta por \"confident\"; a los 8 s otra vez \"seguro\""
+   },
+   {
+    "t": 10,
+    "que": "\"What?\", cara de confusión; \"safe\" da \"seguro\""
+   },
+   {
+    "t": 15,
+    "que": "\"insurance\" y \"lock\": la misma respuesta, entrecejo fruncido"
+   },
+   {
+    "t": 24,
+    "que": "pide una frase con todos los significados juntos"
+   },
+   {
+    "t": 32,
+    "que": "el bot la dice; queda escrita en pantalla sobre su cara de derrota"
+   }
+  ],
+  "tension": "Si la próxima palabra también va a ser \"seguro\", y después cómo suena todo junto (hasta los 36 s).",
+  "motivo": [
+   "risa",
+   "asombro"
+  ],
+  "a_quien_se_lo_mandas": "Al amigo que habla español, para preguntarle si es verdad que todo se dice igual."
+ },
+ "cta": {
+  "pedido": "ninguno",
+  "texto": null,
+  "en": null,
+  "donde": "ninguno",
+  "producto_en_contenido": true
+ },
+ "contraste": {
+  "tiene_y_los_normales_no": [
+   "Una escalera de cinco preguntas con la misma respuesta, cada una más absurda",
+   "Un remate sonoro: la frase con la palabra repetida",
+   "Pregunta muy conocida y limpia, sin conocimiento previo",
+   "Un video 2 a 4 veces más largo que los normales (39 s contra 9 y 21)"
+  ],
+  "igual_en_los_normales": [
+   "La misma chica y el mismo tipo de error de español para angloparlantes",
+   "El control de \"años\" también es ella hablando con el mismo personaje de IA \"Sarah\" y poniendo caras",
+   "La app aparece o se nombra en los tres",
+   "El control de las frutillas también promete una trampa del español en el texto"
+  ],
+  "formato_en_controles": [
+   false,
+   true
+  ]
+ },
+ "otras_explicaciones": [
+  "Puede tener pauta: 2,2 millones de vistas con 0 comentarios (cerrados u ocultos), 1,25% de likes y shares y saves a un tercio de lo habitual de la cuenta",
+  "Cuenta que promociona Lingotok (nombrada en el título)",
+  "suerte"
+ ],
+ "formato": {
+  "slug": "escalera-a-trabalenguas",
+  "nombre": "Escalera que termina en trabalenguas",
+  "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+ },
+ "posta": {
+  "sirve": "media",
+  "por_que": "La escalera de una sola palabra se puede copiar entera con una palabra argentina y muestra Hablar sin vender, pero este número está en duda como alcance orgánico y el mismo formato con otro chiste quedó en 0,7x.",
+  "hook_en": "How do you say “mess” in Argentina?",
+  "valor": [
+   "\"Mess?\" Quilombo. \"Loud noise?\" Quilombo.",
+   "\"A huge problem?\" Quilombo. \"A big fight?\" Quilombo, y la cara cae",
+   "\"So how do I say: the mess at home started a mess at work?\"",
+   "Pancho, sin pestañear: \"El quilombo en casa armó un quilombo en el laburo\""
+  ],
+  "cta_en": "Pancho always has an answer. Talk to him in Posta.",
+  "se_hace_con": "Selfie IA para la que pregunta y Pancho con la voz de Tomás para la que contesta; si se muestra Hablar, que sea una grabación real de la app y no una actuada.",
+  "prueba": "Cambiar sólo el largo de la escalera (3 palabras contra 5) y mirar el % que llega al remate; después los shares por vista."
+ },
+ "nota": "D"
+}

@@ -5,9 +5,11 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {handle as studio} from './studio/api.mjs';
+import {handle as content} from './content/api.mjs';
 import {ROOT, status, push, prune, pull, presign} from './library.mjs';
 
-const PORT = 4580;
+const PORT = +process.env.PORT || 4580;
 const job = {running: false, kind: '', total: 0, done: 0, log: []};
 
 function disk() {
@@ -30,6 +32,8 @@ async function start(kind, paths) {
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
+    if (url.pathname === '/studio' || url.pathname.startsWith('/studio/')) return await studio(req, res, url, body);
+    if (url.pathname === '/contenido' || url.pathname.startsWith('/contenido/')) return await content(req, res, url, body);
     if (url.pathname === '/') return send(res, 200, fs.readFileSync(new URL('./library.html', import.meta.url)), 'text/html; charset=utf-8');
     if (url.pathname === '/api/list') return send(res, 200, {rows: await status(), disk: disk(), job});
     if (url.pathname === '/api/job') return send(res, 200, {job, disk: disk()});

@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-IOBuO62MsXQ",
+  "texto": "ONE MEANING TWO COUNTRIES 🇪🇸 VS 🇦🇷 — WHAT A MESS!",
+  "visual": "Dos hombres iguales en una mesa con un termo",
+  "tipo": "comparacion",
+  "patron": "The same meaning in two countries, each with their word",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "argentina",
+  "posta": "Spain says coger. Argentina says agarrar. Don’t mix them up."
+ },
+ {
+  "key": "tiktok-7700764157913697556",
+  "texto": "profe como fala em espanhol: “viramos”",
+  "visual": "Profe con una pregunta de seguidores",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-MpbQ8sbJwb8",
+  "texto": null,
+  "visual": "Pareja riéndose y bailando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-lxETb0TKEA4",
+  "texto": "TÚ VAS A",
+  "visual": "Hombre con el dedo arriba hablando a cámara",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7627953165534596382",
+  "texto": "YO QUIERO UNA BORICUA 🇵🇷",
+  "visual": "Hombre con anteojos de sol en el auto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-XfbmVlzfVt4",
+  "texto": "sei sicura? Are you sure?",
+  "visual": "Mujer con ojos grandes en un mercado italiano",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-sjX0xkcda8E",
+  "texto": "PEN & STATIONERY BRANDS AND THEIR COUNTRIES",
+  "visual": "Tabla de marcas de lapiceras con países y una mano",
+  "tipo": "lista",
+  "patron": "Table with blanks, answers appear one by one",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-LMek9rZnhSU",
+  "texto": "Text Shortcuts Decoded — What They Really Mean",
+  "visual": "Tabla de abreviaturas, una mano escribe",
+  "tipo": "lista",
+  "patron": "Table with blanks, answers appear one by one",
+  "slug": "tabla-que-se-completa",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-tDFIwEOjnxk",
+  "texto": "Package",
+  "visual": "Dos hombres iguales con banderas EEUU y Reino Unido, una caja",
+  "tipo": "comparacion",
+  "patron": "Two nationalities say the same word differently",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711289485354454303",
+  "texto": "How do you say ?",
+  "visual": "Cuaderno con frases útiles y lapicera verde",
+  "tipo": "lista",
+  "patron": "Notebook list of [category] phrases, a pen points to each",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7703682657288293645",
+  "texto": "How do you say “rose” in Spanish?",
+  "visual": "Chico llorando, mano en la frente",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708779288786554119",
+  "texto": "CANTADAS EM ESPANHOL",
+  "visual": "Dos recuadros, uno en un estadio",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7699236780846877966",
+  "texto": "20 PUERTO RICAN SPANISH WORDS",
+  "visual": "Hombre con gorra de Puerto Rico hablando a cámara",
+  "tipo": "lista",
+  "patron": "[n] [dialect] Spanish words you need to know",
+  "slug": "n-words-you-need-to-know",
+  "tema": "paises",
+  "posta": "20 Argentine words your textbook skipped."
+ },
+ {
+  "key": "tiktok-7712547255068216589",
+  "texto": "CUANDO UN EXTRANJERO LLEGA A ARGENTINA 🇦🇷",
+  "visual": "Hombre rubio parado frente a una reja",
+  "tipo": "escena",
+  "patron": "When a foreigner arrives in [country]",
+  "slug": "when-a-foreigner-arrives-in-x",
+  "tema": "argentina",
+  "posta": "Land in Argentina and everyone says “che” to you."
+ },
+ {
+  "key": "tiktok-7706220666881658115",
+  "texto": "¿Por qué en Puerto Rico…",
+  "visual": "Profe con pizarra “Puerto Rico → Puelto Rico”",
+  "tipo": "pregunta",
+  "patron": "Why does [place] say [odd thing]?",
+  "slug": "why-do-we-say-x",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-93kPZJM5pFE",
+  "texto": "More than just basic words 🇺🇸 — filthy",
+  "visual": "Mujer con una app y galletitas",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-dDWhmLNIqyw",
+  "texto": "you are scraping the pan",
+  "visual": "Dos hombres italianos gesticulando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7669149712552971551",
+  "texto": "How do you say “Little” in Spanish 🇪🇸🗣",
+  "visual": "Chica rubia mirando a cámara",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7702230726808210718",
+  "texto": "How do you say “when” in Spanish?",
+  "visual": "Mujer llorando con pelo teñido",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-iE08zdMJJCw",
+  "texto": "come on",
+  "visual": "Dos hombres italianos con las manos en la cara",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ }
+]

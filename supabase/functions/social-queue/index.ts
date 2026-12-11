@@ -67,18 +67,21 @@ type Item = { id: string; kind: Kind; title: string; captions: string[]; yt_titl
 // cover (Facebook and X always take the first frame).
 const IMAGES: Channel[] = ["instagram", "facebook", "twitter", "tiktok"];
 const VIDEOS: Channel[] = ["instagram", "youtube", "facebook", "twitter", "tiktok"];
+// Pancho videos (versus, literal, celeb reels) go to TikTok, Instagram and Facebook by hand since 2026-12-02, with a song
+// picked in the app (the plan is at localhost:4580/contenido). The queue keeps them on YouTube (with our cumbia) and X.
+const PANCHO_VIDEOS: Channel[] = ["youtube", "twitter"];
 const DAILY: Channel[] = []; // every channel rotates since 2026-11-11 (X too)
 const TWEET_HOURS = [10, 18]; // text-only X posts, social/approved/tweets.mjs, sent exactly as written
+// drake (Only 1% quiz), wotd and box taken out 2026-12-01: they barely performed (user). Items set inactive.
 const SLOTS: (Slot & { channels: Channel[] })[] = [
   { kind: "words", hour: 9, channels: IMAGES, gap: 30 },
-  { kind: "versus-es", hour: 11, channels: VIDEOS, gap: 30, cover: 2500 },
-  { kind: "literal", hour: 12, channels: VIDEOS, gap: 30 }, // "literally vs really" Drake-Pancho reels, frame 0 is the first word
-  { kind: "drake", hour: 13, channels: VIDEOS, gap: 30 },
-  { kind: "wotd", hour: 15, channels: VIDEOS, gap: 30 }, // Argentinian Word of the Day quiz reels, frame 0 is the cover
-  { kind: "versus-mx", hour: 16, channels: VIDEOS, gap: 30, cover: 2500 },
-  { kind: "box", hour: 18, channels: VIDEOS, gap: 30 }, // the boxing reels (Spain / Mexico / Chile vs Argentina), frame 0 is the hook
-  { kind: "versus-tour", hour: 19, channels: VIDEOS, gap: 30, cover: 2500 },
-  { kind: "reel", hour: 21, channels: VIDEOS, gap: 7 }, // the celeb reels
+  { kind: "value", hour: 13, channels: IMAGES, gap: 30 }, // hook + value + Comment GUIDE carousels (2026-12-02), moving and spanish in turn
+  { kind: "versus-es", hour: 11, channels: PANCHO_VIDEOS, gap: 30, cover: 2500 },
+  { kind: "literal", hour: 12, channels: PANCHO_VIDEOS, gap: 30 }, // "literally vs really" Drake-Pancho reels, frame 0 is the first word
+  { kind: "versus-mx", hour: 16, channels: PANCHO_VIDEOS, gap: 30, cover: 2500 },
+  { kind: "versus-tour", hour: 19, channels: PANCHO_VIDEOS, gap: 30, cover: 2500 },
+  { kind: "reel", hour: 21, channels: PANCHO_VIDEOS, gap: 7 }, // the celeb reels
+  { kind: "list", hour: 18, channels: VIDEOS, gap: 30 }, // UGC hook + value + CTA list reels (2026-12-02): two files each, see videoFor
 ];
 
 // Extra accounts. `instagram`: the account's Instagram user id (fb-token.mjs
@@ -155,6 +158,10 @@ Deno.serve(reported("social-queue", async (req) => {
   const body = (await req.json().catch(() => ({}))) as {
     dryRun?: boolean; limit?: number; publishDue?: boolean; unschedule?: Kind | "*"; after?: string; channels?: string[];
     now?: { video: string; caption: string; channels: ("facebook" | "instagram")[] };
+    audioSearch?: string[];
+    schedule?: { due: string; caption: string; ytTitle?: string; media: string[]; channels: Channel[]; label?: string; cover?: number }[];
+    publishHand?: boolean;
+    fbEdit?: { id: string; text: string }[];
   };
   const buffer = bufferClient(key);
   const fbPage = Deno.env.get("FB_PAGE_ID");
@@ -164,6 +171,23 @@ Deno.serve(reported("social-queue", async (req) => {
   const ig = fb && igUser ? { user: igUser, token: fb.token } : null;
   const problems: string[] = [];
 
+  // {"audioSearch": ["Gilda", ...]}: read only. What Instagram's Audio API (/ig_audio, music licensed for
+  // third-party use) has for each search, to see whether Pancho reels could carry a real song (2026-12-04).
+  if (body.audioSearch) {
+    if (!ig) return json({ error: "IG_USER_ID/FB_PAGE_TOKEN not set" });
+    const out: Record<string, unknown> = {};
+    for (const q of body.audioSearch.slice(0, 40)) {
+      const u = new URL(`${GRAPH}/ig_audio`);
+      u.search = new URLSearchParams({ audio_type: "music", user_id: ig.user, access_token: ig.token, ...(q ? { search_query: q } : {}) }).toString();
+      const r = await fetch(u);
+      const d = await r.json().catch(() => ({}));
+      out[q || "(trending)"] = r.ok
+        ? (d.audio ?? []).slice(0, 8).map((a: Record<string, unknown>) => ({ id: a.audio_id, title: a.title, artist: a.display_artist, ms: a.duration_in_ms }))
+        : { error: d.error?.message ?? r.status };
+    }
+    return json(out);
+  }
+
   if (body.now) {
     const item: Item = { id: "now", kind: "reel", title: "", captions: [body.now.caption], yt_title: null, media: [body.now.video], score: 0 };
     const out: Record<string, unknown> = {};
@@ -172,6 +196,71 @@ Deno.serve(reported("social-queue", async (req) => {
       if (channel === "instagram") out.instagram = ig ? await instagramPost(ig, item, 0, undefined) : { error: "IG_USER_ID not set" };
     }
     return json(out);
+  }
+
+  // {"schedule": [{due, caption, ytTitle?, media, channels}]} (2026-12-07): posts picked by hand, at set times,
+  // outside the rotation. media: a video or carousel slides. Facebook page (10 min to 30 days ahead) and Buffer
+  // channels go out at their time by themselves; Instagram rows wait in social_hand for {"publishHand"}.
+  if (body.schedule) {
+    const out: Record<string, unknown>[] = [];
+    for (const p of body.schedule) {
+      const due = new Date(p.due);
+      const item: Item = { id: "hand", kind: /\.mp4($|\?)/.test(p.media[0] ?? "") ? "list" : "value", title: p.ytTitle ?? "", captions: [p.caption], yt_title: p.ytTitle ?? null, media: p.media, score: 0 };
+      const res: Record<string, unknown> = { due: p.due };
+      for (const platform of p.channels) {
+        if (platform === "facebook") res.facebook = fb ? await facebookPost(fb, item, due, 0) : { error: "FB_PAGE_ID/FB_PAGE_TOKEN not set" };
+        else if (platform === "instagram") {
+          // No scheduling in Instagram's API: stored, and {"publishHand"} posts it when it's due.
+          const { data, error } = await db.from("social_hand").insert({ channel: "instagram", due_at: due.toISOString(), caption: p.caption, media: p.media, cover: p.cover ?? null, label: p.label ?? null }).select("id").single();
+          res.instagram = error ? { error: error.message } : { id: `hand:${data.id}` };
+        }
+        else if (platform in CHANNELS) {
+          const lane: Lane = { slot: { kind: item.kind, hour: 0, gap: 0 }, plan: "hand", channel: platform, platform, buffer: (CHANNELS as Record<string, string>)[platform] };
+          res[platform] = await createPost(buffer, lane, item, due, 0);
+        } else res[platform] = { error: `can't schedule ${platform}` };
+      }
+      out.push(res);
+    }
+    return json(out);
+  }
+
+  // {"fbEdit": [{id, text}]} (2026-12-08): rewrites the text of scheduled Facebook posts. id as {"schedule"} saved it:
+  // "<page>_<post>" for a photo post (message), a bare video id for a reel (description).
+  if (body.fbEdit) {
+    if (!fb) return json({ error: "FB_PAGE_ID/FB_PAGE_TOKEN not set" });
+    const call = graphCall(fb.token);
+    const out: Record<string, unknown>[] = [];
+    for (const e of body.fbEdit) {
+      try {
+        await call(e.id, e.id.includes("_") ? { message: e.text } : { description: e.text });
+        out.push({ id: e.id, ok: true });
+      } catch (err) {
+        out.push({ id: e.id, error: err instanceof Error ? err.message : String(err) });
+      }
+    }
+    return json(out);
+  }
+
+  // {"publishHand": true} (cron che-social-hand, every 10 min): posts the social_hand rows that are due.
+  // A row up to 12 h late still goes out (the cron or Instagram may have been down); three tries and it stops.
+  if (body.publishHand) {
+    // One row per run (a reel's processing wait is long and two at once ran the worker out of resources), and the
+    // row is claimed first (attempts bumped only if nobody else did), so two runs at once never post it twice.
+    const now = Date.now();
+    const { data: rows, error } = await db.from("social_hand").select("*").is("posted_at", null).lt("attempts", 3)
+      .lte("due_at", new Date(now + 120_000).toISOString()).gte("due_at", new Date(now - 12 * 3_600_000).toISOString()).order("due_at").limit(1);
+    if (error) return json({ error: error.message }, { status: 500 });
+    const r = rows?.[0];
+    if (!r) return json({ published: [] });
+    const { data: claimed } = await db.from("social_hand").update({ attempts: r.attempts + 1, result: "publishing" })
+      .eq("id", r.id).eq("attempts", r.attempts).is("posted_at", null).select("id");
+    if (!claimed?.length) return json({ published: [], busy: r.id });
+    const item: Item = { id: `hand-${r.id}`, kind: "list", title: r.label ?? "", captions: [r.caption], yt_title: null, media: r.media, score: 0 };
+    const out = r.channel === "instagram" && ig ? await instagramPost(ig, item, 0, r.cover ?? undefined) : { error: `can't publish ${r.channel}` };
+    const ok = "id" in out;
+    await db.from("social_hand").update({ result: ok ? `ig:${out.id}` : String(out.error), ...(ok ? { posted_at: new Date().toISOString() } : {}) }).eq("id", r.id);
+    if (!ok) await alert(db, "social_problem", `social_hand ${r.id} ${r.label ?? ""}: ${out.error}`);
+    return json({ published: [{ id: r.id, label: r.label, ...out }] });
   }
 
   if (body.unschedule) {
@@ -284,6 +373,10 @@ async function itemFor(db: SupabaseClient, day: Date, slot: Slot, planKey: strin
 
 /** A video post (every reel, and the Drake quiz reels since 2026-11-06) or a carousel of slides. */
 const isVideo = (item: Item) => item.kind === "reel" || /\.mp4($|\?)/.test(item.media[0] ?? "");
+// Two-close videos (2026-12-02, the "list" kind): media[0] ends "Comment GUIDE" (only Instagram DMs the guide),
+// media[1] ends "Follow for more", for every other network. And off Instagram a caption never asks for the GUIDE comment.
+const videoFor = (item: Item, platform: string) => (platform !== "instagram" && item.media[1] ? item.media[1] : item.media[0]);
+const offInstagram = (text: string) => text.replace(/Comment “GUIDE”[^\n]*/, "Follow for more 👆");
 
 async function timesUsed(db: SupabaseClient, itemId: string, channel: string) {
   const { count } = await db.from("social_posts").select("*", { count: "exact", head: true }).eq("item_id", itemId).eq("channel", channel);
@@ -340,7 +433,7 @@ async function freeSpots(buffer: Buffer) {
 
 async function createPost(buffer: Buffer, lane: Lane, item: Item, due: Date, used: number) {
   const reel = isVideo(item);
-  const caption = item.captions[used % item.captions.length];
+  const caption = offInstagram(item.captions[used % item.captions.length]);
   const cover = lane.slot.cover;
   // X: 280 characters and 4 images at most, so only the hook, the app and the first slides.
   const x = lane.platform === "twitter";
@@ -351,7 +444,7 @@ async function createPost(buffer: Buffer, lane: Lane, item: Item, due: Date, use
     : lane.platform === "tiktok" && lane.slot.ai && reel ? { tiktok: { isAiGenerated: true } }
     : undefined;
   const assets = reel
-    ? [{ video: { url: item.media[0], ...(cover !== undefined && !x ? { metadata: { thumbnailOffset: cover } } : {}) } }]
+    ? [{ video: { url: videoFor(item, lane.platform), ...(cover !== undefined && !x ? { metadata: { thumbnailOffset: cover } } : {}) } }]
     : item.media.slice(0, x ? 4 : undefined).map((url, i) => ({ image: { url, metadata: { altText: `${item.title}, slide ${i + 1}` } } }));
   try {
     const data = await buffer(
@@ -376,13 +469,13 @@ async function createPost(buffer: Buffer, lane: Lane, item: Item, due: Date, use
  * the post's id. Facebook takes scheduled times 10 minutes to 30 days ahead.
  */
 async function facebookPost(fb: { page: string; token: string }, item: Item, due: Date | null, used: number) {
-  const text = item.captions[used % item.captions.length];
+  const text = offInstagram(item.captions[used % item.captions.length]);
   const when: Record<string, string> = due ? { scheduled_publish_time: String(Math.floor(due.getTime() / 1000)) } : {};
   const call = graphCall(fb.token);
   try {
     if (isVideo(item)) {
       const { video_id } = await call(`${fb.page}/video_reels`, { upload_phase: "start" });
-      await call(String(video_id), {}, "https://rupload.facebook.com/video-upload/v27.0", { file_url: item.media[0] });
+      await call(String(video_id), {}, "https://rupload.facebook.com/video-upload/v27.0", { file_url: videoFor(item, "facebook") });
       await call(`${fb.page}/video_reels`, {
         upload_phase: "finish", video_id: String(video_id), video_state: due ? "SCHEDULED" : "PUBLISHED", ...when, description: text,
       });

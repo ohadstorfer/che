@@ -1,0 +1,632 @@
+[
+ {
+  "id": "santa-sigilo-argentina",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "tendencia",
+  "titulo": "La casa más difícil de Papá Noel",
+  "en_una": "La Nochebuena como juego de sigilo: en Ohio duermen los 4 testigos y Papá Noel entra fácil; en Rosario hay 23 personas despiertas en el patio, y lo salva el truco que de verdad se hace en muchas familias: el tío que grita «¡miren, allá va!».",
+  "hook": {
+   "visual": "Visión nocturna verde, Pancho con gorro de Papá Noel agachado contra una pared; arriba un cartel de juego: «WITNESSES ASLEEP: 0/23», con el 0 titilando en rojo.",
+   "texto": "Santa's hardest house of the whole night",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Pancho-Papá Noel espía por encima de una pared. Cartel: «ROSARIO, ARGENTINA · 11:57 PM · 80°F · WITNESSES ASLEEP: 0/23».",
+    "texto": "Santa's hardest house of the whole night"
+   },
+   {
+    "t": 2,
+    "que": "Corte de dos segundos a la casa anterior: cuarto oscuro, silencio, galletitas. Sello verde.",
+    "texto": "OHIO · ASLEEP: 4/4 · CLEARED IN 6 SECONDS"
+   },
+   {
+    "t": 4.5,
+    "que": "Vuelve al patio: mesa larguísima, ventilador, sifón, gente hablando toda a la vez. Cada persona con un conito de visión rojo.",
+    "texto": "Nobody goes to bed. Dinner started at 10."
+   },
+   {
+    "t": 7,
+    "que": "Primer peligro: la abuela lo ve. No grita: le sirve un plato.",
+    "texto": "GRANDMA: ¿Comiste algo? (Did you eat?) → SPOTTED"
+   },
+   {
+    "t": 9.5,
+    "que": "Segundo peligro: cinco chicos corren hacia él con linternas. El reloj llega a 11:59:50 y cuenta.",
+    "texto": "11:59:58… 11:59:59…"
+   },
+   {
+    "t": 12,
+    "que": "El tío deja el vaso, señala el cielo y, lejos, se llena de luces de fuegos artificiales. Los 23 salen a mirar para arriba.",
+    "texto": "UNCLE: ¡Miren, miren, allá va! (Look, there he goes!)"
+   },
+   {
+    "t": 14.5,
+    "que": "Patio vacío. Pancho tira los regalos en dos segundos. MISSION COMPLETE.",
+    "texto": "This is how a lot of Argentine families really do it"
+   },
+   {
+    "t": 17,
+    "que": "La abuela, que nunca miró el cielo, sigue ahí con otro plato. El contador sigue en 0/23 y empalma con el principio.",
+    "texto": "¿Postre? (Dessert?)"
+   }
+  ],
+  "variantes": [
+   "Christmas in Argentina is a stealth mission",
+   "POV: you're Santa and nobody in Argentina is asleep",
+   "0 out of 23 people are asleep. It's 11:57 PM.",
+   "The house where Santa needs a distraction"
+  ],
+  "por_que": "El contador 0/23 se entiende sin sonido y abre una pregunta (¿cómo entra?) que recién se contesta al final. El que se crió así lo manda porque el truco del tío es su infancia; el que no, porque es una Navidad al revés.",
+  "a_quien": "A tu primo o a tu pareja argentina: «this was literally your uncle». A un papá que esconde regalos: «we're doing this one this year».",
+  "pruebas": [
+   "tiktok-7713026539733978381",
+   "tiktok-7609289088465734932",
+   "tiktok-7713209573527538958"
+  ],
+  "que_cambia": "De las piezas de «así es la Navidad/verano allá» dejamos el choque entre dos mundos; lo nuevo es contarlo como juego con un contador, sin nadie explicando a cámara, y que una costumbre real sea la solución. De «Papá Noel» no se copia ninguna película ni juego: los carteles son nuestros.",
+  "se_hace": "hoy",
+  "con": "Pancho dibujado (gorro y bolsa), fondos de patio y living, carteles con texto cinético, voz de Tomás para el tío y una voz argentina para la abuela (o sólo texto)",
+  "duracion": 19,
+  "cta": "ninguno",
+  "verificar": [
+   "Que tu familia o dos argentinos reconozcan el truco del tío que señala el cielo"
+  ],
+  "revisado": "ok",
+  "riesgo": "Vive del 8 al 25 de diciembre (3 semanas y media) y vuelve cada año. Si se dibuja demasiado verde y oscuro, en el primer segundo no se lee: el 0/23 tiene que ser enorme.",
+  "prueba": {
+   "variable": "Primer cuadro: el contador 0/23 ya en pantalla contra empezar en la casa tranquila de Ohio",
+   "numero": "Compartidos por 1.000 vistas a las 72 h, contra nuestro 0,6; y cuánta gente llega al segundo 12"
+  }
+ },
+ {
+  "id": "resumen-del-ano-amigo-argentino",
+  "area": "general",
+  "tipo": "formato",
+  "lente": "tendencia",
+  "titulo": "El resumen del año de tu amigo que siempre llega tarde",
+  "en_una": "Un resumen del año falso, con números enormes y ridículos, pero de una persona: «minutos que llegó tarde: 9.412; frase más repetida: “estoy llegando”, dicha 412 veces desde la ducha».",
+  "hook": {
+   "visual": "Pantalla plana celeste y amarilla con un número gigante que sube como cuentakilómetros: 9,412. Debajo, Pancho recién bañado, con toalla y el teléfono en la oreja.",
+   "texto": "Your Argentine friend's 2026: 9,412 minutes late",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El número sube rápido y frena en 9,412. Pancho con la toalla.",
+    "texto": "Your Argentine friend's 2026: 9,412 minutes late"
+   },
+   {
+    "t": 2.2,
+    "que": "Gira la pantalla. Frase más repetida.",
+    "texto": "Most said: “Estoy llegando” (I'm almost there) — 412 times"
+   },
+   {
+    "t": 4.8,
+    "que": "Mapa de dónde estaba cuando lo decía: un 94 % en la ducha.",
+    "texto": "Where he was: the shower (94%)"
+   },
+   {
+    "t": 7,
+    "que": "Onda de audio larguísima que no entra en la pantalla.",
+    "texto": "Longest voice note: 11 min 40 s. First words: “Te la hago corta” (I'll keep it short)"
+   },
+   {
+    "t": 10,
+    "que": "Dos barras: una llena, la otra casi invisible.",
+    "texto": "Plans he said “dale” to: 318. Plans that happened: 6"
+   },
+   {
+    "t": 12.5,
+    "que": "Última placa, sincera, sin chiste: Pancho en la puerta con facturas y un termo.",
+    "texto": "Times you really needed him: 3. Times he showed up: 3. On time."
+   },
+   {
+    "t": 15,
+    "que": "Suena el teléfono: «Estoy llegando». Vuelve al contador, que ya marca 9,413.",
+    "texto": "9,413"
+   }
+  ],
+  "episodios": [
+   "The late friend: 9,412 minutes late, and the 3 times he was on time",
+   "The Argentine grandma: 1,204 plates, 0 times she believed you were full, «Comé un poquito más»",
+   "The guy at the kiosco: knows your name, your order and your breakup; 2,190 «¿algo más, maestro?»",
+   "The American who moved to Buenos Aires: 611 cheek kisses, 74 on the wrong side, first dinner at 10 pm survived in March",
+   "Your mate: refilled 5,840 times, washed with soap once (and you know who it was)",
+   "The Argentine dad at the grill: 52 Sundays, 0 people allowed to touch the tongs, 52 «un aplauso para el asador»",
+   "Your own Spanish: 1,118 times you nodded without understanding anything"
+  ],
+  "variantes": [
+   "If your Argentine friend got a year in review",
+   "He said “I'm almost there” 412 times. From the shower.",
+   "If your Argentine friend had 2026 stats",
+   "We all have this friend. Here are his 2026 numbers."
+  ],
+  "por_que": "Cada diciembre la gente ya está en modo «mirá mis números», y acá el resultado es de otro, así que el gesto natural es mandarlo. El giro tierno del final cambia el tono cuando ya esperan otro chiste.",
+  "a_quien": "Al amigo que siempre llega tarde: «I'm not saying it's you. But it's you.»",
+  "pruebas": [
+   "youtube-KahLdXYnaBo",
+   "tiktok-7710709132696833301",
+   "tendencia: los resúmenes del año salen la primera semana de diciembre, todos los años"
+  ],
+  "que_cambia": "Dejamos sólo el ritual de fin de año (números enormes, una placa por dato). Ni logo, ni colores, ni tipografía, ni música de ninguna app; el resumen es de una persona y no de lo que escuchaste, y termina con un dato en serio.",
+  "se_hace": "hoy",
+  "con": "Texto cinético en Remotion, Pancho en toalla (dibujo nuevo) y en la puerta, nota de voz de Tomás: «Estoy llegando»",
+  "duracion": 17,
+  "cta": "ninguno",
+  "verificar": [
+   "Que ninguna placa se parezca en colores, letra o música a Spotify Wrapped"
+  ],
+  "revisado": "ok",
+  "riesgo": "Vive del 1 al 31 de diciembre, con pico los días en que salen los resúmenes de verdad (2 al 10). Después del 5 de enero, muerto hasta el año que viene. Riesgo de «todos los argentinos llegan tarde»: por eso es UN amigo y el final lo redime.",
+  "prueba": {
+   "variable": "La última placa: con el dato tierno («las 3 veces que lo necesitaste») contra un chiste más",
+   "numero": "Compartidos por 1.000 vistas a las 72 h, contra nuestro 0,6"
+  }
+ },
+ {
+  "id": "barra-99-despedida",
+  "area": "general",
+  "tipo": "video",
+  "lente": "tendencia",
+  "titulo": "Irse de una cena: 0 % → 99 %",
+  "en_una": "Una barra de carga de alguien que intenta irse de una cena argentina: sube rápido, se clava en 99 % en la puerta y vuelve a 12 % cuando la dueña de casa dice «¿un cafecito?».",
+  "hook": {
+   "visual": "Pancho parado con la campera puesta y las llaves en la mano frente a una mesa llena; abajo una barra de carga ancha que ya va por 99 %, quieta.",
+   "texto": "Leaving an Argentine dinner: 99%",
+   "dicho": "Bueno… me voy yendo."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Barra en 99 %, congelada. Pancho con campera. Un reloj chico: 1:10 AM.",
+    "texto": "Leaving an Argentine dinner: 99%"
+   },
+   {
+    "t": 2,
+    "que": "Rebobina a 0 %, reloj 11:40 PM. Se palmea las rodillas.",
+    "texto": "0% — “Bueno…” (Well…)"
+   },
+   {
+    "t": 3.6,
+    "que": "Se para. Nadie más se para.",
+    "texto": "20% — “Me voy yendo” (I'm starting to leave)"
+   },
+   {
+    "t": 5.4,
+    "que": "Un beso a cada uno. Cuenta regresiva: 14 cachetes, 13, 12… acelerado.",
+    "texto": "45% — one kiss per person. 14 people."
+   },
+   {
+    "t": 8,
+    "que": "Llega a la puerta. Reloj: 12:25 AM. Empieza la charla más importante de la noche, en el marco de la puerta.",
+    "texto": "80% — the real conversation starts at the door"
+   },
+   {
+    "t": 10.8,
+    "que": "Le ponen un taper en las manos. Reloj: 1:10 AM.",
+    "texto": "99% — “Pará, llevate un poco” (Wait, take some home)"
+   },
+   {
+    "t": 13,
+    "que": "Silencio. 99 %. 99 %. La abuela se asoma.",
+    "texto": "GRANDMA: ¿Un cafecito?"
+   },
+   {
+    "t": 14.6,
+    "que": "La barra se desploma a 12 %. Pancho ya se está sacando la campera. Vuelve al «Bueno…».",
+    "texto": "12%"
+   }
+  ],
+  "variantes": [
+   "Midwest goodbye? Cute. This one takes even longer.",
+   "He put his jacket on at 11:40. It's 1:10.",
+   "0% → 100%: leaving a party in Argentina",
+   "This loading bar is my dad leaving a dinner"
+  ],
+  "por_que": "Una barra clavada en 99 % no se puede dejar de mirar, y quien tiene padres que tardan una hora en irse se reconoce aunque no sepa dónde queda Argentina. La caída a 12 % es el momento para mandar.",
+  "a_quien": "A tu mamá o al grupo familiar: «this is Dad at every Christmas». A alguien del Medio Oeste: «they have it worse than us».",
+  "pruebas": [
+   "youtube-obAEktYv3hU",
+   "youtube-6pitW2nADRA",
+   "tendencia: 0 to 100 percent loading transformation (virlo, 881 videos desde septiembre, en su pico) y el gancho «0% → 100%» marcado como nuevo"
+  ],
+  "que_cambia": "De la moda dejamos la barra de 0 a 100; en vez de una transformación linda que llega, es una que nunca llega. No se usa ningún audio de la moda.",
+  "se_hace": "hoy",
+  "con": "Pancho (versiones parado, campera, taper), barra y reloj en Remotion, voz de Tomás, una voz de abuela o sólo texto",
+  "duracion": 16,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ojo: se pisa con chau-del-medio-oeste (la misma despedida eterna); separarlas varias semanas.",
+  "riesgo": "La barra como moda dura unas 2 a 4 semanas más; la situación no vence y las cenas del 24 y 31 la empujan todo diciembre. Si la barra sube parejo aburre: los saltos tienen que ser irregulares.",
+  "prueba": {
+   "variable": "Arrancar en 99 % congelado contra arrancar en 0 %",
+   "numero": "Segundos promedio vistos, contra nuestros 3,9"
+  },
+  "parecida": "chau-del-medio-oeste"
+ },
+ {
+  "id": "no-le-muestres-esto",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "tendencia",
+  "titulo": "NO le muestres esto a…",
+  "en_una": "«NO le muestres esto a un tipo que tiene ahumador»: el cartel avisa a quién le va a doler y la imagen, sin decir nada, es un cordero entero en cruz contra un fuego de leña.",
+  "hook": {
+   "visual": "Primer plano lento de un cordero entero abierto en una cruz de hierro, inclinado sobre brasas; nadie en cuadro, se oye la leña.",
+   "texto": "Do NOT show this to a guy with a smoker",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cordero en cruz, brasas, sonido real de la leña. Cartel fijo.",
+    "texto": "Do NOT show this to a guy with a smoker"
+   },
+   {
+    "t": 2.5,
+    "que": "La cámara baja: no hay termómetro, no hay tapa, no hay enchufe. Un círculo en cada lugar vacío.",
+    "texto": "No lid. No thermometer. No app."
+   },
+   {
+    "t": 5,
+    "que": "Una mano a buena distancia del calor, contando: así se mide.",
+    "texto": "This is the thermometer (how long your hand lasts)"
+   },
+   {
+    "t": 8,
+    "que": "Plato en la mesa y todos aplauden.",
+    "texto": "And then they clap for him. Every time."
+   }
+  ],
+  "variantes": [
+   "Do NOT show this to an Italian / (segunda placa) It's called “Neapolitan.” Naples has never heard of it.",
+   "Do NOT show this to your dentist / (segunda placa) A whole aisle of dulce de leche.",
+   "Do NOT show this to anyone who eats at 6",
+   "Do NOT show this to your Spanish teacher / (segunda placa) Nobody here says “tú.”",
+   "Do NOT show this to a germaphobe / (segunda placa) 1 straw, 9 people.",
+   "Do NOT show this to anyone shoveling snow right now"
+  ],
+  "por_que": "El cartel nombra a una persona que todos tenemos en el teléfono; prohibirlo es pedirlo. La imagen se entiende sin sonido y cada versión cambia de destinatario.",
+  "a_quien": "Al cuñado del ahumador: «don't look». Al amigo que palea nieve: «sorry».",
+  "pruebas": [
+   "tiktok-7713309018332171541",
+   "tiktok-7651378092681743646",
+   "tendencia: «Don't let a fanatic see this», n.º 1 en Reels esta semana (virlo, +6 %, 168,9 M de vistas)"
+  ],
+  "que_cambia": "Del original queda sólo «no se lo muestres a [alguien]». Ellos lo usan para vender un producto; acá no se vende nada y lo que duele es una costumbre argentina real.",
+  "se_hace": "grabar",
+  "con": "Video propio del fundador o imágenes con licencia libre (cordero, góndola de dulce de leche, ronda de mate); texto cinético. La versión «profesor de español» y la de la cena a las 6 salen hoy con Pancho",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": [
+   "Imágenes propias o con licencia, nunca el clip de otro",
+   "Si preguntan: el cordero en cruz es más de la Patagonia y del campo"
+  ],
+  "revisado": "ok",
+  "riesgo": "La fórmula sigue subiendo en Reels pero en TikTok ya baja: 2 a 4 semanas. La versión de la nieve y la pileta vive hasta fines de febrero. Publicar primero en Instagram.",
+  "prueba": {
+   "variable": "A quién se le prohíbe: el del ahumador contra el que está paleando nieve, misma duración",
+   "numero": "Compartidos por 1.000 vistas en Instagram, contra nuestro 0,6"
+  }
+ },
+ {
+  "id": "decis-ingles-y-funciona",
+  "area": "espanol",
+  "tipo": "formato",
+  "lente": "despegando",
+  "titulo": "Dice la palabra en inglés y funciona",
+  "en_una": "La inversa de la moda de inventar palabras terminadas en -ito: acá el alumno tira la palabra en inglés a lo bestia («¿…el freezer?») y Pancho contesta que sí, es así, una tras otra, hasta que se agranda y pierde.",
+  "hook": {
+   "visual": "Pantalla partida en llamada: arriba Pancho turista con cara de «me van a retar», abajo Pancho profe con el mate, imperturbable. En el medio, la palabra FREEZER y un tilde verde que cae.",
+   "texto": "I just say it in English and it WORKS??",
+   "dicho": "Uh… el freezer?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Turista dudando; tilde verde.",
+    "texto": "— Uh… el freezer? — El freezer."
+   },
+   {
+    "t": 2.2,
+    "que": "Más rápido. Tilde.",
+    "texto": "— The living room? El… living? — El living."
+   },
+   {
+    "t": 4.4,
+    "que": "Ya sonríe. Tilde.",
+    "texto": "— The mall? El… shopping? — El shopping."
+   },
+   {
+    "t": 6.4,
+    "que": "Se acomoda los anteojos. Tres tildes seguidos.",
+    "texto": "— Pullover. — El pulóver. — Jeans. — El jean. — Shorts. — El short."
+   },
+   {
+    "t": 9.6,
+    "que": "Con los pies arriba de la mesa.",
+    "texto": "— I'm fluent. Bathroom: el bathroom. — El baño. No te zarpes. (Don't push it.)"
+   },
+   {
+    "t": 12.4,
+    "que": "Cruz roja. Última chance.",
+    "texto": "— OK… el smoking? — ¿El smoking? Sí, te queda bárbaro."
+   },
+   {
+    "t": 15,
+    "que": "Se abre el plano: el turista está en esmoquin, en la playa.",
+    "texto": "el smoking = a tuxedo. In Argentina it's January. 95°F."
+   }
+  ],
+  "episodios": [
+   "The house: freezer, living, placard (closet, from French), toilette… and “el bathroom”, which is not a thing",
+   "Clothes: el short, el jean, el pulóver, el boxer… and el slip, which is not what she thinks",
+   "Places: el shopping (mall), el pub, el camping… and el country, which is a gated community, not the countryside",
+   "The office: el mail, la call, el feedback, el sponsor… and «te hago un forward», said with a straight face",
+   "Food: el panqueque (a thin crêpe), el brownie, el lunch (finger food at a party)… and el pancho, which is a hot dog and is calling you",
+   "Trap round: el smoking = tuxedo, el country = gated community, el living = the couch lives here, not you"
+  ],
+  "variantes": [
+   "No Spanish. I just say it in English. Watch.",
+   "3 years of Spanish and the word was “freezer”",
+   "How do you say “mall” in Argentina? You're not ready.",
+   "He keeps saying yes and I'm scared"
+  ],
+  "por_que": "Todos esperan que el alumno se equivoque, como en la moda, y acá acierta: esa sorpresa se repite cada dos segundos y pide ver hasta dónde llega. Es fácil de repetir en voz alta.",
+  "a_quien": "Al que dice que no le da la cabeza para el español: «you already speak it». A un argentino: «why is it el smoking».",
+  "pruebas": [
+   "tiktok-7702272490298461470",
+   "tiktok-7710098260152552717",
+   "tiktok-7712159779283668238",
+   "tiktok-7713424877503483150"
+  ],
+  "que_cambia": "De la moda del alumno que inventa palabras dejamos la llamada y la escalera de intentos; damos vuelta el resultado (la palabra «inventada» es la buena), sacamos el llanto, el tutor que reta y su app, y cambiamos el final por una trampa real.",
+  "se_hace": "hoy",
+  "con": "Los dos Panchos con lip-sync (turista en inglés americano, profe en rioplatense); después, la misma escena con una llamada grabada de la app",
+  "duracion": 17,
+  "cta": "La llamada es la pantalla real de llamada con Pancho; no se dice nada",
+  "verificar": [
+   "Que la pantalla sea la llamada de Posta y no se parezca a la de la otra app"
+  ],
+  "revisado": "ok",
+  "riesgo": "La moda original lleva dos meses y la copian varias cuentas: le quedan 4 a 6 semanas. Como escalera de palabras no vence. Ojo con que parezca publicidad de la otra app: ni su cara ni su pantalla.",
+  "prueba": {
+   "variable": "Primer intento acertado (freezer, tilde verde) contra primer intento fallado (bathroom, cruz roja)",
+   "numero": "Cuánta gente llega al segundo 10, y compartidos por 1.000 vistas contra nuestro 0,6"
+  }
+ },
+ {
+  "id": "el-lunes-arranco",
+  "area": "espanol",
+  "tipo": "video",
+  "lente": "tendencia",
+  "titulo": "Los 52 lunes de 2027",
+  "en_una": "El calendario de 2027 pasa lunes por lunes y Pancho, en el sillón con un alfajor, dice siempre «el lunes arranco», cada vez con una excusa más chica, hasta empalmar con enero de 2028.",
+  "hook": {
+   "visual": "Pancho hundido en el sillón, vincha de gimnasia sin estrenar, alfajor en la mano. Arriba, una hoja de calendario: MON JAN 4, 2027.",
+   "texto": "Argentina already has your 2027 resolution. 3 words.",
+   "dicho": "El lunes arranco."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Calendario MON JAN 4. Pancho, muy convencido.",
+    "texto": "El lunes arranco. (I'm starting Monday.)"
+   },
+   {
+    "t": 2.5,
+    "que": "Vuela la hoja: MON JAN 11. Igual de convencido.",
+    "texto": "Este lunes sí. (THIS Monday, yes.)"
+   },
+   {
+    "t": 4.5,
+    "que": "MON FEB 8, papel picado.",
+    "texto": "Es feriado. El lunes arranco. (It's a holiday.)"
+   },
+   {
+    "t": 6.5,
+    "que": "MON MAR 22, huevo de Pascua en vez de alfajor.",
+    "texto": "Después de Pascua. (After Easter.)"
+   },
+   {
+    "t": 8.2,
+    "que": "Las hojas pasan volando: julio con frazada, septiembre con flores. Sólo se oye «lunes… lunes… lunes…».",
+    "texto": "lunes. lunes. lunes."
+   },
+   {
+    "t": 11,
+    "que": "MON DEC 27. Pancho mira a cámara, serio, por primera vez parado.",
+    "texto": "El año que viene. (Next year.)"
+   },
+   {
+    "t": 13,
+    "que": "Se sienta. MON JAN 3, 2028. Mismo encuadre que el principio: empalma.",
+    "texto": "El lunes arranco."
+   }
+  ],
+  "variantes": [
+   "There are 52 Mondays in 2027. He used them all.",
+   "Three words every Argentine says in January",
+   "POV: your New Year's resolution, all 52 Mondays of it",
+   "“I'll start Monday” but make it a lifestyle"
+  ],
+  "por_que": "Es la mentira que todos se dicen el 1 de enero; el calendario que corre da ganas de ver dónde termina y el empalme hace que dé otra vuelta. La frase se aprende sola porque se repite.",
+  "a_quien": "A la amiga del gimnasio: «us». Al que compró el curso el año pasado: «lunes?».",
+  "pruebas": [
+   "youtube-KahLdXYnaBo",
+   "tiktok-7704098638527597854",
+   "pregunta: learning spanish is hard"
+  ],
+  "que_cambia": "De las tablas que se van llenando dejamos que el final se vea venir y haya que esperarlo; lo nuevo es que la lista es un año entero y la respuesta es siempre la misma frase.",
+  "se_hace": "hoy",
+  "con": "Pancho con lip-sync (voz de Tomás, cinco tomas con menos ganas cada una), hojas de calendario en Remotion",
+  "duracion": 14,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "Vive del 27 de diciembre al 25 de enero (un mes), con segundo aire el viernes 8 de enero, el día en que se dice que la gente abandona. Si cada lunes dura lo mismo se hace largo: acelerar desde marzo.",
+  "prueba": {
+   "variable": "Con traducción desde la primera frase contra traducción recién en la tercera",
+   "numero": "Porcentaje que lo ve más de una vez (promedio sobre duración), contra nuestros 3,9 s"
+  }
+ },
+ {
+  "id": "pedi-entender-todo",
+  "area": "espanol",
+  "tipo": "formato",
+  "lente": "tendencia",
+  "titulo": "Pidió entender y se lo concedieron",
+  "en_una": "Una charla a la luz de las velas suena a poema de amor; alguien desea entenderla, sopla una vela, y la misma charla exacta vuelve con subtítulos: están discutiendo la boleta del gas.",
+  "hook": {
+   "visual": "Dos Panchos a contraluz, velas, uno con la mano en el pecho hablando bajito y con toda la intensidad. Subtítulo entre corchetes: [sounds like poetry].",
+   "texto": "I wish I understood what they're saying",
+   "dicho": "Mirame a los ojos. Doscientos mil…"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano romántico, piano propio, subtítulo que no traduce.",
+    "texto": "I wish I understood what they're saying"
+   },
+   {
+    "t": 2,
+    "que": "Sigue la charla, cada vez más intensa (son las dos primeras frases, el mismo audio de después); el otro se tapa la cara.",
+    "texto": "[sounds like poetry] … [he's begging?]"
+   },
+   {
+    "t": 6,
+    "que": "Una torta con una vela en primer plano. Alguien sopla. Negro.",
+    "texto": "wish granted"
+   },
+   {
+    "t": 7,
+    "que": "Misma escena, mismo audio exacto, sin piano y con la luz de la cocina prendida. Ahora sí se traduce.",
+    "texto": "— Mirame a los ojos. Doscientos mil. (Look me in the eyes. Two hundred thousand.)"
+   },
+   {
+    "t": 9.5,
+    "que": "Saca la boleta que tenía contra el pecho: se lee GAS, en grande.",
+    "texto": "— ¿Tanto? ¡Si vivimos a mate! (That much? All we do is drink mate!)"
+   },
+   {
+    "t": 12,
+    "que": "El otro, quebrado, con la mano en la cara.",
+    "texto": "— Fui yo. Dejé la hornalla prendida. (It was me. I left the burner on.)"
+   },
+   {
+    "t": 14.5,
+    "que": "Silencio. Se abrazan. Vuelve el piano.",
+    "texto": "— Bueno… poné la pava. (OK… put the kettle on.)"
+   }
+  ],
+  "episodios": [
+   "The candlelight poem that is an argument about the gas bill",
+   "Two grandpas whispering in a café like spies: they're deciding who pays for two coffees",
+   "The taxi driver giving what sounds like life advice: he's explaining, street by street, why he hates one traffic light",
+   "A grandma singing you something over the phone: it's the wifi password, one letter at a time",
+   "A couple shouting on a balcony like the end of a film: «¿Compraste pan o no compraste pan?»",
+   "Tango-dramatic goodbye at the bus: «Avisame cuando llegás.» He lives four blocks away."
+  ],
+  "variantes": [
+   "Spanish sounds so romantic until you understand it",
+   "POV: you finally understand them",
+   "I wished I understood Spanish. Mistake.",
+   "Listen to this twice. The second time hurts."
+  ],
+  "por_que": "La primera pasada arma una pregunta (¿qué se están diciendo?) y la segunda la contesta con el mismo audio, así que quien llegó a la mitad se queda. El que estudia español lo vive: entender de golpe y que sea una pavada.",
+  "a_quien": "A quien dice «Spanish is so romantic»: «sound on, wait for it». A tu pareja que habla español: «what do you people ACTUALLY talk about».",
+  "pruebas": [
+   "tiktok-7712931640007281933",
+   "tiktok-7698465158015880462",
+   "pregunta: i can understand spanish but not speak it",
+   "tendencia: «I wish for…» (virlo, 86 creadores esta semana contra 5 la anterior, 76,9 M de vistas)"
+  ],
+  "que_cambia": "De la moda dejamos el deseo que se cumple de manera irónica; ni su canción ni su gesto. Lo nuevo es repetir el mismo audio dos veces, primero sin entender y después entendiendo.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos con lip-sync (Tomás y Agustín), dos luces para la misma animación, piano propio o de biblioteca libre, vela",
+  "duracion": 16,
+  "cta": "ninguno",
+  "verificar": [
+   "Que los $200.000 sigan siendo creíbles el mes en que se publique (el promedio de AMBA en junio de 2026 fue de unos $117.000)"
+  ],
+  "revisado": "ojo: la primera pasada no puede mostrar la boleta ni una palabra que un principiante entienda.",
+  "riesgo": "La moda del deseo recién arranca: 2 a 3 semanas en diciembre. El truco del audio dos veces no vence. Si la primera pasada dura más de 6 segundos, se van antes del deseo.",
+  "prueba": {
+   "variable": "Primera pasada de 4 s contra 6 s",
+   "numero": "Cuánta gente llega a «wish granted», y compartidos por 1.000 vistas contra nuestro 0,6"
+  }
+ },
+ {
+  "id": "bombacha-rosa-navidad",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "despegando",
+  "titulo": "La abuela te regaló ropa interior rosa",
+  "en_una": "En la primera Navidad con la familia argentina, la abuela le da un paquetito delante de todos: es ropa interior rosa, y todos aplauden porque trae suerte.",
+  "hook": {
+   "visual": "Un paquetito abierto sobre el mantel, entre el pan dulce y las copas; asoma tela rosa. Alrededor, caras de Pancho sonriendo y una sola cara en pánico.",
+   "texto": "His grandma gave me pink underwear. Everyone clapped.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Paquetito abierto, tela rosa, un pánico.",
+    "texto": "His grandma gave me pink underwear. Everyone clapped."
+   },
+   {
+    "t": 2.6,
+    "que": "Las otras mujeres de la mesa levantan, una por una, su propio paquetito.",
+    "texto": "Then they all opened theirs."
+   },
+   {
+    "t": 5,
+    "que": "La abuela, muy seria, la señala.",
+    "texto": "“Es para la suerte.” (It's for luck.)"
+   },
+   {
+    "t": 7,
+    "que": "Regla en pantalla como un manual.",
+    "texto": "The rule: it must be a gift. You can't buy your own."
+   },
+   {
+    "t": 9.5,
+    "que": "Cara de pánico ya vencida: sonríe y brinda.",
+    "texto": "So now I have 4. Best year of my life."
+   }
+  ],
+  "variantes": [
+   "My first Argentine Christmas: 93°F and pink underwear",
+   "If an Argentine grandma gives you pink underwear, say gracias",
+   "Nobody warned me about the Christmas gift from his grandma",
+   "It's pink. And it has to be a gift.",
+   "Spain eats 12 grapes. Argentina does… this."
+  ],
+  "por_que": "La frase frena porque es rara y a la vez tierna; la explicación llega a los cinco segundos y es verdad. Es de esas costumbres que una argentina confirma en los comentarios y una extranjera manda a su novio.",
+  "a_quien": "A tu novio argentino: «IS THIS TRUE». A la que pasa su primera Navidad con la familia de él: «just say gracias».",
+  "pruebas": [
+   "tiktok-7713209573527538958",
+   "tiktok-7713026539733978381",
+   "tiktok-7226681990513184027"
+  ],
+  "que_cambia": "De «mi primer cumpleaños en Argentina» dejamos el desconcierto del que llega de afuera; cambia quién habla (la que recibe el regalo), no se explica mirando a cámara y hay una regla que sorprende dos veces.",
+  "se_hace": "hoy",
+  "con": "Pancho abuela y Pancho turista (dibujos nuevos), texto cinético; versión paga: chica selfie con el paquetito cerrado",
+  "duracion": 11,
+  "cta": "ninguno",
+  "verificar": [
+   "Decir 'in a lot of families' en el pie y mostrar sólo tela doblada",
+   "En muchas casas se estrena en Año Nuevo: no decir cuándo se usa"
+  ],
+  "revisado": "ok",
+  "riesgo": "Vive del 10 de diciembre al 2 de enero (3 semanas) y vuelve cada año. Riesgo de que la plataforma lo lea como subido de tono: sólo tela doblada dentro del paquete, tono de abuela.",
+  "prueba": {
+   "variable": "El gancho con la abuela contra el gancho con las 12 uvas de España",
+   "numero": "Segundos promedio vistos contra nuestros 3,9 y comentarios por 1.000 vistas"
+  }
+ }
+]

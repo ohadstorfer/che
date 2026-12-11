@@ -43,6 +43,7 @@ import { useStatusBarColor } from '@/lib/status-bar-color';
 import { clay, colors, font, gradients, pastel, pastelGrad, PICKED, radius, shadow } from '@/lib/theme';
 import { FitText } from '@/components/fit-text';
 import { finishPathLesson, unitCulture } from '@/lib/unit-extras';
+import { useStudyTime } from '@/lib/study-time';
 
 // ---------------------------------------------------------------------------
 // A culture class (docs/culture-spec.md), played as cards: the reading is cut
@@ -248,6 +249,8 @@ function buildSteps(section: string, classTitle: string, pages: CulturePage[], v
  * finishing it finishes the lesson and goes back to the path.
  */
 export default function CultureClass() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('culture');
   const params = useLocalSearchParams<{ section?: string; class?: string; lesson?: string }>();
   const lessonId = params.lesson;
   const [fromLesson, setFromLesson] = useState<ReturnType<typeof findClass> | undefined>(undefined);

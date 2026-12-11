@@ -1,0 +1,101 @@
+{
+ "key": "tiktok-7704463173058972959",
+ "resumen": "El mismo hombre hace de dos personajes (gorro naranja sobre rojo, gorra bordó sobre celeste): uno dice que el español es fácil y pregunta palabras; el otro contesta mañana, araña, maña, telaraña, extraña, España, montaña, y cierra con el trabalenguas entero.",
+ "hook": {
+  "visual": "Hombre con gorro naranja hablando a un micrófono de estudio, fondo rojo saturado",
+  "texto": "Spanish is easy right?",
+  "dicho": "Spanish is easy, right?",
+  "tipo": "contra",
+  "concreto": 3,
+  "promesa_en": 3.3,
+  "por_que_frena": "Una afirmación que se nota que va a salir mal, con colores fuertes y la persona repetida en otro fondo a los 2 s."
+ },
+ "valor": {
+  "promesa": "Ver cómo el 'fácil' se cae",
+  "paga_en": 28,
+  "ritmo": [
+   {
+    "t": 0,
+    "que": "'Spanish is easy, right?'"
+   },
+   {
+    "t": 2,
+    "que": "Corte al otro personaje, brazos cruzados, en silencio"
+   },
+   {
+    "t": 3.3,
+    "que": "'How do you say tomorrow?' → mañana; 'morning' → mañana"
+   },
+   {
+    "t": 8,
+    "que": "Pares rápidos: spider, scratches, skill, spider web, strange, Spain, mountain"
+   },
+   {
+    "t": 20,
+    "que": "'Try this' y la frase absurda en inglés"
+   },
+   {
+    "t": 28,
+    "que": "Trabalenguas completo con cada palabra en amarillo"
+   }
+  ],
+  "tension": "Las palabras se van pareciendo cada vez más y no se sabe para qué, hasta la frase del final.",
+  "motivo": [
+   "risa",
+   "asombro",
+   "desafio"
+  ],
+  "a_quien_se_lo_mandas": "Al amigo que dice que el español es fácil, o al latino que lo va a intentar decir de corrido."
+ },
+ "cta": {
+  "pedido": "ninguno",
+  "texto": null,
+  "en": null,
+  "donde": "ninguno",
+  "producto_en_contenido": false
+ },
+ "contraste": {
+  "tiene_y_los_normales_no": [
+   "Tema de idioma, entendible en inglés y en español (los normales son de cine, en español)",
+   "Escena con dos personajes y pregunta-respuesta, no voz en off ni presentación",
+   "Dos fondos de color pleno que separan a los personajes",
+   "Recompensa clara al final"
+  ],
+  "igual_en_los_normales": [
+   "La misma persona, calidad de imagen de estudio",
+   "Texto que aparece palabra por palabra (en el del presupuesto)",
+   "Duración parecida (24 y 18 s contra 35)"
+  ],
+  "formato_en_controles": [
+   false,
+   false
+  ]
+ },
+ "otras_explicaciones": [
+  "tendencia: el título marca #trend y etiqueta a otra cuenta de español con música, así que el audio probablemente ya circulaba",
+  "los dos controles son de otro tema (cine, YouTube) y están marcados como posible pauta, así que comparan poco",
+  "cuenta que no es de idiomas: el salto puede ser solo el cambio de público",
+  "suerte"
+ ],
+ "formato": {
+  "slug": "escalera-a-trabalenguas",
+  "nombre": "Escalera que termina en trabalenguas",
+  "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+ },
+ "posta": {
+  "sirve": "alta",
+  "por_que": "Compartidas 5,7 y guardados 3,2 veces lo habitual (con base dudosa). Arranca con una frase corta y la estructura de dos personajes se hace con Pancho. El sonido y las palabras tienen que ser otros.",
+  "hook_en": "Argentine Spanish is easy, right?",
+  "valor": [
+   "Pancho canchero: 'Argentine Spanish is easy, right?'",
+   "Otro Pancho contesta de a una: yesterday → ayer, it was raining → llovía, beach → playa, I → yo, I was carrying → llevaba, key → llave (todas con sh)",
+   "'Now say: Yesterday it was raining at the beach and I had the key on me'",
+   "'Ayer llovía en la playa y yo llevaba la llave', palabra por palabra iluminada",
+   "Pausa para que lo intente quien mira"
+  ],
+  "cta_en": "Send this to your friend who says Spanish is easy.",
+  "se_hace_con": "Versus: dos Panchos con lip-sync y fondos de color distinto",
+  "prueba": "Mismo video con frase final absurda vs lista de palabras sin frase; mirar compartidas por vista."
+ },
+ "nota": "D"
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7702169200047017238",
+  "texto": null,
+  "visual": "Pareja cocinando con aceite en una olla",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7628649331930713366",
+  "texto": "Cómo se dice \"Bruja\" en inglés?",
+  "visual": "Chico mirando hacia abajo con marcador",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in [language]?",
+  "slug": "como-se-dice",
+  "tema": "idioma",
+  "posta": "How do you say “you” in Argentina? Not tú."
+ },
+ {
+  "key": "tiktok-7688132882228907278",
+  "texto": "why is Japanese so hard",
+  "visual": "Chico con vincha comiendo, snap",
+  "tipo": "pregunta",
+  "patron": "Why is [language] so hard",
+  "slug": "why-is-x-so-hard",
+  "tema": "idioma",
+  "posta": "Why is Argentine Spanish not like Spanish class?"
+ },
+ {
+  "key": "tiktok-7706961525721828628",
+  "texto": "THIS MAGNIFICENT TREE.",
+  "visual": "Araucaria contra cielo azul",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7691506713291164958",
+  "texto": null,
+  "visual": "Dos chicos en Times Square, subtítulo suelto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7604107484705426696",
+  "texto": null,
+  "visual": "Mujer de espaldas con valija junto a un auto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7713248093973564686",
+  "texto": null,
+  "visual": "Humorista y público, AUSTRIA IS NICER THAN GERMANY",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7702479764652559637",
+  "texto": "Americans have hot dogs. Chileans have... THIS!",
+  "visual": "Hombre con dos completos",
+  "tipo": "comparacion",
+  "patron": "[Country A] has [familiar thing]. [Country B] has… THIS!",
+  "slug": "x-have-y-we-have-this",
+  "tema": "paises",
+  "posta": "Americans have hot dogs. Argentines have… choripán!"
+ },
+ {
+  "key": "tiktok-7355311184763047173",
+  "texto": null,
+  "visual": "Chico con lápiz, texto de chiste sobre Apple",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7374612823172713733",
+  "texto": "Dios dando dientes a:",
+  "visual": "Chico con gorro amarillo y cielo",
+  "tipo": "escena",
+  "patron": "God giving [trait] to: [skit]",
+  "slug": "god-giving-x-to",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7673999615481433365",
+  "texto": null,
+  "visual": "Pareja con póster de chisme",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7425661202375773471",
+  "texto": "POV: You are dating an Argentinian",
+  "visual": "Hombre con mate, mirada baja",
+  "tipo": "escena",
+  "patron": "POV: you [are in a situation] with a [group] person",
+  "slug": "pov-you-are-x",
+  "tema": "argentina",
+  "posta": "POV: you're dating an Argentine and mate comes first"
+ },
+ {
+  "key": "tiktok-7694693257942551839",
+  "texto": null,
+  "visual": "Chico en podcast japonés, subtítulo en japonés",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705396365970443542",
+  "texto": "easy question",
+  "visual": "Chica entrevistada con lista numerada de países",
+  "tipo": "desafio",
+  "patron": "Easy question: name [n] [things] (numbered list fills in)",
+  "slug": "name-n-things-list-quiz",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7689261065342864671",
+  "texto": null,
+  "visual": "Mujer reaccionando a un video de Survivor",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705549915715390751",
+  "texto": "$6?",
+  "visual": "Grupo en Times Square",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7613112128165235990",
+  "texto": "Korean dance",
+  "visual": "Bailarinas en escenario",
+  "tipo": "escena",
+  "patron": "[Nationality] dance (clip of dancers, flag in caption)",
+  "slug": "x-dance-by-country",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7683712229589503262",
+  "texto": null,
+  "visual": "Mujer llorando junto a una abuela en la cama",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7571868917291863318",
+  "texto": null,
+  "visual": "Policía y mujer junto a un auto, Italia",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7702889734468750622",
+  "texto": null,
+  "visual": "Pareja en Times Square, subtítulo suelto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ }
+]

@@ -10,6 +10,7 @@ import { OUT } from '@/components/cheer-bits';
 import { Flame } from '@/components/flame';
 import { Button } from '@/components/ui';
 import { wordOf } from '@/lib/widget-day';
+import { noteOtherAsk } from '@/lib/review-prompt';
 import { addWidget, WIDGET_PROMO_SUPPORTED, widgetPlaced } from '@/lib/widget-promo';
 import { clay, colors, font, pastel, radius } from '@/lib/theme';
 
@@ -53,6 +54,8 @@ export async function shouldOfferWidget(streak: number): Promise<boolean> {
 async function noteShown() {
   const s = await seen();
   await AsyncStorage.setItem(KEY, JSON.stringify({ shows: s.shows + 1, last: Date.now() })).catch(() => {});
+  // Two asks in one sitting is one too many: the store's review sheet waits a day.
+  await noteOtherAsk();
 }
 
 type Source = 'streak' | 'account';

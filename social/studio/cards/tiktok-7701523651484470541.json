@@ -1,0 +1,103 @@
+{
+  "key": "tiktok-7701523651484470541",
+  "resumen": "Una chica lee en selfie una grilla de 'ser' (I was / I am / I will be por persona) y la traducción aparece debajo de cada casilla; la última queda con '???' y dice 'You tell me'.",
+  "hook": {
+    "visual": "Selfie con buzo azul y toda la grilla en inglés ya puesta encima; la primera respuesta aparece en amarillo",
+    "texto": "I was · I am · I will be / You were · You are · You will be / He was · He is · He will be / We were · We are · We will be",
+    "dicho": "Yo era. Yo soy.",
+    "tipo": "lista",
+    "concreto": 5,
+    "promesa_en": 0.5,
+    "por_que_frena": "Se ve el ejercicio entero con los huecos desde el primer cuadro; dan ganas de adelantarse."
+  },
+  "valor": {
+    "promesa": "Completar la tabla del verbo ser",
+    "paga_en": 0.5,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Grilla vacía completa; 'Yo era'"
+      },
+      {
+        "t": 4.5,
+        "que": "Segunda fila: tú"
+      },
+      {
+        "t": 8,
+        "que": "Tercera fila: él"
+      },
+      {
+        "t": 11.7,
+        "que": "Cuarta fila: nosotros"
+      },
+      {
+        "t": 16.7,
+        "que": "Última casilla con '???'"
+      },
+      {
+        "t": 17.6,
+        "que": "'You tell me' y gracias a la app"
+      }
+    ],
+    "tension": "Los huecos se llenan en orden y el último queda abierto para quien mira.",
+    "motivo": [
+      "utilidad",
+      "desafio"
+    ],
+    "a_quien_se_lo_mandas": "A quien empieza con el español y se enreda con ser; más que mandarlo, se guarda."
+  },
+  "cta": {
+    "pedido": "comentar",
+    "texto": "You tell me.",
+    "en": 17.6,
+    "donde": "contenido",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Cero introducción: en el segundo 0 ya está la tabla (los normales hablan unos 5–8 s antes de enseñar)",
+      "Todo el contenido visible de golpe, sirve como captura",
+      "21 s contra 45 y 70 s",
+      "Casilla final sin resolver",
+      "La app no aparece hasta los últimos 3 s (en uno de los normales se nombra en la primera frase)"
+    ],
+    "igual_en_los_normales": [
+      "La misma chica, el mismo buzo y lugar",
+      "Texto amarillo sobre el cuerpo",
+      "Nombra a la misma app al final",
+      "Gramática básica en los tres"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "promoción: agradece a la app Parrot y en un control se ve su ficha de tienda; parece creadora paga de otra app",
+    "error que engancha: mezcla 'era' con 'fuiste/fue/fuimos' en la misma columna (aunque los comentarios están en 0,5 de lo habitual)",
+    "cuenta chica (base de 1.901 vistas): el múltiplo se infla fácil",
+    "puede seguir un audio o tendencia de leer grillas; no lo pude comprobar"
+  ],
+  "formato": {
+    "slug": "tabla-que-se-completa",
+    "nombre": "Tabla que se completa, última casilla para vos",
+    "jugada": "La tabla entera con huecos desde el segundo 0; las respuestas aparecen al ritmo de la voz y la última queda en blanco para quien mira."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Guardados 3,5 veces lo habitual y arranca sin introducción, justo el problema de los primeros 3 segundos; se hace con gráfica nuestra. Reserva: la cuenta joe.me.llamo tiene un control muy parecido (la hora) que hizo 0,6, pero con 4 s de presentación.",
+    "hook_en": "You learned tú. Argentina says vos.",
+    "valor": [
+      "Segundo 0: grilla con dos columnas, la de vos vacía",
+      "tú tienes → vos tenés",
+      "tú puedes → vos podés",
+      "tú quieres → vos querés",
+      "tú sabes → vos sabés",
+      "tú eres → vos ???"
+    ],
+    "cta_en": "Last one's yours. Comment it.",
+    "se_hace_con": "Pancho o voz de Tomás + grilla animada en Remotion (variante de versus); también carrusel",
+    "prueba": "Grilla completa en el segundo 0 vs filas que aparecen de a una; mirar retención al segundo 3 y guardados por vista."
+  },
+  "nota": "D"
+}

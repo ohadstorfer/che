@@ -350,7 +350,7 @@ export const billing: Billing = {
   },
 
   async catalog(): Promise<Catalog> {
-    if (!iap || !(await connect())) return { main: null, winback: null };
+    if (!iap || !(await connect())) return { main: null, winback: null, downsell: null };
     const fetched = ((await iap.fetchProducts({ skus: IDS, type: 'subs' })) ?? []) as ProductSubscription[];
     const eligible = await introEligibility(fetched);
     const plans = new Map<string, Plan>();
@@ -365,9 +365,12 @@ export const billing: Billing = {
     // Annual first: it is the one the paywall leads with.
     const main = [plans.get(PRODUCTS.annual), plans.get(PRODUCTS.monthly)].filter((p): p is Plan => !!p);
     const winback = plans.get(PRODUCTS.winback);
+    const annual = plans.get(PRODUCTS.annual);
+    const weekly = plans.get(PRODUCTS.weekly);
     return {
       main: main.length ? { plans: main } : null,
       winback: winback ? { plans: [winback] } : null,
+      downsell: annual && weekly ? { plans: [annual, weekly] } : null,
     };
   },
 

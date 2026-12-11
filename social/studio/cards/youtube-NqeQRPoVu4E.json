@@ -1,0 +1,122 @@
+{
+  "key": "youtube-NqeQRPoVu4E",
+  "resumen": "Sketch en español lento: un ladrón con cúter le pide el reloj a una chica y ella le da la hora; sigue con el teléfono y la plata, y más tarde se ve a ella con una pistola.",
+  "hook": {
+    "visual": "Hombre encapuchado con un cúter en la mano, apuntando a cámara casi de frente.",
+    "texto": "¡Alto! (subtítulo, a los 0,5 s)",
+    "dicho": null,
+    "tipo": "escena",
+    "concreto": 4,
+    "promesa_en": 2,
+    "por_que_frena": "El pasamontañas y el cúter se entienden sin idioma, y a los 2 s la víctima contesta algo absurdo."
+  },
+  "valor": {
+    "promesa": "Ver cómo sale de un robo alguien que entiende todo al revés.",
+    "paga_en": 114.7,
+    "ritmo": [
+      {
+        "t": 0.5,
+        "que": "«¡Alto!»"
+      },
+      {
+        "t": 1,
+        "que": "«¡El reloj!»"
+      },
+      {
+        "t": 2,
+        "que": "ella mira la muñeca: «Son las 12 y 20.»"
+      },
+      {
+        "t": 6,
+        "que": "él insiste: «…que me des»"
+      },
+      {
+        "t": 21.3,
+        "que": "«¡El teléfono!»"
+      },
+      {
+        "t": 34.7,
+        "que": "«¡¡¡El celular!!!»"
+      },
+      {
+        "t": 48,
+        "que": "«¡Toma!», le alcanza algo"
+      },
+      {
+        "t": 61.4,
+        "que": "«el dinero…»"
+      },
+      {
+        "t": 88,
+        "que": "«¿Una pistola?»"
+      },
+      {
+        "t": 114.7,
+        "que": "ella tiene la pistola"
+      },
+      {
+        "t": 141.4,
+        "que": "pantalla final de la app"
+      }
+    ],
+    "tension": "Si el ladrón consigue algo; va cambiando de objeto hasta que se dan vuelta los roles.",
+    "motivo": [
+      "risa",
+      "utilidad"
+    ],
+    "a_quien_se_lo_mandas": "Al que aprende español y contesta siempre otra cosa."
+  },
+  "cta": {
+    "pedido": "app",
+    "texto": "Get the Dreaming App Today! www.dreaming.com",
+    "en": 141.4,
+    "donde": "pantalla_final",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Peligro a la vista en el segundo 0, contra un papel o un saludo",
+      "El malentendido ya pasó a los 2 s",
+      "Se sigue solo con gestos: reloj, teléfono, plata",
+      "Título a contramano («How to get robbed») cuando los otros son útiles (entrevista, comprar ropa)",
+      "Objetos que cambian y un vuelco al final"
+    ],
+    "igual_en_los_normales": [
+      "Misma serie «How to…», misma actriz, fondos digitales, subtítulos azules",
+      "Escena de dos personas con vocabulario de la situación",
+      "Misma pantalla final de la app",
+      "Duración parecida (133 y 93 s)",
+      "Los controles también son comedia exagerada, hasta donde muestran los cuadros"
+    ],
+    "formato_en_controles": [
+      true,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "Likes 0,47 y comentarios 0,2 de lo usual por vista con 171x: lo vio mucha gente de afuera o hubo empuje pago; con números públicos no se sabe",
+    "La imagen del ladrón llama aunque no aprendas español",
+    "No hay transcripción: no se sabe qué se dice entre cuadros",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "frases-en-una-escena",
+    "nombre": "Frases dentro de una escena",
+    "jugada": "Una situación conocida actuada; las frases aparecen como lo que se diría ahí."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "Los dos normales usan la misma jugada, así que actuar una escena no es lo que separa. Lo rescatable: conflicto visible en el segundo 0 y malentendido antes del 2. Lo de 142 s no sirve para nuestro TikTok.",
+    "hook_en": "How to fail at saying hi in Argentina",
+    "valor": [
+      "Segundo 0: un argentino le clava «¿Qué hacés?» a Pancho",
+      "Pancho contesta literal: «Espero el bondi.»",
+      "Repregunta, otra respuesta literal",
+      "Corte: «¿Qué hacés?» = what's up; contestás «Todo bien, ¿vos?»"
+    ],
+    "cta_en": "Send it to the friend who takes everything literally",
+    "se_hace_con": "Pancho en versus o literal, dos personajes con las voces que ya tenemos",
+    "prueba": "Solo el segundo 0: abrir con el malentendido contra abrir con el saludo; mirar retención a los 3 s."
+  },
+  "nota": "C"
+}

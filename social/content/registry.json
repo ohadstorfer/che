@@ -1,0 +1,276 @@
+{
+ "pieces": {
+  "ugc-list-01-moved": {
+   "note": "La subió el usuario a mano. Verificado el 1/12/2026: TikTok (primer cuadro y 20 s iguales) e Instagram (primer reel del perfil; la hora no se pudo leer).",
+   "posts": [
+    {
+     "net": "tiktok",
+     "at": "2026-12-01T20:14:09Z",
+     "link": "https://www.tiktok.com/@postaspanish/video/7714431455132224788",
+     "by": "TikTok (verificado)"
+    },
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil de Instagram (verificado, sin hora)"
+    }
+   ]
+  },
+  "celeb-01-messi-bobo-host": {
+   "unknown": "Posta Marketing dice publicado a mano el 23/10 (host-v2), sin link; no se pudo verificar"
+  },
+  "drake-03-vos": {
+   "note": "Posta Marketing dice que el carrusel salió a mano el 23/10 (IG, TikTok)."
+  },
+  "celeb-03-messi-suarez-pichi-pancho": {
+   "status": "rejected",
+   "note": "Quedó afuera el 7/11/2026: el pichi sigue con la versión host."
+  },
+  "yt-learn-argentine-spanish": {
+   "unknown": "Se subió dos veces a mano el 6/11 (Buffer: fEBg3HbZNZA y gZ0U7tXtsp4); verificado el 1/12: una la borró quien la subió y la otra figura no disponible"
+  },
+  "vibes-01-speak-spanish": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026. Sin sonido: la canción se elige al subirla. Para la próxima: más cultura (asado, mate, fútbol), menos ciudad."
+  },
+  "value-01-asado": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value).",
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ]
+  },
+  "value-02-vos": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value).",
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ]
+  },
+  "value-03-dates": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-04-mistakes": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-05-before": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-06-wrong": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value). Vence: leyes y dólar revisados en nov 2026, subirlo pronto."
+  },
+  "value-07-rookie": {
+   "status": "approved",
+   "note": "OK al preview y render el 1/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-08-real-argentinian": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-09-tourist": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-10-text": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-11-re": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-12-every-day": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-13-class-vs-real": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-14-before-you-land": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-15-nobody-warns": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "value-16-first-week": {
+   "status": "approved",
+   "note": "OK al preview y render el 2/12/2026 (láminas en out/carousels-value)."
+  },
+  "ugc-list-02-first-month": {
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ],
+   "note": "Publicado: visto en los perfiles de Instagram y TikTok el 7/12/2026."
+  },
+  "ugc-list-03-first-week": {
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ],
+   "note": "Publicado: visto en los perfiles de Instagram y TikTok el 7/12/2026."
+  },
+  "ugc-list-04-pack": {
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ],
+   "note": "Publicado: visto en los perfiles de Instagram y TikTok el 7/12/2026."
+  },
+  "vibes-02-dont-speak": {
+   "posts": [
+    {
+     "net": "instagram",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    },
+    {
+     "net": "tiktok",
+     "at": null,
+     "by": "perfil (visto en Chrome el 7/12/2026)"
+    }
+   ],
+   "note": "Publicado: visto en los perfiles de Instagram y TikTok el 7/12/2026."
+  }
+ },
+ "ideas": [
+  {
+   "type": "versus-other",
+   "id": "mkt-01-tu-vos-verbos",
+   "title": "Tú vs Vos: 10 verbos en 30 segundos",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "carousel-value",
+   "id": "mkt-02-clase-vs-ba",
+   "title": "Clase de español vs Buenos Aires: ¿Cómo estás? vs ¿Todo bien?",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "carousel-value",
+   "id": "mkt-03-cosas-que-no-te-ensenan",
+   "title": "5 cosas que dicen los argentinos que tu profe nunca te enseñó",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "pancho",
+   "id": "mkt-04-boludo",
+   "title": "Boludo: cuándo es insulto y cuándo es cariño",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "ugc-demo",
+   "id": "mkt-05-pov-suegros",
+   "title": "POV: la familia de tu pareja argentina te habla por primera vez",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "pancho",
+   "id": "mkt-06-cafe",
+   "title": "Cómo pedir un café en Buenos Aires",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "pancho",
+   "id": "mkt-07-sheismo",
+   "title": "Por qué los argentinos dicen “sh”",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "celeb",
+   "id": "mkt-08-audio-whatsapp",
+   "title": "¿Entendés este audio de WhatsApp de un argentino?",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "carousel-value",
+   "id": "mkt-09-lunfardo-quiz",
+   "title": "Quiz de lunfardo: laburo, bondi, guita",
+   "from": "Posta Marketing"
+  },
+  {
+   "type": "idea",
+   "id": "mkt-10-fundador",
+   "title": "Por qué hice Posta (historia del fundador)",
+   "from": "Posta Marketing"
+  }
+ ],
+ "notes": [
+  "Instagram publica por cron a su hora (no tiene cola): lo próximo de Instagram se ve solo como “plan del día”, sin hora.",
+  "Facebook se programa en la página, pero nadie lo lee de vuelta: lo pasado de Facebook figura “sin verificar”.",
+  "Instagram mostraba 134 posteos en el perfil el 1/12/2026; nuestra base tiene 114. El resto salió a mano y no se pudo emparejar pieza por pieza."
+ ],
+ "ugc-list-02-first-month": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ },
+ "ugc-list-03-first-week": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ },
+ "ugc-list-04-pack": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ },
+ "ugc-list-05-real-words": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ },
+ "ugc-list-06-only-argentinians": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ },
+ "ugc-list-07-not-from-here": {
+  "status": "approved",
+  "note": "OK al preview y render el 2/12/2026: gancho = texto sobre video de Argentina (sin persona). Dos archivos en out/ugc: <id>.mp4 (Instagram, Comment GUIDE) y <id>-follow.mp4 (resto, Follow for more)."
+ }
+}

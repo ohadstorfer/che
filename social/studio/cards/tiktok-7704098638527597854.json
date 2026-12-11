@@ -1,0 +1,111 @@
+{
+  "key": "tiktok-7704098638527597854",
+  "resumen": "Una chica a cámara, con cara de harta, enseña seis frases para cuando estás por explotar («Cállate», «No me mires»…), repitiéndolas con gestos y la traducción al lado.",
+  "hook": {
+    "visual": "Selfie en un cuarto oscuro, gorro y cara de cansada, con el tema arriba.",
+    "texto": "Crashout phrases in Spanish 🇪🇸🇪🇸🇪🇸",
+    "dicho": "Crashout frases en Spanish. Vamos.",
+    "tipo": "lista",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "Nombra un estado de ánimo y no un tema de clase, y la cara ya está en ese ánimo."
+  },
+  "valor": {
+    "promesa": "Las frases para decirle a alguien cuando ya no podés más.",
+    "paga_en": 3,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "título"
+      },
+      {
+        "t": 3,
+        "que": "Cállate = shut up"
+      },
+      {
+        "t": 7.6,
+        "que": "No me hables"
+      },
+      {
+        "t": 11.7,
+        "que": "¿Eres tonto?, con el chiste «Probably»"
+      },
+      {
+        "t": 16.7,
+        "que": "No me toques"
+      },
+      {
+        "t": 20.9,
+        "que": "No me mires"
+      },
+      {
+        "t": 23.9,
+        "que": "Se acabó"
+      },
+      {
+        "t": 26.4,
+        "que": "texto chico: aprendió todo en la app"
+      }
+    ],
+    "tension": "Poca: cada frase se paga sola en cuatro segundos; sostiene la actuación del enojo.",
+    "motivo": [
+      "utilidad",
+      "risa",
+      "bronca"
+    ],
+    "a_quien_se_lo_mandas": "A tu amiga que está peleada con medio mundo, o a tu pareja como chiste."
+  },
+  "cta": {
+    "pedido": "app",
+    "texto": "learned these all on the parrot app",
+    "en": 26.4,
+    "donde": "contenido",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Las frases salen de una emoción, no de un tema de manual (direcciones) ni de siglas de chat en inglés",
+      "Son cosas que se dicen a alguien, actuadas con cara y mano",
+      "La primera frase llega a los 3 s; en direcciones, a los 11",
+      "Seis frases enteras en 27 s",
+      "Guardados 5,16 y compartidos 3,39 sobre lo usual; comentarios 0,28"
+    ],
+    "igual_en_los_normales": [
+      "Selfie casera con la misma chica, tipografía y «español = inglés»",
+      "La mención chica a la app al final (los tres)",
+      "Los normales también tienen guardados sobre lo usual (2,36 y 1,92): la lista se guarda siempre",
+      "Título con el tema en el segundo 0"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "«Crash out» es jerga del momento",
+    "Cuenta chica (base 1.270 vistas): un salto da un x enorme",
+    "Es promo de otra app: pudo tener empuje pago",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "frases-por-emocion",
+    "nombre": "Frases por emoción",
+    "jugada": "Elegís un ánimo que todos reconocen y enseñás pocas frases que se dicen así, actuadas, no un tema de clase."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Fácil de hacer con Pancho enojado, paga a los 3 s y es el de guardados más altos del grupo. El argentino tiene frases fuertes y propias para esto, y con vos. Cambiamos jerga, frases y tono.",
+    "hook_en": "What to say when you're so done (Argentine edition)",
+    "valor": [
+      "Cortala = cut it out",
+      "Bajá un cambio = chill out",
+      "Dejame en paz = leave me alone",
+      "Me tenés podrido = I'm sick of you",
+      "Listo, ya fue = that's it, I'm over it"
+    ],
+    "cta_en": "Save it for your next fight",
+    "se_hace_con": "Pancho con caras de enojo y la voz que ya tenemos, o selfie IA; carrusel como segunda versión",
+    "prueba": "Solo el tema: frases por ánimo contra frases por lugar (en el bar); mirar guardados por vista."
+  },
+  "nota": "D"
+}

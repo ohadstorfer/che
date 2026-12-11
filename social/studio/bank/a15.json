@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-9BDPsZRjDLw",
+  "texto": "Curtains are billowing.",
+  "visual": "mujer sonriendo con subtítulo resaltado",
+  "tipo": "desafio",
+  "patron": "Can you say [hard word/sentence]?",
+  "slug": "pronunciation-challenge",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-funnWUzV0nQ",
+  "texto": null,
+  "visual": "hombre con escoba y pala",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7661969951720312095",
+  "texto": null,
+  "visual": "hombre con pasamontañas y banana",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712917574824037646",
+  "texto": "COSAS QUE SOLAMENTE HE",
+  "visual": "hombre rubio con subtítulo",
+  "tipo": "lista",
+  "patron": "Things [I've only / only in X]",
+  "slug": "things-i-only-say-in-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-FSASS2jnmfs",
+  "texto": "« mère et père écureil »",
+  "visual": "chico en la calle con subtítulo en francés",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-yR5ox8VXx08",
+  "texto": "« gaf de sol »",
+  "visual": "chico y chica con subtítulo en francés",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-NXR2IPyDz_g",
+  "texto": "SIDEWALK — 🇺🇸 🇬🇧 🇦🇺",
+  "visual": "tres policías con banderas",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705918279046515975",
+  "texto": "ENGLISH / SPANISH: To find out → Enterarse …",
+  "visual": "mesa con tabla escrita a mano",
+  "tipo": "lista",
+  "patron": "Chart: [list] in two languages written by hand",
+  "slug": "tabla-que-se-completa",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-WY3bDG_HDXo",
+  "texto": "Your hubby!",
+  "visual": "mujer en supermercado con subtítulo",
+  "tipo": "curiosidad",
+  "patron": "[British word] you didn't know: your hubby",
+  "slug": "same-word-different-meaning",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708571840406473998",
+  "texto": "SAY WHITE IN SPANISH?",
+  "visual": "chico llorando con capucha",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7709943796632505613",
+  "texto": "\"how do you say 'cool' in spanish?\" — one language and i still need to know where the group chat is from",
+  "visual": "chico con lista de países y palabras",
+  "tipo": "curiosidad",
+  "patron": "\"How do you say [word] in Spanish?\" — answer changes in every country",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": "How do you say \"cool\" in Argentina? Copado"
+ },
+ {
+  "key": "tiktok-7708836979625970974",
+  "texto": "\"those little accent marks don't matter\" — Hablo = I speak / Habló = he/she spoke",
+  "visual": "chico con texto y app Parrot",
+  "tipo": "error",
+  "patron": "\"[Small thing] doesn't matter\" — then one letter changes the meaning",
+  "slug": "one-word-changes-the-meaning",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7707721585737600270",
+  "texto": "\"i know enough spanish to flirt\" — Te quiero = I love you / Te quiero ver = I want to see you",
+  "visual": "chico tomando de una lata con texto",
+  "tipo": "error",
+  "patron": "\"I know enough [language] to [X]\" — one word and it changes everything",
+  "slug": "one-word-changes-the-meaning",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7657303273057045774",
+  "texto": "Light (luz) Night (noche) Right (correcto, derecha) Sight (vista) Fight (pelea)",
+  "visual": "chico con lista de palabras con \"gh\"",
+  "tipo": "curiosidad",
+  "patron": "The silent [letters] in [words]",
+  "slug": "sounds-x-people-drop",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7709402137767333133",
+  "texto": "He unlocked rapid language learning 🔥",
+  "visual": "mujer señalando con un profesor en pizarra",
+  "tipo": "curiosidad",
+  "patron": "He unlocked [shortcut] for learning [X]",
+  "slug": "unlock-learning-hack",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712216515314978061",
+  "texto": "HOW TO SAY WHAT DO YOU THINK? IN SPANISH",
+  "visual": "hombre con cajas de texto rosa",
+  "tipo": "pregunta",
+  "patron": "How to say [phrase] in Spanish?",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708509224623475999",
+  "texto": "\"i'll just say it with confidence\" — Tengo calor = I'm hot / Estoy caliente = I'm turned on … confidence was not the problem",
+  "visual": "chico con texto y app Parrot",
+  "tipo": "error",
+  "patron": "\"I'll just say it with confidence\" — then one verb betrays you",
+  "slug": "one-word-changes-the-meaning",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705992141796920589",
+  "texto": "When you're telling a story in Spanish but suddenly you reached the limit of your vocabulary",
+  "visual": "mujer mirando a cámara con texto largo",
+  "tipo": "identidad",
+  "patron": "When you're [doing X in a language] and suddenly [small thing happens]",
+  "slug": "pov-you-are-x",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-btXlYKY7MWo",
+  "texto": "I can't stop using this app 😭",
+  "visual": "mujer mostrando celular",
+  "tipo": "curiosidad",
+  "patron": "I can't stop [doing X] — app on my phone",
+  "slug": "cant-stop-using-this-app",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7685469369840700673",
+  "texto": null,
+  "visual": "mujer con filtro naranja hablando a cámara",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ }
+]

@@ -22,6 +22,7 @@ import { clay, colors, font, gradients, pastel, radius } from '@/lib/theme';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import type { Form, Sentence } from '@/lib/types';
 import { FitText } from '@/components/fit-text';
+import { useStudyTime } from '@/lib/study-time';
 
 // ---------------------------------------------------------------------------
 // A story (learning-engine-spec §8): a short dialogue made almost entirely of
@@ -66,6 +67,8 @@ function Enter({ reduced, style, children }: { reduced: boolean; style: object; 
 }
 
 export default function Story() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('course');
   useStatusBarColor(colors.bg);
   const { profile } = useAuth();
   const userId = profile?.id;

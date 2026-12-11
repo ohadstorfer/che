@@ -1,0 +1,1751 @@
+[
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "app",
+  "esfuerzo": "medio",
+  "cta": "Ninguno en pantalla; el pie del posteo explica el efecto y que la frase sale de una clase de Posta",
+  "verificar": [
+   "«Te banco, posta.» está publicada y tiene audio. El pie lleva la etiqueta de IA."
+  ],
+  "que_se_pierde": null,
+  "id": "misma-cara-cuatro-veces",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "one-word-changes-the-meaning"
+  },
+  "nombre": "La misma cara cuatro veces",
+  "en_una": "El experimento de Kuleshov con una selfie: los mismos dos segundos de cara cambian de emoción según lo que ve, y la cuarta vez lee una frase en castellano y ya no sabés qué siente.",
+  "original": "Una sola palabra distinta le cambia el sentido a toda la frase.",
+  "sobrevive": "El truco es del montaje, no de la actriz: funciona justamente porque la cara no hace nada nuevo.",
+  "kit": [
+   "ugc-fondo",
+   "partida",
+   "broll-voz"
+  ],
+  "hook": {
+   "visual": "Selfie muda, mano en la boca, ojos abiertos, quieta",
+   "texto": "Same face, four times. You’ll swear it changes."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Dos segundos de la selfie, sin nada más",
+    "texto": "Same face, four times. You’ll swear it changes.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 2.7,
+    "que": "Corte a la comida; vuelve la misma cara 1 s",
+    "texto": "1. Hungry?",
+    "broll": "37118386"
+   },
+   {
+    "t": 5.5,
+    "que": "Corte al perro; vuelve la misma cara 1 s",
+    "texto": "2. In love?",
+    "broll": "27875229"
+   },
+   {
+    "t": 8.3,
+    "que": "Corte a un mensaje en lo oscuro (recorte sin la interfaz); vuelve la misma cara 1 s",
+    "texto": "3. Dumped?",
+    "broll": "7279035"
+   },
+   {
+    "t": 11.2,
+    "que": "Misma cara, pantalla negra debajo; se oye la frase sin traducción. Dos segundos enteros de no saber",
+    "texto": "4. “Te banco, posta.” …Now what is she feeling?",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 14.5,
+    "que": "Cae la traducción y la cara, idéntica, parece emocionada",
+    "texto": "“I’ve got your back, for real.” Look at her again.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 17.5,
+    "que": "Los cuatro cuadros juntos: exactamente los mismos fotogramas",
+    "texto": "It was the same two seconds.",
+    "ugc": "mano-boca"
+   }
+  ],
+  "sonido": "Silencio y un solo acorde de piano suave cada vez que vuelve la cara; en la cuarta, el audio de la app «Te banco, posta».",
+  "variantes": [
+   "One clip, used four times. Watch her face.",
+   "She never moved. You’ll think she did.",
+   "Film students know this trick. It still works."
+  ],
+  "episodios": [
+   "Cuarta frase: “Ya fue.” (It’s over / let it go)",
+   "Cuarta frase: “Sos un caso.” (You’re a piece of work)",
+   "La cara de Pancho (pancho-stunned) en vez de la selfie",
+   "Con la selfie «llora-cama»: feliz, triste, resfriada y “Al final vino.” (He showed up after all)"
+  ],
+  "prueba": "Segundos vistos y comentarios del tipo «la miré de nuevo», contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas; misma pieza con y sin la promesa «four times» al principio",
+  "a_quien": "A quien te dice que «se nota en la cara lo que siente»",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "Ninguno",
+  "verificar": [
+   "Firmado como poema. Las líneas no cambian, sólo el orden."
+  ],
+  "que_se_pierde": null,
+  "id": "el-poema-al-reves",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7534858578428005637"
+  },
+  "nombre": "El poema que se lee para atrás",
+  "en_una": "Siete líneas sobre no pertenecer se leen desde la ventanilla de un bondi porteño; después el mismo clip va marcha atrás, las líneas salen en el orden contrario y dicen que ya estás en casa.",
+  "original": "La tristeza de irse de Argentina, contada por quien se va.",
+  "sobrevive": "El sentimiento; lo nuevo es que la forma lo da vuelta sola.",
+  "kit": [
+   "broll"
+  ],
+  "hook": {
+   "visual": "Edificios pasando por la ventanilla del bondi, sol de la tarde",
+   "texto": "Read this poem. Then it plays backwards."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano único, hacia adelante",
+    "texto": "Read this poem. Then it plays backwards.",
+    "broll": "27239657"
+   },
+   {
+    "t": 2.7,
+    "que": "Sigue el mismo plano; cada línea se apaga cuando entran las nuevas",
+    "texto": "I don’t belong here. / Don’t tell me",
+    "broll": "27239657"
+   },
+   {
+    "t": 5.7,
+    "que": "Sigue el mismo plano; cada línea se apaga cuando entran las nuevas",
+    "texto": "I’ll understand them one day. / Everyone laughs.",
+    "broll": "27239657"
+   },
+   {
+    "t": 8.2,
+    "que": "Sigue el mismo plano; cada línea se apaga cuando entran las nuevas",
+    "texto": "I’m alone. / I’d be lying if I said / this is home.",
+    "broll": "27239657"
+   },
+   {
+    "t": 12.5,
+    "que": "El clip frena, queda quieto un segundo entero y arranca marcha atrás; queda sólo la última línea",
+    "texto": "this is home.",
+    "broll": "27239657"
+   },
+   {
+    "t": 14.5,
+    "que": "Marcha atrás; suben de a una, desde abajo",
+    "texto": "I’d be lying if I said / I’m alone. / Everyone laughs.",
+    "broll": "27239657"
+   },
+   {
+    "t": 18.5,
+    "que": "Marcha atrás hasta el primer cuadro",
+    "texto": "I’ll understand them one day. / Don’t tell me / I don’t belong here.",
+    "broll": "27239657"
+   }
+  ],
+  "sonido": "Ambiente libre de colectivo y una guitarra sola sin derechos; en la segunda mitad la misma guitarra invertida.",
+  "variantes": [
+   "This poem means the opposite backwards.",
+   "Everyone who moved countries: read it both ways.",
+   "Seven lines. Two directions. Same bus."
+  ],
+  "episodios": [
+   "El mismo truco para una relación a distancia",
+   "Para el primer día en un trabajo nuevo",
+   "Para quien volvió a su país y ya no encaja",
+   "Con las líneas en castellano y subtítulo, cuando alguien las pida"
+  ],
+  "prueba": "Cuántos llegan al segundo 12 (cuando frena) y cuántos lo mandan, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien se mudó de país este año",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "El punto sigue una calle circular de verdad; Bauness hace esquina con su curva, no se cruza."
+  ],
+  "que_se_pierde": null,
+  "id": "gire-a-la-izquierda",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7708134931821513997"
+  },
+  "nombre": "Gire a la izquierda",
+  "en_una": "Un puntito de GPS da vueltas por las calles redondas de Parque Chas mientras la voz repite «turn left», y el final empalma con el principio: no se sale nunca.",
+  "original": "Un lugar escondido que nadie conoce, mostrado sin más.",
+  "sobrevive": "La curiosidad del lugar; el loop hace sentir lo que es perderse ahí.",
+  "kit": [
+   "broll",
+   "contador"
+  ],
+  "hook": {
+   "visual": "Barrio de calles en círculo visto desde arriba; punto celeste y flecha de GPS",
+   "texto": "GPS: “Turn left. Turn left. Turn left. Turn left.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano aéreo; el punto arranca",
+    "texto": "GPS: “Turn left.”",
+    "broll": "19912058"
+   },
+   {
+    "t": 1.8,
+    "que": "El punto sigue la curva",
+    "texto": "“Turn left.”",
+    "broll": "19912058"
+   },
+   {
+    "t": 3.6,
+    "que": "Otra curva; minutos al destino: 2",
+    "texto": "“Turn left.”",
+    "broll": "19912058"
+   },
+   {
+    "t": 5.2,
+    "que": "Pausa; minutos al destino: 2",
+    "texto": "“…Turn left.”",
+    "broll": "19912058"
+   },
+   {
+    "t": 7,
+    "que": "El punto llega exactamente adonde salió",
+    "texto": "“You have arrived where you started.”",
+    "broll": "19912058"
+   },
+   {
+    "t": 9.5,
+    "que": "Cartel de esquina dibujado",
+    "texto": "Real Buenos Aires corner: Bauness and Bauness. It’s one street.",
+    "broll": "19912058"
+   },
+   {
+    "t": 13.8,
+    "que": "El punto vuelve a arrancar: empalma con el segundo 0",
+    "texto": "GPS: “Turn left.”",
+    "broll": "19912058"
+   }
+  ],
+  "sonido": "Tic-tac de guiño de auto y un «ding» de GPS en cada giro (ding.wav); sin música.",
+  "variantes": [
+   "This neighborhood eats delivery drivers.",
+   "Try to leave this neighborhood. You have 13 seconds.",
+   "The only way out of here is to ask someone."
+  ],
+  "episodios": [
+   "La ruta patagónica: “Continue straight.” durante veinte segundos (29346773)",
+   "La 9 de Julio: “Cross the street.” y el contador de carriles (14907580)",
+   "El GPS que se rinde y pregunta: “Che, ¿cómo salgo?” (Hey, how do I get out?)"
+  ],
+  "prueba": "Reproducciones repetidas por persona (¿pasa de 1,3?) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "Al amigo que se pierde con el mapa en la mano",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "Recortar el logo. Confirmar que 35531941 se filmó del lado argentino de Iguazú."
+  ],
+  "que_se_pierde": null,
+  "id": "visite-paris",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7216475251021024517"
+  },
+  "nombre": "Visite París",
+  "en_una": "Un aviso de turismo de París muy serio, filmado entero en Argentina, que cada vez miente peor: el Obelisco es la torre Eiffel, el mural de Messi es la Gioconda y las cataratas son el Sena.",
+  "original": "Cinco razones para conocer Buenos Aires, una por clip.",
+  "sobrevive": "La lista de lugares; ahora cada uno da ganas de corregirlo en los comentarios.",
+  "kit": [
+   "broll",
+   "ugc-pancho"
+  ],
+  "hook": {
+   "visual": "Fachadas francesas y toldos rojos a pleno sol; letra elegante",
+   "texto": "Paris. The most beautiful city in the world."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Fachadas, letra de aviso caro",
+    "texto": "Paris. The most beautiful city in the world.",
+    "broll": "33068676"
+   },
+   {
+    "t": 3,
+    "que": "Balcones franceses con una bandera argentina flameando; nadie lo aclara",
+    "texto": "The Parisian balconies.",
+    "broll": "33735988"
+   },
+   {
+    "t": 5.2,
+    "que": "El Obelisco de noche",
+    "texto": "The Eiffel Tower.",
+    "broll": "26543071"
+   },
+   {
+    "t": 7.3,
+    "que": "El mural gigante de Messi",
+    "texto": "The Mona Lisa.",
+    "broll": "31463615"
+   },
+   {
+    "t": 9.3,
+    "que": "Las cataratas del Iguazú",
+    "texto": "The Seine.",
+    "broll": "35531941"
+   },
+   {
+    "t": 11.3,
+    "que": "Pancho pegado sobre un fondo liso, boina y poncho, muy serio",
+    "texto": "A Parisian.",
+    "pose": "capybara-gaucho-figure"
+   },
+   {
+    "t": 13.5,
+    "que": "Vuelve la primera toma; letra más chica",
+    "texto": "Fine. It’s Argentina.",
+    "broll": "33068676"
+   }
+  ],
+  "sonido": "Vals de acordeón sin derechos que en la bandera desafina un poquito y en Pancho se corta.",
+  "variantes": [
+   "Paris in December. Nothing looks like it.",
+   "Book your flight to Paris. (Read the last line.)",
+   "A short tour of Paris for people who’ve never been."
+  ],
+  "episodios": [
+   "Visit the Alps (Bariloche)",
+   "Visit Niagara Falls (Iguazú)",
+   "Visit Little Italy (La Boca)",
+   "Visit Switzerland: chocolate, lakes, one capybara"
+  ],
+  "prueba": "Comentarios por cada 1.000 vistas (los que corrigen) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "Al que siempre dice «Buenos Aires es como París»",
+  "revisado": "ojo: imagen de Messi y logo de YPF en una pieza de marca: aprobar o sacar ese plano."
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "La cuenta se pide: el mozo no la trae solo."
+  ],
+  "que_se_pierde": null,
+  "id": "el-gato-mozo",
+  "area": "argentina",
+  "de": {
+   "tipo": "formato",
+   "ref": "cultura-comparada"
+  },
+  "nombre": "El gato es el mozo",
+  "en_una": "El mismo clip de un gato mirándote desde la mesa de un café, tres veces seguidas: de mozo en Nueva York, en Londres y en Buenos Aires, donde nunca te va a traer la cuenta.",
+  "original": "La misma situación en varios países, con una cara por país.",
+  "sobrevive": "La comparación; el chiste es que la cara no cambia nunca.",
+  "kit": [
+   "broll"
+  ],
+  "hook": {
+   "visual": "Un gato blanco sentado en la mesa, mirándote fijo",
+   "texto": "This cat is your waiter. Same clip, three cities."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El gato, quieto, 2 s",
+    "texto": "This cat is your waiter. Same clip, three cities.",
+    "broll": "35433817"
+   },
+   {
+    "t": 3,
+    "que": "Se repite desde el mismo cuadro",
+    "texto": "NEW YORK: “No rush!” (leaves the check on the table)",
+    "broll": "35433817"
+   },
+   {
+    "t": 6.3,
+    "que": "Se repite desde el mismo cuadro",
+    "texto": "LONDON: “Sorry. Sorry. Was that— sorry.”",
+    "broll": "35433817"
+   },
+   {
+    "t": 9.3,
+    "que": "Se repite, y sigue más de lo cómodo; un reloj corre de 21:00 a 1:00",
+    "texto": "BUENOS AIRES: You finished eating four hours ago.",
+    "broll": "35433817"
+   },
+   {
+    "t": 13,
+    "que": "Sigue mirando",
+    "texto": "He thinks you live here now.",
+    "broll": "35433817"
+   },
+   {
+    "t": 15,
+    "que": "Manito dibujada que firma en el aire",
+    "texto": "To leave: sign the air ✍️ and say “¿La cuenta?”",
+    "broll": "35433817"
+   }
+  ],
+  "sonido": "Platos y charla de bar, libre; cada ciudad arranca con el mismo «ding».",
+  "variantes": [
+   "One cat. Three kinds of service.",
+   "Your waiter has been looking at you for four hours.",
+   "Guess which country this waiter is from."
+  ],
+  "episodios": [
+   "El perro de la vereda es el portero (27875229)",
+   "El caballo es tu suegro (20001871)",
+   "El carpincho es tu jefe (28224621)",
+   "El gato es tu psicólogo en tres ciudades"
+  ],
+  "prueba": "Cuántos llegan a Buenos Aires (segundo 9) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien se enoja porque le traen la cuenta enseguida, o porque no se la traen nunca",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "app",
+  "esfuerzo": "listo",
+  "cta": "Ninguno; en el comentario fijado, Pancho: «es mi primo»",
+  "verificar": [
+   "La frase tiene audio: cortarlo antes de «hinchapelotas» y que sea voz de hombre."
+  ],
+  "que_se_pierde": null,
+  "id": "otra-vez-vos",
+  "area": "general",
+  "de": {
+   "tipo": "formato",
+   "ref": "texto-largo-loop-corto"
+  },
+  "nombre": "¿Otra vez vos?",
+  "en_una": "«Esperá, que este carpincho habla»: a los siete segundos dice «¿Otra vez vos?» y el video vuelve a empezar, así que la segunda vez ya es verdad.",
+  "original": "Un clip corto que se vuelve a ver porque la primera pasada no alcanza.",
+  "sobrevive": "El loop; acá el loop es el remate.",
+  "kit": [
+   "broll-voz"
+  ],
+  "hook": {
+   "visual": "Un carpincho real, muy cerca, masticando",
+   "texto": "Wait for it. This capybara talks."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Primer plano; mastica",
+    "texto": "Wait for it. This capybara talks.",
+    "broll": "37581509"
+   },
+   {
+    "t": 3,
+    "que": "Barra que se llena muy despacio",
+    "texto": "(almost)",
+    "broll": "37581509"
+   },
+   {
+    "t": 5.5,
+    "que": "Zoom lento al ojo",
+    "texto": "He’s looking at you.",
+    "broll": "37581509"
+   },
+   {
+    "t": 7,
+    "que": "Audio de la app sobre la masticada",
+    "texto": "“¿Otra vez vos?”",
+    "broll": "37581509"
+   },
+   {
+    "t": 8.2,
+    "que": "Subtítulo y corte seco al cuadro 0, sin fundido",
+    "texto": "“You again?”",
+    "broll": "37581509"
+   }
+  ],
+  "sonido": "Pasto, pajaritos y masticada libres; el audio de la app «¿Otra vez vos?» cortado antes del insulto. Nunca la voz de Malena.",
+  "variantes": [
+   "He only says it the second time.",
+   "This capybara recognizes people. Watch twice.",
+   "Give him seven seconds. He has one thing to say."
+  ],
+  "episodios": [
+   "El perro: «¿Y? ¿Trajiste algo?» (So? Did you bring anything?)",
+   "El caballo: «Cerrá la puerta.» (Close the door.)",
+   "El gato: «Estamos cerrados.» (We’re closed.)",
+   "El carpincho del agua: «Está ocupado.» (It’s taken.)"
+  ],
+  "prueba": "Reproducciones por persona, contra nuestro promedio; y 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien te escribe todos los días",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "5.600 millas y 3 horas valen en diciembre. Lo de abajo es Buenos Aires de verdad."
+  ],
+  "que_se_pierde": null,
+  "id": "la-linea-de-5600-millas",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7685906530901724436"
+  },
+  "nombre": "La línea de 5.600 millas",
+  "en_una": "Pantalla partida de una pareja a distancia: la línea del medio son las 5.600 millas entre Chicago y Buenos Aires, se va achicando con el viaje y cuando desaparece llega el mensaje «Abrime».",
+  "original": "Alguien que se decidió a salir con una persona de otra cultura.",
+  "sobrevive": "La historia de amor, sin ninguna cara: la actúa la línea.",
+  "kit": [
+   "partida",
+   "ugc-chat",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Arriba, alguien con el celu en lo oscuro; abajo, una avenida porteña; en el medio, una línea gorda rosa",
+   "texto": "This line is 5,600 miles long. Watch it."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Arriba 6611951, abajo 34636823; línea de 60 px",
+    "texto": "This line is 5,600 miles long. Watch it.",
+    "broll": "6611951",
+    "broll2": "34636823"
+   },
+   {
+    "t": 3,
+    "que": "Mismas imágenes; un globo en cada mitad",
+    "texto": "Chicago, 9 pm: “still up?” / Buenos Aires, midnight: “siempre” (always)",
+    "broll": "6611951",
+    "broll2": "34636823"
+   },
+   {
+    "t": 7,
+    "que": "Arriba el hall del aeropuerto; la línea baja a 40 px",
+    "texto": "5,600 miles. Boarding.",
+    "broll": "36840856",
+    "broll2": "34636823"
+   },
+   {
+    "t": 9.5,
+    "que": "Arriba el ala de noche; la línea adelgaza mientras se mira",
+    "texto": "2,100 miles. “Cuando llegues, avisame.” (Text me when you land.)",
+    "broll": "17804140",
+    "broll2": "34636823"
+   },
+   {
+    "t": 13,
+    "que": "Línea de 2 px; calla la música",
+    "texto": "3 miles.",
+    "broll": "35036252",
+    "broll2": "34636823"
+   },
+   {
+    "t": 14.5,
+    "que": "La línea es un pelo; celular con el mensaje dibujado encima de la interfaz",
+    "texto": "0.01 miles. A message.",
+    "broll": "7279035",
+    "broll2": "34636823"
+   },
+   {
+    "t": 16.5,
+    "que": "La línea desaparece: una sola imagen, el portero eléctrico, y suena",
+    "texto": "“Abrime.” (Come open the door.)",
+    "objeto": "intercom"
+   }
+  ],
+  "sonido": "Una nota sostenida que baja con la línea; al final el timbre del portero y nada más.",
+  "variantes": [
+   "How long is your line?",
+   "Two people. One line. Watch it disappear.",
+   "Long distance, in 15 seconds and no faces."
+  ],
+  "episodios": [
+   "New York–Rosario",
+   "Toronto–Córdoba",
+   "Abuela y nieto: la línea se achica con un audio",
+   "La que no se achica: dos amigos en la misma ciudad, 4 millas, «tenemos que juntarnos»"
+  ],
+  "prueba": "Cuántos llegan al «Abrime» y enviados por cada 1.000, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A la persona que está lejos, sin decirle nada más",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "La última línea es de Posta sin nombrarla; el nombre sólo en la firma del posteo",
+  "verificar": [
+   "Ficción en segunda persona, no recuerdo de nadie. 1994–2019: 25 años; 1994–2026: 32."
+  ],
+  "que_se_pierde": null,
+  "id": "este-verano-lo-arreglo",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7709298837269024021"
+  },
+  "nombre": "Este verano lo arreglo",
+  "en_una": "Un solo plano de un auto viejo en el pasto: pasan los años y el padre dice siempre «este verano lo arreglo», hasta que en 2026 lo dice quien lo heredó, y vos ya lo leíste sin traducción.",
+  "original": "Un momento chiquito que todo el mundo reconoce.",
+  "sobrevive": "El reconocimiento; la repetición además enseña la frase sin que nadie la enseñe.",
+  "kit": [
+   "broll",
+   "contador"
+  ],
+  "hook": {
+   "visual": "Un auto blanco viejo entre yuyos; abajo, un año grande",
+   "texto": "Dad’s car, 1994: “I’ll fix it this summer.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano único, sin cortes",
+    "texto": "Dad’s car, 1994: “Este verano lo arreglo.” (I’ll fix it this summer.)",
+    "broll": "34204402"
+   },
+   {
+    "t": 4.2,
+    "que": "Cambia sólo el año",
+    "texto": "2003. “Este verano lo arreglo.”",
+    "broll": "34204402"
+   },
+   {
+    "t": 6,
+    "que": "Cambia el año",
+    "texto": "2011. “Este verano lo arreglo.”",
+    "broll": "34204402"
+   },
+   {
+    "t": 7.8,
+    "que": "Cambia el año; el viento",
+    "texto": "2019. “Este verano…”",
+    "broll": "34204402"
+   },
+   {
+    "t": 9.5,
+    "que": "El año tarda en aparecer",
+    "texto": "2026. It’s yours now.",
+    "broll": "34204402"
+   },
+   {
+    "t": 11.8,
+    "que": "Tu hija pregunta; queda la frase sola, sin traducción",
+    "texto": "Your daughter asks about it. “Este verano lo arreglo.”",
+    "broll": "34204402"
+   },
+   {
+    "t": 15,
+    "que": "Letra chica, abajo",
+    "texto": "(You didn’t need the subtitle.)",
+    "broll": "34204402"
+   }
+  ],
+  "sonido": "Viento y chicharras libres; un clic de llave que no arranca cada vez que cambia el año, y en 2026 nada.",
+  "variantes": [
+   "Every family has this car.",
+   "He said the same four words for 25 years.",
+   "One shot. Thirty-two years. Read the last one."
+  ],
+  "episodios": [
+   "La pileta: “El lunes la lleno.” (I’ll fill it Monday.)",
+   "La guitarra: “Ya voy a aprender.” (I’ll learn it one day.)",
+   "El teléfono de mamá: “Después la llamo.” (I’ll call her later.)"
+  ],
+  "prueba": "Cuántos llegan a 2026 (segundo 9) y enviados a «papá», contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A tu papá, o a tu hermano",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "El cartelito se queda todo el video."
+  ],
+  "que_se_pierde": null,
+  "id": "dos-cafes-los-jueves",
+  "area": "general",
+  "de": {
+   "tipo": "formato",
+   "ref": "frases-en-una-escena"
+  },
+  "nombre": "Dos cafés, los jueves",
+  "en_una": "Un hombre de espaldas pide dos cafés todos los jueves y toma uno solo; el mozo nunca preguntó, y hoy se saca el delantal y dice «¿me puedo sentar?».",
+  "original": "Una frase útil dentro de una escena actuada.",
+  "sobrevive": "La escena; la frase es lo único que se dice y por eso queda.",
+  "kit": [
+   "broll"
+  ],
+  "hook": {
+   "visual": "Un hombre de espaldas, solo, en un café de piso damero",
+   "texto": "Every Thursday he orders two coffees."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cartelito «a very short film»; de espaldas, sillas vacías a los lados",
+    "texto": "Every Thursday he orders two coffees.",
+    "broll": "34056843"
+   },
+   {
+    "t": 3,
+    "que": "Los dos cafés, quietos",
+    "texto": "He drinks one.",
+    "broll": "16234549"
+   },
+   {
+    "t": 6,
+    "que": "El mismo clip, más cerca del que nadie toca",
+    "texto": "The waiter never asked. He just brings two.",
+    "broll": "16234549"
+   },
+   {
+    "t": 9,
+    "que": "Vuelve el hombre, un poco más lento",
+    "texto": "Today the waiter took off his apron.",
+    "broll": "34056843"
+   },
+   {
+    "t": 11.5,
+    "que": "Negro; la frase sola",
+    "texto": "“¿Me puedo sentar?” (Can I sit down?)"
+   },
+   {
+    "t": 14,
+    "que": "Los dos cafés; el video termina sin decir nada más",
+    "texto": "Two coffees.",
+    "broll": "16234549"
+   }
+  ],
+  "sonido": "Café vacío, cucharita, lluvia; en el negro se corta todo y se oye una silla que se corre.",
+  "variantes": [
+   "He always orders for two.",
+   "The waiter knew. He never asked.",
+   "A whole film in fourteen seconds."
+  ],
+  "episodios": [
+   "La señora que saluda a un balcón vacío",
+   "El kiosquero que guarda el mismo alfajor",
+   "El colectivero que espera diez segundos de más en una parada"
+  ],
+  "prueba": "Cuántos llegan al negro (11,5 s) y enviados y guardados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien perdió a alguien este año, sin escribir nada",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "listo",
+  "cta": "ninguno",
+  "verificar": [
+   "Publicar la semana antes de Navidad."
+  ],
+  "que_se_pierde": null,
+  "id": "pronostico-de-la-cena",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "relatable-small-moment"
+  },
+  "nombre": "Pronóstico de la cena familiar",
+  "en_una": "Un parte del tiempo, con nubes y porcentajes, sobre una mesa larga a la luz de las velas: probabilidad de «¿y, estás saliendo con alguien?», opiniones aisladas del tío y un frente cálido de la abuela.",
+  "original": "Un momento chico que todos reconocen, contado con una frase.",
+  "sobrevive": "El reconocimiento; la forma de parte del tiempo lo vuelve nuevo.",
+  "kit": [
+   "broll",
+   "contador"
+  ],
+  "hook": {
+   "visual": "Mesa larga con velas vista desde atrás y, encima, un mapa del tiempo",
+   "texto": "Tonight’s forecast: family dinner."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mapa del tiempo sobre la mesa; el sol se apoya en una cabeza desenfocada (recorte: sólo velas y fondo fuera de foco; sin la pareja, que es de un casamiento)",
+    "texto": "Tonight’s forecast: family dinner.",
+    "broll": "35256140"
+   },
+   {
+    "t": 2.5,
+    "que": "Nube chica que entra desde la izquierda (grey-cloud) (mismo recorte)",
+    "texto": "7 pm: light questions about work.",
+    "broll": "35256140"
+   },
+   {
+    "t": 5,
+    "que": "La tormenta se para arriba de una silla (storm) (mismo recorte)",
+    "texto": "9 pm: 90% chance of “so, are you seeing anyone?”",
+    "broll": "35256140"
+   },
+   {
+    "t": 8,
+    "que": "Viento (windy) (mismo recorte)",
+    "texto": "10 pm: scattered opinions from your uncle.",
+    "broll": "35256140"
+   },
+   {
+    "t": 10.5,
+    "que": "Sale el sol detrás de las velas (sun-hot) (mismo recorte)",
+    "texto": "Midnight: warm front from grandma. You’re taking leftovers.",
+    "broll": "35256140"
+   },
+   {
+    "t": 13.5,
+    "que": "Cartel de alerta con bandera dibujada, fondo liso",
+    "texto": "In Argentina: same system, 22 people, still 84°F.",
+    "objeto": "flag-argentina"
+   }
+  ],
+  "sonido": "Música de noticiero sin derechos, muy baja; un «ding» por cada franja horaria.",
+  "variantes": [
+   "Weather warning: your whole family in one room.",
+   "Severe storm expected between the salad and dessert.",
+   "Storm watch issued for everyone still single in December."
+  ],
+  "episodios": [
+   "Pronóstico de conocer a la suegra",
+   "Pronóstico de volver al trabajo en enero",
+   "Pronóstico de salir con un argentino: “Saturday: dinner at 9. Actual dinner: 11.”",
+   "Pronóstico del chat del grupo familiar"
+  ],
+  "prueba": "Enviados por cada 1.000 la semana antes de Navidad, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas; después, el de Año Nuevo con la misma plantilla",
+  "a_quien": "A tus primos, el 23 de diciembre",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "«His mom» es el personaje, no quien ralla."
+  ],
+  "que_se_pierde": null,
+  "id": "decime-cuando",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7687274820421160214"
+  },
+  "nombre": "Avisame",
+  "en_una": "La mamá de él ralla queso sobre tu plato y te dice «avisame»; decís basta de cinco maneras, cada vez más fuerte, y el queso no para nunca porque el video empalma.",
+  "original": "Se le pide la receta a la mamá española y ella no da una sola medida.",
+  "sobrevive": "La mamá como personaje, sin mostrarla: sólo las manos.",
+  "kit": [
+   "broll",
+   "contador"
+  ],
+  "hook": {
+   "visual": "Manos rallando queso sobre un plato de ñoquis; contador de queso en libras",
+   "texto": "His mom: “Say when.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El queso cae; contador 0.1 lb (recorte al plato y el rallador)",
+    "texto": "His mom: “Avisame.” (Say when.)",
+    "broll": "6658843"
+   },
+   {
+    "t": 2.5,
+    "que": "Contador 0.9 lb",
+    "texto": "“Ahí está.” (That’s good.)",
+    "broll": "6658843"
+   },
+   {
+    "t": 4.5,
+    "que": "Contador 2 lb",
+    "texto": "“Listo, gracias.” (Okay, thanks.)",
+    "broll": "6658843"
+   },
+   {
+    "t": 6.5,
+    "que": "Contador 4 lb; tiembla",
+    "texto": "“Pará.” (Stop.)",
+    "broll": "6658843"
+   },
+   {
+    "t": 8.5,
+    "que": "Contador 9 lb; la letra ocupa media pantalla",
+    "texto": "“¡PARÁ!”",
+    "broll": "6658843"
+   },
+   {
+    "t": 10.2,
+    "que": "Silencio de un segundo. El queso sigue",
+    "texto": "“¿Un poquito más?” (A little more?)",
+    "broll": "6658843"
+   },
+   {
+    "t": 12.5,
+    "que": "Empalma con el primer cuadro",
+    "texto": "“Dale.” (Okay.)",
+    "broll": "6658843"
+   }
+  ],
+  "sonido": "El rallador, muy cerca y muy fuerte, sin música; se corta en el silencio y vuelve.",
+  "variantes": [
+   "She said “say when.” I’ve said it five ways.",
+   "The five stages of telling his mom you’re full.",
+   "Nobody has ever won against a mother with cheese."
+  ],
+  "episodios": [
+   "El vino: 39 segundos reales de copa (8093236)",
+   "La crema: 66 segundos (30781979)",
+   "«¿Seguro que no querés?» con la porción de torta",
+   "El dulce de leche sobre la torta (15666121)"
+  ],
+  "prueba": "Reproducciones por persona (el loop) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A tu pareja, antes de ir a comer a lo de su mamá",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "listo",
+  "cta": "ninguno",
+  "verificar": [
+   "Lago y diques son de Argentina."
+  ],
+  "que_se_pierde": null,
+  "id": "no-me-pasa-nada",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7704059356794375438"
+  },
+  "nombre": "No me pasa nada",
+  "en_una": "«¿Te pasa algo?» «No, nada» sobre un lago quieto durante seis segundos eternos; «bueno, ya que preguntás» y se abre una represa.",
+  "original": "Los demás están tranquilos y yo no: el contraste es el chiste.",
+  "sobrevive": "El contraste: son dos clips reales y nada más.",
+  "kit": [
+   "broll"
+  ],
+  "hook": {
+   "visual": "Un lago quieto entre montañas, nada se mueve",
+   "texto": "“Are you okay?” “I’m fine.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Lago quieto; no pasa nada",
+    "texto": "“Are you okay?” “No me pasa nada.” (I’m fine.)",
+    "broll": "10887680"
+   },
+   {
+    "t": 3,
+    "que": "El mismo lago",
+    "texto": "“You sure?” “Sí.”",
+    "broll": "10887680"
+   },
+   {
+    "t": 5,
+    "que": "El mismo lago, un segundo y medio de nada",
+    "texto": "…",
+    "broll": "10887680"
+   },
+   {
+    "t": 6.5,
+    "que": "Negro medio segundo y la represa a todo lo que da",
+    "texto": "“Bueno, ya que preguntás…” (Well, since you ask…)",
+    "broll": "34204233"
+   },
+   {
+    "t": 9,
+    "que": "La represa desde más cerca, cada vez más larga",
+    "texto": "It started in 2019.",
+    "broll": "34203429"
+   },
+   {
+    "t": 12,
+    "que": "Vuelve al lago quieto",
+    "texto": "“…pero no pasa nada.” (…but it’s fine.)",
+    "broll": "10887680"
+   }
+  ],
+  "sonido": "Agua mansa y pajaritos; el ruido real de la represa entra a todo volumen y se corta de golpe.",
+  "variantes": [
+   "“I don’t want to talk about it.” Four seconds later:",
+   "Me: I’m over it. Also me:",
+   "That friend, right after saying “it’s nothing”:"
+  ],
+  "episodios": [
+   "«Te quiero contar algo cortito» y 41180483",
+   "«No voy a llorar en el aeropuerto» e Iguazú (35453978)",
+   "«Un audio corto» de seis minutos"
+  ],
+  "prueba": "Cuántos llegan a la represa (6,5 s) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas; si muchos se van antes, acortar el lago a 4 s",
+  "a_quien": "A la amiga que dice «no es nada» y habla dos horas",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "Jinete y caballo son de archivo: no llamarlos gauchos."
+  ],
+  "que_se_pierde": null,
+  "id": "western-de-la-empanada",
+  "area": "argentina",
+  "de": {
+   "tipo": "idea",
+   "ref": "argentine-911"
+  },
+  "nombre": "La última empanada",
+  "en_una": "Un western armado con un jinete de polvo, un caballo que mira y un plato con una empanada: catorce personas, nadie se anima, hasta que una mano la agarra.",
+  "original": "Comerse la última empanada como uno de los delitos más graves del país.",
+  "sobrevive": "El drama por la última empanada; ahora es puro montaje, sin un solo diálogo actuado.",
+  "kit": [
+   "broll",
+   "ugc-pancho"
+  ],
+  "hook": {
+   "visual": "Un jinete sale del polvo, levanta el látigo; después, una empanada",
+   "texto": "There was one empanada left."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Jinete en el polvo",
+    "texto": "There was one empanada left.",
+    "broll": "27937939"
+   },
+   {
+    "t": 2.5,
+    "que": "El plato, acercado a una sola empanada",
+    "texto": "Fourteen people. Nobody moved.",
+    "broll": "37118386"
+   },
+   {
+    "t": 4.8,
+    "que": "Pancho, la misma mirada quieta, sobre fondo polvo",
+    "texto": "He wanted it.",
+    "pose": "capybara-sideeye-figure"
+   },
+   {
+    "t": 6.8,
+    "que": "El caballo mira, medio segundo de más",
+    "texto": "The horse had seen families end like this.",
+    "broll": "20001871"
+   },
+   {
+    "t": 10,
+    "que": "Primer plano de la empanada; silencio",
+    "texto": "“Comela vos.” “No, vos.” (You have it. No, you.)",
+    "broll": "37118386"
+   },
+   {
+    "t": 13,
+    "que": "Una mano entra y agarra",
+    "texto": "A woman named Marta did not care.",
+    "broll": "8279989"
+   },
+   {
+    "t": 16,
+    "que": "Pancho de rodillas",
+    "texto": "In Argentina, it’s “la de la vergüenza”: the shame one.",
+    "pose": "capybara-begging-figure"
+   }
+  ],
+  "sonido": "Viento, silbido de western sin derechos y un reloj; el tambor se corta cuando entra la mano.",
+  "variantes": [
+   "A western in fourteen seconds. The gun is an empanada.",
+   "Every family dinner ends like this.",
+   "One plate. Fourteen people. Zero courage."
+  ],
+  "episodios": [
+   "La última porción de pizza",
+   "El último mate: nadie quiere ir a calentar agua",
+   "El que paga la cuenta: dos manos, un papelito"
+  ],
+  "prueba": "Cuántos ven la mano (segundo 13) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A la persona de tu mesa que siempre la agarra",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "El primer clip es parrilla portátil: sólo humo."
+  ],
+  "que_se_pierde": null,
+  "id": "en-caso-de-humo",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7707614308506570016"
+  },
+  "nombre": "En caso de humo",
+  "en_una": "El video de seguridad de un avión, pero para tu primer asado: en caso de humo quedate sentado, las salidas no las vas a usar y al único que se le toca el fuego es al comandante.",
+  "original": "Un examen de ciudadanía falso con preguntas que sólo un local sabe.",
+  "sobrevive": "El formulario solemne aplicado a una pavada.",
+  "kit": [
+   "ugc-pancho",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Parrilla humeando y Pancho haciendo el gesto de las salidas de emergencia",
+   "texto": "In case of smoke, stay seated. That’s lunch."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Parrilla con humo",
+    "texto": "In case of smoke, stay seated. That’s lunch.",
+    "broll": "40366710"
+   },
+   {
+    "t": 3,
+    "que": "Pancho señala a la izquierda",
+    "texto": "Exits are here…",
+    "pose": "pancho-pointing-left"
+   },
+   {
+    "t": 4.2,
+    "que": "Pancho señala a la derecha",
+    "texto": "…and here. You won’t use them.",
+    "pose": "pancho-pointing-right"
+   },
+   {
+    "t": 6.4,
+    "que": "Brasas",
+    "texto": "Flight time: six hours. The fire alone is one.",
+    "broll": "32716800"
+   },
+   {
+    "t": 9.8,
+    "que": "Parrillero de delantal, sin cara, con la tira de asado sobre las brasas",
+    "texto": "Only the captain touches the meat. Do not help the captain.",
+    "broll": "30136551"
+   },
+   {
+    "t": 13.6,
+    "que": "El corte sobre la tabla",
+    "texto": "When he serves, clap: “¡Un aplauso para el asador!”",
+    "broll": "32082663"
+   },
+   {
+    "t": 16.8,
+    "que": "Pancho en la hamaca",
+    "texto": "We have begun our descent. (siesta)",
+    "pose": "pancho-napping"
+   }
+  ],
+  "sonido": "Cabina de avión, «ding» de cinturones en cada regla; abajo, brasas.",
+  "variantes": [
+   "Safety video for your first Argentine barbecue.",
+   "Please fasten your belt. You’ll open it later.",
+   "Welcome aboard. This lunch is six hours long."
+  ],
+  "episodios": [
+   "Seguridad para subir al colectivo",
+   "Seguridad para conocer a la suegra",
+   "Seguridad para entrar a una cancha",
+   "Seguridad para tu primer mate: “Do not move the straw.”"
+  ],
+  "prueba": "Cuántos llegan al comandante (segundo 10) y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas; la misma plantilla con «mate»",
+  "a_quien": "Al yerno nuevo, antes del domingo",
+  "revisado": "ok",
+  "parecida": "v-delitos-en-la-parrilla"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "Ninguno: la palabra «dale» queda sola",
+  "verificar": [
+   "Etiqueta de IA. POV, sin testimonio."
+  ],
+  "que_se_pierde": null,
+  "id": "museo-de-lo-que-dejo",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7525880627623693586"
+  },
+  "nombre": "Museo de lo que dejó en tu casa",
+  "en_una": "Una visita de museo por lo que él dejó en tu departamento: el mate todavía tibio, dos libras de yerba, el buzo y una palabra que seguís diciendo, con una sola visitante que llora todas las noches.",
+  "original": "Lo que más extraño de Argentina, dicho a cámara.",
+  "sobrevive": "El extrañar; los cartelitos de museo dejan que cada uno ponga su ex.",
+  "kit": [
+   "broll",
+   "historieta",
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Un mate con humo, iluminado como obra, y un cartelito de museo al lado",
+   "texto": "Museum of things he left at your place."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mate humeando, con cartelito",
+    "texto": "Museum of things he left at your place. 1. Mate. Still warm.",
+    "broll": "34329184"
+   },
+   {
+    "t": 4.2,
+    "que": "Paquete de yerba dibujado, en vitrina",
+    "texto": "2. Two pounds of yerba. You don’t know how to make it.",
+    "objeto": "yerba-pack"
+   },
+   {
+    "t": 8.2,
+    "que": "El buzo, dibujado, en vitrina",
+    "texto": "3. Hoodie. “On loan” since March.",
+    "objeto": "hoodie"
+   },
+   {
+    "t": 10.5,
+    "que": "Vitrina vacía, con luz",
+    "texto": "4. The word “dale” (okay). You say it to cashiers now."
+   },
+   {
+    "t": 14.2,
+    "que": "La selfie: la única visitante",
+    "texto": "Open every night. One visitor.",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 16.5,
+    "que": "Cartel de salida",
+    "texto": "Gift shop: “¿Te devuelvo el buzo?” (Want your hoodie back?) Unsent.",
+    "objeto": "smartphone"
+   }
+  ],
+  "sonido": "Pasos que retumban y murmullo de museo, libre; una cuerda sola en la vitrina vacía.",
+  "variantes": [
+   "Exhibit 4 is a word. You still say it.",
+   "The smallest museum in the world is your bedroom.",
+   "Please don’t touch the hoodie."
+  ],
+  "episodios": [
+   "Museo de tu amigo que se fue de intercambio",
+   "Museo de tu abuela: la receta sin medidas",
+   "Museo del viaje que no se repitió",
+   "Museo de la amiga con la que te peleaste"
+  ],
+  "prueba": "Guardados y enviados por cada 1.000, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas; la misma sin la selfie, para ver si la cara suma",
+  "a_quien": "A la amiga que sigue usando ese buzo",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "ninguno",
+  "verificar": [
+   "Etiqueta de IA; sin marca de mensajes a la vista."
+  ],
+  "que_se_pierde": null,
+  "id": "rebobinar-te-extrano",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "heartbreak-leaving-x"
+  },
+  "nombre": "Rebobinar hasta antes del «te extraño»",
+  "en_una": "Todo va marcha atrás: el vino vuelve a la botella, los fuegos artificiales se cierran, el mensaje se des-escribe y las lágrimas suben; al llegar al principio, lo vuelve a mandar.",
+  "original": "La pena de irse contada en primera persona.",
+  "sobrevive": "La pena; el rebobinado la muestra en vez de decirla.",
+  "kit": [
+   "broll",
+   "ugc-chat",
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Vino tinto que sube de la copa a la botella",
+   "texto": "Rewinding to before you texted “te extraño.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El vino vuelve a la botella",
+    "texto": "Rewinding to before you texted “te extraño.” (I miss you)",
+    "broll": "12601457"
+   },
+   {
+    "t": 3.4,
+    "que": "Fuegos artificiales que se cierran en un punto",
+    "texto": "12:04 am. The fireworks go back in.",
+    "broll": "19732710"
+   },
+   {
+    "t": 6,
+    "que": "La selfie, marcha atrás: las lágrimas suben",
+    "texto": "The tears go back up.",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 8.3,
+    "que": "El mensaje se borra letra por letra en la pantalla (tapar interfaz y foto del contacto con el chat dibujado)",
+    "texto": "te extraño → te extra → te",
+    "broll": "9898435"
+   },
+   {
+    "t": 10.8,
+    "que": "Pantalla vacía, pulgar en el aire; dos segundos (tapar interfaz y foto del contacto con el chat dibujado)",
+    "texto": "You’re safe.",
+    "broll": "9898435"
+   },
+   {
+    "t": 13,
+    "que": "Corte: el vino cae, normal, hacia adelante; empalma",
+    "texto": "You’d send it again.",
+    "broll": "12601457"
+   }
+  ],
+  "sonido": "La misma canción suave al revés; en el último corte, al derecho, un compás y empalma.",
+  "variantes": [
+   "Everything in this video is backwards except the last line.",
+   "Un-texting an ex. Watch until the wine falls.",
+   "Everything you’d undo, in order."
+  ],
+  "episodios": [
+   "Rebobinar hasta antes del brindis: la copa se llena, la frase se guarda",
+   "Rebobinar hasta antes de aceptar el tercer plato",
+   "Rebobinar hasta antes de «sí, entiendo todo»"
+  ],
+  "prueba": "Segundos vistos y reproducciones por persona (el empalme), contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A la amiga que anoche escribió ese mensaje",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "app",
+  "esfuerzo": "medio",
+  "cta": "El cierre de la app al final, como respuesta de la última",
+  "verificar": [
+   "Cartelito «dog actor». «Sentate» y «sentado» se usan los dos; las que no tengan audio van escritas."
+  ],
+  "que_se_pierde": null,
+  "id": "el-perro-sabe-siete",
+  "area": "espanol",
+  "de": {
+   "tipo": "formato",
+   "ref": "quiz-que-podes-contestar"
+  },
+  "nombre": "El perro sabe siete",
+  "en_una": "«Todo perro de Buenos Aires entiende estas siete palabras, ¿vos?»: un perro quieto te mira mientras pasan las órdenes, y el marcador dice que el perro te va ganando.",
+  "original": "Un examen corto que se puede contestar, con puntaje al final.",
+  "sobrevive": "El examen; perder contra un perro es el motivo para mandarlo.",
+  "kit": [
+   "broll-voz",
+   "contador"
+  ],
+  "hook": {
+   "visual": "Un perro acostado en la vereda, mirándote; marcador PERRO 0 – VOS 0",
+   "texto": "Every dog in Buenos Aires knows these 7. Do you?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El perro mira; marcador en cero",
+    "texto": "Every dog in Buenos Aires knows these 7. Do you?",
+    "broll": "27875229"
+   },
+   {
+    "t": 3.4,
+    "que": "Suena la palabra; un segundo para contestar; DOG +1",
+    "texto": "“Vení.” … (Come here.)",
+    "broll": "27875229"
+   },
+   {
+    "t": 5.6,
+    "que": "Igual",
+    "texto": "“Sentate.” … (Sit.)",
+    "broll": "27875229"
+   },
+   {
+    "t": 7.8,
+    "que": "Igual; tres seguidas y más rápido",
+    "texto": "“Quieto.” … “Soltá.” … (Stay. Drop it.)",
+    "broll": "27875229"
+   },
+   {
+    "t": 10.3,
+    "que": "Igual",
+    "texto": "“Bajate.” … “Vamos.” … (Get down. Let’s go.)",
+    "broll": "27875229"
+   },
+   {
+    "t": 13.3,
+    "que": "El perro mueve una oreja; marcador DOG 6 – YOU ?",
+    "texto": "Last: “¿Quién es el más lindo?” (Who’s the cutest?)",
+    "broll": "27875229"
+   },
+   {
+    "t": 16.5,
+    "que": "Cierre de la app",
+    "texto": "Dog: 7. Send this to someone who’d lose.",
+    "app": "cierre"
+   }
+  ],
+  "sonido": "Plaza libre y los audios de la app de cada palabra; «ding» por punto y un ladrido sólo en la séptima.",
+  "variantes": [
+   "This dog speaks more Spanish than you.",
+   "7 phrases. The dog got all of them.",
+   "You vs. a street dog. Spanish edition."
+  ],
+  "episodios": [
+   "Lo que entiende un bebé argentino",
+   "Lo que entiende el gato: nada, no le interesa",
+   "Lo que entiende un caballo (20001871)"
+  ],
+  "prueba": "Comentarios con puntaje y enviados, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien dice que entiende castellano",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "Ninguno; el que falta se discute en comentarios",
+  "verificar": [
+   "Los cuatro fondos son Buenos Aires; la puntita de la barra se tiene que ver en el celular."
+  ],
+  "que_se_pierde": null,
+  "id": "encontra-el-carpincho",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7710349051161627926"
+  },
+  "nombre": "Encontrá el carpincho",
+  "en_una": "Cinco tomas reales de Buenos Aires con Pancho pegado en algún lado (bajando al subte, nadando en el Riachuelo); cuatro se encuentran y el quinto estaba en pantalla desde el segundo cero.",
+  "original": "Contá cuántas veces aparece algo: un juego que se puede perder.",
+  "sobrevive": "El juego; el truco es que el marcador también es él.",
+  "kit": [
+   "ugc-pancho",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Cruce con el Obelisco a pleno sol; abajo una barrita que avanza, y la puntita de la barra es Pancho corriendo",
+   "texto": "Find 5 capybaras. You’ll miss one."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Obelisco y autos; Pancho de turista, chiquito, en la senda; la barra de tiempo ya camina",
+    "texto": "Find 5 capybaras. You’ll miss one.",
+    "broll": "31463613",
+    "pose": "pancho-tourist"
+   },
+   {
+    "t": 3.5,
+    "que": "Subte: Pancho bajando la escalera, medio tapado",
+    "texto": "2",
+    "broll": "35036252",
+    "pose": "pancho-going-down-stairs"
+   },
+   {
+    "t": 6.5,
+    "que": "La Boca: Pancho sentado en el banco de verdad, con su mate",
+    "texto": "3",
+    "broll": "35036141",
+    "pose": "capybara-mate-figure"
+   },
+   {
+    "t": 9.5,
+    "que": "La Boca, Riachuelo: Pancho nadando en el agua, al fondo",
+    "texto": "4",
+    "broll": "35036142",
+    "pose": "pancho-swimming"
+   },
+   {
+    "t": 12.5,
+    "que": "Congelado; flecha hacia abajo: la puntita de la barra de tiempo",
+    "texto": "You missed one. Look at the progress bar.",
+    "broll": "35036142",
+    "pose": "pancho-running"
+   },
+   {
+    "t": 15.5,
+    "que": "La barra llega al final y empalma: en la segunda vuelta no podés no verlo",
+    "texto": "He’s been running the whole time.",
+    "broll": "31463613",
+    "pose": "pancho-running"
+   }
+  ],
+  "sonido": "Calle porteña libre, reloj suave, «ding» al encontrar; en la sorpresa, una pisadita.",
+  "variantes": [
+   "Five capybaras in Buenos Aires. Four are easy.",
+   "If you find all 5, you’re lying.",
+   "One capybara has been on screen since second zero."
+  ],
+  "episodios": [
+   "En el estadio",
+   "En Bariloche: entre la nieve",
+   "En una parrilla con todos parecidos a chorizos",
+   "En un asado entre 40 personas (dibujo)"
+  ],
+  "prueba": "Reproducciones por persona y comentarios con «la 5», contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien encuentra siempre lo que está escondido",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "Dentro de la historia: la llamada real con Pancho en el segundo 14",
+  "verificar": [
+   "Llamada real grabada; etiqueta de IA; la chica no habla de la app."
+  ],
+  "que_se_pierde": null,
+  "id": "trailer-una-llamada",
+  "area": "espanol",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7705992141796920589"
+  },
+  "nombre": "Tráiler: tiene que hacer una llamada",
+  "en_una": "Un tráiler de película de acción, con letras gigantes y golpes, para la cosa más chica y aterradora: reservar una mesa por teléfono en otro idioma; ensayó cuatro frases y le hicieron una quinta pregunta.",
+  "original": "Contás algo en castellano y de golpe se te termina el vocabulario.",
+  "sobrevive": "El pánico de quedarse sin palabras; el tráiler lo agranda y lo hace gracioso.",
+  "kit": [
+   "ugc-demo",
+   "broll",
+   "llamada",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "Selfie con la mano en la boca, letras de cine que la tapan",
+   "texto": "THIS WINTER… she has to make a phone call."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La selfie muda; letras de película",
+    "texto": "THIS WINTER… she has to make a phone call.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 3.2,
+    "que": "Alguien a oscuras con el celular, sin cara",
+    "texto": "She rehearsed four sentences.",
+    "broll": "6611951"
+   },
+   {
+    "t": 5.4,
+    "que": "Pancho al teléfono, de mozo amable",
+    "texto": "“¿Para cuántas personas?” “Dos.” (For how many? Two.)",
+    "pose": "pancho-phone-call"
+   },
+   {
+    "t": 8,
+    "que": "Negro",
+    "texto": "He asked a fifth question."
+   },
+   {
+    "t": 9.8,
+    "que": "Pregunta larga sin traducir; un reloj",
+    "texto": "“¿A nombre de quién dejo la reserva?”",
+    "broll": "7034348"
+   },
+   {
+    "t": 12.2,
+    "que": "La selfie otra vez",
+    "texto": "“…Dos.” (He asked her name.)",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 14.5,
+    "que": "Llamada real grabada con Pancho, la app",
+    "texto": "Rehearse with someone who can wait. Posta.",
+    "app": "llamada"
+   },
+   {
+    "t": 17.5,
+    "que": "Clasificación de película",
+    "texto": "RATED A, for anxiety.",
+    "app": "cierre"
+   }
+  ],
+  "sonido": "Golpes de tráiler sin derechos y el tono de marcado real; al llegar a «Dos», silencio y un grillo.",
+  "variantes": [
+   "The scariest movie this year: 40 seconds on hold.",
+   "Four sentences. He asked a fifth.",
+   "She says “dos.” For everything."
+  ],
+  "episodios": [
+   "Tráiler: pide un turno en la peluquería",
+   "Tráiler: lo llama la suegra",
+   "Tráiler: tiene que pedir la cuenta",
+   "Tráiler: un delivery toca el portero"
+  ],
+  "prueba": "Cuántos llegan al segundo 14 (la llamada) y clics al perfil, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A quien hace que otro llame por teléfono",
+  "revisado": "ok"
+ },
+ {
+  "es": "reel",
+  "sirve": "alta",
+  "nuevo": [],
+  "costo": 0,
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "cta": "Ninguno; el pie: «Pedile hoy que te cuente algo»",
+  "verificar": [
+   "No se nombra un país ni se presenta como Argentina."
+  ],
+  "que_se_pierde": null,
+  "id": "la-ultima-que-lo-hablo",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7616140768247287070"
+  },
+  "nombre": "La última que lo habló",
+  "en_una": "Manos que cortan ñoquis y una frase: alguien fue la última persona de tu familia que habló ese idioma; no lo olvidó, quiso que te fuera más fácil, y todavía se le puede decir «contame de nuevo».",
+  "original": "La tristeza de ser otra persona cuando hablás castellano.",
+  "sobrevive": "La verdad incómoda; sin cara, cada uno pone la suya.",
+  "kit": [
+   "broll"
+  ],
+  "hook": {
+   "visual": "Manos viejas o jóvenes, da igual, cortando ñoquis sobre una mesada oscura",
+   "texto": "Someone was the last in your family to speak it."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Manos cortan la masa",
+    "texto": "Someone was the last in your family to speak it.",
+    "broll": "6980514"
+   },
+   {
+    "t": 3.5,
+    "que": "Siguen las manos",
+    "texto": "They didn’t forget. They wanted it to be easier for you.",
+    "broll": "6980514"
+   },
+   {
+    "t": 7.5,
+    "que": "La mesa larga de espaldas, a la luz de las velas (recorte: sólo velas y fondo fuera de foco; sin la pareja, que es de un casamiento)",
+    "texto": "Now everyone laughs, and you ask what they said.",
+    "broll": "35256140"
+   },
+   {
+    "t": 11,
+    "que": "El mate que se ceba",
+    "texto": "Ask what they called this when they were six.",
+    "broll": "17913958"
+   },
+   {
+    "t": 14,
+    "que": "Manos, despacio",
+    "texto": "“Contame de nuevo.” (Tell me again.)",
+    "broll": "6980514"
+   },
+   {
+    "t": 17,
+    "que": "Última línea, sobre el mismo plano",
+    "texto": "Someone can be the first one again.",
+    "broll": "6980514"
+   }
+  ],
+  "sonido": "Cuchillo sobre madera, cocina y una radio lejísimos, libres; nada de música hasta la última línea.",
+  "variantes": [
+   "One of them stopped speaking it on purpose.",
+   "Your grandmother had a whole other name for this.",
+   "Who was the last one? Say their name."
+  ],
+  "episodios": [
+   "El apellido que se pronuncia distinto",
+   "La receta sin cantidades",
+   "El insulto cariñoso que nadie traduce",
+   "La canción de cuna que sólo sabés de oído"
+  ],
+  "prueba": "Enviados y comentarios con un nombre propio, contra 3,9 s de promedio y 0,6 enviados por cada 1.000 vistas",
+  "a_quien": "A tu mamá o a tu abuela, hoy",
+  "revisado": "ok"
+ }
+]

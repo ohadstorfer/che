@@ -1,0 +1,108 @@
+{
+  "key": "tiktok-7687150322401266976",
+  "resumen": "Teléfono descompuesto en una oficina: un mexicano le dice al oído un refrán a una griega, y pasa por un ruso y un iraní hasta llegar a otro mexicano; todos terminan riéndose.",
+  "hook": {
+    "visual": "Cinco personas en fila, de espaldas una a la otra y tapándose los oídos, con cinco banderas arriba y el refrán escrito",
+    "texto": "Camarón que se duerme, se lo lleva la corriente.",
+    "dicho": null,
+    "tipo": "escena",
+    "concreto": 5,
+    "promesa_en": 0.5,
+    "por_que_frena": "La fila, las banderas y la frase cuentan el juego entero en un cuadro: se sabe que va a salir mal y cómo."
+  },
+  "valor": {
+    "promesa": "Ver en qué se convierte el refrán después de pasar por tres idiomas.",
+    "paga_en": 38.7,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "plano general de la fila, frase y banderas"
+      },
+      {
+        "t": 1,
+        "que": "la cámara se acerca a los dos primeros; él lee el mensaje"
+      },
+      {
+        "t": 4.5,
+        "que": "ella no entiende, pide de nuevo, se ríe"
+      },
+      {
+        "t": 11.8,
+        "que": "le toca a ella pasarlo; el tercero se da vuelta"
+      },
+      {
+        "t": 15.7,
+        "que": "cara de susto del tercero, varias repeticiones"
+      },
+      {
+        "t": 27.2,
+        "que": "plano general: la mitad ya jugó y mira"
+      },
+      {
+        "t": 31,
+        "que": "el tercero se lo pasa al cuarto y se ríe"
+      },
+      {
+        "t": 38.7,
+        "que": "llega al último, que se tapa la boca; risas de todos"
+      }
+    ],
+    "tension": "La frase correcta está siempre en pantalla y sólo el espectador la sabe; qué va a decir el último queda abierto hasta el final.",
+    "motivo": [
+      "risa",
+      "identidad",
+      "ternura"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo mexicano que dice ese refrán o al grupo con el que querés jugar a lo mismo."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Un juego con final: una sola frase que se va rompiendo",
+      "El espectador sabe más que los jugadores desde el cuadro 0",
+      "Reacciones reales de confusión y risa en primer plano, con cámara que sigue el mensaje",
+      "Sin micrófono ni cartel de Tandem a la vista en los cuadros; los dos normales los muestran",
+      "Un refrán muy conocido por un público grande (México)"
+    ],
+    "igual_en_los_normales": [
+      "Grupo internacional de la oficina o la calle, con banderas o mapas",
+      "Varias personas intentando decir algo en otro idioma o adivinar",
+      "El control de países también tiene errores y risas"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Refrán mexicano muy popular: público mexicano grande",
+    "Bandera iraní con el león, que puede traer conversación aparte",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "telefono-descompuesto",
+    "nombre": "Teléfono descompuesto entre idiomas",
+    "jugada": "Una frase escrita en pantalla pasa al oído por varias personas que no hablan el idioma; sólo el espectador sabe la original y espera ver cómo llega."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "Shares 2,4x y se entiende en un cuadro, dos cosas que nos faltan; pero la gracia son reacciones reales y hoy no tenemos grupo filmando. Con personajes animados se pierde la mitad.",
+    "hook_en": "“Estás al horno con papas” — whispered through 4 countries",
+    "valor": [
+      "Cuadro 0: la frase fija arriba, cinco jugadores en fila, banderas",
+      "Cada uno escucha el audio una sola vez y repite lo que cree; subtítulo de lo que dijo",
+      "Cada pasada la rompe más; el último es argentino",
+      "El argentino dice lo que le llegó y después la original, con el sentido: \"you're in deep trouble\""
+    ],
+    "cta_en": "Send this to the friend who would break the chain first.",
+    "se_hace_con": "Creadoras del programa o amigos reales filmados con el celular; cada uno puede grabarse por separado escuchando el audio del anterior.",
+    "prueba": "Frase escrita en pantalla desde el cuadro 0 contra revelarla al final; mirar shares por vista y el % que llega al último jugador."
+  },
+  "nota": "D"
+}

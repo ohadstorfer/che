@@ -11,9 +11,12 @@ import {VERSUS} from './src/versus/reels.mjs';
 import {BOX} from './src/box/reels.mjs';
 import {LITERAL} from './src/literal/reels.mjs';
 import {WORD_QUIZZES} from './src/carousel/wordquiz.mjs';
+import {VALUE_CAROUSELS} from './src/carousel-value/carousels.mjs';
+import {LISTS} from './src/ugc/list-reels.mjs';
 
-const {SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key} = process.env;
-if (!url || !key) throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required');
+const {SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, DRY} = process.env;
+// DRY=1: builds every item and prints a summary, uploads nothing, writes nothing.
+if (!DRY && (!url || !key)) throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required');
 const auth = {Authorization: `Bearer ${key}`, apikey: key};
 const BUCKET = 'posta-audio';
 const publicUrl = p => `https://d294le6kf791u9.cloudfront.net/social/${p}`;
@@ -39,6 +42,7 @@ const inS3 = new Set(execFileSync('aws', ['--profile', 'posta', 's3', 'ls', `s3:
 
 async function upload(file, name, type) {
   if (inS3.has(`social/${name}`)) return publicUrl(name);
+  if (DRY) return publicUrl(name) + '#NEW';
   for (let tries = 3; tries; tries--) {
     try {
       execFileSync('aws', ['--profile', 'posta', 's3', 'cp', file, `s3://${BUCKET}/social/${name}`, '--content-type', type, '--only-show-errors'], {stdio: 'inherit'});
@@ -179,6 +183,47 @@ for (const [i, r] of (approved.UGC ?? []).entries()) {
   console.log(r.id);
 }
 
+// Value carousels (2026-12-02): kind 'value', hook + value + Comment GUIDE, slides in approved/carousels-value/<id>.
+// One caption each, its hashtags by line (moving to Argentina or Argentine Spanish).
+const VALUE_TAGS = {moving: '#movingtoargentina #buenosaires #expatlife #argentina', spanish: TAGS};
+// The two lines take turns: moving, spanish, moving, spanish…
+const byLine = l => VALUE_CAROUSELS.filter(c => c.caption && c.line === l);
+const [mov, spa] = [byLine('moving'), byLine('spanish')];
+const values = Array.from({length: Math.max(mov.length, spa.length)}, (_, k) => [mov[k], spa[k]]).flat().filter(Boolean);
+for (const [i, c] of values.entries()) {
+  const dir = `approved/carousels-value/${c.id}`;
+  if (!fs.existsSync(dir)) continue;
+  const media = await slides(c.id, dir, fs.readdirSync(dir).filter(f => f.endsWith('.png')).sort());
+  const text = `${c.hook}\n\n${c.caption}\n\nSave this 🔖 Comment “GUIDE” and we’ll send you the free Argentine slang guide.\n\nLearn real Argentine Spanish with Posta, on Google Play now. Link in bio.\n\n${VALUE_TAGS[c.line] ?? TAGS}`;
+  items.push({id: c.id, kind: 'value', title: c.hook, captions: [text], yt_title: null, media, position: i, active: true});
+  console.log(c.id);
+}
+
+// UGC hook + value + CTA list reels (2026-12-02): kind 'list', two files each in approved/ugc-list/:
+// <id>.mp4 ends "Comment GUIDE" (Instagram), <id>-follow.mp4 ends "Follow for more" (social-queue's videoFor sends it everywhere else).
+const LIST_ASK = {moving: 'Which one surprised you? Tell me in the comments 👇', spanish: 'How many did you know? Comment your score 👇'};
+for (const [i, r] of LISTS.filter(r => fs.existsSync(`approved/ugc-list/${r.id}-follow.mp4`)).entries()) {
+  const media = [];
+  for (const f of [`${r.id}.mp4`, `${r.id}-follow.mp4`]) {
+    const hash = createHash('md5').update(fs.readFileSync(`approved/ugc-list/${f}`)).digest('hex').slice(0, 8);
+    media.push(await upload(`approved/ugc-list/${f}`, `ugc-list/${f.replace('.mp4', '')}-${hash}.mp4`, 'video/mp4'));
+  }
+  const hook = r.hook.text.replace(/…$/, '');
+  const text = `${hook} 👇\n\n${LIST_ASK[r.line] ?? LIST_ASK.spanish}\n\nLearn real Argentine Spanish with Posta, on Google Play now. Link in bio.\n\n${VALUE_TAGS[r.line] ?? TAGS}`;
+  items.push({id: r.id, kind: 'list', title: hook, captions: [text], yt_title: `${hook} #shorts`, media, position: i, active: true});
+  console.log(r.id);
+}
+
+// Drake, box and wotd were taken out of posting on 2026-12-01 (they barely performed): keep them off on every run.
+for (const it of items) if (['drake', 'box', 'wotd'].includes(it.kind)) it.active = false;
+
+if (DRY) {
+  const by = {}; for (const it of items) by[it.kind] = (by[it.kind] ?? 0) + 1;
+  console.log('DRY', by, 'inactive:', items.filter(i => !i.active).length, 'new files:', items.flatMap(i => i.media).filter(m => m.endsWith('#NEW')).length);
+  for (const k of ['value', 'list']) console.log(JSON.stringify(items.find(i => i.kind === k), null, 1));
+  fs.rmSync(tmp, {recursive: true});
+  process.exit(0);
+}
 const res = await fetch(`${url}/rest/v1/social_items`, {method: 'POST', headers: {...auth, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates'}, body: JSON.stringify(items)});
 if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
 console.log(items.length, 'items');

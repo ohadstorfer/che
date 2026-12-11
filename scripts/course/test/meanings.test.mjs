@@ -341,3 +341,17 @@ test('an article or possessive does not make a loanword a translation', () => {
   assert.equal(selfGlossed(out.get('ma')), true);
   assert.deepEqual(rows('mate', 'mate', 'the mate'), []);
 });
+
+test("a meaning another word owns gives way to a synonym of the same sense, not the gloss's next sense", () => {
+  // Tester 2026-12-02: `cuenta` in a restaurant round read "account". "check"
+  // is `chequeá` too, so it was skipped, and "account" came next in line.
+  const cuenta = form('cuenta', 'cuenta', 'check, bill; account', 3, { pos: 'noun' });
+  const chequea = form('chequea', 'chequeá', 'check', 2, { pos: 'verb' });
+  const tok = (gloss, shown) => sentence(`s-${gloss}-${shown}`, [{ form_ids: ['cuenta'], surface: 'cuenta', gloss }], shown, 'cuenta');
+  const sentences = [tok('check', 5), tok('account', 3), tok('bill', 1)];
+  const out = byId(withMeanings([cuenta, chequea], sentences, 3));
+  assert.match(meaningOf(out.get('cuenta')), /bill/);
+  // Nothing taken: the sense she has met most still leads.
+  const alone = byId(withMeanings([cuenta], sentences, 3));
+  assert.equal(meaningOf(alone.get('cuenta')), 'check');
+});

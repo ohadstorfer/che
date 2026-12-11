@@ -1,5 +1,7 @@
 // Builds the SEO pages of postaspanish.com into ../posta-site:
 //   /learn-argentine-spanish, /argentine-spanish-vs-other-spanish, /voseo   (guides.mjs)
+//   /moving-to-argentina and its 11 pages       (moving-facts.mjs, moving-language.mjs)
+//   /spanish-schools-in-buenos-aires and its 3  (schools.mjs)
 //   /argentine-slang      the 50 everyday words
 //   /slang, /slang/<word> one page per "said every day" word (words.yaml rank 1 + a few)
 //   /vos/<verb>           vos forms of the 50 verbs most used in the course
@@ -16,6 +18,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { guides, top50 } from './guides.mjs';
+import { movingLanguage } from './moving-language.mjs';
+import { movingFacts, MOVING_ORDER, MOVING_PUBLISHED } from './moving-facts.mjs';
+import { schools, SCHOOLS_ORDER, SCHOOLS_PUBLISHED } from './schools.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const SITE = path.resolve(ROOT, '../posta-site');
@@ -174,6 +179,7 @@ const NAV = [
   ['/learn-argentine-spanish', 'Guide'],
   ['/argentine-slang', 'Slang'],
   ['/voseo', 'Vos'],
+  ['/moving-to-argentina', 'Moving'],
   ['/', 'The app'],
 ];
 
@@ -235,6 +241,8 @@ function page({ url, title, description, h1Block, body, crumbs, schema = [], nav
         <a href="/argentine-slang">50 everyday words</a>
         <a href="/slang">All slang</a>
         <a href="/voseo">Vos</a>
+        <a href="/moving-to-argentina">Moving to Argentina</a>
+        <a href="/spanish-schools-in-buenos-aires">Spanish schools in Buenos Aires</a>
         <a href="/best-app-to-learn-argentine-spanish">Best app for Argentine Spanish</a>
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>
@@ -248,9 +256,9 @@ function page({ url, title, description, h1Block, body, crumbs, schema = [], nav
 `;
 }
 
-const article = (headline, description, url) => ({
+const article = (headline, description, url, published = TODAY) => ({
   '@type': 'Article', headline, description, url: ORIGIN + url,
-  datePublished: TODAY, dateModified: TODAY, inLanguage: 'en',
+  datePublished: published, dateModified: TODAY, inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Posta', url: ORIGIN + '/' },
   publisher: { '@type': 'Organization', name: 'PICAWAVE, LLC', url: 'https://picawave.com' },
   image: ORIGIN + '/assets/og.png?v=4',
@@ -480,6 +488,41 @@ for (const g of guides) {
   }));
 }
 
+// A cluster: one hub (the first slug of `order`) and its pages. Each page links to
+// all the others, and the ones with facts that change (laws, money, prices) list
+// their sources. `more` is the heading of the related cards.
+function writeCluster({ items, order, published, more }) {
+  const bySlug = new Map(items.map((m) => [m.slug, m]));
+  if (order.length !== items.length || order.some((s) => !bySlug.has(s))) throw new Error(`The order of ${order[0]} must list every page once`);
+  const hub = '/' + order[0];
+  const grid = (skip) => `<ul class="grid wide">
+${order.filter((s) => s !== skip && '/' + s !== hub).map((s) => bySlug.get(s)).map((m) => `  <li><a href="/${m.slug}"><b>${esc(m.crumb)}</b><span>${esc(m.card)}</span></a></li>`).join('\n')}
+</ul>`;
+  for (const m of items) {
+    const url = '/' + m.slug;
+    const isHub = url === hub;
+    const sources = m.sources?.length ? `<h2>Sources</h2>
+<ul class="sources">
+${m.sources.map(([name, href]) => `  <li><a href="${esc(href)}" rel="noopener">${esc(name)}</a></li>`).join('\n')}
+</ul>` : '';
+    write(url, page({
+      url, title: `${m.title} | Posta`, description: m.description,
+      h1Block: `<h1>${esc(m.h1)}</h1><p class="updated">Updated ${TODAY}</p>`,
+      body: m.body.replace('<!--GRID-->', grid(m.slug)).replace('<!--MOVING_GRID-->', grid(m.slug))
+        + faqHtml(m.faq) + sources
+        + (isHub ? '' : `\n<section class="related">\n<h2>${more}</h2>\n${grid(m.slug)}\n</section>`)
+        + cta(m.cta),
+      crumbs: isHub ? [[m.crumb, url]] : [[bySlug.get(order[0]).crumb, hub], [m.crumb, url]],
+      navKey: hub,
+      schema: [article(m.title, m.description, url, published), faqLd(m.faq)],
+    }));
+  }
+}
+
+const moving = [...movingLanguage, ...movingFacts];
+writeCluster({ items: moving, order: MOVING_ORDER, published: MOVING_PUBLISHED, more: 'More about <a href="/moving-to-argentina">moving to Argentina</a>' });
+writeCluster({ items: schools, order: SCHOOLS_ORDER, published: SCHOOLS_PUBLISHED, more: 'More about <a href="/spanish-schools-in-buenos-aires">Spanish courses in Buenos Aires</a>' });
+
 // ---------------------------------------------------------------- sitemap
 
 const STATIC = [
@@ -495,4 +538,4 @@ ${[...STATIC, ...written.map((u) => [u, TODAY])].map(([u, d]) => `  <url><loc>${
 `;
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), sitemap);
 
-console.log(`Wrote ${written.length} pages to ${SITE} (${words.length} words, ${verbList.length} verbs, ${guides.length + 1} guides) and sitemap.xml`);
+console.log(`Wrote ${written.length} pages to ${SITE} (${words.length} words, ${verbList.length} verbs, ${guides.length + 1} guides, ${moving.length} moving pages, ${schools.length} school pages) and sitemap.xml`);

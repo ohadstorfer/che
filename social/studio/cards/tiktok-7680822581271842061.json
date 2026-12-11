@@ -1,0 +1,107 @@
+{
+  "key": "tiktok-7680822581271842061",
+  "resumen": "Un chico llorando trata de decir “butter” en español, le sale “butterito” y el tutor de IA lo insulta hasta gritarle la palabra correcta: mantequilla.",
+  "hook": {
+    "visual": "Primer plano de él con cara de llanto, ojos cerrados y la mano en la frente",
+    "texto": "How to say ‘butter’ in Spanish",
+    "dicho": null,
+    "tipo": "pregunta",
+    "concreto": 5,
+    "promesa_en": 0.3,
+    "por_que_frena": "El título promete una palabra útil y la cara dice que algo sale muy mal."
+  },
+  "valor": {
+    "promesa": "Aprender cómo se dice butter y ver por qué sufre",
+    "paga_en": 15.3,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Cara de llanto + título fijo"
+      },
+      {
+        "t": 0.5,
+        "que": "“SAY IT!!” / “Say ‘butter’ en Español!!”"
+      },
+      {
+        "t": 4.5,
+        "que": "Aprieta el micrófono en la pantalla de la app: “butterito”"
+      },
+      {
+        "t": 6,
+        "que": "Reacción, sin texto"
+      },
+      {
+        "t": 9,
+        "que": "“butterito, putanito!” / “mierdanito, idiotito!!”"
+      },
+      {
+        "t": 13.2,
+        "que": "“¿qué coño estás diciendo, pendejo!?”"
+      },
+      {
+        "t": 15.3,
+        "que": "“MANTEQUILLA!!” / “Se dice mantequilla!”"
+      },
+      {
+        "t": 17.4,
+        "que": "Se ve la app y el video corta con la pantalla movida"
+      }
+    ],
+    "tension": "La palabra correcta no aparece hasta el segundo 15: hasta ahí solo hay la mala respuesta y el enojo.",
+    "motivo": [
+      "risa",
+      "identidad"
+    ],
+    "a_quien_se_lo_mandas": "Al que le agrega “-ito” a todo y dice que habla español."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Respuesta mala que cualquiera que no sabe español daría (“butterito”) y que el insulto devuelve rimando (“putanito, mierdanito, idiotito”); el control de coche no tiene esa rima",
+      "Título fijo con la palabra que falta: el control de coche no lo tiene y ahí la palabra ya está dicha en el pedido",
+      "Butter es una palabra de todos los días: el espectador intenta contestar",
+      "El golpe final vuelve a la pantalla de la app (17–18 s) como cierre"
+    ],
+    "igual_en_los_normales": [
+      "El control de “mushroom” es casi igual: mismo título fijo, “-ito”, los mismos insultos en el mismo orden y “Se dice champiñón!”, y quedó en 1x",
+      "Misma cara, mano en la frente, misma app (Bragi)",
+      "Los tres son cortos: 12 a 19 s"
+    ],
+    "formato_en_controles": [
+      true,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "Salió antes que los controles (2, 3 y 5 de septiembre): pudo ser el primero de la serie y los otros, repetición",
+    "Personaje y formato de llanto con tutor ya conocidos",
+    "Suerte: la jugada está en los dos controles, no alcanza para explicar la diferencia",
+    "Parece contenido de promoción de la app Bragi; no se puede saber si hubo pauta"
+  ],
+  "formato": {
+    "slug": "aprendiz-vs-tutor-ia",
+    "nombre": "El que aprende se pelea con el tutor de IA",
+    "jugada": "Una persona intenta decir una frase y la IA la corrige, la ignora o la juzga; la frustración es el chiste y la frase queda."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "En Argentina butter es “manteca”: el mismo armado da un giro propio y cierto (dice mantequilla, Pancho se indigna). La pregunta se entiende en medio segundo, que es justo lo que le falta a Posta, y los mandados van 3,19 veces lo normal de la cuenta. La jugada sola no garantiza nada: los controles también la usan.",
+    "hook_en": "How to say “butter” in Argentina",
+    "valor": [
+      "Título fijo y alguien que ya está sufriendo en el cuadro 0",
+      "Contesta muy seguro: “mantequilla”",
+      "Pancho se ofende: “¿Mantequilla? ¿De dónde saliste, de una telenovela?”",
+      "A los 12 s, la respuesta: “Acá se dice manteca, boludo”"
+    ],
+    "cta_en": "Send this to the friend whose Spanish comes from telenovelas.",
+    "se_hace_con": "Pancho en llamada (Hablar) + selfie IA muda o creador; no copiar la cara ni los insultos",
+    "prueba": "Mismo reel con y sin el título fijo desde el cuadro 0; mirar cuántos pasan del segundo 3 y el promedio visto."
+  },
+  "nota": "D"
+}

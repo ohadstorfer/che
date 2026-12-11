@@ -1,0 +1,238 @@
+{
+ "_": "What we can make with Pancho and no human actors. estado: lista = a data file and a render; adaptar = an existing template needs changes; nueva = template to write (no new drawings needed by itself). Paths from social/.",
+ "reel": {
+  "versus": {
+   "nombre": "Versus: dos Panchos, dos palabras",
+   "estado": "lista",
+   "donde": "src/versus/VersusReel.tsx",
+   "hace": "Dos Panchos de medio cuerpo, boca sincronizada y parpadeo, 3–5 pares de palabras.",
+   "limite": "Se paran de frente y hablan: no caminan ni actúan."
+  },
+  "dialogo": {
+   "nombre": "Escena hablada entre dos Panchos",
+   "estado": "adaptar",
+   "donde": "src/versus/Puppet.tsx + VersusReel",
+   "hace": "Diálogo con boca sincronizada sobre cualquier fondo. Elencos: argentino, español, mexicano, turista, argentino con mate.",
+   "limite": "Cuerpo quieto; lo demás lo hacen el texto, el sonido y los cortes."
+  },
+  "historieta": {
+   "nombre": "Historieta animada (dibujos fijos, corte a corte)",
+   "estado": "nueva",
+   "donde": "assets/images/words/pancho-*.webp + objetos",
+   "hace": "203 poses de Pancho y unos 600 objetos, lugares, banderas y números que ya existen, en cortes de 1–2 s con texto, zoom, temblor y sonidos.",
+   "limite": "Cada cuadro es una pose suelta: sin manos que agarren cosas nuevas."
+  },
+  "reaccion": {
+   "nombre": "Meme de reacción (texto + una pose)",
+   "estado": "nueva",
+   "donde": "assets/images/words/pancho-*.webp",
+   "hace": "Una frase arriba y Pancho reaccionando; 5–8 s, loop. Lo más barato que hay.",
+   "limite": "Vive o muere por la frase."
+  },
+  "clips": {
+   "nombre": "Clips animados de Pancho",
+   "estado": "lista",
+   "donde": "public/pancho/t1/*.mp4",
+   "hace": "16 clips cortos ya hechos: festeja, aplaude, se ríe, asiente, señala (izq., der., arriba), niega, se asombra, habla, piensa, pulgar, saluda.",
+   "limite": "Fondo y gesto fijos; otro gesto es video nuevo pago."
+  },
+  "titere": {
+   "nombre": "Pancho títere que se mueve",
+   "estado": "adaptar",
+   "donde": "src/rig/PanchoRig.tsx",
+   "hace": "Un Pancho que respira, señala opciones, levanta cejas y habla.",
+   "limite": "Prueba muda hecha; faltan dibujos intermedios para que sea fluido."
+  },
+  "box": {
+   "nombre": "Pelea de box",
+   "estado": "lista",
+   "donde": "src/box/BoxReel.tsx",
+   "hace": "Dos Panchos boxean a frases; golpe por línea, público, campana.",
+   "limite": "Contra España, México o Chile; otro rival es recolorear."
+  },
+  "literal": {
+   "nombre": "Literal vs. real (meme de dos casilleros)",
+   "estado": "lista",
+   "donde": "src/literal/LiteralReel.tsx",
+   "hace": "Pancho rechaza y Pancho señala, cuenta regresiva de 3 s y respuesta.",
+   "limite": "Una idea por casillero."
+  },
+  "quiz": {
+   "nombre": "Adiviná antes que Drake",
+   "estado": "lista",
+   "donde": "src/carousel/QuizReel.tsx",
+   "hace": "5 rondas con cuenta regresiva y puntaje.",
+   "limite": "Palabras sueltas."
+  },
+  "palabra": {
+   "nombre": "Palabra del día con preguntas",
+   "estado": "lista",
+   "donde": "src/carousel/WordQuizReel.tsx",
+   "hace": "Palabra, ejemplo y tres preguntas de opciones.",
+   "limite": "Largo y de clase."
+  },
+  "tier": {
+   "nombre": "Ranking S–F",
+   "estado": "lista",
+   "donde": "src/tier/TierReel.tsx",
+   "hace": "Pancho habla arriba y las fichas caen en su fila.",
+   "limite": "Necesita una toma larga de Pancho hablando."
+  },
+  "cultura": {
+   "nombre": "Escenas de cultura con texto",
+   "estado": "lista",
+   "donde": "src/culture/CultureReel.tsx",
+   "hace": "Figuras y texto por escenas, cumbia y sonidos, sin voz.",
+   "limite": "Se lee más que se mira."
+  },
+  "chat": {
+   "nombre": "Chat, llamada o notificación inventada",
+   "estado": "adaptar",
+   "donde": "src/onboarding/ChatLoop.tsx",
+   "hace": "Burbujas que llegan, audios con onda, llamada entrante, escribiendo…",
+   "limite": "Sin logos ni copia de una app real."
+  },
+  "pantalla": {
+   "nombre": "Grabación de la app",
+   "estado": "lista",
+   "donde": "simulador",
+   "hace": "Una llamada real con Pancho, una clase, la corrección.",
+   "limite": "Tiene que ser una sesión real."
+  },
+  "contador": {
+   "nombre": "Contador, barra, reloj o tabla que se completa",
+   "estado": "nueva",
+   "donde": "Remotion, texto",
+   "hace": "Números que suben, barras de carga, relojes a pantalla partida, tablas con huecos.",
+   "limite": "Necesita a Pancho al lado para tener cara."
+  },
+  "fotos": {
+   "nombre": "Fotos y mapas reales con Pancho encima",
+   "estado": "nueva",
+   "donde": "Pexels / Wikimedia con licencia",
+   "hace": "Adiviná el lugar, mapa, objeto raro, con Pancho reaccionando.",
+   "limite": "Hay que elegir fotos con licencia una por una."
+  },
+  "clip-real": {
+   "nombre": "Clip real de un famoso + Pancho",
+   "estado": "lista",
+   "donde": "src/celeb/BlurReel.tsx",
+   "hace": "El clip solo, después lento con cada palabra, y Pancho al lado. Hoy es lo que más rinde (1.070 vistas de promedio).",
+   "limite": "Derechos del clip; sin actores, pero no es 100% Pancho."
+  }
+ },
+ "carrusel": {
+  "palabra-c": {
+   "nombre": "Una palabra, todos sus usos",
+   "estado": "lista",
+   "donde": "src/carousel/WordSlide.tsx",
+   "hace": "Tapa, usos con globos de chat, tip de Pancho, cierre."
+  },
+  "drake-c": {
+   "nombre": "Dejá de decir / decí",
+   "estado": "lista",
+   "donde": "src/carousel/DrakeSlide.tsx",
+   "hace": "5 pares + cierre."
+  },
+  "historieta-c": {
+   "nombre": "Historieta: una viñeta por lámina",
+   "estado": "nueva",
+   "donde": "poses + objetos",
+   "hace": "Chiste o situación en 5–8 viñetas con remate en la última."
+  },
+  "poses-c": {
+   "nombre": "Tipos de… / cuál sos",
+   "estado": "nueva",
+   "donde": "203 poses",
+   "hace": "Una pose y una etiqueta por lámina, o 9 en una grilla para elegir."
+  },
+  "guardable-c": {
+   "nombre": "Lámina para guardar",
+   "estado": "nueva",
+   "donde": "Remotion still",
+   "hace": "Tabla, mapa o machete completo en una o dos láminas."
+  },
+  "adivina-c": {
+   "nombre": "Adiviná y deslizá",
+   "estado": "nueva",
+   "donde": "poses + objetos + fotos",
+   "hace": "Pregunta en una lámina, respuesta en la siguiente; la última da el puntaje."
+  },
+  "chat-c": {
+   "nombre": "Capturas de un chat inventado",
+   "estado": "nueva",
+   "donde": "estilo ChatLoop",
+   "hace": "La charla entera, con la traducción que cambia todo en la última."
+  }
+ },
+ "voz": {
+  "sin": "Sin voz: texto, sonidos y música (gratis)",
+  "app": "Audios que la app ya tiene grabados, palabra o frase (gratis)",
+  "nueva": "Voz nueva de Pancho (Tomás): paga, se pide permiso antes"
+ },
+ "ugc": {
+  "ugc-demo": {
+   "nombre": "Hook UGC + demo de la app",
+   "estado": "lista",
+   "donde": "src/ugc/UgcReel.tsx",
+   "hace": "3–5 s de una selfie muda con texto arriba y después la app (8 s de momentos de clase).",
+   "limite": "La cara nunca dice que usó Posta: es una persona inventada."
+  },
+  "ugc-lista": {
+   "nombre": "Hook UGC + valor + CTA",
+   "estado": "lista",
+   "donde": "src/ugc/UgcListReel.tsx",
+   "hace": "La selfie recortada sobre una foto de Buenos Aires, 3 puntos con una línea grande y una chica sobre videos, y cierre «Comment GUIDE».",
+   "limite": "Cada punto se tiene que leer en lo que dura: 10–13 palabras."
+  },
+  "ugc-fondo": {
+   "nombre": "Selfie recortada sobre un video (green screen)",
+   "estado": "adaptar",
+   "donde": "src/ugc/cutout.py + UgcListReel",
+   "hace": "La persona reacciona delante de un video de Argentina o de una pantalla de la app.",
+   "limite": "Recortar tarda unos 2 minutos cada 4 segundos."
+  },
+  "broll": {
+   "nombre": "Subtítulos sobre videos de Argentina",
+   "estado": "adaptar",
+   "donde": "stock.mjs + UgcListReel",
+   "hace": "Una historia o un chiste contado en texto sobre 3–8 clips gratis de Pexels, con música. Sin caras ni voz.",
+   "limite": "El clip no puede ser decorado: tiene que contar algo o contradecir al texto."
+  },
+  "broll-voz": {
+   "nombre": "Voz sobre videos de Argentina",
+   "estado": "adaptar",
+   "donde": "stock.mjs + audios de la app",
+   "hace": "Lo mismo, con audios que la app ya tiene o una voz nueva.",
+   "limite": "La voz nueva se paga."
+  },
+  "ugc-pancho": {
+   "nombre": "Hook UGC + historieta de Pancho",
+   "estado": "nueva",
+   "donde": "UgcReel + historieta",
+   "hace": "La selfie plantea, Pancho actúa lo que pasó.",
+   "limite": "Necesita la plantilla de historieta."
+  },
+  "ugc-chat": {
+   "nombre": "Hook UGC + chat inventado",
+   "estado": "adaptar",
+   "donde": "UgcReel + ChatLoop",
+   "hace": "La selfie reacciona a una charla que llega mensaje por mensaje.",
+   "limite": "Sin logos."
+  },
+  "partida": {
+   "nombre": "Pantalla partida",
+   "estado": "nueva",
+   "donde": "Remotion",
+   "hace": "Arriba un clip o una selfie, abajo otro: lo que creés y lo que es, acá y allá.",
+   "limite": "Dos cosas a la vez: muy poco texto."
+  },
+  "llamada": {
+   "nombre": "Hook UGC + llamada con Pancho",
+   "estado": "adaptar",
+   "donde": "UgcReel + grabación de Hablar",
+   "hace": "La selfie plantea un miedo y la llamada real lo resuelve o lo empeora.",
+   "limite": "Tiene que ser una llamada real grabada."
+  }
+ }
+}

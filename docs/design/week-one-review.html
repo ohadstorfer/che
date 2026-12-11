@@ -1,0 +1,301 @@
+<title>Posta: la primera semana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column on oat paper; the two-lane day grid and the ranked fixes are the only "sticker" objects. */
+:root {
+  --bg: #F7EFE6; --raised: #FFF9F3; --line: #E6D8C8; --ink: #3A2A20; --ink2: #7A6556;
+  --rosa: #B44A60; --sage: #A8D5BA; --butter: #FFE08A; --lav: #C9B8F0; --sky: #A9D6F5; --coral: #C9553E;
+  --good: #3F7A57; --shadow: #3A2A20;
+  --display: "Gabarito", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #221a15; --raised: #2e241e; --line: #4a3b30; --ink: #F3E7DA; --ink2: #BCA898;
+  --rosa: #E58399; --sage: #5E9B78; --butter: #C9A63E; --lav: #8D7BC2; --sky: #5E94BA; --coral: #E07A62;
+  --good: #8FD0A9; --shadow: #000; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #221a15; --raised: #2e241e; --line: #4a3b30; --ink: #F3E7DA; --ink2: #BCA898;
+  --rosa: #E58399; --sage: #5E9B78; --butter: #C9A63E; --lav: #8D7BC2; --sky: #5E94BA; --coral: #E07A62;
+  --good: #8FD0A9; --shadow: #000; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.7rem; font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 600 0.75rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rosa); }
+.muted { color: var(--ink2); }
+section { display: grid; gap: 20px; min-width: 0; }
+header { display: grid; gap: 16px; }
+.lede { font-size: 1.15rem; }
+.lede strong { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--butter) 70%, transparent) 0); }
+code { font: 500 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+
+/* Numbers */
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lane { border: 2px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 4px 4px 0 var(--shadow); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.lane.trial { background: color-mix(in srgb, var(--sage) 45%, var(--raised)); }
+.lane.wall { background: color-mix(in srgb, var(--coral) 18%, var(--raised)); }
+.lane .big { font: 800 2.6rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.lane dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-size: 0.95rem; }
+.lane dt { color: var(--ink2); } .lane dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.funnel { display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 11rem 1fr 3.2rem; gap: 12px; align-items: center; font-size: 0.92rem; }
+.bar .track { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--rosa); border-radius: 7px; }
+.bar .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr 3rem; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Day grid */
+.scroll { overflow-x: auto; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow); background: var(--raised); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.85rem; line-height: 1.4; }
+th, td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+thead th { font: 600 0.75rem/1 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); background: var(--bg); position: sticky; top: 0; }
+tbody th { font-weight: 600; width: 7.5rem; color: var(--ink2); }
+tr.group th { font: 800 1rem/1.2 var(--display); color: var(--ink); padding-top: 16px; }
+tr.group.trial th { background: color-mix(in srgb, var(--sage) 35%, var(--raised)); }
+tr.group.wall th { background: color-mix(in srgb, var(--coral) 15%, var(--raised)); }
+td.none { color: var(--ink2); font-style: italic; }
+td.bad { background: color-mix(in srgb, var(--coral) 12%, transparent); }
+td.ok { background: color-mix(in srgb, var(--sage) 22%, transparent); }
+
+/* Ranked fixes */
+ol.fixes { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: fix; }
+ol.fixes > li { counter-increment: fix; display: grid; grid-template-columns: 2.6rem 1fr; gap: 4px 14px; padding: 18px; border-radius: 16px; background: var(--raised); border: 1px solid var(--line); }
+ol.fixes > li::before { content: counter(fix); grid-row: 1 / span 3; font: 800 1.9rem/1 var(--display); color: var(--rosa); }
+ol.fixes > li.top { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+.fixes p, .fixes ul { grid-column: 2; min-width: 0; }
+.fixes ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.fixes h3 { grid-column: 2; }
+.tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font: 600 0.72rem/1 var(--body); padding: 5px 9px; border-radius: 99px; border: 1.5px solid var(--ink); color: var(--ink); }
+.tag.config { background: color-mix(in srgb, var(--sage) 60%, var(--raised)); }
+.tag.server { background: color-mix(in srgb, var(--sky) 60%, var(--raised)); }
+.tag.ota { background: color-mix(in srgb, var(--butter) 70%, var(--raised)); }
+.tag.build { background: color-mix(in srgb, var(--lav) 60%, var(--raised)); }
+.tag.ok { background: color-mix(in srgb, var(--coral) 25%, var(--raised)); }
+
+.keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.keep div { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--sage) 25%, var(--raised)); border: 1px solid var(--line); font-size: 0.95rem; min-width: 0; }
+.keep b { display: block; font-family: var(--display); font-size: 1.02rem; margin-bottom: 2px; }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.plan div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--raised); min-width: 0; }
+.plan ul { margin: 8px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.95rem; }
+.note { font-size: 0.85rem; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Review · retención de la semana 1 · 1 dic 2026</span>
+  <h1>La primera semana en Posta</h1>
+  <p class="lede">El onboarding funciona y los que empiezan la prueba vuelven casi todos los días. El problema está en el otro 78%: <strong>de 29 personas que vieron la oferta y no empezaron la prueba, ninguna estudió nunca, ni un solo día.</strong> Para ellos Posta es una pared, y todo lo que les mandamos después (notis, racha, semana gratis) los vuelve a llevar a la misma pared.</p>
+</header>
+
+<section>
+  <span class="eyebrow">Datos reales</span>
+  <h2>Dos apps distintas</h2>
+  <p class="muted">43 personas reales que instalaron del 17/11 al 1/12 (casi todas Android). Sin robots de Google o Apple, testers ni cuentas propias. Días de estudio contados por clases, rondas, minutos y charlas.</p>
+  <div class="funnel" aria-label="Embudo del día 0">
+    <div class="bar"><span>Abrieron la app</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="n">43</span></div>
+    <div class="bar"><span>Llegaron a la oferta</span><span class="track"><span class="fill" style="width:86%;display:block"></span></span><span class="n">37</span></div>
+    <div class="bar"><span>Empezaron la prueba</span><span class="track"><span class="fill" style="width:18.6%;display:block"></span></span><span class="n">8</span></div>
+    <div class="bar"><span>Usaron la semana gratis</span><span class="track"><span class="fill" style="width:0%;display:block"></span></span><span class="n">0</span></div>
+  </div>
+  <div class="split">
+    <div class="lane trial">
+      <h3>Con prueba (8)</h3>
+      <div class="big">6 de 8</div>
+      <p>volvieron al día siguiente.</p>
+      <dl>
+        <dt>Estudiaron el día 0</dt><dd>7 / 8</dd>
+        <dt>Volvieron entre el día 4 y el 7</dt><dd>4 / 4</dd>
+        <dt>Días activos en la semana 1</dt><dd>8, 7, 6, 6</dd>
+        <dt>Abrieron alguna noti</dt><dd>2</dd>
+      </dl>
+    </div>
+    <div class="lane wall">
+      <h3>Sin prueba (29)</h3>
+      <div class="big">0 de 29</div>
+      <p>estudiaron alguna vez.</p>
+      <dl>
+        <dt>Volvieron y vieron el paywall otra vez</dt><dd>5</dd>
+        <dt>Usaron la semana gratis</dt><dd>0</dd>
+        <dt>Son invitados (sin mail)</dt><dd>27 / 29</dd>
+        <dt>Con notificaciones activas</dt><dd>14 / 29</dd>
+      </dl>
+    </div>
+  </div>
+  <p>Dos detalles que importan: <b>volver sí convierte</b> (una persona empezó la prueba recién al volver el día 1), y <b>el mail casi no llega a nadie</b>, porque 27 de los 29 que no pagan nunca guardaron la cuenta. Para ellos, la notificación es el único canal.</p>
+</section>
+
+<section>
+  <span class="eyebrow">El viaje</span>
+  <h2>Día por día, como lo vive cada uno</h2>
+  <p class="muted">Desde el código y la config en vivo (<code>hard_paywall = true</code>, <code>paywall = {}</code>, <code>onboarding_notify_at = after_class</code>). Deslizá la tabla en el celular.</p>
+  <div class="scroll" tabindex="0" aria-label="Tabla día por día">
+  <table>
+    <thead><tr><th></th><th>Día 0</th><th>Día 1</th><th>Días 2–3</th><th>Días 4–6</th><th>Día 7</th></tr></thead>
+    <tbody>
+      <tr class="group trial"><th colspan="6">Empezó la prueba</th></tr>
+      <tr><th>En la app</th>
+        <td class="ok">Ready → guarda cuenta → lección 1 abierta sobre Home. Racha día 1.</td>
+        <td class="ok">Home con la pill "Start". Cierre: Lesson complete + festejo de racha.</td>
+        <td class="ok">Festejo del día 3 ("That's how habits start"). Promo del widget desde racha 2. Burbuja de feedback.</td>
+        <td>Nada nuevo. Sin meta diaria, sin "palabras para repasar", sin aviso de racha en riesgo.</td>
+        <td class="ok">Festejo "A whole week".</td></tr>
+      <tr><th>Notis</th>
+        <td class="none">Nada (el día del alta no se manda).</td>
+        <td>Solo si no practicó a su hora: "Same time as yesterday? Your round is ready." Título vacío, abre la raíz.</td>
+        <td>Igual. A la noche, "Your N-day streak freezes at midnight" si faltó.</td>
+        <td>Mensual: día 5, "Your free trial ends in 2 days". Anual: nada.</td>
+        <td>Igual que los días anteriores.</td></tr>
+      <tr><th>Mails</th>
+        <td class="bad">Ninguno. No hay bienvenida.</td><td class="bad">Ninguno.</td><td class="bad">Ninguno.</td><td class="bad">Ninguno.</td><td class="bad">Ninguno.</td></tr>
+      <tr><th>Widget</th>
+        <td class="none">No lo conoce.</td><td class="none">No lo conoce.</td>
+        <td class="ok">Promo al festejar racha 2+. Palabra del día hasta las 14, después Pancho cada vez más triste.</td>
+        <td class="ok">Igual.</td><td class="ok">Igual.</td></tr>
+
+      <tr class="group wall"><th colspan="6">No empezó la prueba</th></tr>
+      <tr><th>En la app</th>
+        <td class="bad">Clase de 2 min, racha día 1, pide notis. Después 3 pantallas de venta y paywall duro: X a los 15 s, oferta 40%, "No thanks" vuelve a los planes. No puede hacer nada más. Nadie le dice "volvé mañana".</td>
+        <td class="bad">Toda pestaña lo manda al paywall. Ahora aparece "Try Unit 1 free", pero antes tiene que guardar la cuenta con Apple o Google.</td>
+        <td class="bad">Paywall. La racha del día 0 ya se congeló y no la puede salvar.</td>
+        <td class="bad">Paywall.</td>
+        <td class="bad">Paywall.</td></tr>
+      <tr><th>Notis</th>
+        <td class="none">Nada.</td>
+        <td class="bad">3 en ~12 h: "Your round is ready" (lleva al paywall), 30 min después "Try Posta free for a week", y a la noche "Your 1-day streak freezes at midnight".</td>
+        <td class="bad">Una por día, "Five minutes of Spanish? Dale 💪". Al tocar, paywall.</td>
+        <td class="bad">Días 4 y 6. Día 5 silencio.</td>
+        <td>Silencio. Día 8: "These reminders don't seem to be helping…" y nunca más.</td></tr>
+      <tr><th>Mails</th>
+        <td class="none">No tiene mail (invitado).</td><td class="none">El D1 de win-back existe pero está apagado.</td><td class="none">D3 apagado.</td><td class="none">—</td><td class="none">D7 apagado.</td></tr>
+      <tr><th>Si negó notis</th>
+        <td class="bad" colspan="5">Cero contacto toda la semana. Ni push, ni mail, ni widget.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Lo que ya engancha</span>
+  <h2>Cuidar lo que anda</h2>
+  <div class="keep">
+    <div><b>Onboarding corto y con victoria</b>86% llega a la oferta. La clase de 2 min es fácil y tiene audio real.</div>
+    <div><b>Racha bien hecha</b>Cuenta por fecha del teléfono, cualquier ronda o charla suma, festejos con 30 variantes e hitos en 3 y 7.</div>
+    <div><b>Límite de Pancho</b>"It'll wait for you tomorrow" y "Opens again in N h" son buen gancho para mañana.</div>
+    <div><b>Recordatorios inteligentes</b>Hora aprendida del usuario, máximo 2 por día, frenan si practicó y se despiden al día 8.</div>
+    <div><b>Widget con personalidad</b>Pancho que se pone triste a la tarde es exactamente el tipo de culpa simpática que trae gente.</div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Qué arreglar, en orden de impacto</span>
+  <h2>Diez cambios</h2>
+  <ol class="fixes">
+    <li class="top">
+      <h3>Dale algo para hacer el día 0 al que no paga</h3>
+      <p>Hoy, al rechazar el 40%, vuelve a los planes sin salida, y la semana gratis recién aparece 23 h después y pide Apple/Google. Resultado: 0 de 29.</p>
+      <ul>
+        <li>Poner <code>offer_decline: "free_week"</code> en <code>app_config.paywall</code>: al decir que no al 40% se abre la semana gratis en el momento. Es solo config. Ojo: el 19/11 elegiste "plans" a propósito; los datos de estas dos semanas dicen que conviene revisarlo.</li>
+        <li>Sacar el login obligatorio para empezar la semana gratis, o pedirlo al terminar la primera lección gratis, cuando ya ganó algo.</li>
+      </ul>
+      <div class="tags"><span class="tag config">Config</span><span class="tag ota">OTA</span></div>
+    </li>
+    <li class="top">
+      <h3>Que las notis no lleven a una pared</h3>
+      <p><code>send-reminder</code> no mira si la persona puede estudiar. Al que no paga le manda "Your round is ready" cinco veces y cada toque termina en el paywall.</p>
+      <ul>
+        <li>Para quien no tiene prueba ni pase activo: copy de semana gratis ("Pancho te guardó la unidad 1, gratis") con link directo a <code>posta://free-unit</code>.</li>
+        <li>No mandarle líneas de racha a quien no puede mantenerla.</li>
+        <li>Unificar la noti local "Try Posta free for a week" con la del servidor, para que el día 1 no lleguen 3.</li>
+      </ul>
+      <div class="tags"><span class="tag server">Servidor</span></div>
+    </li>
+    <li class="top">
+      <h3>Decile "volvé mañana" en la pared</h3>
+      <p>El paywall de puerta no explica nada. Agregar una línea con hora concreta: "Tu unidad gratis se abre mañana a las 10" (o "ya está lista", si se aplica el punto 1), y la racha que arrancó hoy.</p>
+      <div class="tags"><span class="tag ota">OTA</span></div>
+    </li>
+    <li>
+      <h3>El pase gratis no puede cortar a los más enganchados</h3>
+      <p>Termina al completar la unidad 1 y una charla. Quien hace 3–4 lecciones por día choca contra el paywall el día 2 o 3, justo después del festejo de racha, y pierde la racha.</p>
+      <ul>
+        <li>Una ronda de repaso diaria gratis para siempre que sume a la racha.</li>
+        <li>Mostrar en Home "Día 3 de 7 · 5 clases gratis".</li>
+      </ul>
+      <div class="tags"><span class="tag ota">OTA</span><span class="tag server">Servidor</span></div>
+    </li>
+    <li>
+      <h3>Un puente a mañana al final del día</h3>
+      <p>Solo 1 de 30 festejos dice "Same time tomorrow?". Agregar al último cierre del día: "Mañana: <i>nombre de la lección</i>" o "Mañana te toca charlar con Pancho". Y a la noche, en Home, "Tu racha de 4 días se termina en 3 h".</p>
+      <div class="tags"><span class="tag ota">OTA</span></div>
+    </li>
+    <li>
+      <h3>Notis con cara y destino</h3>
+      <ul>
+        <li>Título vacío → título real, con el nombre que dio en el onboarding.</li>
+        <li>Link a la raíz → link a la próxima lección o a la charla.</li>
+        <li>El onboarding muestra de ejemplo "Che {name}…" y una noti de "Word of the day" que nunca llegan. O se hacen realidad (una push diaria de palabra del día es contenido nuevo cada día) o se sacan del ejemplo.</li>
+        <li>"Your 1-day streak freezes" suena raro: esperar a racha 2.</li>
+      </ul>
+      <div class="tags"><span class="tag server">Servidor</span><span class="tag ota">OTA</span></div>
+    </li>
+    <li>
+      <h3>Mails para los que sí tienen mail</h3>
+      <p>Hoy no sale ninguno. Los que no pagan casi no tienen mail, así que el valor está en los de prueba y en quien guarda la cuenta.</p>
+      <ul>
+        <li>Día 1 de la prueba: un mail corto y personal firmado por Juan ("¿cómo te fue con la medialuna?"). Pide respuesta, no clic.</li>
+        <li>Día 6: "tu primera semana" con lo que aprendió (palabras, charlas, racha).</li>
+        <li>Prender el win-back D1/D3/D7 después de arreglar que el D7 dice "free week is over" un día antes.</li>
+      </ul>
+      <div class="tags"><span class="tag server">Servidor</span><span class="tag ok">Necesita tu OK: manda mails reales</span></div>
+    </li>
+    <li>
+      <h3>Algo para la prueba anual en la semana 1</h3>
+      <p>El plan del onboarding promete "Day 3: first chat". Que pase de verdad: el día 3, si todavía no habló con Pancho, una noti y una tarjeta en Home que lo lleven a la charla. Las dos personas que más estudiaron son también las que más hablaron con Pancho (11 y 8 charlas).</p>
+      <div class="tags"><span class="tag server">Servidor</span><span class="tag ota">OTA</span></div>
+    </li>
+    <li>
+      <h3>Contenido nuevo cada día dentro de la app</h3>
+      <ul>
+        <li>La pill de Review sin número → "12 palabras para repasar" (los datos de repaso espaciado ya existen).</li>
+        <li>Palabra del día solo vive en el widget → mostrarla en Home.</li>
+        <li>Los minutos por día del onboarding no se usan → un anillo de meta diaria en el header.</li>
+      </ul>
+      <div class="tags"><span class="tag ota">OTA</span></div>
+    </li>
+    <li>
+      <h3>Roces del primer uso</h3>
+      <ul>
+        <li>El diálogo de permisos del sistema se abre solo 1,4 s después de tocar, sin un "ahora no" antes. Un "No" reflejo en iOS es para siempre.</li>
+        <li>Con red lenta, una instalación nueva puede esperar hasta 25 s en "Getting Posta ready".</li>
+        <li>La clase del onboarding no se guarda: la lección 1 vuelve a enseñar medialuna.</li>
+        <li>Las 5 preguntas no reaccionan a la respuesta.</li>
+      </ul>
+      <div class="tags"><span class="tag ota">OTA</span><span class="tag build">Build nueva (el wait)</span></div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Propuesta</span>
+  <h2>En qué orden</h2>
+  <div class="plan">
+    <div><h3>Esta semana</h3><ul><li>1: config <code>offer_decline</code></li><li>2: notis según si puede estudiar</li><li>7: mail de Juan a los de prueba (con tu OK)</li></ul></div>
+    <div><h3>Próxima OTA</h3><ul><li>1: semana gratis sin login al arrancar</li><li>3, 4, 5: pared con "volvé mañana", pase con repaso diario, puente a mañana</li><li>6: notis con título y link</li></ul></div>
+    <div><h3>Después</h3><ul><li>8, 9: día 3 con Pancho, palabras para repasar, meta diaria</li><li>10: permisos con "ahora no"</li></ul></div>
+  </div>
+  <p>Cómo medirlo: la misma consulta de esta página, cada semana. La meta del primer paso es simple: que alguno de los que no pagan estudie un segundo día.</p>
+</section>
+
+<div class="note">
+  <p>Muestra chica (43 personas, 2 semanas), así que los porcentajes se mueven mucho con una persona. Las tendencias son claras igual.</p>
+  <p>PostHog no sirvió para contar vueltas: la persona cambia de id entre la instalación y el registro. Los números salen de Supabase.</p>
+  <p>Nada fue cambiado. Todo lo de arriba sale de leer el código y de consultas de solo lectura.</p>
+</div>
+</div>

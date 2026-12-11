@@ -41,6 +41,9 @@ verify_jwt = false
 [functions.apple-notifications]
 verify_jwt = false
 
+[functions.apple-retention-message]
+verify_jwt = false
+
 [functions.google-notifications]
 verify_jwt = false
 

@@ -1,0 +1,17 @@
+{
+  "own": {"tiktok": "postaspanish", "youtube": "UCjy8-j1ztO4ar0BfM4e9lsQ"},
+  "tiktok": {
+    "aprende": ["skyslowlyfluent", "britttttspanishlearning", "rigershaman", "anispanish.expert", "nat.learningspanish", "paolo.learns.spanish", "spanish.lessons.n", "tommy.learningspanish", "spanishwithmel", "camilopolyglot", "todayslingo", "adam.s.collins"],
+    "profe": ["speakspanishfaster", "en2spanish", "ros.class", "dreamingspanish", "spanishlandschool", "linguriosa", "spanishwithnate", "joe.me.llamo", "espanholtranqui", "spanish.with.nico"],
+    "argentina": ["maxi.fontan", "christian.grossi", "zacmorri", "giannicamina", "gonebyfeb", "soyandyolivera", "tu.profe_liam", "sigame_josh", "zacmorriss12", "aussiefounder.ba", "adri_ryes", "facusteyn", "brendandelmundo", "sofimazelski", "leonie.giza", "ba.noma", "carmenescence", "felbuck", "nearshoremike", "merakioteama", "patry.ruiz", "maddies_mundo", "jetaim267", "agus.ghiglio", "thewilljosue", "juli.y.noah", "salvogrindset", "ciao.cacao.travel", "itsbenreid", "hammslife"],
+    "app": ["duolingo", "duolingoespanol", "babbel", "rosettastone", "tandemapphq"],
+    "ingles": ["englishattheready", "vincent.english.l", "easyenglishmadefun", "englishteacherclaire", "the_englishera", "lalobabilingue"],
+    "idiomas": ["italianwithsophie", "jeremy.jey", "kelvin.xinchao", "japanesewithdan", "realrealjapanese", "fabio.farati", "intrepiditalian", "japanesewminnie", "sandra_ray__", "leenodaash"],
+    "general": ["alanthedude", "tobyabbott_", "justin_awad", "carpincho_patriota", "rascappy", "bichosadventure", "matteo.lkm", "epthelatino", "andreaandlewis", "spanglishstruggles", "danielbaronamx", "ryanair", "tsltimepod", "santie.espinosa", "spanish.quiz78", "marioadrioncomedy1", "issacompa"]
+  },
+  "youtube": {
+    "profe": ["dreamingspanish", "easyspanish", "butterflyspanish", "spanishlandschool", "linguriosa", "springspanish", "whynotspanish", "spanishboost", "holaspanish"],
+    "app": ["duolingo"]
+  },
+  "instagram": {"profe": ["spanish.with.james", "speakspanishfaster", "fluentlytips"], "app": ["rosettastone", "duolingo", "babbel"]}
+}

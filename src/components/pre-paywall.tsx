@@ -152,7 +152,10 @@ export function GiftScreen({ onNext }: { onNext: () => void }) {
   const sub = trial
     ? `The whole course, daily speaking, slang and culture. ${month ? 'Your first month' : `${trial.noun[0].toUpperCase()}${trial.noun.slice(1)}`} on us.`
     : 'The whole course, daily speaking, slang and culture.';
-  const cta = month ? 'Start my free month' : trial ? `Start my free ${trial.adj} trial` : 'Continue';
+  // Plain "Continue": "Start my free trial" read like a commitment, and people
+  // who weren't sure tapped everything but the button (2026-12-09 replays).
+  // The trial is started on the paywall, not here.
+  const cta = 'Continue';
   // One tap only: a quick second one would open the paywall twice.
   const [sent, setSent] = useState(false);
   // Short phones (SE, mini) get a smaller Pancho so the list still fits without scrolling.

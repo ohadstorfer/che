@@ -30,7 +30,7 @@ const TOOLS: { icon: keyof typeof Ionicons.glyphMap; tone: PastelName; label: st
     icon: 'card-outline',
     tone: 'sage',
     label: 'View paywall',
-    detail: 'The paywall at the end of onboarding, with its 40% offer when you close it. Nothing is bought unless you buy.',
+    detail: 'The paywall at the end of onboarding. Its X opens the yearly-or-weekly sheet, then the one-time offer. Nothing is bought unless you buy.',
     href: '/paywall?from=onboarding',
     preview: true,
   },

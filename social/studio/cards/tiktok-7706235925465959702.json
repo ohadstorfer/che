@@ -1,0 +1,104 @@
+{
+  "key": "tiktok-7706235925465959702",
+  "resumen": "Una IA le toma un “examen de nacionalidad colombiana”: tiene que decir quién dijo cada frase, García Márquez o un artista urbano, y las tres primeras son literarias y la última es una puteada.",
+  "hook": {
+    "visual": "Él mirando para arriba, pensando; dos fotos grandes una al lado de la otra (escritor en blanco y negro, artista urbano sobre rojo) y una tablet escribiendo abajo",
+    "texto": "¿Quién dijo la frase?",
+    "dicho": null,
+    "tipo": "desafio",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "Dos caras que no van juntas y una pregunta que se entiende sin audio: ya estás jugando."
+  },
+  "valor": {
+    "promesa": "Adivinar quién dijo cada frase antes que él",
+    "paga_en": 36.7,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Pregunta y las dos fotos, 7 segundos"
+      },
+      {
+        "t": 9.1,
+        "que": "Frase 1 literaria"
+      },
+      {
+        "t": 17.7,
+        "que": "Foto del escritor con tilde verde"
+      },
+      {
+        "t": 18.1,
+        "que": "Frase 2 literaria"
+      },
+      {
+        "t": 26.1,
+        "que": "Frase 3 literaria"
+      },
+      {
+        "t": 33.9,
+        "que": "Se tapa la boca, pausa"
+      },
+      {
+        "t": 36.7,
+        "que": "Frase 4: una puteada larga; él mira a cámara y corta sin dar la respuesta"
+      }
+    ],
+    "tension": "Tres frases serias seguidas: se espera cuándo aparece el otro. El video corta antes de la respuesta, que es obvia.",
+    "motivo": [
+      "risa",
+      "identidad",
+      "desafio"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo colombiano que conoce a los dos."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "El choque es entre lo más culto y lo más vulgar del mismo país: un orgullo nacional contra alguien del momento",
+      "Las tres frases de antes son serias y lindas; en el control de Homero ya son chistosas y el final choca menos",
+      "Examen de un país concreto (🇨🇴 en el título): hay a quién mandárselo",
+      "El control de “couple” es otra jugada: arma la letra de una canción"
+    ],
+    "igual_en_los_normales": [
+      "El control de Homero y Bad Bunny tiene el mismo cartel, las dos fotos, las tres fáciles y la última obscena, y quedó en 0,6x",
+      "Misma persona, mismo plano, misma tablet, sin llamado a la acción",
+      "Sin subtítulos en inglés en la versión examen"
+    ],
+    "formato_en_controles": [
+      true,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Personaje del momento: la caption etiqueta a westcol",
+    "Segunda vuelta de un formato que ya le había andado cinco días antes (Cervantes, 85x)",
+    "Público hispanohablante, mucho más grande que el que aprende español",
+    "Suerte"
+  ],
+  "formato": {
+    "slug": "quien-dijo-la-frase",
+    "nombre": "¿Quién dijo la frase?",
+    "jugada": "Dos famosos opuestos, varias frases reales para adivinar de quién son; las serias van primero y la última rompe todo."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "La pregunta se entiende en medio segundo y se puede jugar, pero estos posteos le hablan a hispanohablantes: un angloparlante no conoce a los dos ni entiende las frases. Sirve si uno es famoso mundial y cada frase se traduce. Ojo con fotos y citas: solo frases seguras y sin caras ajenas.",
+    "hook_en": "Who said it: Argentina’s greatest writer or Maradona?",
+    "valor": [
+      "Dos carteles con Pancho disfrazado (biblioteca y camiseta 10), sin fotos reales",
+      "Frase de Borges con traducción, 3 s para elegir",
+      "Otra seria",
+      "La última: “Se le escapó la tortuga” (Maradona), con lo que quiere decir: he messed up something easy"
+    ],
+    "cta_en": "Send this to an Argentine. They’ll get all of them.",
+    "se_hace_con": "Pancho + carrusel o reel de texto; Hablar como examinador",
+    "prueba": "Dos famosos opuestos frente a dos parecidos, mismas frases finales; mirar mandados por mil vistas."
+  },
+  "nota": "D"
+}

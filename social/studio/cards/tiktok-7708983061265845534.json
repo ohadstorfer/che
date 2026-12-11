@@ -1,0 +1,106 @@
+{
+ "key": "tiktok-7708983061265845534",
+ "resumen": "Una chica al borde del llanto le pregunta a un tutor de IA cómo se dice 'come in', 'raisin', 'pass' y 'what happens'; siempre le contesta 'pasa', y al final la IA le recita una frase larga hecha casi toda de 'pasa'.",
+ "hook": {
+  "visual": "Selfie muy cerca, cara desencajada, colorada, mirando fuera de cámara",
+  "texto": "How do you say “come in” in Spanish?",
+  "dicho": "How do you say “come in” in Spanish?",
+  "tipo": "pregunta",
+  "concreto": 4,
+  "promesa_en": 1,
+  "por_que_frena": "Una cara de angustia enorme haciendo una pregunta facilísima: la cara y la pregunta no pegan."
+ },
+ "valor": {
+  "promesa": "Saber la respuesta y ver por qué está tan desesperada",
+  "paga_en": 22,
+  "ritmo": [
+   {
+    "t": 0,
+    "que": "'Come in' → Pasa"
+   },
+   {
+    "t": 4,
+    "que": "'Raisin' → Pasa; se ve la app con la carita"
+   },
+   {
+    "t": 7,
+    "que": "'Pass' → Pasa; ella grita 'what?'"
+   },
+   {
+    "t": 11,
+    "que": "'What happens' → ¿Qué pasa?"
+   },
+   {
+    "t": 15,
+    "que": "Arma en inglés una frase absurda con todo"
+   },
+   {
+    "t": 22,
+    "que": "La IA recita el trabalenguas, texto grande en pantalla"
+   },
+   {
+    "t": 28,
+    "que": "Ella queda destruida, sin remate hablado"
+   }
+  ],
+  "tension": "Cada respuesta es la misma palabra y sube la apuesta; hasta el segundo 22 no se sabe cómo va a sonar la frase completa.",
+  "motivo": [
+   "risa",
+   "asombro"
+  ],
+  "a_quien_se_lo_mandas": "Al que está aprendiendo español y ya se pelea con las palabras repetidas, o al amigo hispanohablante para que la diga de corrido."
+ },
+ "cta": {
+  "pedido": "ninguno",
+  "texto": "Okay what did he say??😭",
+  "en": null,
+  "donde": "caption",
+  "producto_en_contenido": true
+ },
+ "contraste": {
+  "tiene_y_los_normales_no": [
+   "Una sola palabra muy común ('pasa') con significados que cualquiera puede comprobar; en el de 'cuca' los significados son raros o regionales y cambia a 'cuco'",
+   "La frase final es mucho más larga y densa: más de diez veces la misma palabra, unos 10 s de recitado (la de 'cuca' dura unos 5 s)",
+   "Termina en la cara, sin explicación ni remate grosero (el de 'cuca' cierra con una grosería y el de 'pies' con un diálogo)",
+   "Texto del trabalenguas mucho más grande que el resto"
+  ],
+  "igual_en_los_normales": [
+   "La misma chica, la misma cara de llanto y el mismo encuadre",
+   "La misma app de tutor en pantalla y hashtag",
+   "Subtítulo blanco arriba de la cabeza",
+   "En el de 'cuca', exactamente la misma escalera de preguntas y frase final, publicado 5 días después y con 0,7 veces lo habitual"
+  ],
+  "formato_en_controles": [
+   false,
+   true
+  ]
+ },
+ "otras_explicaciones": [
+  "suerte: el calco posterior con 'cuca' no repitió, así que la estructura sola no alcanza",
+  "la palabra elegida: 'pasa' la entiende cualquier hispanohablante, lo que abre el público más allá de los que aprenden",
+  "personaje y serie ya conocidos en la cuenta",
+  "el juego de 'pasa' puede haber circulado antes; no lo pude comprobar",
+  "promoción: la cuenta muestra la app Tooter en todos los videos (parece creadora de la app)"
+ ],
+ "formato": {
+  "slug": "escalera-a-trabalenguas",
+  "nombre": "Escalera que termina en trabalenguas",
+  "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+ },
+ "posta": {
+  "sirve": "alta",
+  "por_que": "Las compartidas están en 2,6 veces lo habitual, que es lo que a Posta le falta; además el sonido 'sh' argentino permite una escalera propia. Ojo: el calco de la misma cuenta no funcionó, así que depende de la palabra.",
+  "hook_en": "How do you say “flame” in Argentina?",
+  "valor": [
+   "Selfie o Pancho: 'flame?' → llama ('SHA-ma')",
+   "'the animal?' → llama; 'he calls?' → llama; 'his name is?' → se llama",
+   "Cara cada vez más rota",
+   "Frase completa: 'Se llama Llama la llama que llama cuando ve una llama', dicha de corrido con sh",
+   "Cortar en la cara, sin explicar"
+  ],
+  "cta_en": "Send this to someone who thinks Spanish is easy.",
+  "se_hace_con": "Hablar grabado de pantalla (Pancho contesta) + selfie IA o Pancho con Tomás; que un argentino apruebe la frase antes",
+  "prueba": "Misma escalera con 'llama' vs con una palabra sin chiste de sonido; mirar compartidas por vista y retención al segundo 3."
+ },
+ "nota": "D"
+}

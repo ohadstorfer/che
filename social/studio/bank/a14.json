@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-64jdAYnwy1c",
+  "texto": "Wow you actually speak",
+  "visual": "pantalla dividida con chico y chica",
+  "tipo": "escena",
+  "patron": "Reaction split screen: \"Wow you actually speak [language]\"",
+  "slug": "reaction-split-screen",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-AbxxCiNJ1ac",
+  "texto": "After Lunch Flying car 🚗 CHINA 🇨🇳",
+  "visual": "chico señalando al cielo",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7713424877503483150",
+  "texto": "How do you say dog 🐶 in Spanish 😭💔",
+  "visual": "hombre mirando a cámara",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7695248322868743445",
+  "texto": "How do you say \"I like seeing gas\" in Spanish?",
+  "visual": "mujer con collar de caracoles",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705092195933605153",
+  "texto": null,
+  "visual": "clip de reacción de una política y una profesora",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698784764404190496",
+  "texto": "a ver o haber",
+  "visual": "profesora pelirroja frente a pizarra",
+  "tipo": "curiosidad",
+  "patron": "[Word] or [word]? The spelling mistake everyone makes",
+  "slug": "x-or-y-spelling",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7710494861702499597",
+  "texto": "How do you say \"beautiful\" in Spanish 😭💔",
+  "visual": "hombre mirando a cámara",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-6jN26Wg3rsk",
+  "texto": "and he pretended not to see me!",
+  "visual": "mujer contando con subtítulo en italiano",
+  "tipo": "escena",
+  "patron": "Story told in [language] with translation under it",
+  "slug": "frases-en-una-escena",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-xbGEHVZswdY",
+  "texto": "« et Chine 🙂 »",
+  "visual": "chico y chica con subtítulo en francés",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-2eFdiq4eKOw",
+  "texto": "DIJOO HAVE?",
+  "visual": "hombre con moño frente a un paisaje",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-nihI1uA07eg",
+  "texto": "Okay, fair enough",
+  "visual": "entrevista callejera con micrófono",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-gGooAGcRnCw",
+  "texto": "What's bigger than a GB? 🇬🇧 … A GIGABYTE",
+  "visual": "chico con escala de bytes",
+  "tipo": "prueba",
+  "patron": "Number scale: what's bigger than [X]?",
+  "slug": "number-scale-find-yourself",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-dYM0ag8sQVo",
+  "texto": "ONE MEANING TWO COUNTRIES 🇺🇾 vs 🇦🇷 — Guri",
+  "visual": "dos hombres y foto de un chico",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": "Kid: Uruguay says guri, Argentines say pibe"
+ },
+ {
+  "key": "youtube-GE3pSN2-wdw",
+  "texto": "OKAY, LOOK AT THIS CULTURED F*CK",
+  "visual": "humorista en escenario con camiseta roja",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708789278377086222",
+  "texto": "Argentinians Needs To Explain Why They Do This — I'M GONNA SHOW",
+  "visual": "hombre con gorra frente a cámara",
+  "tipo": "curiosidad",
+  "patron": "[Group] needs to explain why they do this",
+  "slug": "foreigner-explains-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-8rtqH9gbKyo",
+  "texto": "it's working",
+  "visual": "dos italianos con las manos en la cabeza",
+  "tipo": "escena",
+  "patron": "Reaction duo: \"it's working\"",
+  "slug": "reaction-split-screen",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7695758730821979412",
+  "texto": "How do you say \"soap\" in Spanish?",
+  "visual": "mujer con cara de no saber",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-SSggh5BNVXA",
+  "texto": "Basic: I needed to talk about it. / Advanced",
+  "visual": "pantalla dividida con dos famosas",
+  "tipo": "comparacion",
+  "patron": "Same sentence at [basic] vs [advanced] level",
+  "slug": "basic-vs-advanced-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7577577894172478727",
+  "texto": "Che, boludo — Literally: hey, stupid!",
+  "visual": "tarjeta blanca con traducción literal",
+  "tipo": "curiosidad",
+  "patron": "[Phrase] — Literally: [translation]",
+  "slug": "literal-translation-of-x",
+  "tema": "argentina",
+  "posta": "Boludo literally means 'stupid' — friends say it anyway"
+ },
+ {
+  "key": "youtube-XsHQ5o9zvwc",
+  "texto": "RESTROOM / TOILET — more like embarrassing",
+  "visual": "tres hombres con banderas y baño",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B] vs [country C]",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "idioma",
+  "posta": null
+ }
+]

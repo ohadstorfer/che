@@ -1,0 +1,78 @@
+{
+  "aprendiz-vs-tutor-ia": {
+    "nombre": "El que aprende se pelea con el tutor de IA",
+    "jugada": "Una persona intenta decir una frase y la IA la corrige, la ignora o la juzga; la frustración es el chiste y la frase queda."
+  },
+  "como-se-dice": {
+    "nombre": "¿Cómo se dice…?",
+    "jugada": "Una palabra simple en pantalla, pausa para contestar, y la respuesta no es la que esperabas."
+  },
+  "quiz-que-podes-contestar": {
+    "nombre": "Examen que podés contestar",
+    "jugada": "Preguntas cortas con tiempo para responder; al final contás tu puntaje."
+  },
+  "frases-en-una-escena": {
+    "nombre": "Frases dentro de una escena",
+    "jugada": "Una situación conocida actuada; las frases aparecen como lo que se diría ahí."
+  },
+  "cultura-comparada": {
+    "nombre": "Nosotros vs ustedes",
+    "jugada": "La misma situación en dos países o grupos, con el gesto exagerado que cada uno reconoce."
+  },
+  "texto-largo-loop-corto": {
+    "nombre": "Texto largo sobre clip corto",
+    "jugada": "Mucho texto sobre 5–7 segundos: hay que pausar o ver de nuevo."
+  },
+  "entendes-sin-subtitulos": {
+    "nombre": "¿Lo entendés sin subtítulos?",
+    "jugada": "Audio real rápido, se prueba el oído y después se desarma."
+  },
+  "mascota-con-personalidad": {
+    "nombre": "Mascota con personalidad",
+    "jugada": "El personaje de la marca se comporta como una persona del momento, sin vender."
+  },
+  "gancho-propio-video-ajeno": {
+    "nombre": "Te presento a alguien que lo resolvió",
+    "jugada": "Una persona llama al público por su frustración en 5 s y le deja la pantalla a otra que cuenta en primera persona cómo lo resolvió; la primera queda en la esquina reaccionando."
+  },
+  "tabla-que-se-completa": {
+    "nombre": "Tabla que se completa, última casilla para vos",
+    "jugada": "La tabla entera con huecos desde el segundo 0; las respuestas aparecen al ritmo de la voz y la última queda en blanco para quien mira."
+  },
+  "escalera-a-trabalenguas": {
+    "nombre": "Escalera que termina en trabalenguas",
+    "jugada": "Varias preguntas fáciles seguidas; las respuestas se parecen o son la misma, y al final se juntan en una oración absurda."
+  },
+  "quien-dijo-la-frase": {
+    "nombre": "¿Quién dijo la frase?",
+    "jugada": "Dos famosos opuestos, varias frases reales para adivinar de quién son; las serias van primero y la última rompe todo."
+  },
+  "la-regla-se-rompe": {
+    "nombre": "La regla que se rompe sola",
+    "jugada": "Se da una regla muy seguro y cada ejemplo nuevo la rompe; acá se cierra repitiendo la regla como si hubiera funcionado."
+  },
+  "misma-cosa-dos-paises": {
+    "nombre": "Misma cosa, una palabra por país",
+    "jugada": "La misma foto u objeto bajo dos banderas: primero la palabra de un país, un hueco, y después la del otro; varias rondas rápidas sin explicar nada."
+  },
+  "frases-por-emocion": {
+    "nombre": "Frases por emoción",
+    "jugada": "Elegís un ánimo que todos reconocen y enseñás pocas frases que se dicen así, actuadas, no un tema de clase."
+  },
+  "el-hablante-no-sabe-explicar": {
+    "nombre": "El hablante que no puede explicar su idioma",
+    "jugada": "Un alumno pregunta el porqué de una regla, el hablante contesta confiado, la siguiente pregunta lo hace caer y termina admitiendo que no sabe."
+  },
+  "telefono-descompuesto": {
+    "nombre": "Teléfono descompuesto entre idiomas",
+    "jugada": "Una frase escrita en pantalla pasa al oído por varias personas que no hablan el idioma; sólo el espectador sabe la original y espera ver cómo llega."
+  },
+  "famoso-en-lo-cotidiano": {
+    "nombre": "El famoso en lo cotidiano",
+    "jugada": "Alguien intocable contesta una pregunta de barrio sobre algo cotidiano, y el choque entre los dos mundos es el chiste."
+  },
+  "lista-de-frases-utiles": {
+    "nombre": "Lista de frases para usar ya",
+    "jugada": "Un número en el primer segundo y frases cortas de todos los días, una cada pocos segundos, con la traducción siempre en el mismo lugar."
+  }
+}

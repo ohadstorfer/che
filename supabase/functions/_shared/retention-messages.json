@@ -1,0 +1,59 @@
+{
+  "_about": "Apple retention messages (shown on the App Store's Confirm Cancellation screen). Each id is the messageIdentifier uploaded with scripts/apple/retention.mjs; text changes need a NEW id (Apple won't overwrite one) and a new upload. Limits: header 66, body 144. kind: message = text, switch = switch-plan (no image), offer = promotional offer (no image).",
+  "messages": {
+    "general": {
+      "id": "668b50c0-b512-4ed3-8c06-5d4f5f59604b",
+      "kind": "message",
+      "header": "Everything you've learned stays saved",
+      "body": "Your progress is right where you left it. Keep going and Argentine Spanish keeps getting easier."
+    },
+    "trial_day0": {
+      "id": "a5a6f0bb-cc12-4f8e-9d1e-6dd9e78c48b9",
+      "kind": "message",
+      "header": "Cancelling is fine, keep exploring",
+      "body": "You can still use Posta until the date above. Try a few classes and see if Argentine Spanish clicks."
+    },
+    "trial_active": {
+      "id": "ee2f59a5-ca65-4985-9fd9-cfe5354f4ad7",
+      "kind": "message",
+      "header": "You've already done the hard part",
+      "body": "Starting is the toughest step, and you're past it. Your progress is right where you left it."
+    },
+    "trial_inactive": {
+      "id": "2807565f-6fc0-4fe9-b9f0-6ddb4cba0089",
+      "kind": "message",
+      "header": "Five minutes a day is enough",
+      "body": "Short classes add up faster than you'd think. Give it a few more days before you decide."
+    },
+    "trial_annual_ending": {
+      "id": "67e4f86e-db8c-4caa-893d-c0d0233a4ac6",
+      "kind": "switch",
+      "header": "Prefer something smaller?",
+      "body": "Switch to monthly instead. Same Posta, no yearly commitment, cancel anytime."
+    },
+    "paid_break": {
+      "id": "f19c7870-7c25-45b5-bd1f-f05e9450a69c",
+      "kind": "message",
+      "header": "Taking a break is normal",
+      "body": "Your progress is saved, so you can pick up right where you left off whenever you're ready."
+    },
+    "paid_monthly_offer": {
+      "id": "f61ac404-3d29-418c-b4b9-bc6ea7d62504",
+      "kind": "offer",
+      "header": "Stay for less",
+      "body": "Keep learning Argentine Spanish at a lower price. Your progress stays right where it is."
+    },
+    "paid_annual_offer": {
+      "id": "79bb877e-bd8d-451c-83da-42abb667431c",
+      "kind": "offer",
+      "header": "A better price for next year",
+      "body": "You've put real work into your Spanish. Here's a lower renewal price to keep it going."
+    },
+    "paid_inactive_offer": {
+      "id": "73563b55-1bc5-4c7f-9349-7a25e003da5c",
+      "kind": "offer",
+      "header": "Taking a break is normal",
+      "body": "Take a free month on us and pick up right where you left off, no pressure."
+    }
+  }
+}

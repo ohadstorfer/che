@@ -1,0 +1,78 @@
+como-se-dice: Una palabra simple en pantalla, pausa para contestar, y la respuesta no es la que esperabas.
+x-vs-y-same-thing: Two settings, same word, different way to say it
+misma-cosa-dos-paises: La misma foto u objeto bajo dos banderas: primero la palabra de un país, un hueco, y después la del otro; varias rondas rápidas sin explicar nada.
+cultura-comparada: La misma situación en dos países o grupos, con el gesto exagerado que cada uno reconoce.
+same-word-different-meaning: Same word, different meaning: [word]
+sketch-x: The best [brand] ad ever (comedy sketch)
+ai-tutor-judges-you: A learner tries to say [simple word] and the AI tutor shames the answer
+tabla-que-se-completa: La tabla entera con huecos desde el segundo 0; las respuestas aparecen al ritmo de la voz y la última queda en blanco para quien mira.
+basic-vs-advanced-same-sentence: Same feeling at [basic] level vs [advanced] level
+frases-en-una-escena: Una situación conocida actuada; las frases aparecen como lo que se diría ahí.
+rule-then-broken: Confident rule, then each example breaks it
+language-challenge-by-country: [Flag] + [language] name over a street clip
+pov-you-are-x: POV: you [do small thing] to a [group] person
+lista-de-frases-utiles: Un número en el primer segundo y frases cortas de todos los días, una cada pocos segundos, con la traducción siempre en el mismo lugar.
+things-i-only-say-in-x: Things I ONLY say in [language]
+pronunciation-challenge: Pronunciation challenge
+sounds-x-people-drop: The silent [letters] in [words]
+rude-vs-polite-same-sentence: [Rude] version vs [polite] version of the same sentence
+foreigner-tries-x: Gringo tries [Argentine food] for the first time
+local-word-explained: "The [word]" of [country] — what it really means
+reaction-split-screen: Reaction split screen: *shocked*
+foreigner-explains-x: [Foreigner] explains what happens when you step into [country]
+say-the-sentence-in-spanish: [English sentence] said by two friends, the Spanish version comes next
+how-to-instantly-x: How to instantly [get a result] in [language] using [one trick]
+x-that-sound-better-than-y: [Language] [category] that sound better than [English one]
+sad-confession-speaking-x: It’s so sad that when I speak [language] [x]
+easy-right-then-hard: [Language] is easy, right? Then the word gets hard
+swear-words-in-x: Notebook list of [rude phrases], a pen points to each
+reaction-to-slang-word: [Slang word]? as a reaction to hearing it
+x-or-y-flags: “[A]” or “[B]”? with flags
+basically-the-same-word: “It’s basically the same word.” One-letter pairs with different meanings
+quien-dijo-la-frase: Dos famosos opuestos, varias frases reales para adivinar de quién son; las serias van primero y la última rompe todo.
+same-word-different-thing: My friend asked me to bring [word] and I brought the wrong thing
+do-all-x-speak-the-same: [City] — does everyone in [country] talk the same?
+foreigner-speaks-their-language: Video-chat stranger: “[do you] only speak [language]?”
+you-are-x-first-day-in-y: You’re [nationality] on your first day in [country]
+country-scoreboard: [Typical thing] with a scoreboard between two countries
+me-vs-x-on-app: Me vs. [hard thing] on [app]
+only-place-in-the-world: This is the only place in the world where [x]
+btw-speakers-do-x: Btw [language] speakers say [A] before [B] because [reason]
+what-each-country-calls-x: [Country] and its [word for money]
+does-anyone-else-x: Does anyone else think like this?
+hardest-word-to-translate: The hardest word to translate from [dialect]
+unlock-learning-hack: He unlocked [shortcut] for learning [X]
+x-is-y-in-the-z: [Country] is [other country] in the [decade]
+one-word-changes-the-meaning: "I know enough [language] to [X]" — one word and it changes everything
+my-first-x-in-y: My first [event] in [country]
+longest-word-in-x: What’s the longest word in [language]?
+untranslatable-phrases: [Country] phrases you can't translate into [language]
+a2-vs-c2-x: A2 vs C2: how [group] [does a thing]
+when-you-finally-become-x: When you finally become [nationality]
+why-is-x-so-hard: Why is [language] so hard
+literal-translation-of-x: [Phrase] — Literally: [translation]
+you-wont-believe-x-means: You’re not gonna believe what [word] means
+guess-the-x-quiz: Guess the animal, sound by sound
+why-do-we-say-x: Why do we say [odd thing]? A teacher explains
+ask-strangers-x: Street interview: stranger gets a hard [language] question
+turn-any-word-into-x: Turn any word into [better word] with one suffix
+things-x-people-dont-say: [Group] don’t say: [phrase]
+one-word-many-meanings: [Word]! — a word with many uses
+when-a-foreigner-arrives-in-x: When a foreigner arrives in [country]
+i-wish-i-had-this-app: I wish I had this app earlier
+what-they-dont-tell-you-about-x: What the world doesn’t want you to know about [country]
+app-makes-you-realize: [App] makes you realize how much [language] you don’t know
+n-words-you-need-to-know: [n] [dialect] Spanish words you need to know
+cant-stop-using-this-app: I can't stop [doing X] — app/game on my phone
+dont-fall-for-x: Don't fall for [named learning trap]
+how-does-x-work: How do [thing] work in [country/language]?
+idiom-acted-literally: Idiom acted out literally with a prop
+you-know-x-but-do-you-know-this: You might know [language], but do you know THIS?
+which-type-are-you: Do you know which [class/type] you belong to?
+textbook-vs-native: Textbook [language] vs native [language]
+can-you-name-these: Can you name these [things]? Labels appear over pictures
+mispronounced-word: Pronunciation fail: [word] said syllable by syllable
+aprendiz-vs-tutor-ia: Una persona intenta decir una frase y la IA la corrige, la ignora o la juzga; la frustración es el chiste y la frase queda.
+number-scale-find-yourself: Number scale where [you] find yourself
+famous-person-does-argentine-thing: [Famous person] who drinks [mate] every day
+x-or-y-spelling: [Word] or [word]? The spelling mistake everyone makes

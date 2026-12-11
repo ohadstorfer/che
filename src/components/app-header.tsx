@@ -25,6 +25,7 @@ import { useAuth } from "@/lib/auth";
 import { useFeedbackAccess } from "@/lib/feedback";
 import { localDateStr, WEEKDAY_INITIALS, weekDates } from "@/lib/dates";
 import { streakStatus, type StreakStatus } from "@/lib/streak";
+import { prefetchStreakDays } from "@/lib/streak-days";
 import { fetchStreakWeek, useStreakWeekValue } from "@/lib/streak-week";
 import {
   clay,
@@ -36,7 +37,7 @@ import {
   press,
   radius,
 } from "@/lib/theme";
-import { FitText } from '@/components/fit-text';
+import { FitText } from "@/components/fit-text";
 
 // ---------------------------------------------------------------------------
 // AppHeader — the one header every tab shares: the tab's name (or, on Course,
@@ -293,6 +294,7 @@ export function AppHeader({
   const lit = status?.kind === "alive" && status.today;
   // A reply from the team she hasn't read: a dot on the way into Account.
   const { unread } = useFeedbackAccess();
+  const { session } = useAuth();
 
   return (
     <View style={[styles.header, { paddingTop: 12 + insets.top }]}>
@@ -336,53 +338,74 @@ export function AppHeader({
               icy: the count she lost struck through, the one she stands on beside it. */}
           {status == null ? (
             <Pulse reduced={reduced} style={styles.chipGhost} />
-          ) : frozen ? (
-            <View
-              style={[styles.chip, styles.chipFrozen]}
-              accessible
-              accessibilityLabel={`Streak frozen. ${days} day streak`}
-            >
-              <Ionicons name="snow" size={16} color={ICE_INK} />
-              <Text style={[styles.chipText, { color: frost.chipText }]}>
-                <Text style={styles.chipLost}>
-                  {status.kind === "frozen" || status.kind === "recovering"
-                    ? status.lost
-                    : 0}
-                </Text>
-                {days ? ` ${days}` : ""}
-              </Text>
-            </View>
           ) : (
-            <View
-              style={[styles.chip, !lit && styles.chipUnlit]}
-              accessible
-              accessibilityLabel={
-                lit ? `${days} day streak` : `${days} day streak. Not practised today`
-              }
+            <Pressable
+              onPress={() => {
+                // Start reading her history now, so the calendar opens full.
+                if (session?.user.id) void prefetchStreakDays(session.user.id);
+                router.push("/streak");
+              }}
+              accessibilityRole="button"
+              accessibilityHint="Opens your streak calendar"
+              hitSlop={6}
+              style={({ pressed }) => [
+                { transform: [{ scale: pressed ? press.scale : 1 }] },
+                webPress,
+              ]}
             >
-              {/* A flame filled in its own orange, outlined in ink so it holds on the butter. */}
-              <View style={styles.flame}>
-                <Ionicons
-                  name="flame"
-                  size={20}
-                  color={lit ? pastel.flame : pastel.flameOff}
-                  style={StyleSheet.absoluteFill}
-                />
-                <Ionicons
-                  name="flame-outline"
-                  size={20}
-                  color={colors.onPastel}
-                  style={StyleSheet.absoluteFill}
-                />
-              </View>
-              <Text style={styles.chipText}>{days}</Text>
-            </View>
+              {frozen ? (
+                <View
+                  style={[styles.chip, styles.chipFrozen]}
+                  accessible
+                  accessibilityLabel={`Streak frozen. ${days} day streak`}
+                >
+                  <Ionicons name="snow" size={16} color={ICE_INK} />
+                  <Text style={[styles.chipText, { color: frost.chipText }]}>
+                    <Text style={styles.chipLost}>
+                      {status.kind === "frozen" || status.kind === "recovering"
+                        ? status.lost
+                        : 0}
+                    </Text>
+                    {days ? ` ${days}` : ""}
+                  </Text>
+                </View>
+              ) : (
+                <View
+                  style={[styles.chip, !lit && styles.chipUnlit]}
+                  accessible
+                  accessibilityLabel={
+                    lit
+                      ? `${days} day streak`
+                      : `${days} day streak. Not practised today`
+                  }
+                >
+                  {/* A flame filled in its own orange, outlined in ink so it holds on the butter. */}
+                  <View style={styles.flame}>
+                    <Ionicons
+                      name="flame"
+                      size={20}
+                      color={lit ? pastel.flame : pastel.flameOff}
+                      style={StyleSheet.absoluteFill}
+                    />
+                    <Ionicons
+                      name="flame-outline"
+                      size={20}
+                      color={colors.onPastel}
+                      style={StyleSheet.absoluteFill}
+                    />
+                  </View>
+                  <Text style={styles.chipText}>{days}</Text>
+                </View>
+              )}
+            </Pressable>
           )}
-          {/* The avatar is the way into her account: sign out, delete, and for staff the dashboard. */}
+          {/* The avatar is the way into her profile; its gear leads on to the account. */}
           <Pressable
-            onPress={() => router.push("/account")}
+            onPress={() => router.push("/profile")}
             accessibilityRole="button"
-            accessibilityLabel={unread > 0 ? "Account, new reply from the team" : "Account"}
+            accessibilityLabel={
+              unread > 0 ? "Profile, new reply from the team" : "Profile"
+            }
             hitSlop={6}
             style={({ pressed }) => [
               { transform: [{ scale: pressed ? press.scale : 1 }] },
@@ -436,7 +459,11 @@ function useReduced() {
 
 /** The tour's preview runs right after onboarding, whose first class
  *  already lit today: a one-day streak, practised today. */
-export const PREVIEW_STREAK: StreakStatus = { kind: "alive", days: 1, today: true };
+export const PREVIEW_STREAK: StreakStatus = {
+  kind: "alive",
+  days: 1,
+  today: true,
+};
 export const previewWeek = () => [localDateStr()];
 
 /**

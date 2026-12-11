@@ -124,8 +124,8 @@ export const LiteralReel: React.FC<{reel: Literal}> = ({reel}) => {
   return <AbsoluteFill style={{background: C.oat, overflow: 'hidden'}}>
     {cur ? (frame < cur.p1 ? <Split it={cur} ph={0} f={frame - cur.p0 + (cur.p0 ? 0 : SKIP)} ask={frame - (cur.p1 - ASK)} /> : <Split it={cur} ph={1} f={frame - cur.p1} />) : null}
     {frame >= tl.follow ? <Follow f={frame - tl.follow} /> : null}
-    {/* one of the two 30 s cumbias made for all our videos (2026-11-06), under the voice */}
-    <Audio src={staticFile('music/cumbia-2026-a.mp3')} loop volume={f => interpolate(f, [0, 10, tl.total - 25, tl.total], [0, 0.18, 0.18, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+    {/* one of the two 30 s cumbias made for all our videos (2026-11-06), under the voice; reel.silent (2026-12-07) leaves it out so a real song can go under instead */}
+    {(reel as any).silent ? null : <Audio src={staticFile('music/cumbia-2026-a.mp3')} loop volume={f => interpolate(f, [0, 10, tl.total - 25, tl.total], [0, 0.18, 0.18, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />}
     {tl.items.flatMap(it => [it.p1 - ASK, it.p1 - ASK + 30, it.p1 - ASK + 60].map(at => <Sequence key={it.id + at} from={at} durationInFrames={10}><Audio src={staticFile('sfx/tick.wav')} volume={0.5} /></Sequence>))}
     {tl.items.map(it => <Sequence key={it.id + '-w'} from={it.p1} durationInFrames={12}><Audio src={staticFile('sfx/whoosh.wav')} volume={0.6} /></Sequence>)}
     {tl.items.flatMap(it => [

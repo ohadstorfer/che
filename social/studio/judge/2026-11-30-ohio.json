@@ -1,0 +1,848 @@
+[
+ {
+  "a": "bombacha-rosa-navidad",
+  "b": "money-under-gnocchi",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "Ropa interior de la abuela, todos aplauden: lo mando"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "money-under-gnocchi",
+  "gana": "money-under-gnocchi",
+  "motivo": "El cordero es comida; la plata escondida intriga"
+ },
+ {
+  "a": "no-le-muestres-esto",
+  "b": "bombacha-rosa-navidad",
+  "gana": "bombacha-rosa-navidad",
+  "motivo": "Bombacha rosa de la abuela: absurdo y se entiende"
+ },
+ {
+  "a": "el-pajaro-interprete",
+  "b": "argentine-911",
+  "gana": "el-pajaro-interprete",
+  "motivo": "Un pájaro intérprete en la cabeza me frena"
+ },
+ {
+  "a": "london-or-buenos-aires",
+  "b": "recursos-humanos",
+  "gana": "recursos-humanos",
+  "motivo": "Capibara en Recursos Humanos da más risa que Londres"
+ },
+ {
+  "a": "saco-tu-foto",
+  "b": "fight-or-pizza",
+  "gana": "fight-or-pizza",
+  "motivo": "Apuesto enseguida: pelea o pizza, sin saber nada"
+ },
+ {
+  "a": "resumen-del-ano-amigo-argentino",
+  "b": "real-o-de-pelicula",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Hablan de mi escuela y mis vasos rojos"
+ },
+ {
+  "a": "siempre-es-argentina",
+  "b": "decis-ingles-y-funciona",
+  "gana": "siempre-es-argentina",
+  "motivo": "Adivinar país engancha; palabras en español no"
+ },
+ {
+  "a": "pedi-entender-todo",
+  "b": "cuantos-hasta-tango",
+  "gana": "cuantos-hasta-tango",
+  "motivo": "Contador de rechazos callejeros; el otro tarda demasiado"
+ },
+ {
+  "a": "informe-del-accidente",
+  "b": "treinta-segundos-callado",
+  "gana": "treinta-segundos-callado",
+  "motivo": "Capibara, cien dólares y reloj: me quedo"
+ },
+ {
+  "a": "perdon-por-ser-puntual",
+  "b": "conta-los-boludos",
+  "gana": "perdon-por-ser-puntual",
+  "motivo": "Video de disculpas conocido; contar boludos me aleja"
+ },
+ {
+  "a": "toshota",
+  "b": "el-pajaro-interprete",
+  "gana": "el-pajaro-interprete",
+  "motivo": "El pájaro es gracioso; lo otro es fonética"
+ },
+ {
+  "a": "recursos-humanos",
+  "b": "traductor-por-palabra",
+  "gana": "recursos-humanos",
+  "motivo": "Las quejas de Recursos Humanos se leen fácil"
+ },
+ {
+  "a": "que-hace-esto-aca",
+  "b": "saco-tu-foto",
+  "gana": "que-hace-esto-aca",
+  "motivo": "Botella sobre el auto: necesito saber la respuesta"
+ },
+ {
+  "a": "real-o-de-pelicula",
+  "b": "denuncian-al-carpincho",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Vecinos contra capibara, y encima es historia real"
+ },
+ {
+  "a": "argentine-911",
+  "b": "siempre-es-argentina",
+  "gana": "argentine-911",
+  "motivo": "Llamada al 911 suena a chisme y risa"
+ },
+ {
+  "a": "cuantos-hasta-tango",
+  "b": "london-or-buenos-aires",
+  "gana": "london-or-buenos-aires",
+  "motivo": "Adivino la ciudad ya; el tango me aburre"
+ },
+ {
+  "a": "fight-or-pizza",
+  "b": "informe-del-accidente",
+  "gana": "fight-or-pizza",
+  "motivo": "Pelea o pizza se juega; el informe se lee"
+ },
+ {
+  "a": "conta-los-boludos",
+  "b": "resumen-del-ano-amigo-argentino",
+  "gana": "resumen-del-ano-amigo-argentino",
+  "motivo": "El amigo que siempre llega tarde lo conozco"
+ },
+ {
+  "a": "decis-ingles-y-funciona",
+  "b": "toshota",
+  "gana": "toshota",
+  "motivo": "Toyota y Yoda los reconozco, va rápido"
+ },
+ {
+  "a": "traductor-por-palabra",
+  "b": "pedi-entender-todo",
+  "gana": "traductor-por-palabra",
+  "motivo": "El traductor cobra por palabra, chiste desde el arranque"
+ },
+ {
+  "a": "treinta-segundos-callado",
+  "b": "que-hace-esto-aca",
+  "gana": "que-hace-esto-aca",
+  "motivo": "Pregunta concreta; el capibara callado me costó dejarlo"
+ },
+ {
+  "a": "denuncian-al-carpincho",
+  "b": "perdon-por-ser-puntual",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Capibara con vecinos gana a disculpas por puntual"
+ },
+ {
+  "a": "argentine-911",
+  "b": "conta-los-boludos",
+  "gana": "argentine-911",
+  "motivo": "Alguien a las nueve en la ducha, gracioso"
+ },
+ {
+  "a": "toshota",
+  "b": "london-or-buenos-aires",
+  "gana": "toshota",
+  "motivo": "Marcas conocidas y rápido; Londres no es mío"
+ },
+ {
+  "a": "fight-or-pizza",
+  "b": "traductor-por-palabra",
+  "gana": "fight-or-pizza",
+  "motivo": "Juego inmediato con final «corré» que todos entendemos"
+ },
+ {
+  "a": "que-hace-esto-aca",
+  "b": "resumen-del-ano-amigo-argentino",
+  "gana": "que-hace-esto-aca",
+  "motivo": "Una pregunta simple gana a números para leer"
+ },
+ {
+  "a": "decis-ingles-y-funciona",
+  "b": "denuncian-al-carpincho",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "«Yo llegué primero» con capibaras reales es perfecto"
+ },
+ {
+  "a": "argentine-911",
+  "b": "pedi-entender-todo",
+  "gana": "argentine-911",
+  "motivo": "Se entiende desde el primer segundo, lo otro no"
+ },
+ {
+  "a": "treinta-segundos-callado",
+  "b": "london-or-buenos-aires",
+  "gana": "treinta-segundos-callado",
+  "motivo": "Capibara que no aguanta callado, risa segura"
+ },
+ {
+  "a": "fight-or-pizza",
+  "b": "perdon-por-ser-puntual",
+  "gana": "fight-or-pizza",
+  "motivo": "Se juega y cierra con la frase de novia"
+ },
+ {
+  "a": "el-pajaro-interprete",
+  "b": "resumen-del-ano-amigo-argentino",
+  "gana": "el-pajaro-interprete",
+  "motivo": "El pájaro en la cabeza es más raro"
+ },
+ {
+  "a": "decis-ingles-y-funciona",
+  "b": "recursos-humanos",
+  "gana": "recursos-humanos",
+  "motivo": "Capibara en Recursos Humanos, no clase de vocabulario"
+ },
+ {
+  "a": "saco-tu-foto",
+  "b": "pedi-entender-todo",
+  "gana": "saco-tu-foto",
+  "motivo": "Dos palabras y tensión rara; las velas tardan"
+ },
+ {
+  "a": "treinta-segundos-callado",
+  "b": "real-o-de-pelicula",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Van a decir que mi micro es falso"
+ },
+ {
+  "a": "siempre-es-argentina",
+  "b": "perdon-por-ser-puntual",
+  "gana": "perdon-por-ser-puntual",
+  "motivo": "Disculpas de influencer es formato que me divierte"
+ },
+ {
+  "a": "el-pajaro-interprete",
+  "b": "cuantos-hasta-tango",
+  "gana": "el-pajaro-interprete",
+  "motivo": "Pájaro con credencial gana a preguntar por tango"
+ },
+ {
+  "a": "informe-del-accidente",
+  "b": "recursos-humanos",
+  "gana": "recursos-humanos",
+  "motivo": "La última queja «¿está bien?» me pega"
+ },
+ {
+  "a": "saco-tu-foto",
+  "b": "conta-los-boludos",
+  "gana": "saco-tu-foto",
+  "motivo": "«No toques la bombilla» me pone nervioso, me quedo"
+ },
+ {
+  "a": "toshota",
+  "b": "real-o-de-pelicula",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Argentinos opinando de mi vida gana a fonética"
+ },
+ {
+  "a": "siempre-es-argentina",
+  "b": "traductor-por-palabra",
+  "gana": "traductor-por-palabra",
+  "motivo": "El taxímetro y el «No» final pagan bien"
+ },
+ {
+  "a": "que-hace-esto-aca",
+  "b": "cuantos-hasta-tango",
+  "gana": "que-hace-esto-aca",
+  "motivo": "La botella intriga; diez noes de tango cansan"
+ },
+ {
+  "a": "informe-del-accidente",
+  "b": "denuncian-al-carpincho",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Capibaras en la pileta privada, se manda"
+ },
+ {
+  "a": "resumen-del-ano-amigo-argentino",
+  "b": "argentine-911",
+  "gana": "argentine-911",
+  "motivo": "El pánico del 911 gana a estadísticas leídas"
+ },
+ {
+  "a": "london-or-buenos-aires",
+  "b": "decis-ingles-y-funciona",
+  "gana": "london-or-buenos-aires",
+  "motivo": "Elegir entre dos botones engancha más que vocabulario"
+ },
+ {
+  "a": "pedi-entender-todo",
+  "b": "fight-or-pizza",
+  "gana": "fight-or-pizza",
+  "motivo": "Elijo respuesta al instante, la otra me aburre"
+ },
+ {
+  "a": "resumen-del-ano-amigo-argentino",
+  "b": "treinta-segundos-callado",
+  "gana": "treinta-segundos-callado",
+  "motivo": "Reloj y dinero con capibara gana a gráficos"
+ },
+ {
+  "a": "perdon-por-ser-puntual",
+  "b": "decis-ingles-y-funciona",
+  "gana": "perdon-por-ser-puntual",
+  "motivo": "Suspiro de disculpas me frena, vocabulario no"
+ },
+ {
+  "a": "pedi-entender-todo",
+  "b": "el-pajaro-interprete",
+  "gana": "el-pajaro-interprete",
+  "motivo": "Intérprete pájaro da risa, velas sin traducir no"
+ },
+ {
+  "a": "recursos-humanos",
+  "b": "treinta-segundos-callado",
+  "gana": "treinta-segundos-callado",
+  "motivo": "El terapeuta al final me mató de risa"
+ },
+ {
+  "a": "perdon-por-ser-puntual",
+  "b": "saco-tu-foto",
+  "gana": "perdon-por-ser-puntual",
+  "motivo": "Reconozco el formato y lo mandaría al puntual"
+ },
+ {
+  "a": "real-o-de-pelicula",
+  "b": "el-pajaro-interprete",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Gente dudando de los casilleros es sobre mí"
+ },
+ {
+  "a": "recursos-humanos",
+  "b": "siempre-es-argentina",
+  "gana": "siempre-es-argentina",
+  "motivo": "Adivinar país es más directo que leer quejas"
+ },
+ {
+  "a": "cuantos-hasta-tango",
+  "b": "saco-tu-foto",
+  "gana": "saco-tu-foto",
+  "motivo": "Mano lenta y mirada fija, raro y tenso"
+ },
+ {
+  "a": "real-o-de-pelicula",
+  "b": "informe-del-accidente",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Mi escuela en duda gana a informe lento"
+ },
+ {
+  "a": "conta-los-boludos",
+  "b": "siempre-es-argentina",
+  "gana": "siempre-es-argentina",
+  "motivo": "No sé qué es boludo; sí sé geografía"
+ },
+ {
+  "a": "cuantos-hasta-tango",
+  "b": "toshota",
+  "gana": "toshota",
+  "motivo": "Toyota cambiada es corto; buscar bailarín es largo"
+ },
+ {
+  "a": "traductor-por-palabra",
+  "b": "informe-del-accidente",
+  "gana": "traductor-por-palabra",
+  "motivo": "El traductor cobrando es chiste cada tres segundos"
+ },
+ {
+  "a": "conta-los-boludos",
+  "b": "que-hace-esto-aca",
+  "gana": "que-hace-esto-aca",
+  "motivo": "Pregunta visible gana a contar palabra que desconozco"
+ },
+ {
+  "a": "denuncian-al-carpincho",
+  "b": "toshota",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Vecinos furiosos con capibara, cero contexto necesario"
+ },
+ {
+  "a": "traductor-por-palabra",
+  "b": "argentine-911",
+  "gana": "traductor-por-palabra",
+  "motivo": "El taxímetro se entiende más rápido, remate mejor"
+ },
+ {
+  "a": "london-or-buenos-aires",
+  "b": "que-hace-esto-aca",
+  "gana": "que-hace-esto-aca",
+  "motivo": "La botella me da curiosidad, Londres no tanto"
+ },
+ {
+  "a": "denuncian-al-carpincho",
+  "b": "fight-or-pizza",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Capibara culpable sin culpa, historia real, lo mando"
+ },
+ {
+  "a": "argentine-911",
+  "b": "saco-tu-foto",
+  "gana": "saco-tu-foto",
+  "motivo": "Cortito y tenso; la llamada es mucho diálogo"
+ },
+ {
+  "a": "real-o-de-pelicula",
+  "b": "london-or-buenos-aires",
+  "gana": "real-o-de-pelicula",
+  "motivo": "Preguntan por cosas mías; Londres me queda lejos"
+ },
+ {
+  "a": "fight-or-pizza",
+  "b": "siempre-es-argentina",
+  "gana": "fight-or-pizza",
+  "motivo": "Adivinar gritos es más gracioso que adivinar fotos"
+ },
+ {
+  "a": "cuantos-hasta-tango",
+  "b": "resumen-del-ano-amigo-argentino",
+  "gana": "resumen-del-ano-amigo-argentino",
+  "motivo": "Todos tenemos el amigo «ya estoy llegando»"
+ },
+ {
+  "a": "decis-ingles-y-funciona",
+  "b": "informe-del-accidente",
+  "gana": "informe-del-accidente",
+  "motivo": "Accidente aéreo por llegar puntual es absurdo divertido"
+ },
+ {
+  "a": "conta-los-boludos",
+  "b": "pedi-entender-todo",
+  "gana": "pedi-entender-todo",
+  "motivo": "La luz de velas intriga más que boludo"
+ },
+ {
+  "a": "treinta-segundos-callado",
+  "b": "toshota",
+  "gana": "treinta-segundos-callado",
+  "motivo": "Capibara nervioso por cien dólares, imposible no mirar"
+ },
+ {
+  "a": "traductor-por-palabra",
+  "b": "perdon-por-ser-puntual",
+  "gana": "perdon-por-ser-puntual",
+  "motivo": "Disculpas se entienden sin traductor ni taxímetro"
+ },
+ {
+  "a": "el-pajaro-interprete",
+  "b": "que-hace-esto-aca",
+  "gana": "que-hace-esto-aca",
+  "motivo": "Quiero saber de la botella antes que la cena"
+ },
+ {
+  "a": "denuncian-al-carpincho",
+  "b": "recursos-humanos",
+  "gana": "denuncian-al-carpincho",
+  "motivo": "Quejas del barrio cortas y con remate real"
+ },
+ {
+  "a": "seis-emociones",
+  "b": "beach-clap",
+  "gana": "seis-emociones",
+  "motivo": "Diez segundos de capibara y loop, lo reveo"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "le-preguntaste-como-esta",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "Le preguntás cómo está y contesta: es real"
+ },
+ {
+  "a": "a-dolar-la-palabra",
+  "b": "santa-worst-route",
+  "gana": "a-dolar-la-palabra",
+  "motivo": "Contador de dólares americano contra argentino, lo entiendo"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "el-mismo-boludo",
+  "gana": "nonno-portrait",
+  "motivo": "El bisabuelo del cuadro tiene caras, boludo no"
+ },
+ {
+  "a": "pronostico-para-dormir",
+  "b": "santa-sigilo-argentina",
+  "gana": "santa-sigilo-argentina",
+  "motivo": "Ohio y modo sigilo: me nombran y juego"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "a-todo-que-si",
+  "gana": "barra-99-despedida",
+  "motivo": "Irse de una cena a 99% lo viví"
+ },
+ {
+  "a": "chau-del-medio-oeste",
+  "b": "el-lunes-arranco",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Soy de Ohio, «Welp» me mata, lo mando"
+ },
+ {
+  "a": "tenemos-que-juntarnos",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "Amigos hasta viejitos, me hace reír y llorar"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "seis-emociones",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "Playa aplaudiendo sin motivo, necesito saber por qué"
+ },
+ {
+  "a": "le-preguntaste-como-esta",
+  "b": "beach-clap",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "El cajero soy yo, vergüenza cómica inmediata"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "a-dolar-la-palabra",
+  "gana": "a-dolar-la-palabra",
+  "motivo": "Contador de palabras gana al inglés esperando cuenta"
+ },
+ {
+  "a": "el-mismo-boludo",
+  "b": "santa-worst-route",
+  "gana": "santa-worst-route",
+  "motivo": "Papá Noel esquivando fuegos da más que boludo"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "pronostico-para-dormir",
+  "gana": "nonno-portrait",
+  "motivo": "Retrato que cambia de cara, casi sin leer"
+ },
+ {
+  "a": "a-todo-que-si",
+  "b": "santa-sigilo-argentina",
+  "gana": "santa-sigilo-argentina",
+  "motivo": "Videojuego de Papá Noel gana a mesa de suegra"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "chau-del-medio-oeste",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Me nombran Ohio y «Welp» gana a la barra"
+ },
+ {
+  "a": "tu-cumple-tiene-nombre",
+  "b": "el-lunes-arranco",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Busco mi cumpleaños y se lo paso a todos"
+ },
+ {
+  "a": "tenemos-que-juntarnos",
+  "b": "la-playa-que-aplaude",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "La pregunta de la playa frena más rápido"
+ },
+ {
+  "a": "beach-clap",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Mi cumpleaños es sobre mí; puntitos dibujados, menos"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "polite-deadlock",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "Aplauso misterioso gana a la espera del inglés"
+ },
+ {
+  "a": "santa-worst-route",
+  "b": "beach-clap",
+  "gana": "beach-clap",
+  "motivo": "Niño perdido y mamá me emociona, Santa no"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "nonno-portrait",
+  "gana": "nonno-portrait",
+  "motivo": "Bisabuelo italiano indignado es más visual y rápido"
+ },
+ {
+  "a": "santa-sigilo-argentina",
+  "b": "santa-worst-route",
+  "gana": "santa-sigilo-argentina",
+  "motivo": "Testigos 0 de 23 y Ohio, mejor gancho"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "barra-99-despedida",
+  "gana": "barra-99-despedida",
+  "motivo": "Irse y volver a 12% me representa"
+ },
+ {
+  "a": "el-lunes-arranco",
+  "b": "santa-sigilo-argentina",
+  "gana": "santa-sigilo-argentina",
+  "motivo": "Sigilo navideño tiene tensión; los lunes se repiten"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "tenemos-que-juntarnos",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "Dos amigos envejeciendo: se lo mando a uno"
+ },
+ {
+  "a": "seis-emociones",
+  "b": "el-lunes-arranco",
+  "gana": "seis-emociones",
+  "motivo": "Misma cara seis veces, corto y absurdo"
+ },
+ {
+  "a": "tenemos-que-juntarnos",
+  "b": "le-preguntaste-como-esta",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "Cajero obligado a escuchar: POV perfecto para mí"
+ },
+ {
+  "a": "a-dolar-la-palabra",
+  "b": "seis-emociones",
+  "gana": "seis-emociones",
+  "motivo": "Diez segundos del mismo dibujo, risa sin esfuerzo"
+ },
+ {
+  "a": "le-preguntaste-como-esta",
+  "b": "el-mismo-boludo",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "Alguien contesta «cómo estás» en serio, comedia pura"
+ },
+ {
+  "a": "pronostico-para-dormir",
+  "b": "a-dolar-la-palabra",
+  "gana": "a-dolar-la-palabra",
+  "motivo": "Americano contra argentino es mío; fonética para bebé no"
+ },
+ {
+  "a": "el-mismo-boludo",
+  "b": "a-todo-que-si",
+  "gana": "el-mismo-boludo",
+  "motivo": "Una palabra y aguja; el otro pide español"
+ },
+ {
+  "a": "chau-del-medio-oeste",
+  "b": "pronostico-para-dormir",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "La despedida del Medio Oeste soy yo"
+ },
+ {
+  "a": "a-todo-que-si",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Encontrar mi número gana a suegra y milanesas"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "chau-del-medio-oeste",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Midwest goodbye es mi familia entera, lo etiqueto"
+ },
+ {
+  "a": "el-lunes-arranco",
+  "b": "beach-clap",
+  "gana": "beach-clap",
+  "motivo": "Aplauso que busca a mamá gana a excusas"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "tenemos-que-juntarnos",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "El «tenemos que vernos» de años duele lindo"
+ },
+ {
+  "a": "seis-emociones",
+  "b": "santa-worst-route",
+  "gana": "seis-emociones",
+  "motivo": "Cara de nada seis veces, rápido y tonto"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "le-preguntaste-como-esta",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "El cajero llorando supera al cuadro con salsa"
+ },
+ {
+  "a": "a-dolar-la-palabra",
+  "b": "santa-sigilo-argentina",
+  "gana": "santa-sigilo-argentina",
+  "motivo": "Sigilo con Ohio gana; el otro corre mucho"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "el-mismo-boludo",
+  "gana": "barra-99-despedida",
+  "motivo": "La barra de irse se entiende sin español"
+ },
+ {
+  "a": "pronostico-para-dormir",
+  "b": "el-lunes-arranco",
+  "gana": "pronostico-para-dormir",
+  "motivo": "Bebé gritando y medidor frena más que calendario"
+ },
+ {
+  "a": "tenemos-que-juntarnos",
+  "b": "a-todo-que-si",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "Los dos viejitos en 2051 gana a suegra"
+ },
+ {
+  "a": "chau-del-medio-oeste",
+  "b": "seis-emociones",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Ohio contra Rosario, mismo mensaje de mamá"
+ },
+ {
+  "a": "le-preguntaste-como-esta",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "El POV del café me hace quedar"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "a-dolar-la-palabra",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "Playa misteriosa con final tierno, lo mando"
+ },
+ {
+  "a": "el-mismo-boludo",
+  "b": "beach-clap",
+  "gana": "beach-clap",
+  "motivo": "Quiero saber por qué aplauden, boludo no"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "pronostico-para-dormir",
+  "gana": "polite-deadlock",
+  "motivo": "Amanece con barba y medialunas, ridículo y claro"
+ },
+ {
+  "a": "a-todo-que-si",
+  "b": "santa-worst-route",
+  "gana": "santa-worst-route",
+  "motivo": "Fuegos contra el trineo, locura fácil de ver"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "chau-del-medio-oeste",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Mi despedida de Ohio gana al retrato italiano"
+ },
+ {
+  "a": "tu-cumple-tiene-nombre",
+  "b": "santa-sigilo-argentina",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Busco mi cumpleaños ya; Santa es otro más"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "la-playa-que-aplaude",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "La playa intriga; la cena me la imagino"
+ },
+ {
+  "a": "beach-clap",
+  "b": "a-todo-que-si",
+  "gana": "beach-clap",
+  "motivo": "Aplauso y nene perdido emocionan más que milanesas"
+ },
+ {
+  "a": "chau-del-medio-oeste",
+  "b": "polite-deadlock",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "«Welp» y las rodillas: me vi con papá"
+ },
+ {
+  "a": "santa-worst-route",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Todos buscan su cumpleaños y etiquetan al borracho"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "nonno-portrait",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "La playa emociona; pizza rara solo sonríe"
+ },
+ {
+  "a": "santa-sigilo-argentina",
+  "b": "beach-clap",
+  "gana": "beach-clap",
+  "motivo": "La playa tiene pregunta y lágrima, Santa diversión"
+ },
+ {
+  "a": "polite-deadlock",
+  "b": "barra-99-despedida",
+  "gana": "barra-99-despedida",
+  "motivo": "La barra en 99% la entiendo en un segundo"
+ },
+ {
+  "a": "el-lunes-arranco",
+  "b": "santa-worst-route",
+  "gana": "santa-worst-route",
+  "motivo": "Santa bombardeado es más loco que el lunes"
+ },
+ {
+  "a": "nonno-portrait",
+  "b": "tenemos-que-juntarnos",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "Amigos que nunca se juntan, me pasa siempre"
+ },
+ {
+  "a": "seis-emociones",
+  "b": "santa-sigilo-argentina",
+  "gana": "seis-emociones",
+  "motivo": "Seis emociones iguales es meme puro y breve"
+ },
+ {
+  "a": "barra-99-despedida",
+  "b": "le-preguntaste-como-esta",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "Preguntar «how are you» y arrepentirse, muy mío"
+ },
+ {
+  "a": "a-dolar-la-palabra",
+  "b": "el-lunes-arranco",
+  "gana": "a-dolar-la-palabra",
+  "motivo": "Cada palabra un dólar tiene tensión y remate"
+ },
+ {
+  "a": "tenemos-que-juntarnos",
+  "b": "el-mismo-boludo",
+  "gana": "tenemos-que-juntarnos",
+  "motivo": "Final en 2051 emociona más que repetir boludo"
+ },
+ {
+  "a": "pronostico-para-dormir",
+  "b": "seis-emociones",
+  "gana": "seis-emociones",
+  "motivo": "Cara seria de capibara y grito, sin leer"
+ },
+ {
+  "a": "le-preguntaste-como-esta",
+  "b": "a-todo-que-si",
+  "gana": "le-preguntaste-como-esta",
+  "motivo": "POV del cajero gana al que estudia español"
+ },
+ {
+  "a": "chau-del-medio-oeste",
+  "b": "a-dolar-la-palabra",
+  "gana": "chau-del-medio-oeste",
+  "motivo": "Ohio en pantalla: se lo mando a mamá"
+ },
+ {
+  "a": "el-mismo-boludo",
+  "b": "tu-cumple-tiene-nombre",
+  "gana": "tu-cumple-tiene-nombre",
+  "motivo": "Mi cumpleaños me importa más que una palabra"
+ },
+ {
+  "a": "la-playa-que-aplaude",
+  "b": "pronostico-para-dormir",
+  "gana": "la-playa-que-aplaude",
+  "motivo": "Por qué aplaude la playa gana a pronóstico"
+ }
+]

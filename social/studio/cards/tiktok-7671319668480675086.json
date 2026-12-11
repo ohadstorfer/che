@@ -1,0 +1,106 @@
+{
+  "key": "tiktok-7671319668480675086",
+  "resumen": "Un profe dice una lista de “20 frases” cortas de todos los días en español, con la traducción en pantalla, y desde el segundo 54 vende su libro en TikTok Shop por 80 segundos.",
+  "hook": {
+    "visual": "Plano medio del profe de frente, gorra y anteojos transparentes; a los 0,5 s aparece un cartel amarillo enorme con el número",
+    "texto": "20 SPANISH PHRASES that you need to know",
+    "dicho": "Here’s 20 Spanish phrases that you need to know.",
+    "tipo": "lista",
+    "concreto": 4,
+    "promesa_en": 1,
+    "por_que_frena": "Número grande y promesa clara en un segundo, y a los 3 s ya está la primera frase."
+  },
+  "valor": {
+    "promesa": "20 frases listas para usar",
+    "paga_en": 3,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Promesa con número"
+      },
+      {
+        "t": 3,
+        "que": "“Ya voy / I’m coming.”: primera frase"
+      },
+      {
+        "t": 8,
+        "que": "“Dame un segundo”"
+      },
+      {
+        "t": 13.4,
+        "que": "Ahora mismo, déjame ver, no estoy seguro: una cada 4 s, dichas y repetidas"
+      },
+      {
+        "t": 29.5,
+        "que": "No pasa nada, está bien así, tengo prisa"
+      },
+      {
+        "t": 45.2,
+        "que": "No tengo ganas, me da igual, qué raro, mi pana"
+      },
+      {
+        "t": 54.5,
+        "que": "“Do you need help with your Spanish?”: empieza la venta del libro"
+      },
+      {
+        "t": 134.6,
+        "que": "“click the link below to grab your copy now”"
+      }
+    ],
+    "tension": "Casi ninguna: es una lista. Lo que sostiene es que cada frase llega rápido y sirve sola.",
+    "motivo": [
+      "utilidad"
+    ],
+    "a_quien_se_lo_mandas": "Al que viaja el mes que viene y sabe solo “hola” y “gracias”."
+  },
+  "cta": {
+    "pedido": "link",
+    "texto": "So click the link below to grab your copy now.",
+    "en": 134.6,
+    "donde": "contenido",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Lista con número y frases para usar ya: los controles son un consejo hablado y un cuento para escuchar",
+      "La primera frase útil está en el segundo 3; en el control de “stop memorizing” no hay nada para usar en el primer medio minuto",
+      "Español grande y traducción abajo, siempre en el mismo lugar: se puede sacar captura",
+      "Deja los errores del que aprende de lado: no pide nivel, el cuento pide entender español sin traducción"
+    ],
+    "igual_en_los_normales": [
+      "Mismo profe, mismo escritorio, misma venta larga del libro al final (casi idéntica en los tres)",
+      "Todos duran más de 2 minutos",
+      "Todos abren con cartel animado a los 0,5 s"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Es video de TikTok Shop: pudo tener pauta o afiliados (el dato dice que no, pero no se puede confirmar)",
+    "Los normales de la cuenta casi no tienen mandados (6 o 7), así que 11,81 sale de una base muy chica",
+    "Las listas de frases se guardan por costumbre",
+    "Suerte"
+  ],
+  "formato": {
+    "slug": "lista-de-frases-utiles",
+    "nombre": "Lista de frases para usar ya",
+    "jugada": "Un número en el primer segundo y frases cortas de todos los días, una cada pocos segundos, con la traducción siempre en el mismo lugar."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Es lo más fácil de hacer y lo único del lote que se guarda mucho (guardados 5,39 y mandados 11,81 veces lo normal, sobre base chica). Promesa en un segundo y primera frase en el tres. En argentino es distinta de todas las listas que ya hay. Lo nuestro tiene que ser corto: 20 a 25 s y sin venta larga.",
+    "hook_en": "10 phrases Argentines say every single day",
+    "valor": [
+      "Número gigante en el cuadro 0 y la primera frase al segundo 1,5",
+      "Una frase cada 2 s dicha por Pancho: “Ahí voy”, “Bancame un toque”, “Ni idea”, “Todo bien”, “Dale”, “Me da lo mismo”, “Qué fiaca”",
+      "Español grande, inglés llano abajo, siempre en el mismo lugar",
+      "La última es la que nadie te enseña, y queda dos segundos para la captura"
+    ],
+    "cta_en": "Save this before your Buenos Aires trip.",
+    "se_hace_con": "Pancho con voz de Tomás, o carrusel",
+    "prueba": "Misma lista con 10 frases en 22 s frente a 5 frases en 12 s; mirar guardados por mil vistas y promedio visto."
+  },
+  "nota": "D"
+}

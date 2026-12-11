@@ -38,7 +38,8 @@ import { LessonLockedError, buildLesson } from '@/lib/lesson';
 import { timed, timingEnd, timingStart } from '@/lib/load-timing';
 import { markLessonFinished } from '@/lib/just-finished';
 import { backToCourse, goBack } from '@/lib/nav';
-import { maybeAskForReview } from '@/lib/review-prompt';
+import { feedbackStore } from '@/lib/feedback';
+import { type LearningDay, maybeAskForReview, maybeCheckIn, noteLearningDay, reviewMoment } from '@/lib/review-prompt';
 import { type Landed, send, wakeOutbox, within } from '@/lib/outbox';
 import { success } from '@/lib/haptics';
 import { warmAfterPlacement } from '@/lib/prefetch';
@@ -72,10 +73,12 @@ import {
 import { type SessionData, buildFreeSession, buildMistakesSession, buildSession, buildWordsSession } from '@/lib/session';
 import { lapsedRun, streakStatus } from '@/lib/streak';
 import { supabase } from '@/lib/supabase';
+import { cut } from '@/lib/fit';
 import { clay, colors, font, gradients, press, radius } from '@/lib/theme';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import type { Form, Section, Sentence, Streak, Unit } from '@/lib/types';
 import { preloadCourseArt, resetShownArt } from '@/lib/word-art';
+import { useStudyTime } from '@/lib/study-time';
 
 /** How long a class may take to load before it is called off. A class far
  *  along with nothing on the phone yet is dozens of sentence blocks; what has
@@ -94,6 +97,8 @@ const GATE_TIMEOUT_MS = 4000;
 /** How long a passed test's placement is waited for before she is told it
  *  isn't saved yet. */
 const PLACE_WAIT_MS = 15_000;
+/** The course settles in before "How's Posta going?" slides over it. */
+const CHECKIN_DELAY_MS = 900;
 
 /** What stops her at the door: a frozen run, a comeback one round in, or a run lost yesterday. */
 type Gate = { kind: 'frozen' | 'oneMore' | 'lapsed'; lost: number };
@@ -143,11 +148,13 @@ interface Walk {
 class PlacementClosedError extends Error {}
 
 export default function Practice() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('course');
   // The gradient is inverted — pale at the top edge — so the strip above
   // matches `bg` here like everywhere else (iOS 26 freezes one strip colour
   // per session; every screen having a pale top is what makes it fit).
   useStatusBarColor(colors.bg);
-  const { profile, session: authSession } = useAuth();
+  const { profile } = useAuth();
   // What this round is:
   //   ?lesson=<id>            a lesson off the path (a unit check when it is
   //                           the unit's review lesson)
@@ -242,6 +249,9 @@ export default function Practice() {
   const finishing = useRef(false);
   /** This round was a unit check she passed: the moment to ask for a review. */
   const passedCheck = useRef(false);
+  // For the "How's Posta going?" check-in (review-rules.ts).
+  const learningDay = useRef<LearningDay | null>(null);
+  const failedCheckAttempts = useRef(0);
   /** A passed test's placement, once sent: asking again waits for the same write. */
   const placeSent = useRef<Promise<Landed> | null>(null);
   /** The placement walk: which sections she has passed, and the one on screen. */
@@ -591,6 +601,10 @@ export default function Practice() {
       passedCheck.current = kind === 'unit_check' && !!result?.passed;
       // Saved, so the road can count it before it reads her progress again.
       if (lessonId && !preview && (kind === 'lesson' || passedCheck.current)) markLessonFinished(lessonId);
+      if (!preview && (kind === 'lesson' || kind === 'unit_check')) {
+        void noteLearningDay().then((day) => (learningDay.current = day));
+      }
+      failedCheckAttempts.current = kind === 'unit_check' && result && !result.passed ? (result.attempts ?? 1) : 0;
       if (kind === 'unit_check' && result && !result.passed) {
         setVerdict({
           kind: 'check',
@@ -629,9 +643,32 @@ export default function Practice() {
     void finish();
   };
 
-  /** Home from the end screens; after a passed unit check, the store's review sheet may follow. */
+  /** Home from the end screens; after a win, the store's review sheet may follow (review-prompt.ts). */
   const doneToCourse = () => {
-    if (passedCheck.current) void maybeAskForReview(authSession?.user.created_at);
+    const moment =
+      finished &&
+      reviewMoment({
+        kind,
+        preview,
+        passedCheck: passedCheck.current,
+        streak: finished.streak,
+        previous: finished.previous,
+        accuracy: finished.stats.accuracy,
+      });
+    const streak = finished?.streak ?? 0;
+    const day = learningDay.current;
+    const failed = failedCheckAttempts.current;
+    void (async () => {
+      // A win may bring the store's sheet; otherwise a hard moment or a while
+      // away may bring our check-in. Never both on one day (review-rules.ts).
+      if (moment && (await maybeAskForReview(streak))) {
+        posthog?.capture('review_requested', { moment, streak });
+        return;
+      }
+      if (!day || preview) return;
+      const checkIn = await maybeCheckIn({ ...day, failedCheckAttempts: failed }, feedbackStore.get().chat);
+      if (checkIn) setTimeout(() => router.push(`/checkin?moment=${checkIn}`), CHECKIN_DELAY_MS);
+    })();
     backToCourse();
   };
 
@@ -1270,7 +1307,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 14,
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingVertical: cut(12, 8),
     maxWidth: 560,
     width: '100%',
     alignSelf: 'center',

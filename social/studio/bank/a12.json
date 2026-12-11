@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-bJKEMwHN6eA",
+  "texto": "that looks like a pizza",
+  "visual": "dos italianos, uno con cruz de madera",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7709728322002881823",
+  "texto": "How do you say \"stays awake\" in Spanish?",
+  "visual": "mujer llorando",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7690019143445269790",
+  "texto": "How to say toilet 🚽 in Spanish ?🇪🇸 PERRITA FAVORITA,",
+  "visual": "mujer tomando una lata de limón",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-Kmnazx16NJo",
+  "texto": "SAME WORD 🇺🇸 DIFFERENT MEANING — Converse",
+  "visual": "chico señalando zapatilla Converse",
+  "tipo": "curiosidad",
+  "patron": "Same word, different meaning: [word]",
+  "slug": "same-word-different-meaning",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708290458883099917",
+  "texto": "how do you say watermelon in Spanish?",
+  "visual": "chico llorando",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712949121996311822",
+  "texto": "DEJANDO LA CASA PARA LAS VACACIONES — YANKEES 🇺🇸 VS ARGENTINOS 🇦🇷",
+  "visual": "hombre con valija en un living",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-kxzkEDFJnvs",
+  "texto": null,
+  "visual": "dos chicas sentadas frente a una escena de serie",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-DfMx_KuDluk",
+  "texto": "BRITISH VS AMERICAN WORDS — Lift / Elevator",
+  "visual": "chico con banderas UK y US",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7578540048375680270",
+  "texto": "(I like bread) Me gusta el pan — bro this spanish app has me 💀",
+  "visual": "mujer con subtítulo de ejemplo",
+  "tipo": "error",
+  "patron": "Spanish sentence on screen + \"this app has me\" reaction",
+  "slug": "aprendiz-vs-tutor-ia",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7683648439908879629",
+  "texto": "LO VS LE",
+  "visual": "hombre con palabras en cajas rojas",
+  "tipo": "curiosidad",
+  "patron": "[Word] VS [word]: when do you use which?",
+  "slug": "x-vs-y-same-thing",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7625679002224594198",
+  "texto": null,
+  "visual": "profesora pelirroja con la mano haciendo V",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-_oQmBOLfWCs",
+  "texto": "UN GANADERO, Y LA CARNE (VACAS)",
+  "visual": "hombre comiendo carne con subtítulo",
+  "tipo": "curiosidad",
+  "patron": "[Word] in [country] means something else",
+  "slug": "same-word-different-meaning",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-5lgFh3Y3La0",
+  "texto": "Nuts 🤪",
+  "visual": "mujer con foto de nueces y emoji",
+  "tipo": "curiosidad",
+  "patron": "Same word, different meaning: [word]",
+  "slug": "same-word-different-meaning",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7664658223844101396",
+  "texto": null,
+  "visual": "entrevista callejera, dos personas frente a negocio",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-mWAQ_pQJjzw",
+  "texto": "PANELA",
+  "visual": "hombre rubio tomando sopa con queso",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-FFCIb5DqFcY",
+  "texto": null,
+  "visual": "chico despeinado, sin camisa, hablando a cámara",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-PPCq5atP47I",
+  "texto": "HAPPY DIWALI 2050",
+  "visual": "chico gesticulando en el campo",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-RxcRXI72ps8",
+  "texto": "FIND YOUR LANGUAGE — 0 speakers = A DEAD LANGUAGE … 1,530,000,000 speakers",
+  "visual": "chico con lista de hablantes por idioma",
+  "tipo": "lista",
+  "patron": "Number scale where [you] find yourself",
+  "slug": "number-scale-find-yourself",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-6b9vubicNaI",
+  "texto": "NAPKIN NAPKIN NAPKIN / SERVIETTE SERVIETTE",
+  "visual": "tres hombres con banderas y traje",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-KAi8atcYvfI",
+  "texto": "chicos y él pidió heladito",
+  "visual": "pareja con camiseta argentina y subtítulo",
+  "tipo": "escena",
+  "patron": "Foreigner reacts to [Argentine habit]",
+  "slug": "foreigner-tries-x",
+  "tema": "argentina",
+  "posta": null
+ }
+]

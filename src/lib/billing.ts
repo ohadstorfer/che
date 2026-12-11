@@ -16,12 +16,18 @@ const MOCK_CATALOG: Catalog = {
   main: {
     plans: [
       { id: PRODUCTS.annual, period: 'year', price: 89.99, priceString: '$89.99', perMonthString: '$7.50', trialDays: 7, trialLength: { months: 0, days: 7 }, introPrice: null, currency: 'USD' },
-      { id: PRODUCTS.monthly, period: 'month', price: 12.99, priceString: '$12.99', perMonthString: '$12.99', trialDays: null, trialLength: null, introPrice: null, currency: 'USD' },
+      { id: PRODUCTS.monthly, period: 'month', price: 13.99, priceString: '$13.99', perMonthString: '$13.99', trialDays: null, trialLength: null, introPrice: null, currency: 'USD' },
     ],
   },
   winback: {
     plans: [
-      { id: PRODUCTS.winback, period: 'year', price: 89.99, priceString: '$89.99', perMonthString: '$7.50', trialDays: null, trialLength: null, introPrice: { price: 59, priceString: '$59.00' }, currency: 'USD' },
+      { id: PRODUCTS.winback, period: 'year', price: 89.99, priceString: '$89.99', perMonthString: '$7.50', trialDays: null, trialLength: null, introPrice: { price: 59.99, priceString: '$59.99' }, currency: 'USD' },
+    ],
+  },
+  downsell: {
+    plans: [
+      { id: PRODUCTS.annual, period: 'year', price: 89.99, priceString: '$89.99', perMonthString: '$7.50', trialDays: 30, trialLength: { months: 1, days: 0 }, introPrice: null, currency: 'USD' },
+      { id: PRODUCTS.weekly, period: 'week', price: 6.99, priceString: '$6.99', perMonthString: null, trialDays: null, trialLength: null, introPrice: null, currency: 'USD' },
     ],
   },
 };
@@ -36,7 +42,7 @@ export const billing: Billing = {
     if (MOCK) await AsyncStorage.removeItem(KEY);
   },
   async catalog() {
-    return MOCK ? MOCK_CATALOG : { main: null, winback: null };
+    return MOCK ? MOCK_CATALOG : { main: null, winback: null, downsell: null };
   },
   async purchase() {
     if (!MOCK) return { error: 'Subscriptions are sold in the Posta app for iPhone and Android.' };

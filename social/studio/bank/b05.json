@@ -1,0 +1,202 @@
+[
+{
+"key": "tiktok-7676478988633656609",
+"texto": "POV: You order pizza in Italy",
+"visual": "chico con lentes de sol ante una pizza enorme",
+"tipo": "escena",
+"patron": "POV: you order [food] in [country]",
+"slug": "pov-you-order-x-in-country",
+"tema": "paises",
+"posta": "POV: you order a steak in Argentina"
+},
+{
+"key": "tiktok-7697767133576449300",
+"texto": "my first hike in Chile and I have no words...",
+"visual": "montañas nevadas con banderas",
+"tipo": "escena",
+"patron": "My first [event] in [country]",
+"slug": "my-first-x-in-y",
+"tema": "paises",
+"posta": "My first asado in Buenos Aires. I wasn't ready."
+},
+{
+"key": "tiktok-7242375118696107291",
+"texto": "Things to know before travelling to Argentina",
+"visual": "chico británico a cámara con campera",
+"tipo": "lista",
+"patron": "Things to know before travelling to [country]",
+"slug": "things-to-know-before-visiting-x",
+"tema": "argentina",
+"posta": "5 words to learn before landing in Buenos Aires"
+},
+{
+"key": "tiktok-7659114880154258709",
+"texto": "Bro realmente quería vender la camiseta",
+"visual": "calle de noche, imagen oscura",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7670586150574116127",
+"texto": "Proud Puerto Rican",
+"visual": "comediante con micrófono contra pared de ladrillo",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7693981318497029396",
+"texto": null,
+"visual": "escena de Los Simpson con un personaje enojado",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7629368866782678293",
+"texto": "LOS QUE ANDAN CON PARAGUAS",
+"visual": "portón oscuro bajo la lluvia",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7351961664998149382",
+"texto": "\"Es que no todos son hijos de dios\"",
+"visual": "chico con gorro de lana a cámara",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7704098241997966605",
+"texto": "Cuánto chino hablaría si me ofrecieras: $1",
+"visual": "chica a cámara, $1 en pantalla",
+"tipo": "desafio",
+"patron": "How much [language] would I speak if you offered me $1",
+"slug": "speak-language-for-money",
+"tema": "idioma",
+"posta": null
+},
+{
+"key": "tiktok-7277874474874178848",
+"texto": "Helado de [AR] / Helado de [ENG]",
+"visual": "chico en un sillón, dos banderas",
+"tipo": "comparacion",
+"patron": "The same [thing] under two flags",
+"slug": "misma-cosa-dos-paises",
+"tema": "paises",
+"posta": "Ice cream in Argentina vs ice cream in the US"
+},
+{
+"key": "tiktok-7617784544929778975",
+"texto": "THE FEELING",
+"visual": "hombre en un podcast con micrófono",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7700969293864783111",
+"texto": null,
+"visual": "hombre con gorra blanca y lentes de sol al aire libre",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7647490892558798100",
+"texto": "bañar",
+"visual": "hombre abrazando un gato",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "espanol",
+"posta": null
+},
+{
+"key": "tiktok-7685846253049072917",
+"texto": "Pagándole a desconocidos para que se rían por un minuto",
+"visual": "chico en la calle con un cronómetro",
+"tipo": "desafio",
+"patron": "Paying strangers to [do silly thing] for a minute",
+"slug": "paying-strangers-to-x",
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7701423065451842824",
+"texto": "ENTRÓ",
+"visual": "imagen de cámara de seguridad de un portón",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7360512757046775046",
+"texto": "Dios poniendo belleza a..",
+"visual": "chico con gorro rojo y cuaderno bajo un cielo de atardecer",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7711412274392485133",
+"texto": "German Sausage Sayings / ALL THE SAUSAGE PHRASES?",
+"visual": "comediante en un escenario",
+"tipo": "lista",
+"patron": "All the [category] sayings in [language]",
+"slug": "all-the-x-sayings",
+"tema": "idioma",
+"posta": "Argentine idioms that make no sense in English"
+},
+{
+"key": "tiktok-7704030988187356447",
+"texto": "OLD",
+"visual": "chica y chico en Times Square, entrevista callejera",
+"tipo": "pregunta",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7671399307903307028",
+"texto": "POR QUÉ CORTARON? HUBO CUERNOS?",
+"visual": "dos jóvenes con foto de famosos y pared de fotos",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7584538438381128991",
+"texto": "YOU THINK",
+"visual": "dos hombres en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+}
+]

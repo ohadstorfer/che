@@ -67,3 +67,16 @@ test('steps: a paragraph each, a table with the paragraph that introduces it', (
   assert.deepEqual(tipSteps('Swap the vowel.\n| yo | vos |\n| llamo | **llames** |\n*Ir* is the odd one out.').map((s) => s.length), [2, 1]);
   assert.deepEqual(tipSteps('| yo | **soy** |\n| vos | **sos** |\n\nBoth are *ser*.\n\nAnother idea.').map((s) => s.map((b) => b.kind)), [['table', 'text'], ['lead']]);
 });
+
+test('a Spanish sentence after a colon is an example; English, lists and mid-sentence ones are not dressed up', () => {
+  const [lead, ex] = tipLayout('*Gente* is singular in Spanish: *la gente está en la plaza*.');
+  assert.equal(lead.kind, 'lead');
+  assert.equal(plain(lead), 'Gente is singular in Spanish:');
+  assert.deepEqual(ex, { kind: 'examples', lines: ['La gente está en la plaza.'] });
+  // A list of forms stays as written.
+  assert.deepEqual(tipLayout('The past: *comido, llegado, salido*.')[1].lines, ['comido, llegado, salido']);
+  // English in italics is a translation, not an example.
+  assert.deepEqual(kinds('Literally: *the one who warns you doesn\'t betray you*.'), ['lead']);
+  // Followed by more of the sentence, it stays in it.
+  assert.deepEqual(kinds('Say it like this: *me fui a Bariloche*, or *viajé*.'), ['lead']);
+});

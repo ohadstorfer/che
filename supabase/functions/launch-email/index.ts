@@ -41,7 +41,7 @@ Deno.serve(reported("launch-email", async (req) => {
 
   const { data: rows, error } = await db
     .from("waitlist")
-    .select("id, name, contact")
+    .select("id, name, contact, user_agent, created_at")
     .is("launch_emailed_at", null)
     .order("id");
   if (error) {
@@ -49,7 +49,16 @@ Deno.serve(reported("launch-email", async (req) => {
     return json({ error: "could not read the waitlist" }, { status: 500 });
   }
 
-  const mails = (rows ?? []).filter((r) => EMAIL.test(r.contact.trim()));
+  // iPhone people only (the mail announces the App Store): signed up on an
+  // iPhone/iPad, or on a computer after 2026-10-30, when Google Play was live
+  // and only the App Store badge still opened the waitlist. Android stays out.
+  const onIphone = (r: { user_agent: string | null; created_at: string }) => {
+    const ua = r.user_agent ?? "";
+    if (/iphone|ipad/i.test(ua)) return true;
+    if (/android/i.test(ua)) return false;
+    return r.created_at >= "2026-10-30";
+  };
+  const mails = (rows ?? []).filter((r) => EMAIL.test(r.contact.trim()) && onIphone(r));
   const phones = (rows ?? []).filter((r) => !EMAIL.test(r.contact.trim())).map((r) => ({ name: r.name, phone: r.contact }));
 
   if (!send) {

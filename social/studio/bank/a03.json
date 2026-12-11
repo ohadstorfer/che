@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7704760079672839446",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico apoyado en la mano, fotos de Shakespeare y una cantante",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712159779283668238",
+  "texto": "How do you say “tomorrow” in Spanish 😭💔",
+  "visual": "Hombre con gorro de dormir de frente",
+  "tipo": "error",
+  "patron": "A learner tries to say [simple word] and the AI tutor shames the answer",
+  "slug": "ai-tutor-judges-you",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711191351886449934",
+  "texto": "How do you say “sorry” in Spanish 😭💔",
+  "visual": "Hombre con el mismo gorro de frente",
+  "tipo": "error",
+  "patron": "A learner tries to say [simple word] and the AI tutor shames the answer",
+  "slug": "ai-tutor-judges-you",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7702272490298461470",
+  "texto": "How do you say coffee ☕ in Spanish 😭💔",
+  "visual": "Mujer con ojos grandes y lágrimas",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-OSiiqM58DVc",
+  "texto": "only speak Greek?",
+  "visual": "Chico con capucha y arriba tres chicas de pelo rulo",
+  "tipo": "escena",
+  "patron": "Video-chat stranger: “[do you] only speak [language]?”",
+  "slug": "foreigner-speaks-their-language",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7689344998063475998",
+  "texto": "How do you say “when” in Spanish?",
+  "visual": "Mujer llorando a mares",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7567861171705941279",
+  "texto": null,
+  "visual": "Interior de un auto con asientos rojos",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7539699269565943045",
+  "texto": null,
+  "visual": "Gente en una puerta con texto de noticia sobre cobrarles a extranjeros",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7707754004109085974",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico con dos fotos de cantantes y una tablet",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7623170009736449293",
+  "texto": "POV you tell someone from the U.S. you are learning another language",
+  "visual": "Chico de traje con un café en el auto",
+  "tipo": "escena",
+  "patron": "POV: you tell [a person] you’re learning [language]",
+  "slug": "pov-you-are-x",
+  "tema": "idioma",
+  "posta": "POV: you tell an Argentine your Spanish is from school."
+ },
+ {
+  "key": "tiktok-7708332279789030686",
+  "texto": "How do you say ?",
+  "visual": "Cuaderno con apodos y lapicera",
+  "tipo": "lista",
+  "patron": "Notebook list of [category] phrases, a pen points to each",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-9NOCN3JUtew",
+  "texto": "what’s your name?",
+  "visual": "Dos chicos en videollamada dividida",
+  "tipo": "escena",
+  "patron": "Video-chat stranger: “[question]?” in [language]",
+  "slug": "foreigner-speaks-their-language",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-DGJBJ_XvgvE",
+  "texto": "Does she want tap water?",
+  "visual": "Mujer en un restaurante con recuadro de concurso",
+  "tipo": "escena",
+  "patron": "You’re [nationality] on your first day in [country]",
+  "slug": "you-are-x-first-day-in-y",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-cJovdwJzrbs",
+  "texto": "you’re Assyrian?",
+  "visual": "Chico con capucha y bandera asiria abajo",
+  "tipo": "escena",
+  "patron": "Video-chat stranger: “you’re [nationality]?”",
+  "slug": "foreigner-speaks-their-language",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-xfhUywg4crM",
+  "texto": "Me vs. English abbreviations on Fluently 💀",
+  "visual": "Mujer mostrando una app en el celu",
+  "tipo": "escena",
+  "patron": "Me vs. [hard thing] on [app]",
+  "slug": "me-vs-x-on-app",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705129031791906070",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico con la tablet y fotos de Lorca y un cantante",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7697425499504528653",
+  "texto": "How do you say chicken 🐔 in Spanish 😭💔",
+  "visual": "Hombre con gorro de dormir de frente",
+  "tipo": "error",
+  "patron": "A learner tries to say [simple word] and the AI tutor shames the answer",
+  "slug": "ai-tutor-judges-you",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7624333161274543373",
+  "texto": "Hablo: la cago / No hablo: la cago / Voy a cagar: no cago",
+  "visual": "Persona de espaldas con chaleco de flores",
+  "tipo": "contra",
+  "patron": "[Verb form]: [x]. [Other form]: [x]. A rule that breaks itself",
+  "slug": "rule-then-broken",
+  "tema": "argentina",
+  "posta": "In Argentina, “la cagué” means you messed up."
+ },
+ {
+  "key": "tiktok-7708075521271205151",
+  "texto": "THIS IS THE",
+  "visual": "Chico con gorra sobre el monumento de la mitad del mundo",
+  "tipo": "curiosidad",
+  "patron": "This is the only place in the world where [x]",
+  "slug": "only-place-in-the-world",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708512460348738829",
+  "texto": "How do you say “paints” in Spanish?",
+  "visual": "Mujer llorando con lágrima",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ }
+]

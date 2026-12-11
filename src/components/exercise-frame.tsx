@@ -10,6 +10,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
 } from 'react-native';
 import { KeyboardController, KeyboardEvents, useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
@@ -17,8 +18,10 @@ import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui';
+import { type AnswerDiff, type DiffSpan, inLines } from '@/lib/answer-diff';
 import { playAudio, stopAudio } from '@/lib/audio';
 import { watchWebKeyboard } from '@/lib/keyboard-viewport';
+import { FIT, cut, fitSheet, sized } from '@/lib/fit';
 import { answerFeedback } from '@/lib/sfx';
 import { clay, colors, font, press, radius } from '@/lib/theme';
 
@@ -31,6 +34,11 @@ import { clay, colors, font, press, radius } from '@/lib/theme';
 export type Verdict = {
   correct: boolean;
   answer?: string;
+  /** What the answer means, under it — where the screen doesn't already say. */
+  english?: string;
+  /** Her own answer against it, where she built or typed one. With it the
+   *  sheet shows both, the difference marked, and its title names the slip. */
+  diff?: AnswerDiff | null;
   also?: string;
   note?: string;
   about?: string;
@@ -47,6 +55,14 @@ export const PageColorContext = createContext<string | undefined>(undefined);
 /** A first-day class (onboarding's first class): a miss reads "Almost!", not
  *  "Incorrect", and screens keep their titles to a few words. */
 export const GentleContext = createContext(false);
+
+/** Where an exercise puts her answer, so a miss can be kept in sight above the
+ *  result sheet. */
+export const AnswerAreaContext = createContext<React.RefObject<View | null> | null>(null);
+
+/** Whether a tile is under her finger: the page must not move while it is, or
+ *  the tile moves off the finger with it. */
+export const TileHeldContext = createContext<React.RefObject<boolean> | null>(null);
 
 /** Would hide the capybara while the keyboard is up. No longer set (the
  *  picture vanishing read as a glitch); the body scrolls to the field instead. */
@@ -67,7 +83,7 @@ export function ExerciseFrame({
   onContinue,
   note,
   checkLabel = 'Check',
-  badge,
+  badge: badgeAsked,
   badgeBeside,
   actions,
   instant,
@@ -88,13 +104,17 @@ export function ExerciseFrame({
   /** The label at the end of the question's line instead of over it, where
    *  there is no art there: a row saved, for a screen the keyboard shares. */
   badgeBeside?: boolean;
-  /** Extra controls in the result panel, under the answer (report, why). */
-  actions?: React.ReactNode;
+  /** Extra controls in the result panel: `flag` at the end of its title
+   *  (report), `body` under the answer (explain). */
+  actions?: { flag?: React.ReactNode; body?: React.ReactNode };
   /** Graded on the tap itself (yes/no), so there is no button to wait on. */
   instant?: boolean;
   /** Art at the end of the question's line (the capybara), instead of a row of its own. */
   art?: React.ReactNode;
 }) {
+  // A short screen has no row to spare for it. Known from the start, never
+  // measured, so it is not shown and then taken away.
+  const badge = FIT.tight ? undefined : badgeAsked;
   const fade = useContext(PageColorContext);
   // The screen leaves its bottom edge alone so this bar can own it: a panel
   // that stops short of the edge reads as a card that failed to land. The inset
@@ -104,6 +124,8 @@ export function ExerciseFrame({
   // With the keyboard up the home indicator is under it, so its inset would
   // only leave a gap between the button and the keys.
   const scroll = useRef<ScrollView>(null);
+  const viewport = useRef<View>(null);
+  const answerArea = useRef<View>(null);
   // Refs as well as state: the layout that follows the keyboard can arrive
   // before the render that knows about it.
   const keyboardUp = useRef(false);
@@ -133,6 +155,49 @@ export function ExerciseFrame({
   const revealField = (animated = true) => {
     if (!keyboardUp.current || contentHeight.current <= viewHeight.current) return;
     scroll.current?.scrollToEnd({ animated });
+  };
+
+  // The sheet takes the bottom of the screen, and her line is often there: a
+  // marked tile under the fold marks nothing. Only as far as it takes.
+  const missed = useRef(false);
+  missed.current = !!verdict && !verdict.correct;
+  const revealAnswer = () => {
+    const area = answerArea.current;
+    if (!missed.current || !area || !viewport.current) return;
+    viewport.current.measureInWindow((_x, top, _w, height) =>
+      area.measureInWindow((_ax, y, _aw, h) => {
+        if (!height || !h) return;
+        const over = y + h + 12 - (top + height);
+        const under = top + 12 - y;
+        const by = h + 24 > height || under > 0 ? -under : over > 0 ? over : 0;
+        if (by) scroll.current?.scrollTo({ y: Math.max(0, offset.current + by), animated: true });
+      }),
+    );
+  };
+
+  // The longest sentences still run a line past a short screen, even in its
+  // tighter cut. There the exercise opens scrolled down by that line: the
+  // answers in full and the title half gone, not the title in full and half an
+  // answer. Only that much (more, and what she is asked would leave with it),
+  // only until she has touched anything, and never a page that is there to be
+  // read (nothing to check on it yet to answer).
+  const touched = useRef(false);
+  const waiting = useRef(false);
+  waiting.current = !!onCheck && !canCheck && !verdict;
+  const settle = () => {
+    if (!FIT.tight || touched.current || !waiting.current || keyboardUp.current || !viewHeight.current) return;
+    const over = contentHeight.current - viewHeight.current;
+    if (over > MORE_SLACK && over <= sized(OPEN_SCROLLED_MAX)) scroll.current?.scrollTo({ y: over, animated: false });
+  };
+
+  // Her line grows a row as she lays tiles on it, and pushes the bank under the
+  // button. The page goes up by as much, so the bank stays where her thumb is.
+  const tileHeld = useRef(false);
+  const follow = (grew: number) => {
+    if (!FIT.tight || grew <= 0 || waiting.current || tileHeld.current || keyboardUp.current || verdict) return;
+    const over = contentHeight.current - viewHeight.current;
+    const y = Math.min(over, offset.current + grew);
+    if (y > offset.current + MORE_SLACK) scroll.current?.scrollTo({ y, animated: true });
   };
 
   const keyboard = useKeyboardUp((up) => {
@@ -166,7 +231,9 @@ export function ExerciseFrame({
     // since 15 draws edge to edge), so the docked button would end up under it.
     <Reanimated.View style={[styles.frame, lift]}>
       <TightContext.Provider value={tight}>
-      <View style={styles.scroll}>
+      <AnswerAreaContext.Provider value={answerArea}>
+      <TileHeldContext.Provider value={tileHeld}>
+      <View ref={viewport} collapsable={false} style={styles.scroll}>
         <ScrollView
           ref={scroll}
           // With the keyboard up every point counts: the field, what it is
@@ -175,6 +242,9 @@ export function ExerciseFrame({
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={32}
+          onScrollBeginDrag={() => {
+            touched.current = true;
+          }}
           onScroll={(e) => {
             offset.current = e.nativeEvent.contentOffset.y;
             measure();
@@ -183,10 +253,16 @@ export function ExerciseFrame({
             viewHeight.current = e.nativeEvent.layout.height;
             measure();
             revealField(false);
+            settle();
+            revealAnswer();
           }}
           onContentSizeChange={(_, height) => {
+            const grew = contentHeight.current ? height - contentHeight.current : 0;
             contentHeight.current = height;
             measure();
+            settle();
+            follow(grew);
+            revealAnswer();
           }}>
           {badge && !(badgeBeside && !art) ? (
             <View style={styles.badge}>
@@ -213,12 +289,14 @@ export function ExerciseFrame({
             drawn over the options would point at nothing she can reach. */}
         <MoreBelow show={more && !verdict} fade={fade} onPress={() => scroll.current?.scrollToEnd({ animated: true })} />
       </View>
+      </TileHeldContext.Provider>
+      </AnswerAreaContext.Provider>
       </TightContext.Provider>
 
       {verdict ? (
         <FeedbackBar verdict={verdict} onContinue={onContinue} bottom={bottom} actions={actions} />
       ) : instant ? null : (
-        <View style={[styles.footer, { paddingBottom: (keyboard ? 12 : 20) + bottom }]}>
+        <View style={[styles.footer, { paddingBottom: sized(keyboard ? 12 : cut(20, 12)) + bottom }]}>
           {note ? (
             <Text style={styles.note}>{note}</Text>
           ) : (
@@ -238,6 +316,8 @@ const SAY_AFTER_MS = 380;
 /** How much of the body may sit under the fold before it counts as hidden. */
 const MORE_SLACK = 6;
 const FADE_HEIGHT = 44;
+/** The most a short screen opens an exercise scrolled by: the title's room. */
+const OPEN_SCROLLED_MAX = 52;
 
 function useKeyboardUp(onChange: (up: boolean) => void) {
   const [up, setUp] = useState(false);
@@ -312,7 +392,7 @@ function FeedbackBar({
 }: {
   verdict: NonNullable<Verdict>;
   onContinue: () => void;
-  actions?: React.ReactNode;
+  actions?: { flag?: React.ReactNode; body?: React.ReactNode };
   /** The home indicator's share of the screen, added under the button. */
   bottom: number;
 }) {
@@ -372,7 +452,7 @@ function FeedbackBar({
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
       style={[
         styles.feedback,
-        { backgroundColor: wash, paddingBottom: 20 + bottom },
+        { backgroundColor: wash, paddingBottom: sized(cut(20, 14)) + bottom },
         {
           opacity: height ? enter : 0,
           transform: [
@@ -390,38 +470,91 @@ function FeedbackBar({
           <Ionicons name={good ? 'checkmark' : 'close'} size={18} color={colors.onPrimary} />
         </View>
         <Text style={[styles.feedbackTitle, { color: tint }]}>
-          {good ? praise : gentle ? 'Almost!' : 'Incorrect'}
+          {good ? praise : gentle ? 'Almost!' : (verdict.diff?.title ?? 'Incorrect')}
         </Text>
+        {actions?.flag}
       </View>
 
-      {good && verdict.also ? (
-        <View style={{ gap: 2 }}>
-          <Text style={[styles.feedbackLabel, { color: tint }]}>Also correct:</Text>
-          <Text style={[styles.feedbackAnswer, { color: tint }]}>{verdict.also}</Text>
-        </View>
-      ) : null}
+      {/* A long answer, its explanation open, scrolls: the button stays put. */}
+      <ScrollView
+        style={styles.feedbackScroll}
+        contentContainerStyle={styles.feedbackBody}
+        alwaysBounceVertical={false}
+        showsVerticalScrollIndicator={false}>
+        {good && verdict.also ? (
+          <View style={{ gap: 2 }}>
+            <Text style={[styles.feedbackLabel, { color: tint }]}>Also correct:</Text>
+            <Text style={[styles.feedbackAnswer, { color: tint }]}>{inLines(verdict.also)}</Text>
+          </View>
+        ) : null}
 
-      {good && verdict.note ? (
-        <Text style={[styles.feedbackNote]}>{verdict.note}</Text>
-      ) : null}
+        {good && verdict.note ? <Text style={styles.feedbackNote}>{verdict.note}</Text> : null}
 
-      {!good && verdict.answer ? (
-        <View style={{ gap: 2 }}>
-          <Text style={[styles.feedbackLabel, { color: tint }]}>Correct answer:</Text>
-          <Text style={[styles.feedbackAnswer, { color: tint }]}>{verdict.answer}</Text>
-        </View>
-      ) : null}
+        {!good && verdict.diff ? (
+          <View style={styles.feedbackPart}>
+            <Text style={styles.missLabel}>You wrote</Text>
+            <DiffText spans={verdict.diff.given} mark={verdict.diff.moved ? styles.markMoved : styles.markWrong} />
+          </View>
+        ) : null}
 
-      {verdict.about ? <Text style={styles.feedbackNote}>{verdict.about}</Text> : null}
+        {!good && verdict.answer ? (
+          <View style={styles.feedbackPart}>
+            <Text style={styles.missLabel}>Correct answer</Text>
+            <View style={styles.answerRow}>
+              <View style={styles.answerText}>
+                {verdict.diff ? (
+                  <DiffText spans={verdict.diff.target} mark={styles.markRight} />
+                ) : (
+                  <Text style={styles.missAnswer}>{inLines(verdict.answer)}</Text>
+                )}
+                {verdict.english ? <Text style={styles.missEnglish}>{inLines(verdict.english)}</Text> : null}
+              </View>
+              {verdict.audio ? (
+                <Pressable
+                  onPress={() => {
+                    said.current = true;
+                    playAudio(verdict.audio!);
+                  }}
+                  hitSlop={6}
+                  accessibilityRole="button"
+                  accessibilityLabel="Play it again"
+                  style={({ pressed }) => [
+                    styles.replay,
+                    { transform: [{ scale: pressed ? press.scale : 1 }] },
+                  ]}>
+                  <Ionicons name="volume-high" size={18} color={colors.ink} />
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
+        ) : null}
 
-      {actions}
+        {verdict.about ? <Text style={styles.feedbackNote}>{verdict.about}</Text> : null}
+
+        {actions?.body}
+      </ScrollView>
 
       <Button title={good ? 'Continue' : 'Got it'} variant={good ? 'right' : 'wrong'} onPress={next} />
     </Animated.View>
   );
 }
 
-const styles = StyleSheet.create({
+/** An answer with what differs marked — by its colour and by a line, so the
+ *  colour is never what carries it alone. */
+function DiffText({ spans, mark }: { spans: DiffSpan[]; mark: TextStyle }) {
+  return (
+    <Text style={styles.missAnswer}>
+      {spans.map((s, i) => (
+        <Text key={i} style={s.mark ? mark : null}>
+          {s.br ? '\n' : ''}
+          {s.text}
+        </Text>
+      ))}
+    </Text>
+  );
+}
+
+const styles = fitSheet({
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
   scroll: { flex: 1 },
   body: { padding: 20, paddingBottom: 28, gap: 18, flexGrow: 1 },
@@ -467,6 +600,8 @@ const styles = StyleSheet.create({
   feedbackNote: { ...font.body[700], fontSize: 15, lineHeight: 21, color: colors.inkOnWash },
 
   feedback: {
+    // The question keeps some of the screen whatever the sheet has to say.
+    maxHeight: '82%',
     padding: 20,
     paddingTop: 20,
     gap: 14,
@@ -483,7 +618,35 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     boxShadow: clay.surface,
   },
-  feedbackTitle: { ...font.display[800], fontSize: 23, letterSpacing: -0.3 },
+  feedbackTitle: { flex: 1, ...font.display[800], fontSize: 23, letterSpacing: -0.3 },
   feedbackLabel: { ...font.body[800], fontSize: 15 },
   feedbackAnswer: { ...font.body[600], fontSize: 17, lineHeight: 24 },
+  // Out to the sheet's edges, so what it holds keeps its sticker outline.
+  feedbackScroll: { flexGrow: 0, flexShrink: 1, marginHorizontal: -20, marginVertical: -8 },
+  feedbackBody: { gap: 12, paddingHorizontal: 20, paddingVertical: 8 },
+  feedbackPart: { gap: 1 },
+  missLabel: { ...font.body[700], fontSize: 14, lineHeight: 19, color: colors.inkOnWash },
+  missAnswer: { ...font.body[700], fontSize: 18, lineHeight: 26, color: colors.ink },
+  missEnglish: { ...font.body[600], fontSize: 15, lineHeight: 21, color: colors.inkOnWash },
+  markWrong: { ...font.body[800], color: colors.dangerInk, textDecorationLine: 'line-through' },
+  markMoved: { ...font.body[800], color: colors.dangerInk, textDecorationLine: 'underline' },
+  markRight: { ...font.body[800], color: colors.successOnWash, textDecorationLine: 'underline' },
+  answerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  answerText: { flex: 1 },
+  replay: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: clay.chip,
+  },
+}, {
+  // A short screen's cut (lib/fit.ts): the body's own air goes first.
+  body: { paddingTop: 12, paddingBottom: 14, gap: 14 },
+  prompt: { fontSize: 21, lineHeight: 26 },
+  footer: { paddingTop: 8 },
+  feedback: { gap: 10, paddingTop: 16 },
+  feedbackTitle: { fontSize: 21 },
 });

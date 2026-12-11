@@ -166,3 +166,11 @@ test('a named subject may follow its verb in a subordinate clause', () => {
   const call = all('Quiero que Fede me llame.', 'I want Fede to call me.');
   assert.ok(!call.some((a) => /\bme Fede|Fede quiero|llame me/i.test(a)));
 });
+
+test('"cumplir años" may leave out "años", but not when a number counts them', () => {
+  const last = outline.units.at(-1).slug;
+  const all = (es, en) => build(last, 'x', { es, en }).sentences[0].es_alt;
+  assert.ok(all('¿Cumplís años en verano o en invierno?', 'Is your birthday in summer or in winter?').includes('¿Cumplís en verano o en invierno?'));
+  assert.ok(all('¿Cuándo cumplís años?', 'When is your birthday?').includes('¿Cuándo cumplís?'));
+  assert.ok(!all('Mañana cumplo treinta años.', "I turn thirty tomorrow.").some((a) => !/años/.test(a)));
+});

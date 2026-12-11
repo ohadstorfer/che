@@ -28,6 +28,10 @@ const LEAD_MAX = 150;
 const SENTENCE_END = /[.!?…:]["”)]?$/;
 const SENTENCE_START = /^["“(]?[A-ZÁÉÍÓÚÑ¿¡]/;
 
+/** Italic English reads like italic Spanish, so English gives itself away by
+ *  its apostrophes and the little words Spanish never uses. */
+const ENGLISH = /['’]|\b(the|you|your|i|it|its|is|are|was|were|to|of|and|with|there|that|this|what|she|they|we|do|does|did|don|have|has|in|on|for|at|like|be|been|my|not|if|would|will|can)\b/i;
+
 /** `**bold**` and `*italic*` as spans; everything else as written. */
 export function tipSpans(text: string): TipSpan[] {
   return text
@@ -158,6 +162,32 @@ function prose(block: string, opens: boolean): TipBlock[] {
       if (last?.kind === 'examples') last.lines.push(span.text);
       else out.push({ kind: 'examples', lines: [span.text] });
       opened = true;
+      continue;
+    }
+
+    // A Spanish sentence a colon introduces and a full stop closes, written in
+    // lower case because it runs on from the English: `Spanish: *la gente
+    // está en la plaza*.` It is the example the sentence was leading up to.
+    const stop = next?.kind === 'plain' ? /^([.!?…])(\s*$|\s+(?=["“(]?[A-ZÁÉÍÓÚÑ¿¡]))/.exec(next.text) : null;
+    if (
+      span.kind === 'em' &&
+      /\S\s+\S/.test(span.text.trim()) &&
+      !span.text.trim().startsWith('-') &&
+      !/[.?!…]["”]?$/.test(span.text) &&
+      !ENGLISH.test(span.text) &&
+      (stop || !next) &&
+      text(line).trim().endsWith(':')
+    ) {
+      flush();
+      // A sentence stands on the sticker as one, capital and full stop. A
+      // list of forms (*comido, llegado, salido*) or a bare phrase stays as
+      // written: it is not a sentence to dress as one.
+      const said = span.text.trim();
+      const list = said.split(',').every((part) => part.trim().split(/\s+/).length <= 2);
+      const sentence = list || said.split(/\s+/).length < 3 ? said : said.charAt(0).toLocaleUpperCase('es') + said.slice(1) + (stop?.[1] ?? '.');
+      out.push({ kind: 'examples', lines: [sentence] });
+      opened = true;
+      if (stop && next) next.text = next.text.slice(stop[0].length);
       continue;
     }
 

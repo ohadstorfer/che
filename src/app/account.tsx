@@ -21,6 +21,7 @@ import { useStatusBarColor } from '@/lib/status-bar-color';
 import { supabase } from '@/lib/supabase';
 import { clay, colors, pastel, pastelGrad, type PastelName, press, radius, type } from '@/lib/theme';
 import { clearWidget } from '@/lib/widget';
+import { openStoreReviewPage } from '@/lib/review-prompt';
 import { WIDGET_PROMO_SUPPORTED, widgetPlaced } from '@/lib/widget-promo';
 import { FitText } from '@/components/fit-text';
 
@@ -182,8 +183,14 @@ function Account() {
                 tone="butter"
                 label="Talk to the team"
                 detail={feedback.unread > 0 ? `${feedback.unread} new` : undefined}
-                onPress={openFeedback}
+                onPress={() => openFeedback()}
               />
+            </>
+          ) : null}
+          {Platform.OS !== 'web' ? (
+            <>
+              <View style={styles.divider} />
+              <Row icon="star-outline" tone="peach" label="Rate Posta" onPress={() => void openStoreReviewPage()} />
             </>
           ) : null}
           <View style={styles.divider} />

@@ -41,6 +41,7 @@ import {
   appleRedeemUrl,
   normalizeCode,
   type Offer,
+  perDay,
   type Plan,
   type PurchaseOutcome,
   trialDaysLeft,
@@ -79,7 +80,9 @@ import { queueWelcomeTour } from '@/lib/welcome-tour';
 //   · the win-back is shown once, ever, and says so
 // ---------------------------------------------------------------------------
 
-type Stage = 'plans' | 'offer' | 'done';
+// The X, out of onboarding: first the "plans for everyone" sheet (yearly or
+// weekly, 2026-12-09), then, on "Not now, thanks", the one-time offer.
+type Stage = 'plans' | 'downsell' | 'offer' | 'done';
 
 const webPress =
   Platform.OS === 'web'
@@ -90,7 +93,7 @@ const perPeriod = (p: Plan) => (p.period === 'year' ? 'year' : p.period === 'wee
 const trialWord = (days: number) => (days === 7 ? 'week' : days === 30 || days === 31 ? 'month' : `${days} days`);
 
 /** The headline: three lines, each kept on one line on every phone. */
-const HERO = ['Understand Argentines.', 'Sound like one.', 'In a few minutes a day.'];
+const HERO = ['Become Argentinian', 'for less than', 'a medialuna a day'];
 
 /** The sticker line's size: 21 when it fits, smaller for a longer line, never under 15.
  *  Room = the screen less the page's and the sticker's padding; a display-font
@@ -99,6 +102,28 @@ const stickerSize = (text: string, width: number) => {
   const room = Math.min(width, 560) - 48 - 28;
   const size = Math.max(15, Math.min(21, room / (Math.max(text.length, 1) * 0.56)));
   return { fontSize: size, lineHeight: Math.round(size * 1.25) };
+};
+
+/** The line under the button: what she pays, when, and that it renews. */
+const termsLine = (plan: Plan) =>
+  plan.introPrice && trialEnd(plan)
+    ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
+    : plan.introPrice
+    ? `${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}. Auto-renews. Cancel anytime.`
+    : trialEnd(plan)
+    ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
+    : `${plan.priceString} charged today, then every ${perPeriod(plan)}. Cancel anytime.`;
+
+/** A headline line's size: 31 when it fits, smaller for a longer line, never
+ *  under 22. Sized from its length, not adjustsFontSizeToFit: on iOS that one
+ *  measured "for less than" mid-layout and drew it tiny (2026-12-09).
+ *  Already sized to the screen, so the phone's text size setting must not grow
+ *  it again: with larger text on, "Become Argentinian" was cut to "Argentini…"
+ *  (2026-12-10). The lines set maxFontSizeMultiplier={1}. */
+const heroSize = (text: string, width: number) => {
+  const room = Math.min(width, 560) - 48;
+  const size = Math.max(22, Math.min(31, room / (Math.max(text.length, 1) * 0.6)));
+  return { fontSize: size, lineHeight: Math.round(size * 1.13) };
 };
 
 /** A failed restore, a moment ago: tapping again says the same, without asking the store. */
@@ -258,8 +283,13 @@ export default function Paywall() {
       void markWinbackShown();
       setOfferSeen(true);
       track('paywall_closed', { from, next: 'offer' });
-      track('winback_shown', { from });
       tap();
+      // The weekly sheet first when the store sells it; else the offer at once.
+      if (catalog?.downsell) {
+        track('downsell_shown', { from });
+        return setStage('downsell');
+      }
+      track('winback_shown', { from });
       return setStage('offer');
     }
     track('paywall_closed', { from, next: 'leave' });
@@ -287,6 +317,15 @@ export default function Paywall() {
     }
   };
 
+  // "Not now, thanks" on the weekly sheet: the one-time offer.
+  const skipDownsell = () => {
+    if (busy) return;
+    track('downsell_declined', { from });
+    track('winback_shown', { from });
+    tap();
+    setStage('offer');
+  };
+
   const decline = () => {
     track('winback_declined', { from });
     // Hard paywall: the free week opens now instead of tomorrow
@@ -305,6 +344,7 @@ export default function Paywall() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (codeOpen) setCodeOpen(false);
+      else if (stage === 'downsell') skipDownsell();
       else if (stage === 'offer') decline();
       else if (showClose) void close();
       return true;
@@ -312,7 +352,7 @@ export default function Paywall() {
     return () => sub.remove();
   });
 
-  const buy = async (offer: 'main' | 'winback', p: Plan | null) => {
+  const buy = async (offer: 'main' | 'winback' | 'downsell', p: Plan | null) => {
     if (!p || busy) return;
     tap();
     setBusy('buy');
@@ -493,14 +533,21 @@ export default function Paywall() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      {/* The bar only takes room when it has the close button: locked, the
-          headline starts right under the safe area, so the whole trial
-          timeline fits above the button on a regular-size phone. */}
-      {!showClose ? null : (
+      {/* The bar takes its room from the start whenever a close button will
+          come, so the X fades in without pushing the page down (the user,
+          2026-12-09). Out of onboarding or the gate the X can come once the
+          config lands, so the room is kept from the first frame. Locked
+          elsewhere, no X ever and no bar: the headline starts right under the
+          safe area and the trial timeline still fits. With the dashboard's
+          close_offer off (2026-12-10: no X, no offer) the locked paywall
+          never gets one, so no bar either. */}
+      {locked && (!offerFrom || cfg?.close_offer === false) ? null : (
         <View style={styles.topBar}>
-          <Animated.View entering={FadeIn.duration(260)}>
-            <IconButton icon="close" label="Close" onPress={close} tint={colors.muted} />
-          </Animated.View>
+          {showClose ? (
+            <Animated.View entering={FadeIn.duration(260)}>
+              <IconButton icon="close" label="Close" onPress={close} tint={colors.muted} />
+            </Animated.View>
+          ) : null}
         </View>
       )}
 
@@ -517,14 +564,14 @@ export default function Paywall() {
             started with is the one she pays for; it lands once, nothing more. */}
         <Animated.View entering={rise(0, reduced)} accessibilityRole="header" accessible accessibilityLabel={hero.join(' ')}>
           {hero.slice(0, 2).map((line) => (
-            <Text key={line} style={styles.hero} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            <Text key={line} style={[styles.hero, heroSize(line, winWidth)]} numberOfLines={1} maxFontSizeMultiplier={1}>
               {line}
             </Text>
           ))}
           <Slap delay={250} tilt={-2.5} style={styles.heroSticker}>
             {/* Sized from its length, not adjustsFontSizeToFit: on iOS that one
                 measured the sticker mid-landing and left the line tiny (2026-11-19). */}
-            <Text style={[styles.heroStickerText, stickerSize(hero[2], winWidth)]} numberOfLines={1}>
+            <Text style={[styles.heroStickerText, stickerSize(hero[2], winWidth)]} numberOfLines={1} maxFontSizeMultiplier={1}>
               {hero[2]}
             </Text>
           </Slap>
@@ -615,13 +662,7 @@ export default function Paywall() {
           <Text style={styles.terms}>
             {/* The date the store charges, counted the way it counts (a trial
                 month is a calendar month): the most binding line on the page. */}
-            {plan.introPrice && trialEnd(plan)
-              ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
-              : plan.introPrice
-              ? `${plan.introPrice.priceString} for your first year, then ${plan.priceString}/${perPeriod(plan)}. Auto-renews. Cancel anytime.`
-              : trialEnd(plan)
-              ? `You won’t be charged until ${formatDate(trialEnd(plan)!)}. Then ${plan.priceString}/${perPeriod(plan)}, auto-renews. Cancel anytime before.`
-              : `${plan.priceString}/${perPeriod(plan)}. Renews automatically. Cancel anytime.`}
+            {termsLine(plan)}
           </Text>
         ) : null}
         <Legal
@@ -633,6 +674,18 @@ export default function Paywall() {
           onAccount={locked && Platform.OS !== 'web' ? () => router.push('/account') : undefined}
         />
       </View>
+
+      {stage === 'downsell' && catalog?.downsell ? (
+        <DownsellSheet
+          offer={catalog.downsell}
+          save={main ? annualSaving(main.plans) : null}
+          reduced={reduced}
+          busy={busy === 'buy'}
+          error={error}
+          onBuy={(p) => void buy('downsell', p)}
+          onSkip={skipDownsell}
+        />
+      ) : null}
 
       {stage === 'offer' && catalog?.winback ? (
         <WinbackSheet
@@ -689,8 +742,10 @@ function PlanCard({
     ? offer.regular
       ? `Instead of ${offer.regular.priceString}`
       : `Then ${plan.priceString} a year`
-    : plan.period === 'year' && plan.perMonthString
-      ? `Just ${plan.perMonthString} a month`
+    : plan.period === 'week' && !trial
+      ? 'Starts today, no trial'
+      : perDay(plan)
+      ? `${plan.period === 'year' ? 'Just ' : ''}${perDay(plan)} a day`
       : `Billed every ${perPeriod(plan)}`;
   // The tag is the card's sibling, drawn after it: as a child, iOS paints the card's outline across it.
   return (
@@ -820,6 +875,80 @@ function Legal({ onRestore, restoring, onCode, onAccount }: { onRestore?: () => 
           </Text>
         </>
       ) : null}
+    </View>
+  );
+}
+
+// --- the X's first stop: plans for everyone ------------------------------------
+
+function DownsellSheet({
+  offer,
+  save,
+  reduced,
+  busy,
+  error,
+  onBuy,
+  onSkip,
+}: {
+  offer: Offer;
+  save: number | null;
+  reduced: boolean;
+  busy: boolean;
+  error: string | null;
+  onBuy: (p: Plan) => void;
+  onSkip: () => void;
+}) {
+  // The weekly plan is the point of this sheet: it comes picked.
+  const [selected, setSelected] = useState(() => (offer.plans.find((p) => p.period === 'week') ?? offer.plans[0]).id);
+  const plan = offer.plans.find((p) => p.id === selected) ?? offer.plans[0];
+  const drawer = reduced ? FadeIn.duration(200) : SlideInDown.duration(420).easing(EASE_OUT);
+  const trial = trialLabel(plan);
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      <Animated.View entering={FadeIn.duration(240)} exiting={FadeOut.duration(160)} style={styles.scrim} />
+      <Animated.View entering={drawer} exiting={reduced ? FadeOut.duration(160) : SlideOutDown.duration(220).easing(EASE_OUT)} style={styles.sheet}>
+        <SafeAreaView edges={['bottom']} style={{ gap: 14 }}>
+          <View style={[styles.grabber, { alignSelf: 'center', marginBottom: 0 }]} />
+          <Text style={styles.downsellTitle} accessibilityRole="header">
+            Not ready to commit for a year?{'\n'}
+            <Text style={styles.downsellBold}>That’s fine, we have plans for everyone.</Text>
+          </Text>
+          <View style={[styles.plans, { marginTop: 8 }]} accessibilityRole="radiogroup">
+            {offer.plans.map((p) => (
+              <PlanCard
+                key={p.id}
+                plan={p}
+                selected={p.id === plan.id}
+                save={p.period === 'year' ? save : null}
+                onPress={() => {
+                  tap();
+                  setSelected(p.id);
+                }}
+              />
+            ))}
+          </View>
+          <View style={styles.noCommit}>
+            <Ionicons name="shield-checkmark-outline" size={18} color={colors.success} />
+            <Text style={styles.noCommitText}>No commitment, cancel anytime</Text>
+          </View>
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+          <View style={{ gap: 2 }}>
+            <Button
+              title={trial ? `Start ${trial.adj} free trial` : 'Start now'}
+              onPress={() => onBuy(plan)}
+              loading={busy}
+              disabled={busy}
+            />
+            <Pressable onPress={onSkip} hitSlop={8} style={styles.decline} accessibilityRole="button" disabled={busy}>
+              <Text style={styles.declineText}>Not now, thanks</Text>
+            </Pressable>
+          </View>
+          <View style={styles.offerFine}>
+            <Text style={styles.terms}>{termsLine(plan)}</Text>
+            <Legal />
+          </View>
+        </SafeAreaView>
+      </Animated.View>
     </View>
   );
 }
@@ -1080,6 +1209,10 @@ const styles = StyleSheet.create({
   offerPer: { ...font.body[600], fontSize: 16, color: colors.muted },
   offerFine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 6 },
   decline: { alignSelf: 'center', paddingVertical: 12 },
+  downsellTitle: { ...font.display[700], fontSize: 21, lineHeight: 27, color: colors.ink, textAlign: 'center', marginTop: 4 },
+  downsellBold: { ...font.display[900] },
+  noCommit: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  noCommitText: { ...font.body[800], fontSize: 14, color: colors.ink },
   declineText: { ...font.body[700], fontSize: 15, color: colors.muted },
 
   creatorChip: {

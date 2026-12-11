@@ -348,6 +348,14 @@ export function popoverMeanings(form: { form: string; gloss_en: string }, inCont
  * `reached` is the furthest unit she has met a word from: every word up to
  * there, or up to the word's own unit, counts as one she could know.
  */
+/** Which of a gloss's semicolon groups ("the check, the bill" | "account") a
+ *  meaning belongs to, or -1 if none. Kept per gloss. */
+const groupIndex = memo2((meaning: string, gloss: string): number => {
+  const groups = gloss.split(/;(?![^()]*\))/).map((g) => g.trim()).filter(Boolean);
+  return groups.length < 2 ? 0 : groups.findIndex((g) => senseBehind(meaning, g) != null);
+});
+const sensesGroupOf = (gloss: string) => (meaning: string) => groupIndex(meaning, gloss);
+
 export function withMeanings(forms: Form[], sentences: Sentence[], reached = 0, base?: GlossTallies): Form[] {
   const glossById = new Map(forms.map((f) => [f.id, f.gloss_en]));
   const fromSentences = meaningsFromSentences(sentences, (id, m) => closeness(m, glossById.get(id) ?? ''), base);
@@ -416,9 +424,18 @@ export function withMeanings(forms: Form[], sentences: Sentence[], reached = 0, 
     // mate, cortado — keeps it, and `selfGlossed` keeps the exercises that
     // translate it away from it instead (answers.ts).
     const itself = (text: string) => isItself(text, f.form);
+    // A gloss's semicolons part words that mean different things: `cuenta` is
+    // "the check, the bill; account". When the meaning she knows best is
+    // taken by another word ("check" is `chequeá` too), the next pick is
+    // another way to say that same thing ("bill"), not the next sense in line
+    // ("account") — a restaurant word must not turn into a bank word.
+    const group = sensesGroupOf(f.gloss_en);
+    const top = candidates.find((c) => !itself(c));
+    const topGroup = top == null ? -1 : group(top);
     const meaning =
+      (topGroup >= 0 ? candidates.find((c) => !itself(c) && !shared(c) && group(c) === topGroup) : undefined) ??
       candidates.find((c) => !itself(c) && !shared(c)) ??
-      candidates.find((c) => !itself(c)) ??
+      top ??
       glossSenses(f.gloss_en)[0] ??
       candidates[0];
     // What a screen prints of it: the brackets off, and what they said only

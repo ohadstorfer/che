@@ -1,0 +1,110 @@
+{
+  "key": "tiktok-7600947052557684023",
+  "resumen": "Un mismo actor hace de alumno con cuaderno y de hablante con peluca rubia y mate; el alumno pregunta por qué \"la foto\" y \"la mano\", y el hablante termina admitiendo que no tiene la más p*ta idea.",
+  "hook": {
+    "visual": "Chico con cuaderno y lapicera, concentrado, cartel arriba; a los 2 s corte al mismo chico con peluca y mate",
+    "texto": "POV you ask a Spanish speaker about grammar",
+    "dicho": "la foto. Hmm.",
+    "tipo": "escena",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "El cartel nombra una escena que todo el que estudió vivió, y la peluca con el mate a los 2 s dice que es comedia."
+  },
+  "valor": {
+    "promesa": "Ver al hablante quedarse sin respuesta.",
+    "paga_en": 28,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "alumno anota \"la foto\""
+      },
+      {
+        "t": 2,
+        "que": "peluca y mate: \"hmm\""
+      },
+      {
+        "t": 3,
+        "que": "\"¿no debería ser el foto?, termina en O\""
+      },
+      {
+        "t": 6,
+        "que": "el hablante se ilumina: viene de \"fotografía\""
+      },
+      {
+        "t": 12,
+        "que": "\"pero los otros en O son el\": el hablante enumera, confiado"
+      },
+      {
+        "t": 18.7,
+        "que": "el alumno muestra la palma: \"el mano\""
+      },
+      {
+        "t": 20.8,
+        "que": "\"no, no… la mano\"; se pone a pensar"
+      },
+      {
+        "t": 25,
+        "que": "\"¿por qué es la? No tiene sentido\""
+      },
+      {
+        "t": 28,
+        "que": "remate: no tiene idea, dicho con puteada"
+      }
+    ],
+    "tension": "Si el hablante va a poder explicar la regla; parece que sí a los 8 s, y la trampa de \"mano\" la vuelve a abrir hasta el final.",
+    "motivo": [
+      "risa",
+      "identidad"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo hispanohablante que nunca te supo explicar nada, o al que estudia con vos."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Cartel \"POV\" que explica la escena en inglés desde el cuadro 0; el control con los mismos personajes no tiene ninguno",
+      "Duda de primer nivel (la foto, la mano); el control va con hacer, nacer y satisfacer",
+      "Falsa victoria en el medio: la primera explicación es buena y después cae en la trampa",
+      "Remate claro con una frase hecha y puteada; en el control los últimos 10 s no tienen subtítulo"
+    ],
+    "igual_en_los_normales": [
+      "El control de los verbos usa la misma jugada: alumno con cuaderno, hablante con peluca, mate y termo, y que no sabe explicar",
+      "El mismo actor, en primer plano y con fondo parecido",
+      "El control de España también lleva cartel POV arriba, o sea que el cartel solo no alcanza"
+    ],
+    "formato_en_controles": [
+      false,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "Personaje de la peluca ya conocido por sus seguidores",
+    "La cuenta estaba más alta en enero (base 9,6 mil) que en abril (3,8 mil)",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "el-hablante-no-sabe-explicar",
+    "nombre": "El hablante que no puede explicar su idioma",
+    "jugada": "Un alumno pregunta el porqué de una regla, el hablante contesta confiado, la siguiente pregunta lo hace caer y termina admitiendo que no sabe."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Shares 2x y likes 2,3x, la escena la vivió cualquiera que aprende, y Pancho con mate ya es ese hablante. Además enseña algo sin parecer clase.",
+    "hook_en": "POV: you ask an Argentine what “re” means",
+    "valor": [
+      "\"So re means again?\" \"No. Re lindo: very cute.\"",
+      "\"OK, re loco: very crazy?\" \"¡Re!\", orgulloso",
+      "\"…re what?\" \"Re.\" La cara del alumno cae",
+      "\"But what does it MEAN?\" Pancho ceba otro mate: \"No sé. Re.\""
+    ],
+    "cta_en": "Tag the native speaker who can't explain their own language.",
+    "se_hace_con": "Pancho (marioneta con boca y mate, voz de Tomás) contra selfie IA de alguien que estudia; 20 s como máximo.",
+    "prueba": "Con cartel POV contra sin cartel, el mismo video; mirar retención a los 3 s y shares por vista."
+  },
+  "nota": "D"
+}

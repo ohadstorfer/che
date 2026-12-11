@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type Cheer, cheerFor, CheerUpContext, LessonCheer, makeCheer } from '@/components/lesson-cheer';
@@ -19,7 +19,6 @@ import {
   type ArPack,
   type ArWord,
   type PackItem,
-  buildLongRound,
   buildPackRound,
   decoyWords,
   findPack,
@@ -31,7 +30,7 @@ import {
   WORDS_RETRIES,
 } from '@/lib/argentine';
 import { savePackScore, usePackScores } from '@/lib/argentine-scores';
-import { packOfWord, pickPractice, pickShuffle, saveWordTries } from '@/lib/argentine-words';
+import { artOf, clipsOf, drawWordRound, packOfWord, saveWordTries, takeWordRound } from '@/lib/argentine-words';
 import { useAuth } from '@/lib/auth';
 import { lessonWithUnit } from '@/lib/lesson';
 import { goBack } from '@/lib/nav';
@@ -39,9 +38,10 @@ import type { FinishResult } from '@/lib/round';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { clay, colors, font, pastel } from '@/lib/theme';
 import { finishPathLesson, finishSideRound, unitSlang, unitSlangCourse } from '@/lib/unit-extras';
-import { holdAudio, releaseAudio } from '@/lib/audio';
+import { holdAudio, preloadAudio, releaseAudio } from '@/lib/audio';
 import { success } from '@/lib/haptics';
 import { preloadPackArt } from '@/lib/word-art';
+import { useStudyTime } from '@/lib/study-time';
 
 // ---------------------------------------------------------------------------
 // One play of an Argentine pack (?pack=<slug>). The course's own exercises,
@@ -66,6 +66,8 @@ import { preloadPackArt } from '@/lib/word-art';
 const uniqueWords = (words: ArWord[]) => [...new Map(words.map((w) => [w.id, w])).values()];
 
 export default function ArgentineRound() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('words');
   const { pack: slug, first, all, lesson: lessonId, mode: rawMode, adult: rawAdult } = useLocalSearchParams<{
     pack?: string;
     first?: string;
@@ -77,10 +79,13 @@ export default function ArgentineRound() {
   }>();
   const pack = slug ? findPack(slug) : null;
   const mode = rawMode === 'practice' || rawMode === 'shuffle' ? rawMode : null;
-  /** The words a practice or a shuffle drew; their packs give the wrong answers. */
-  const [drawn, setDrawn] = useState<ArWord[] | null>(null);
   const scores = usePackScores();
   const adult = rawAdult === '1';
+  // A practice or a shuffle is drawn before the first frame — mostly by the
+  // Words tab, ahead of the tap — so the round opens on its first card.
+  const [firstDraw] = useState(() => (mode ? takeWordRound(mode, scores, adult) : null));
+  /** The words a practice or a shuffle drew; their packs give the wrong answers. */
+  const [drawn, setDrawn] = useState<ArWord[] | null>(firstDraw?.words ?? null);
   /** Each word's first try this round, saved at the end. */
   const wordTries = useRef<{ id: string; right: boolean }[]>([]);
   /** The unit's slang class, once its unit is known; null if it has none. */
@@ -94,19 +99,24 @@ export default function ArgentineRound() {
   const { profile } = useAuth();
   const userId = profile?.id;
 
-  const [queue, setQueue] = useState<PackItem[] | null>(null);
+  const [queue, setQueue] = useState<PackItem[] | null>(firstDraw?.queue ?? null);
   // Load the round's pictures while the opener is up, before the first card.
   useEffect(() => {
-    if (!queue) return;
-    preloadPackArt(
-      queue.flatMap((it) => {
-        if (it.kind === 'intro') return [it.word.es];
-        if (it.item.mode === 'picture_pick') return [it.item.form.form, ...(it.item.decoys ?? []).map((d) => d.form)];
-        return [];
-      }),
-    );
+    if (queue) preloadPackArt(queue.flatMap(artOf));
   }, [queue]);
   const [index, setIndex] = useState(0);
+  // The clips of the screen she is on and the two after it, ahead of the
+  // press (the course's way, practice.tsx); then the rest of the round, once.
+  useEffect(() => {
+    if (!queue) return;
+    for (const it of queue.slice(index, index + 3)) for (const clip of clipsOf(it)) void preloadAudio(clip);
+  }, [queue, index]);
+  const warmedAll = useRef(false);
+  useEffect(() => {
+    if (!queue || index < 1 || warmedAll.current) return;
+    warmedAll.current = true;
+    for (const it of queue) for (const clip of clipsOf(it)) void preloadAudio(clip);
+  }, [queue, index]);
   /** A Words round's end, the course's way: perfect screen, lesson end, streak. */
   const [over, setOver] = useState<{ result: FinishResult | null; stats: RoundStatsData } | null>(null);
   const [perfectSeen, setPerfectSeen] = useState(false);
@@ -196,22 +206,16 @@ export default function ArgentineRound() {
     };
   }, [pack, userId, first, all]);
 
-  // A practice or a shuffle draws its words once, on the scores the tab showed.
-  const drew = useRef(false);
+  // Drawn above when it could be; otherwise once her stats are read, on the
+  // scores the tab showed.
+  const drew = useRef(!!firstDraw);
   useEffect(() => {
     if (!mode || drew.current) return;
     drew.current = true;
-    void (async () => {
-      if (mode === 'practice') {
-        const words = await pickPractice(scores, adult);
-        setDrawn(words);
-        setQueue(buildLongRound([], words));
-      } else {
-        const { words, fresh } = await pickShuffle(scores, adult);
-        setDrawn(words);
-        setQueue(buildLongRound(words.filter((w) => fresh.has(w.id)), words.filter((w) => !fresh.has(w.id))));
-      }
-    })();
+    void drawWordRound(mode, scores, adult).then(({ words, queue: q }) => {
+      setDrawn(words);
+      setQueue(q);
+    });
   }, [mode, scores, adult]);
 
   if (lessonId) {
@@ -247,7 +251,9 @@ export default function ArgentineRound() {
     );
   }
 
-  if (!queue) return <SafeAreaView style={styles.safe} />;
+  // Still loading: the round's own frame, so the screen it opens into is
+  // already the right one, and only after a beat a sign that it is working.
+  if (!queue) return <RoundLoading onClose={() => goBack(lessonId ? '/home' : '/words')} />;
 
   if (queue.length === 0 && mode) {
     return (
@@ -439,6 +445,37 @@ export default function ArgentineRound() {
   );
 }
 
+/** Past this, a round still loading says so; before it, the frame alone. */
+const LOADING_SHOWN_MS = 400;
+
+function RoundLoading({ onClose }: { onClose: () => void }) {
+  const [slow, setSlow] = useState(false);
+  const fade = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSlow(true);
+      Animated.timing(fade, { toValue: 1, duration: 200, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    }, LOADING_SHOWN_MS);
+    return () => clearTimeout(t);
+  }, [fade]);
+  return (
+    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <View style={styles.header}>
+        <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close">
+          <Ionicons name="close" size={26} color={colors.muted} />
+        </Pressable>
+        <View style={styles.progressTrack} />
+        <View style={styles.counterSpace} />
+      </View>
+      {slow ? (
+        <Animated.View style={[styles.center, { opacity: fade }]} accessibilityLabel="Loading">
+          <ActivityIndicator color={colors.muted} />
+        </Animated.View>
+      ) : null}
+    </SafeAreaView>
+  );
+}
+
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   opening: { backgroundColor: pastel.butter },
@@ -462,6 +499,7 @@ const styles = StyleSheet.create({
   },
   progressFill: { height: '100%', borderRadius: 99, backgroundColor: colors.progress },
   counter: { ...font.body[800], fontSize: 13, color: colors.muted, minWidth: 40, textAlign: 'right' },
+  counterSpace: { minWidth: 40 },
   center: {
     flex: 1,
     alignItems: 'center',

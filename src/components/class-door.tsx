@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { POSE, pop } from '@/components/mascot';
+import { pop } from '@/components/mascot';
 import { Button } from '@/components/ui';
 import { clay, colors, font, radius } from '@/lib/theme';
 
@@ -24,6 +24,12 @@ import { clay, colors, font, radius } from '@/lib/theme';
 /** How long the middle stays empty before the wait is admitted to. */
 export const SLOW_MS = 1000;
 
+/** Pancho, thinking, cut out of his clip: an animated picture and not a video,
+ *  because a video takes over the phone's audio session (lib/audio.ts) just as
+ *  the class's first recording is about to play. */
+const THINKING = require('@/assets/images/capybara/pancho-thinking.webp');
+const THINKING_STILL = require('@/assets/images/capybara/pancho-thinking-still.webp');
+
 /** The middle of the frame: empty, then Pancho once the wait has gone on. */
 export function ClassWait({ line = 'Getting your class ready…' }: { line?: string }) {
   const reduced = useReducedMotion();
@@ -36,7 +42,7 @@ export function ClassWait({ line = 'Getting your class ready…' }: { line?: str
     <View style={styles.wait} accessibilityRole="progressbar" accessibilityLabel={line}>
       {slow ? (
         <Animated.View entering={pop(0, reduced)} style={styles.slow}>
-          <Image source={POSE.sip} style={styles.figure} contentFit="contain" />
+          <Image source={reduced ? THINKING_STILL : THINKING} style={styles.figure} contentFit="contain" accessible={false} />
           <Text style={styles.line}>{line}</Text>
         </Animated.View>
       ) : null}
@@ -87,6 +93,6 @@ const styles = StyleSheet.create({
   footer: { padding: 20, paddingTop: 12, gap: 10 },
   wait: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   slow: { alignItems: 'center', gap: 14 },
-  figure: { width: 132, height: 132 },
+  figure: { width: 88, height: 170 },
   line: { ...font.body[600], fontSize: 15, color: colors.muted, textAlign: 'center' },
 });

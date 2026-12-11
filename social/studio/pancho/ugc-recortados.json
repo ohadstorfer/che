@@ -1,0 +1,734 @@
+[
+ {
+  "id": "r-el-chiste-llega-tarde",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «piensa, sonríe, se tapa la boca»"
+  },
+  "nombre": "El chiste llega tarde",
+  "en_una": "Un cronómetro mide cuánto tarda un chiste en caerte en otro idioma; la cara pasa sola de «¿qué?» a la carcajada.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "El arco entero ya está en el clip: piensa, sonríe, se tapa la boca. Sólo hay que cronometrarlo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Mira para arriba, pensando; cronómetro 0,0 s corriendo",
+   "texto": "He told the joke three seconds ago."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cronómetro corriendo arriba",
+    "texto": "He told the joke three seconds ago.",
+    "ugc": "ojos-arriba-risa"
+   },
+   {
+    "t": 1.4,
+    "que": "Se congela en 1,4: está traduciendo",
+    "texto": "1.4 s — translating…",
+    "ugc": "ojos-arriba-risa"
+   },
+   {
+    "t": 3,
+    "que": "Mano a la boca, campanita",
+    "texto": "3.0 s — there it is.",
+    "ugc": "ojos-arriba-risa"
+   },
+   {
+    "t": 4.6,
+    "que": "Fondo liso; debajo, chico: ¿Qué hace una abeja en el gimnasio?",
+    "texto": "What does a bee do at the gym?"
+   },
+   {
+    "t": 7,
+    "que": "Un segundo mudo, cae la respuesta",
+    "texto": "“¡ZUM-BA!”"
+   },
+   {
+    "t": 9,
+    "que": "Vuelve la cara desde el segundo 0: ahora te reís con ella",
+    "texto": "Your turn. Time yourself.",
+    "ugc": "ojos-arriba-risa"
+   }
+  ],
+  "variantes": [
+   "The exact second a joke lands in your second language.",
+   "Everyone laughed. You’re at 2 seconds."
+  ],
+  "episodios": [
+   "Un chiste malo por video, cada vez más lento",
+   "El chiste que no cae nunca: 00:47"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": "Tic-tac y campanita",
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-lo-perdi-en-seguridad",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «llora contra la almohada»"
+  },
+  "nombre": "Lo perdió en seguridad",
+  "en_una": "Parece una despedida en el aeropuerto: la historia es triste hasta que ves que el que se quedó es un frasco de dulce de leche.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "El llanto es exagerado a propósito y la primera lectura es siempre una persona.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Llora contra la almohada",
+   "texto": "POV: you lost him at airport security."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sin música",
+    "texto": "POV: you lost him at airport security.",
+    "ugc": "llora-almohada"
+   },
+   {
+    "t": 3,
+    "que": "Gente de espaldas en el aeropuerto",
+    "texto": "You’d only just met. He was all yours.",
+    "broll": 32654550
+   },
+   {
+    "t": 6,
+    "que": "Pasillo vacío",
+    "texto": "A man in gloves said: “He can’t come.”",
+    "broll": 32473991
+   },
+   {
+    "t": 9,
+    "que": "Galletitas con dulce de leche: corte seco",
+    "texto": "450 grams. Dulce de leche.",
+    "broll": 34521332
+   },
+   {
+    "t": 12,
+    "que": "Vuelve el llanto, mudo",
+    "texto": "They said he was a liquid.",
+    "ugc": "llora-almohada"
+   }
+  ],
+  "variantes": [
+   "They took him away at security. You cried in public.",
+   "He didn’t make it past the X-ray."
+  ],
+  "episodios": [
+   "El mate «sospechoso» en la valija",
+   "Los alfajores que no llegaron a la oficina"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Los untables de más de 100 ml no pasan en el equipaje de mano (regla de líquidos).",
+   "El lugar del aeropuerto no se presenta como Ezeiza: es genérico."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-sigue-llorando-el-90",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «rímel corrido de noche»"
+  },
+  "nombre": "Todavía llorás la final del 90",
+  "en_una": "Un llanto de noche frente a una pantalla y una cuenta que no cierra: llorás una final que se jugó antes de que nacieras.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "La luz azul ya parece la de un televisor.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Rímel corrido, luz azul de pantalla",
+   "texto": "You’re crying over a game you weren’t alive for."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Rumor de tribuna, lejos",
+    "texto": "You’re crying over a game you weren’t alive for.",
+    "ugc": "llora-rimel"
+   },
+   {
+    "t": 3,
+    "que": "Estadio vacío",
+    "texto": "Argentina lost it 1–0. Minute 85. A penalty.",
+    "broll": 37099690
+   },
+   {
+    "t": 6.5,
+    "que": "Camiseta en el pasto",
+    "texto": "It was July 8, 1990.",
+    "broll": 34522630
+   },
+   {
+    "t": 9,
+    "que": "Vuelve la cara",
+    "texto": "You were born in 1998.",
+    "ugc": "llora-rimel"
+   },
+   {
+    "t": 11.5,
+    "que": "Negro",
+    "texto": "Your boyfriend’s dog is named Goyco. After the goalkeeper."
+   }
+  ],
+  "variantes": [
+   "You inherited a heartbreak from 1990.",
+   "His grandfather cried. His dad cried. Your turn."
+  ],
+  "episodios": [
+   "El gol con la mano, explicado por la suegra",
+   "2014: no se habla"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Alemania 1–0 Argentina, Roma, 8/7/1990, penal de Brehme a los 85."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-dale-dale-dale",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «en el auto, mano en la frente»"
+  },
+  "nombre": "Dale, dale, dale",
+  "en_una": "Un desconocido te ayuda a estacionar diciendo «dale»; la cuenta de «dales» sube y el auto termina en Uruguay.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "El cansancio en el auto hace creíble que hace media hora que maniobrás.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll-voz"
+  ],
+  "hook": {
+   "visual": "En el auto, mano en la frente; contador DALE: 1",
+   "texto": "A stranger is helping you park. “Dale, dale.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "DALE: 2",
+    "texto": "A stranger is helping you park. “Dale, dale.”",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 3,
+    "que": "Espejo retrovisor; suena «dale» tres veces; DALE: 5",
+    "texto": "Dale = go on. “Dale.”",
+    "broll": 32936662
+   },
+   {
+    "t": 6,
+    "que": "La cara; DALE: 11",
+    "texto": "There’s room for a truck. “Dale, dale.”",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 8.6,
+    "que": "Ruta vacía, montañas; DALE: 46",
+    "texto": "“Dale… dale…”",
+    "broll": 29346773
+   },
+   {
+    "t": 11,
+    "que": "Mapa: el autito ya cruzó el río; DALE: 212",
+    "texto": "You are now parked in Uruguay."
+   }
+  ],
+  "variantes": [
+   "He said “dale” eleven times. How far is dale?",
+   "Argentina’s parking sensor is a man saying “dale.”"
+  ],
+  "episodios": [
+   "«Ahí está» y no estaba",
+   "«Más o menos» en diez situaciones"
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Audio de «dale» en la app."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-aplauso-del-avion",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «se tapa la cara»"
+  },
+  "nombre": "Aplaudiste sola",
+  "en_una": "Vergüenza de un segundo: aplaudiste sola al aterrizar, y entonces aplaude el avión entero.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "La mano en la cara dice «trágame tierra»; el sonido la da vuelta.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Se tapa la cara con la mano",
+   "texto": "You clapped when the plane landed. Alone."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Un solo aplauso, después silencio",
+    "texto": "You clapped when the plane landed. Alone.",
+    "ugc": "verguenza"
+   },
+   {
+    "t": 3,
+    "que": "Ala del avión de noche, silencio largo",
+    "texto": "One second. Two seconds.",
+    "broll": 17804140
+   },
+   {
+    "t": 5.6,
+    "que": "Estalla un aplauso de avión entero",
+    "texto": "Then everyone.",
+    "broll": 13830214
+   },
+   {
+    "t": 8,
+    "que": "Luces de Buenos Aires o genéricas desde arriba",
+    "texto": "Flight to Buenos Aires. You’re one of them now.",
+    "broll": 11093235
+   }
+  ],
+  "variantes": [
+   "Row 23 started it. It was you.",
+   "There are flights where people clap. Find yours."
+  ],
+  "episodios": [
+   "Cantar el feliz cumpleaños a un desconocido en un bar",
+   "Aplaudir hasta que aparece la mamá de un nene perdido en la playa"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": "Todo el chiste es de sonido: un aplauso, silencio, aplauso entero (efecto libre)",
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Que en muchos vuelos a la Argentina se aplaude: decirlo como «hay vuelos donde»."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-suena-a-lluvia",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «cierra los ojos»"
+  },
+  "nombre": "Suena a lluvia",
+  "en_una": "Cerrá los ojos: tres palabras que en la Argentina suenan a lo que son, porque la ll suena «sh».",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "Ella cierra los ojos justo; el video se escucha más de lo que se ve.",
+  "que_se_pierde": null,
+  "sirve": "baja",
+  "kit": [
+   "ugc-demo",
+   "broll-voz"
+  ],
+  "hook": {
+   "visual": "Cierra los ojos y sonríe, luz tibia",
+   "texto": "It’s not “YOO-via.” Here, rain is “SHOO-via.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Suena «lluvia», bajito, dos veces",
+    "texto": "It’s not “YOO-via.” Here, rain is “SHOO-via.”",
+    "ugc": "cierra-los-ojos"
+   },
+   {
+    "t": 3.4,
+    "que": "Gotas en la ventana; la palabra sobre la lluvia",
+    "texto": "lluvia — “SHOO-via”",
+    "broll": 30754105
+   },
+   {
+    "t": 6.4,
+    "que": "Olas; «playa»",
+    "texto": "playa — beach",
+    "broll": 36724353
+   },
+   {
+    "t": 9.2,
+    "que": "Calle mojada de noche; «calle»",
+    "texto": "calle — street, after rain",
+    "broll": 19327271
+   },
+   {
+    "t": 12,
+    "que": "Vuelve ella; suena lluvia sola",
+    "texto": "The Río de la Plata says it like this.",
+    "ugc": "cierra-los-ojos"
+   }
+  ],
+  "variantes": [
+   "This word sounds like what it means. Only in one country.",
+   "Say “shhh.” You just started speaking Argentine."
+  ],
+  "episodios": [
+   "ella / yo / ayer",
+   "Palabras que suenan a enojo y son cariño"
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": "Lluvia real muy bajo y los audios de la app",
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Audios de «lluvia», «playa» y «calle» en la app, con sh."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-mate-sorbo-cuarenta",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «mueca en el tren + sonrisa cómplice»"
+  },
+  "nombre": "Primer sorbo, sorbo cuarenta",
+  "en_una": "La misma chica, dos caras: la mueca del primer mate y la sonrisa del número cuarenta.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "Son dos clips de la misma persona: el cambio se ve sin explicarlo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Mueca fuerte; SIP 1",
+   "texto": "First sip of mate."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "SIP 1, sin más texto",
+    "texto": "First sip of mate.",
+    "ugc": "tren"
+   },
+   {
+    "t": 2,
+    "que": "Mate humeante",
+    "texto": "It’s hot grass. Why is it hot grass?",
+    "broll": 34329184
+   },
+   {
+    "t": 4.6,
+    "que": "SIP 2, la misma mueca",
+    "texto": "Sip 2. Polite.",
+    "ugc": "tren"
+   },
+   {
+    "t": 6.4,
+    "que": "Mano cebando",
+    "texto": "Sip 19. Nobody’s left. Nobody’s leaving.",
+    "broll": 34310870
+   },
+   {
+    "t": 9,
+    "que": "Sonrisa cómplice, SIP 40",
+    "texto": "Sip 40.",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 11,
+    "que": "Termo vacío o mate en la mano",
+    "texto": "Sip 41. “You’ve had it for ten minutes. It’s not a microphone.”",
+    "broll": 17913958
+   }
+  ],
+  "variantes": [
+   "Day 1 in Argentina. Day 40 in Argentina.",
+   "Give it 40 sips."
+  ],
+  "episodios": [
+   "Fernet: vaso 1, vaso 3",
+   "El saludo con beso: día 1, día 40"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-la-una-am-un-kilo",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «ojos enormes y mano en la boca»"
+  },
+  "nombre": "Un kilo de helado a la una",
+  "en_una": "A la una de la mañana suena el timbre y es un kilo de helado; la mano va a la boca sola.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "El clip va de los ojos enormes a la mano en la boca: miedo primero, felicidad después.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Ojos enormes; reloj 1:07 AM; suena un timbre",
+   "texto": "1:07 AM. Someone’s at your door."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Timbre",
+    "texto": "1:07 AM. Someone’s at your door.",
+    "ugc": "boca-tapada"
+   },
+   {
+    "t": 3,
+    "que": "Puerta de edificio, noche",
+    "texto": "You live alone. You’re not expecting anyone.",
+    "broll": 31679786
+   },
+   {
+    "t": 5.6,
+    "que": "Helado: corte seco y alegre",
+    "texto": "It’s one kilo of ice cream.",
+    "broll": 12662121
+   },
+   {
+    "t": 8,
+    "que": "Mano a la boca",
+    "texto": "Four flavors. Delivered. At 1 AM.",
+    "ugc": "boca-tapada"
+   },
+   {
+    "t": 10.4,
+    "que": "Balcones de noche",
+    "texto": "One spoon.",
+    "broll": 35153704
+   }
+  ],
+  "variantes": [
+   "In Buenos Aires the 1 AM doorbell is ice cream.",
+   "You can order this by the kilo. At midnight. On a Tuesday."
+  ],
+  "episodios": [
+   "Los cuatro gustos que decide la familia",
+   "El cuarto kilo «para uno»"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "31679786 es genérico: no decir que es Buenos Aires sobre ese clip."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-escuchado-en-buenos-aires",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «se tapa la risa (ya está recortado)»"
+  },
+  "nombre": "Sólo te reís si entendiste",
+  "en_una": "Ella, recortada, se ríe delante de tres lugares; en cada uno cae una frase que sólo da risa si la entendés.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "La risa llega antes que la traducción: querés saber de qué se ríe.",
+  "que_se_pierde": null,
+  "sirve": "media",
+  "kit": [
+   "ugc-fondo",
+   "broll"
+  ],
+  "hook": {
+   "visual": "Recortada sobre el Obelisco de noche, se tapa la risa",
+   "texto": "“Is it far?” “To happiness, yes.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Risa, sin explicación",
+    "texto": "“Is it far?” “To happiness, yes.”",
+    "ugc": "se-rie",
+    "broll": 26543071
+   },
+   {
+    "t": 3,
+    "que": "Kiosco",
+    "texto": "“¿Tenés cambio?” “De vida, no.”",
+    "ugc": "se-rie",
+    "broll": 31855003
+   },
+   {
+    "t": 5.6,
+    "que": "Cae la traducción",
+    "texto": "“Got change?” “In my life? No.”",
+    "ugc": "se-rie",
+    "broll": 31855003
+   },
+   {
+    "t": 8.4,
+    "que": "Colectivo en avenida; debajo, chico: ¿está libre?",
+    "texto": "“Excuse me, is this seat free?”",
+    "ugc": "se-rie",
+    "broll": 34636823
+   },
+   {
+    "t": 11,
+    "que": "Cae el remate",
+    "texto": "“Free? It’s been divorced two years.”",
+    "ugc": "se-rie",
+    "broll": 34636823
+   },
+   {
+    "t": 13.6,
+    "que": "Ella sola; loop",
+    "texto": "Which one got you? Comment 1 or 2.",
+    "ugc": "se-rie",
+    "broll": 26543071
+   }
+  ],
+  "variantes": [
+   "You only laugh at this if you speak Argentine.",
+   "Three jokes. The subtitles come late on purpose."
+  ],
+  "episodios": [
+   "En la heladería",
+   "En el ascensor con el vecino",
+   "En la farmacia"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": "Ambiente de calle; nada de risas grabadas",
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Los diálogos son inventados: no decir «escuchado de verdad».",
+   "26543071, 34636823 son Argentina; 31855003 es genérico."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ },
+ {
+  "id": "r-adivina-que-escucho",
+  "es": "reel",
+  "de": {
+   "tipo": "ugc",
+   "ref": "el clip recortado «con auriculares»"
+  },
+  "nombre": "¿Qué escuchó?",
+  "en_una": "Le ves la cara antes de oír el audio: elegís entre tres cosas y después suena.",
+  "original": "Nace de lo que hace la cara en el clip, no de un posteo.",
+  "sobrevive": "La reacción con auriculares va de la boca abierta a la risa: abre la pregunta sola.",
+  "que_se_pierde": null,
+  "sirve": "media",
+  "kit": [
+   "ugc-demo",
+   "broll-voz"
+  ],
+  "hook": {
+   "visual": "Auriculares, boca abierta",
+   "texto": "Watch this face. What did the voice note say?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mudo",
+    "texto": "Watch this face. What did the voice note say?",
+    "ugc": "auriculares"
+   },
+   {
+    "t": 3,
+    "que": "Tres opciones quietas; cuenta 3, 2, 1",
+    "texto": "A. Bad news   B. A date   C. “I’m outside”"
+   },
+   {
+    "t": 6.4,
+    "que": "Suena el audio real de la app, sin subtítulo",
+    "texto": "▶ 0:02",
+    "ugc": "auriculares"
+   },
+   {
+    "t": 9,
+    "que": "Cae la traducción",
+    "texto": "“Estoy acá abajo.” — I’m downstairs. Right now.",
+    "ugc": "auriculares"
+   },
+   {
+    "t": 11.4,
+    "que": "Vuelve al segundo 0: ahora la cara tiene sentido",
+    "texto": "It was C. You’re in pajamas.",
+    "ugc": "auriculares"
+   }
+  ],
+  "variantes": [
+   "A, B or C? Her face already told you.",
+   "Guess the voice note from the face. You get one try."
+  ],
+  "episodios": [
+   "«Tenemos que hablar»",
+   "«No sabés lo que me pasó»",
+   "«Dale, te quiero, chau»"
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "costo": 0,
+  "sonido": null,
+  "cta": "Ninguno en pantalla; en el posteo, una línea",
+  "verificar": [
+   "Que «Estoy acá abajo» o una frase parecida tenga audio en la app; si no, usar una que lo tenga."
+  ],
+  "prueba": "Contra los UGC que ya publicamos: % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6)."
+ }
+]

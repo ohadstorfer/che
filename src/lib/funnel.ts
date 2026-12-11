@@ -19,6 +19,8 @@ export type FunnelEvent =
   | 'paywall_closed'
   | 'winback_shown'
   | 'winback_declined'
+  | 'downsell_shown'
+  | 'downsell_declined'
   | 'checkout_started'
   | 'checkout_ended'
   | 'restore'

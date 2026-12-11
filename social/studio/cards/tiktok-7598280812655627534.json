@@ -1,0 +1,111 @@
+{
+  "key": "tiktok-7598280812655627534",
+  "resumen": "Un gringo pregunta por qué es “el tema” y “el problema”; una señora argentina (él con peluca rubia, mate y termo) inventa una regla, y cada palabra nueva la rompe.",
+  "hook": {
+    "visual": "Él con un libro y una lapicera, ceño fruncido; a los 2 s corta a la señora de peluca rubia con mate",
+    "texto": "wait ‘el’ tema",
+    "dicho": null,
+    "tipo": "curiosidad",
+    "concreto": 4,
+    "promesa_en": 3,
+    "por_que_frena": "Es la duda exacta de cualquiera que estudia español, y enseguida aparece un personaje ridículo."
+  },
+  "valor": {
+    "promesa": "Entender por qué es “el” problema",
+    "paga_en": 34.4,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "“wait ‘el’ tema”, “‘el’ sistema ‘el’ problema?”"
+      },
+      {
+        "t": 4.5,
+        "que": "“why is it not ‘La’”"
+      },
+      {
+        "t": 6,
+        "que": "La señora da la regla: las palabras que terminan con “ma”…"
+      },
+      {
+        "t": 10.6,
+        "que": "“oh weird”: él la aplica, “voy a hacer ‘el’ cama”"
+      },
+      {
+        "t": 15.9,
+        "que": "“ahí sí sería ‘La’ cama”"
+      },
+      {
+        "t": 21.2,
+        "que": "Otra regla: otras que terminan con “ma” son femeninas"
+      },
+      {
+        "t": 26.5,
+        "que": "Él: “crema”, “coma”"
+      },
+      {
+        "t": 29.1,
+        "que": "“no no”, “ahí es ‘el’ clima”"
+      },
+      {
+        "t": 34.4,
+        "que": "La señora se rinde: “qué sé yo je je”"
+      }
+    ],
+    "tension": "Cada vez que parece haber regla, otra palabra la rompe; no se resuelve nunca y el cierre es que la nativa tampoco sabe.",
+    "motivo": [
+      "identidad",
+      "risa"
+    ],
+    "a_quien_se_lo_mandas": "A tu pareja o amigo argentino que te corrige y no sabe explicar por qué."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Una duda real y concreta del que aprende, con ejemplos que podés repetir",
+      "Diálogo de dos personajes que se repite y escala cinco veces",
+      "Chiste para los dos lados: el que aprende y el nativo que nunca se lo preguntó",
+      "Dura 35 s; los controles 15 y 17"
+    ],
+    "igual_en_los_normales": [
+      "Mismo actor, humor de gringo que vive entre dos idiomas",
+      "Plano fijo, celular, sin producción",
+      "Argentina y el mate también están en el control de frases con traducción falsa"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Personaje de la señora con peluca que puede ser conocido de otros videos",
+    "Le sirve a todo hispanohablante, no solo a Argentina",
+    "El control más parecido (frases argentinas) es de dos meses antes",
+    "Suerte"
+  ],
+  "formato": {
+    "slug": "la-regla-se-rompe",
+    "nombre": "La regla que se rompe sola",
+    "jugada": "El que aprende pregunta por qué, el nativo da una regla muy seguro, y cada ejemplo nuevo la rompe hasta que el nativo se rinde."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Dos personajes en diálogo es lo que ya hacemos con versus, la duda es de todos los que estudian y hay una persona clara a quien mandárselo (mandados 2,86 y “me gusta” 2,77 veces lo normal). Ninguno de los dos controles usa esta jugada. Los ejemplos son gramática, no copia: escribir los nuestros.",
+    "hook_en": "“Why is it EL problema and not LA problema?”",
+    "valor": [
+      "Pancho gringo pregunta en el cuadro 0, con EL en rojo",
+      "Pancho porteño con mate, segurísimo: “Las que terminan en -ma van con el”",
+      "“¿El cama?” — “No, la cama.” “¿La clima?” — “No, el clima.”",
+      "Se rinde: “Qué sé yo, es así”; última placa con los dos grupos: el tema, el problema, el clima / la cama, la crema, la goma"
+    ],
+    "cta_en": "Send this to the Argentine who can’t explain it either.",
+    "se_hace_con": "versus (dos Panchos con voz y mate)",
+    "prueba": "Abrir con la pregunta frente a abrir con el nativo ya dando la regla; mirar cuántos pasan del segundo 3."
+  },
+  "nota": "D"
+}

@@ -3,9 +3,11 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Image } from 'expo-image';
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -14,6 +16,7 @@ import {
   type ImageSourcePropType,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
@@ -35,17 +38,19 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { ExerciseFrame, GentleContext, TightContext, type Verdict } from '@/components/exercise-frame';
+import { AnswerAreaContext, ExerciseFrame, GentleContext, TightContext, TileHeldContext, type Verdict } from '@/components/exercise-frame';
 import { CheerUpContext } from '@/components/lesson-cheer';
-import { WrongAnswerActions } from '@/components/wrong-answer-actions';
+import { useWrongAnswerActions } from '@/components/wrong-answer-actions';
 import { Panel } from '@/components/ui';
 import { type Anchor, WordPopover, measureAnchor } from '@/components/word-popover';
 import { tap, warn } from '@/lib/haptics';
 import { answerFeedback } from '@/lib/sfx';
 import { playAudio, stopAudio, type AudioFailure } from '@/lib/audio';
+import { type AnswerDiff, clauseEnglish, diffAnswer, diffSentence } from '@/lib/answer-diff';
 import { clausesOf } from '@/lib/course-rules/shape';
 import { isSlang } from '@/lib/course-rules/vocabulary';
 import {
+  answerWords,
   builtAnswerMatches,
   clauseOf,
   gapOptions,
@@ -86,6 +91,7 @@ import type { Form, Sentence, Tip } from '@/lib/types';
 import { WORD_ART_CACHE, courseArt, markArtShown, packArt, pickCardArt } from '@/lib/word-art';
 import { articleOf } from '@/lib/article';
 import { FitText } from '@/components/fit-text';
+import { cut, fitSheet, sized } from '@/lib/fit';
 
 // ---------------------------------------------------------------------------
 // The exercises a round is played through — every screen the practice queue
@@ -139,11 +145,12 @@ function Frame({
   const item = useContext(ItemContext);
   const ladder = useContext(LadderContext);
   const wrong = props.verdict && !props.verdict.correct;
+  const actions = useWrongAnswerActions(item, answer ?? '');
   return (
     <ExerciseFrame
       {...props}
       badge={item ? badgeFor(item, ladder) : undefined}
-      actions={wrong && item && answer ? <WrongAnswerActions item={item} answer={answer} /> : undefined}
+      actions={wrong ? actions : undefined}
     />
   );
 }
@@ -411,6 +418,26 @@ function WordPicture({ form, art, onDone }: { form: Form; art: ImageSourcePropTy
 // ---------------------------------------------------------------------------
 function TipCard({ tip, onDone }: { tip: Tip; onDone: () => void }) {
   const steps = useMemo(() => tipSteps(tip.body_md), [tip.body_md]);
+  // The Spanish in a tip opens the same meaning bubble a sentence's words do.
+  const lexicon = useContext(LexiconContext);
+  const byWord = useMemo(() => {
+    const m = new Map<string, Form>();
+    lexicon?.forEach((f) => {
+      const k = wordKey(f.form);
+      if (k && !m.has(k)) m.set(k, f);
+    });
+    return m;
+  }, [lexicon]);
+  const words = useWordPopover((id) => lexicon?.get(id));
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const tapWords: TipTap = {
+    find: (w) => byWord.get(wordKey(w)),
+    open: (f, anchor, at) => {
+      setOpenAt(at);
+      words.open(f.id, anchor);
+    },
+    openAt: words.showing ? openAt : null,
+  };
   const [at, setAt] = useState(0);
   const reduced = useReducedMotion();
   const last = at >= steps.length - 1;
@@ -428,26 +455,34 @@ function TipCard({ tip, onDone }: { tip: Tip; onDone: () => void }) {
     setAt(at + 1);
   };
   return (
+    <TipTapContext.Provider value={tapWords}>
     <Frame
-      prompt={`💡 ${tip.title_en}`}
+      prompt={<TipSpanish text={tip.title_en} />}
       verdict={null}
       canCheck
       checkLabel={last ? 'Got it' : 'Next'}
       onCheck={next}
       onContinue={next}>
-      {steps.length > 1 ? (
-        <View style={styles.tipDots} accessibilityLabel={`Part ${at + 1} of ${steps.length}`}>
-          {steps.map((_, i) => (
-            <View key={i} style={[styles.tipDot, i <= at && styles.tipDotOn]} />
-          ))}
+      <View style={styles.tipTop}>
+        <View style={styles.tipTag}>
+          <Text style={styles.tipTagText}>Quick rule</Text>
         </View>
-      ) : null}
+        {steps.length > 1 ? (
+          <View style={styles.tipDots} accessibilityLabel={`Part ${at + 1} of ${steps.length}`}>
+            {steps.map((_, i) => (
+              <View key={i} style={[styles.tipDot, i <= at && styles.tipDotOn]} />
+            ))}
+          </View>
+        ) : null}
+      </View>
       <Animated.View style={[styles.tip, arrive]}>
         {(steps[at] ?? []).map((block, i) => (
           <TipPart key={`${at}-${i}`} block={block} />
         ))}
       </Animated.View>
+      <WordBubble state={words.showing} onClose={words.close} />
     </Frame>
+    </TipTapContext.Provider>
   );
 }
 
@@ -462,7 +497,7 @@ function TipPart({ block }: { block: TipBlock }) {
         <View style={[styles.tipSticker, styles.tipExamples]}>
           {block.lines.map((line, i) => (
             <Text key={i} style={[styles.tipRowPad, styles.tipEs, i > 0 && styles.tipRowInk]}>
-              {line}
+              <TipSpanish text={line} />
             </Text>
           ))}
         </View>
@@ -472,7 +507,9 @@ function TipPart({ block }: { block: TipBlock }) {
         <View style={styles.tipSticker}>
           {block.rows.map((row, i) => (
             <View key={i} style={[styles.tipRowPad, i > 0 && styles.tipRowInk]}>
-              <Text style={styles.tipEs}>{row.es}</Text>
+              <Text style={styles.tipEs}>
+                <TipSpanish text={row.es} />
+              </Text>
               {row.en ? <Text style={styles.tipEn}>{row.en}</Text> : null}
             </View>
           ))}
@@ -540,10 +577,86 @@ function tipCell(cell: string): React.ReactNode[] {
 /** `**bold**` and `*italic*` as nested Text; everything else as written. */
 function tipInline(spans: TipSpan[]): React.ReactNode[] {
   return spans.map((span, i) => {
-    if (span.kind === 'strong') return <Text key={i} style={styles.tipStrong}>{span.text}</Text>;
-    if (span.kind === 'em') return <Text key={i} style={styles.tipEm}>{span.text}</Text>;
+    if (span.kind === 'strong') return <TipSpanish key={i} text={span.text} style={styles.tipStrong} />;
+    if (span.kind === 'em') return <TipSpanish key={i} text={span.text} style={styles.tipEm} />;
     return span.text;
   });
+}
+
+/** What a tip needs to open a word: the form a spelling is, and the bubble. */
+type TipTap = {
+  find: (word: string) => Form | undefined;
+  open: (form: Form, anchor: Anchor, at: string) => void;
+  /** Where the open bubble was tapped, so that word, and not every word
+   *  spelled like it, wears a wash until it closes. */
+  openAt: string | null;
+};
+const TipTapContext = createContext<TipTap | null>(null);
+
+/** A word as the lexicon spells it: lower case, its punctuation off. */
+const wordKey = (w: string) =>
+  w
+    .toLocaleLowerCase('es')
+    .replace(/^[¿¡"“«(]+|[.,;:!?…"”»)]+$/g, '')
+    .trim();
+
+/** Longest a phrase in the lexicon runs (todo bien, sobre la hora). */
+const PHRASE_WORDS = 3;
+
+/**
+ * Spanish in a tip, its words tappable for their meaning the way a sentence's
+ * are. A tip's marks hold English too — *it bothers me*, **subjunctive** — so
+ * a stretch counts as Spanish only when most of its words are in the lexicon;
+ * otherwise it is printed as written and promises nothing. A tap is anchored
+ * where the finger landed: these words are runs inside a paragraph, which has
+ * no box of its own to measure.
+ */
+function TipSpanish({ text, style }: { text: string; style?: StyleProp<TextStyle> }) {
+  const tap = useContext(TipTapContext);
+  const self = useId();
+  const parts = text.split(/(\s+)/);
+  const wordAt = parts.map((p, i) => (i % 2 === 0 && wordKey(p) ? i : -1)).filter((i) => i >= 0);
+  const hits = tap ? wordAt.filter((i) => tap.find(parts[i])).length : 0;
+  if (!tap || hits === 0 || hits * 2 < wordAt.length) return <Text style={style}>{text}</Text>;
+
+  const out: React.ReactNode[] = [];
+  for (let w = 0; w < wordAt.length; ) {
+    // The longest run of words the lexicon has as one form, down to one word.
+    let form: Form | undefined;
+    let take = Math.min(PHRASE_WORDS, wordAt.length - w);
+    for (; take > 0; take--) {
+      form = tap.find(wordAt.slice(w, w + take).map((i) => parts[i]).join(' '));
+      if (form) break;
+    }
+    const from = wordAt[w];
+    const to = wordAt[w + Math.max(take, 1) - 1];
+    const said = parts.slice(from, to + 1).join('');
+    if (w > 0) out.push(parts[from - 1]);
+    else if (from > 0) out.push(parts.slice(0, from).join(''));
+    if (form) {
+      const f = form;
+      out.push(
+        <Text
+          key={from}
+          onPress={(e) => {
+            const { pageX, pageY } = e.nativeEvent;
+            tap.open(f, { x: pageX - 24, y: pageY - 16, width: 48, height: 30 }, `${self}:${from}`);
+          }}
+          suppressHighlighting
+          accessibilityRole="button"
+          accessibilityHint="Shows what this word means"
+          style={[styles.tokenPeek, tap.openAt === `${self}:${from}` && styles.tipWordOpen]}>
+          {said}
+        </Text>,
+      );
+    } else {
+      out.push(said);
+    }
+    w += Math.max(take, 1);
+  }
+  const end = wordAt[wordAt.length - 1];
+  if (end < parts.length - 1) out.push(parts.slice(end + 1).join(''));
+  return <Text style={style}>{out}</Text>;
 }
 
 // A clip and whether it is sounding right now. Nothing else on screen moves
@@ -721,9 +834,12 @@ export const WordMetContext = createContext<(() => void) | null>(null);
 
 /** Every capybara is fitted into the same box, so the bubble beside it never
  *  shifts. No sun behind him: he is the figure, a bigger one in its place. */
-const SPEAKER_WIDTH = 104;
-const SPEAKER_HEIGHT = 124;
-const TAIL = 11;
+const SPEAKER_WIDTH = cut(104, 82);
+const SPEAKER_HEIGHT = cut(124, 98);
+/** His width as drawn. A number, not a call: the animation reads it on the UI thread. */
+const SPEAKER_ROOM = sized(SPEAKER_WIDTH);
+/** Shorter on a short screen, whose one-line bubble has less straight edge. */
+const TAIL = cut(11, 8);
 /** The speaking bubble's tail is drawn, so its two slanted sides can carry the bubble's outline. */
 const TAIL_W = TAIL + 4;
 const TAIL_H = TAIL * 2 + 8;
@@ -761,7 +877,7 @@ export function SpeechBubble({
   const shown = useMakeRoom();
   const speakerRoom = useAnimatedStyle(() => ({
     opacity: shown.get(),
-    width: SPEAKER_WIDTH * shown.get(),
+    width: SPEAKER_ROOM * shown.get(),
     marginRight: -12 * (1 - shown.get()),
   }));
   const tailRoom = useAnimatedStyle(() => ({ opacity: shown.get() }));
@@ -782,7 +898,7 @@ export function SpeechBubble({
         <Panel style={styles.bubble}>{children}</Panel>
         {/* After the panel, so it paints over the outline where the two join.
             With no capybara to make room for, it never has to fade. */}
-        <Animated.View style={[styles.speechTail, !bare && tailRoom]} pointerEvents="none">
+        <Animated.View style={[tails.speechTail, !bare && tailRoom]} pointerEvents="none">
           <Svg width={TAIL_W} height={TAIL_H}>
             <SvgPath d={`M ${TAIL_W} 4 L 3 ${TAIL_H / 2} L ${TAIL_W} ${TAIL_H - 4} Z`} fill={pastel.butter} />
             <SvgPath
@@ -806,7 +922,7 @@ export function SpeechBubble({
         <View key={i} style={styles.replyWrap}>
           <Panel style={[styles.bubble, styles.replyBubble]}>{reply}</Panel>
           {/* Drawn like the first speaker's tail, mirrored: its two slanted sides carry the outline. */}
-          <View style={[styles.speechTail, styles.replySpeechTail]} pointerEvents="none">
+          <View style={[tails.speechTail, tails.replySpeechTail]} pointerEvents="none">
             <Svg width={TAIL_W} height={TAIL_H}>
               <SvgPath d={`M 0 4 L ${TAIL_W - 3} ${TAIL_H / 2} L 0 ${TAIL_H - 4} Z`} fill={pastel.lav} />
               <SvgPath
@@ -954,7 +1070,7 @@ function PhraseCard({
  *  He stays when the keyboard is up: the bubble's capybara fades to give
  *  the line his width, but this one is in the title's row and takes no room
  *  the field or the card could use. */
-const TITLE_ART = 116;
+const TITLE_ART = cut(116, 92);
 
 function TitlePancho() {
   const speaker = useSpeaker();
@@ -1226,7 +1342,8 @@ function PicturePick({ item, decoys, onAnswer }: { item: QueueItem; decoys: Form
       onCheck={() =>
         setVerdict({
           correct: chosen === form.id,
-          answer: `${said} — ${meaningOf(form)}`,
+          answer: said,
+          english: meaningOf(form),
           about: form.gloss_note_en ?? undefined,
         })
       }
@@ -1340,7 +1457,8 @@ function Listen({
       onCheck={() =>
         setVerdict({
           correct: chosen === form.id,
-          answer: `${form.form} — ${meaningOf(form)}`,
+          answer: form.form,
+          english: meaningOf(form),
           // Right by ear, she still hasn't seen it written: show her.
           note: chosen === form.id ? `${form.form} — ${meaningOf(form)}` : undefined,
           about: form.gloss_note_en ?? undefined,
@@ -1552,14 +1670,14 @@ function TrueFalse({
 // Tiles are addressed by position, so a repeated word or letter stays
 // independent from its twin.
 // ---------------------------------------------------------------------------
-const TILE_ROW = 58;
+const TILE_ROW = cut(58, 55);
 /** A long sentence deals more tiles than the screen has rows for at full size,
  *  and a bank that runs under the Check button looks finished when it is not.
  *  Past this many, every tile is cut a size smaller — on the line and in the
  *  bank alike, so a word is the same object wherever it sits. Still 44 high:
  *  the smallest thing a thumb hits without aiming. */
-const DENSE_FROM = 9;
-const TILE_ROW_DENSE = 50;
+const DENSE_FROM = cut(9, 7);
+const TILE_ROW_DENSE = cut(50, 49);
 
 // A tapped word travels to where it landed instead of teleporting: the tile
 // under her finger is the same object that appears on the line, so she never
@@ -1646,6 +1764,30 @@ function FlyingTile({ flight, dense, onDone }: { flight: Flight; dense: boolean;
   );
 }
 
+/** A diff's words (or letters) as the tiles they sit on: a tile can hold more
+ *  than one word. A hole inside a tile has nowhere to go and is left out. */
+function tileMarks(placed: string[], diff?: AnswerDiff | null) {
+  const wrong = new Set<number>();
+  const starts = new Map<number, number>();
+  if (!diff) return { wrong, missing: [] };
+  let n = 0;
+  // One word spelled out of letters is compared by its letters.
+  const oneWord = (spans: AnswerDiff['given']) => spans.length > 0 && !spans.some((s) => /\s/.test(s.text));
+  const single = placed.every((t) => [...t].length === 1) && oneWord(diff.given) && oneWord(diff.target);
+  placed.forEach((tile, i) => {
+    starts.set(n, i);
+    const size = single ? 1 : answerWords(tile).length;
+    for (let k = n; k < n + size; k++) if (diff.wrong.includes(k)) wrong.add(i);
+    n += size;
+  });
+  starts.set(n, placed.length);
+  const missing = diff.missing.flatMap((m) => {
+    const at = starts.get(m.at);
+    return at === undefined ? [] : [{ at, text: m.text }];
+  });
+  return { wrong, missing };
+}
+
 export function TileBuilder({
   tiles,
   used,
@@ -1655,6 +1797,7 @@ export function TileBuilder({
   place,
   wellTone,
   capitalize = true,
+  diff,
 }: {
   tiles: string[];
   used: number[];
@@ -1670,10 +1813,26 @@ export function TileBuilder({
   /** Whether the first word on the line takes a capital: not when the line
    *  carries on from words already written before it. */
   capitalize?: boolean;
+  /** A missed answer, set against the right one: its wrong tiles go red where
+   *  they lie, and a word left out gets a hole where it belonged. */
+  diff?: AnswerDiff | null;
 }) {
+  const answerArea = useContext(AnswerAreaContext);
+  const tileHeld = useContext(TileHeldContext);
+  const marks = useMemo(() => tileMarks(used.map((i) => tiles[i]), diff), [used, tiles, diff]);
+  const hole = (at: number) =>
+    marks.missing
+      .filter((m) => m.at === at)
+      .map((m, i) => (
+        <View key={`hole-${at}-${i}`} style={[styles.tile, dense && styles.tileDense, styles.tileHole]}>
+          <Text style={[styles.tileText, dense && styles.tileTextDense, styles.tileHoleText]}>
+            {capitalize && at === 0 && i === 0 ? m.text.charAt(0).toLocaleUpperCase('es') + m.text.slice(1) : m.text}
+          </Text>
+        </View>
+      ));
   const reduced = useReducedMotion();
   const dense = tiles.length >= DENSE_FROM;
-  const row = dense ? TILE_ROW_DENSE : TILE_ROW;
+  const row = sized(dense ? TILE_ROW_DENSE : TILE_ROW);
   const tileStyle = dense ? styles.tileDense : null;
   const textStyle = dense ? styles.tileTextDense : null;
   const rootRef = useRef<View>(null);
@@ -1818,6 +1977,7 @@ export function TileBuilder({
     if (fromBank && position >= 0) return;
     dragged.current = true;
     holding.current = true;
+    if (tileHeld) tileHeld.current = true;
     const mine = ++seq.current;
     rectOf(position < 0 ? `b${i}` : `t${i}`, (origin) => {
       // Let go (or superseded) before the measurement came back: starting the
@@ -1875,6 +2035,7 @@ export function TileBuilder({
     const done = () => {
       if (stale()) return;
       dragged.current = false;
+      if (tileHeld) tileHeld.current = false;
       dragRef.current = null;
       originSV.set(null);
       overSV.set(-2);
@@ -1978,6 +2139,7 @@ export function TileBuilder({
       seq.current += 1;
       holding.current = false;
       dragged.current = false;
+      if (tileHeld) tileHeld.current = false;
       dragRef.current = null;
       originSV.set(null);
       overSV.set(-2);
@@ -2003,7 +2165,10 @@ export function TileBuilder({
   const well = !!place;
   const line = (
       <View
-        ref={hold('area')}
+        ref={(node) => {
+          hold('area')(node);
+          if (answerArea) answerArea.current = node;
+        }}
         style={
           well
             ? [
@@ -2027,14 +2192,17 @@ export function TileBuilder({
           {used.length === 0 && !ruled && !well ? (
             <Text style={styles.answerPlaceholder}>tap the tiles…</Text>
           ) : null}
-          {used.map((tileIndex) => {
+          {used.map((tileIndex, position) => {
             const key = `t${tileIndex}`;
+            const bad = marks.wrong.has(position);
             // While its word is in the air — thrown by a tap, or carried by a
             // finger — the slot holds the space, empty.
             const flying =
               pending?.slot === key || flight?.hide === key || drag?.tile === tileIndex;
             return (
-              <GestureDetector key={tileIndex} gesture={gestures.line[tileIndex]}>
+              <Fragment key={tileIndex}>
+              {hole(position)}
+              <GestureDetector gesture={gestures.line[tileIndex]}>
                 <Pressable
                   ref={hold(key)}
                   disabled={locked || pending?.slot === key || flight?.hide === key}
@@ -2047,6 +2215,7 @@ export function TileBuilder({
                     styles.tile,
                     tileStyle,
                     flying && styles.tileInFlight,
+                    bad && styles.tileWrong,
                     // Held off the line: out of the flow but still mounted, so
                     // the drag it is carrying can finish.
                     folded === tileIndex && styles.tileFolded,
@@ -2055,21 +2224,23 @@ export function TileBuilder({
                     dragTouch,
                   ]}>
                   {/* First on the line, a word takes its capital again. */}
-                  <Text style={[styles.tileText, textStyle, flying && { opacity: 0 }]}>
-                    {capitalize && tileIndex === firstOnLine
+                  <Text style={[styles.tileText, textStyle, flying && { opacity: 0 }, bad && styles.tileWrongText]}>
+                    {capitalize && tileIndex === firstOnLine && !marks.missing.some((m) => m.at === 0)
                       ? tiles[tileIndex].charAt(0).toLocaleUpperCase('es') + tiles[tileIndex].slice(1)
                       : tiles[tileIndex]}
                   </Text>
                 </Pressable>
               </GestureDetector>
+              </Fragment>
             );
           })}
+          {hole(used.length)}
         </View>
       </View>
   );
 
   return (
-    <View ref={rootRef} style={{ gap: dense ? 14 : 18 }}>
+    <View ref={rootRef} style={{ gap: sized(cut(dense ? 14 : 18, 12)) }}>
       {place ? place(line) : line}
 
       <View style={[styles.tileBank, dense && styles.tilesDense]}>
@@ -2182,6 +2353,7 @@ function WordBuild({
             toSpanish ? sameAnswer(form, allForms).map((f) => f.form) : [],
           ),
           answer: target,
+          diff: diffAnswer(joined, [target]),
           about: form.gloss_note_en ?? undefined,
           audio: toSpanish ? (form.audio_path ?? undefined) : undefined,
         })
@@ -2195,6 +2367,7 @@ function WordBuild({
         setUsed={setUsed}
         locked={verdict !== null}
         ruled={byWords}
+        diff={verdict && !verdict.correct ? verdict.diff : undefined}
       />
     </Frame>
   );
@@ -2232,7 +2405,9 @@ function ListenBuild({
       onCheck={() =>
         setVerdict({
           correct: builtAnswerMatches(joined, form.form),
-          answer: `${form.form} — ${meaningOf(form)}`,
+          answer: form.form,
+          english: meaningOf(form),
+          diff: diffAnswer(joined, [form.form]),
           about: form.gloss_note_en ?? undefined,
         })
       }
@@ -2244,6 +2419,7 @@ function ListenBuild({
         setUsed={setUsed}
         locked={verdict !== null}
         ruled={phrase}
+        diff={verdict && !verdict.correct ? verdict.diff : undefined}
       />
     </Frame>
   );
@@ -2419,6 +2595,7 @@ function Typing({
     setVerdict({
       correct: g.correct,
       answer: form.form,
+      diff: diffAnswer(input.trim(), [form.form]),
       note: g.note ? NOTE_TEXT[g.note](g.expected) : undefined,
       audio: form.audio_path ?? undefined,
     });
@@ -2989,7 +3166,10 @@ function SentenceGap({
     setGraded(g);
     setVerdict({
       correct: g ? g.correct : chosen === target.id,
-      answer: `${answer} — ${sentence.en}`,
+      // Read, the English is on the card already; heard, this is its first showing.
+      answer,
+      english: byEar ? sentence.en : undefined,
+      diff: fill === 'typed' ? diffAnswer(typed, [answer]) : undefined,
       note: g?.note ? NOTE_TEXT[g.note](g.expected) : undefined,
       // The whole sentence, gap filled — said by the result sheet, after its chime.
       audio: sentence.audio_path ?? undefined,
@@ -3042,7 +3222,8 @@ function SentenceGap({
       ) : byEar ? (
         // Heard, the recording is the question and the Spanish its ruled line.
         <>
-          <AudioPad path={sentence.audio_path!} />
+          {/* A short screen has no room for the big pad and its answers. */}
+          <AudioPad path={sentence.audio_path!} compact={cut(false, true)} />
           <View style={styles.gapLine}>
             <SentenceLine sentence={sentence} onWord={canTap ? words.open : undefined} blank={blank} />
           </View>
@@ -3175,6 +3356,7 @@ function SentenceBuild({
   const [verdict, setVerdict] = useState<Verdict>(null);
 
   const placed = used.map((i) => tiles[i]);
+  const missedDiff = verdict && !verdict.correct ? verdict.diff : undefined;
 
   return (
     <Frame
@@ -3192,9 +3374,14 @@ function SentenceBuild({
       canCheck={used.length > 0}
       onCheck={() => {
         const canonical = isCanonical(placed, asked, side);
+        // Only what was asked for: the rest of a dialogue is on the screen.
+        const d = diffSentence(placed, asked, { byEar, side, tiles });
         setVerdict({
           correct: sentenceAnswerMatches(placed, asked, { byEar, side }),
-          answer: `${sentence.es} — ${sentence.en}`,
+          answer: side === 'en' ? asked.en : asked.es,
+          english:
+            side === 'en' ? undefined : clauseAsked ? (clauseEnglish(sentence, item.clause!) ?? undefined) : asked.en,
+          diff: d,
           // Right, but not the sentence as written: show that one too.
           also: canonical ? undefined : side === 'en' ? asked.en : asked.es,
           // And why the written one has the word she left out, or missed. Not
@@ -3240,6 +3427,7 @@ function SentenceBuild({
           locked={verdict !== null}
           ruled
           capitalize={clauseStartsLine(sentence.es, item.clause!)}
+          diff={missedDiff}
           wellTone={verdict ? (verdict.correct ? 'right' : 'wrong') : undefined}
           place={(well) => (
             <>
@@ -3249,7 +3437,7 @@ function SentenceBuild({
           )}
         />
       ) : (
-        <TileBuilder tiles={tiles} used={used} setUsed={setUsed} locked={verdict !== null} ruled />
+        <TileBuilder tiles={tiles} used={used} setUsed={setUsed} locked={verdict !== null} ruled diff={missedDiff} />
       )}
     </Frame>
   );
@@ -3321,7 +3509,17 @@ function ClauseContext({ es, clause, well }: { es: string; clause: number; well:
  *  still lifts (clay.float); that lift is what says it is picked up. */
 const FLAT = `0 0 0 ${OUTLINE}px ${colors.ink}`;
 
-const styles = StyleSheet.create({
+/** The tails are drawn at their own size (an Svg), so they are placed by it
+ *  too: out of the sheet that shrinks with the screen. */
+const tails = StyleSheet.create({
+  // Its base reaches just inside the bubble's border, covering it between the two sides.
+  // Centred by layout, not by a percentage and a negative margin: on iOS that pair left it low, on the corner's curve.
+  speechTail: { position: 'absolute', top: 0, bottom: 0, left: -TAIL_W + OUTLINE, width: TAIL_W, justifyContent: 'center', zIndex: 1 },
+  // The first speaker's tail sits on the left edge; hers is the same shape on the right.
+  replySpeechTail: { left: undefined, right: -TAIL_W + OUTLINE },
+});
+
+const styles = fitSheet({
   bigCard: { alignItems: 'center', gap: 10, paddingVertical: 26 },
 
   // The sentence around a clause build: one card, a line a speaker. What is
@@ -3463,8 +3661,6 @@ const styles = StyleSheet.create({
   replyBubble: { backgroundColor: pastel.lav },
   replyText: { gap: 2 },
   hugText: { flexShrink: 1, gap: 2 },
-  // The first speaker's tail sits on the left edge; hers is the same shape on the right.
-  replySpeechTail: { left: undefined, right: -TAIL_W + OUTLINE },
   bubbleText: { flex: 1, gap: 2 },
   // The apex sits at the element's left edge and halfway down its height, so
   // `top: 50%` with a matching negative margin points it at her mouth whatever
@@ -3477,9 +3673,6 @@ const styles = StyleSheet.create({
     borderTopColor: 'transparent',
     borderBottomColor: 'transparent',
   },
-  // Its base reaches just inside the bubble's border, covering it between the two sides.
-  // Centred by layout, not by a percentage and a negative margin: on iOS that pair left it low, on the corner's curve.
-  speechTail: { position: 'absolute', top: 0, bottom: 0, left: -TAIL_W + OUTLINE, width: TAIL_W, justifyContent: 'center', zIndex: 1 },
   // Line heights are spelled out because a single word is fitted to one line
   // (BubbleText), and the fit is judged against the line's height.
   bubbleWord: { ...font.display[800], fontSize: 32, lineHeight: 38, color: colors.ink, letterSpacing: -0.4 },
@@ -3554,6 +3747,18 @@ const styles = StyleSheet.create({
   // No panel around the whole tip: the prose sits on the page, and only what
   // is worth a second look (examples, pairs, a table) is a sticker.
   tip: { gap: 16 },
+  tipTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // A sticker label, so a tip reads as a pause for a rule, not a question.
+  tipTag: {
+    backgroundColor: pastel.butter,
+    borderRadius: radius.pill,
+    borderWidth: OUTLINE,
+    borderColor: colors.ink,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  tipTagText: { ...font.body[800], fontSize: 12, lineHeight: 16, letterSpacing: 0.6, textTransform: 'uppercase', color: colors.ink },
+  tipWordOpen: { backgroundColor: colors.primarySoft },
   tipDots: { flexDirection: 'row', gap: 6, paddingLeft: 2 },
   tipDot: { width: 22, height: 7, borderRadius: radius.pill, backgroundColor: colors.stone, boxShadow: clay.trough },
   tipDotOn: { backgroundColor: colors.primary },
@@ -3801,7 +4006,9 @@ const styles = StyleSheet.create({
   // An empty slot while its tile is in the air: the outline stays so nothing
   // reflows mid-flight, but it reads as a gap rather than as a tile.
   tileInFlight: { backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' },
-  tileFlying: { position: 'absolute', zIndex: 10 },
+  // Its width is the measured one: with the padding too, Android's rounding
+  // leaves the word a hair short and breaks it ("castellan / o"). Centred anyway.
+  tileFlying: { position: 'absolute', zIndex: 10, paddingHorizontal: 0 },
   tileFolded: { position: 'absolute', opacity: 0 },
   // Held: manteca, lifted off the page rather than on it, so it reads as
   // picked up and not as one more tile sitting in the row.
@@ -3817,6 +4024,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.stone,
     boxShadow: clay.flat,
   },
+  // A missed line: the wrong tile in coral, and a dashed hole for a word left out.
+  tileWrong: { backgroundColor: '#F3D9CF', boxShadow: `0 0 0 ${OUTLINE}px ${colors.danger}` },
+  tileWrongText: { color: colors.dangerInk },
+  tileHole: { backgroundColor: '#F8E7DF', borderWidth: 2, borderStyle: 'dashed', borderColor: colors.danger, boxShadow: 'none' },
+  tileHoleText: { color: colors.dangerInk },
   tileText: { ...font.body[800], fontSize: 19, color: colors.ink },
   // The smaller cut a long sentence is dealt in (DENSE_FROM).
   tileDense: { minWidth: 46, height: 44, paddingHorizontal: 12, borderRadius: 16 },
@@ -3846,5 +4058,64 @@ const styles = StyleSheet.create({
   },
   matchText: { ...font.body[800], fontSize: 16, color: colors.ink, textAlign: 'center' },
   matchHint: { ...font.body[500], fontSize: 12.5, color: colors.muted, textAlign: 'center', marginTop: 1 },
-
+}, {
+  // The short screen's cut: the same shapes with less air in them, and letters
+  // a size down where they would take one more line.
+  bigCard: { gap: 8, paddingVertical: 18 },
+  clausePrompt: { fontSize: 18, lineHeight: 23 },
+  clauseCard: { padding: 8, gap: 7, borderRadius: 22 },
+  clauseLine: { paddingVertical: 5, paddingHorizontal: 10 },
+  clauseLineFirst: { maxWidth: '94%' },
+  clauseLineReply: { maxWidth: '94%' },
+  clauseLineOwed: { width: '94%' },
+  well: { minHeight: TILE_ROW_DENSE + 6 },
+  introArt: { width: 108, height: 92 },
+  meet: { gap: 8, paddingVertical: 6 },
+  meetArt: { width: 180, height: 150 },
+  esHero: { fontSize: 36 },
+  esBig: { fontSize: 30 },
+  esPhraseHero: { fontSize: 25, lineHeight: 32 },
+  bubble: { paddingVertical: 11, paddingHorizontal: 12, borderRadius: 14 },
+  // Beside him and the play button a long word ("departamento") needs every point.
+  bubbleRow: { gap: 12 },
+  playButton: { padding: 11 },
+  bareWrap: { maxWidth: '90%' },
+  replyWrap: { maxWidth: '90%' },
+  bubbleWord: { fontSize: 28, lineHeight: 34 },
+  bubbleEn: { fontSize: 23, lineHeight: 29 },
+  bubblePhrase: { fontSize: 21, lineHeight: 28 },
+  bubblePhraseEn: { fontSize: 19, lineHeight: 26 },
+  cardPhrase: { fontSize: 27, lineHeight: 34 },
+  cardGapText: { fontSize: 27, lineHeight: 36 },
+  cardGapInput: { fontSize: 27, height: 36 },
+  gapText: { fontSize: 21, lineHeight: 28 },
+  gapInput: { fontSize: 21, height: 28 },
+  gapLine: { paddingVertical: 6 },
+  // The art still reaches from the scroll's top to the card's words.
+  titleArt: { marginTop: -12, marginBottom: -34 },
+  phraseCard: { marginTop: 8, paddingTop: 14, paddingBottom: 14, borderRadius: 24 },
+  phraseCardPlain: { marginTop: 8 },
+  phraseCardCentered: { marginTop: 8, paddingTop: 12 },
+  phraseCardHead: { marginBottom: 2 },
+  phraseCardEn: { marginTop: 2 },
+  playButtonBig: { padding: 14 },
+  player: { padding: 10 },
+  audioPadCompact: { paddingVertical: 9 },
+  choice: { paddingVertical: 12 },
+  choicesList: { gap: 12 },
+  choiceSide: { minHeight: 72 },
+  bigChoice: { paddingVertical: 13 },
+  tip: { gap: 12 },
+  tipLead: { fontSize: 19, lineHeight: 26 },
+  tipText: { fontSize: 17, lineHeight: 25 },
+  tipEs: { fontSize: 21, lineHeight: 26 },
+  tipRowPad: { paddingVertical: 10, paddingHorizontal: 14 },
+  // All seven on one row: wrapped, the ñ ends up under the button.
+  accentRow: { gap: 7 },
+  accentKey: { minWidth: 36, paddingHorizontal: 6 },
+  tile: { height: 47 },
+  tileDense: { height: 42 },
+  // Kept apart: the outline doesn't shrink with the gap it is drawn in.
+  tilesDense: { gap: 7 },
+  wellTiles: { gap: 7 },
 });

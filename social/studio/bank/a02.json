@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7622279051775986958",
+  "texto": "How do you say “Water” in Spanish?",
+  "visual": "Chica de anteojos de cerca, boca abierta",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7696690862545325326",
+  "texto": "NARANJA",
+  "visual": "Dos hombres en una mesa con banderas de Puerto Rico y España, una naranja",
+  "tipo": "comparacion",
+  "patron": "The same [fruit] under two flags, each says their word",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "paises",
+  "posta": "Same word, new country: Argentines say “frutilla”, not “fresa”."
+ },
+ {
+  "key": "youtube-NGdBEdVtqdM",
+  "texto": null,
+  "visual": "Hombre riéndose a carcajadas en la calle",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708833378224688415",
+  "texto": "PART 2 Still easy?",
+  "visual": "Hombre con gorro amarillo y micrófono",
+  "tipo": "desafio",
+  "patron": "[Language] is easy, right? Then the word gets hard",
+  "slug": "easy-right-then-hard",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7701639970838121742",
+  "texto": "Boyfriend nicknames",
+  "visual": "Cuaderno con lista de apodos y lapicera verde",
+  "tipo": "lista",
+  "patron": "Notebook list of [category] phrases, a pen points to each one",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7699207877390535949",
+  "texto": "How do you say “little Pablo” in Spanish?",
+  "visual": "Mujer con rodete haciendo gesto de duda",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-N-t6-E2i49U",
+  "texto": "Georgian",
+  "visual": "Calle de noche con edificio iluminado y bandera de Georgia",
+  "tipo": "escena",
+  "patron": "[Flag] + [language] name over a street clip",
+  "slug": "language-challenge-by-country",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-tYDGWaBVJMY",
+  "texto": "MONTERREY, NUEVO LEÓN",
+  "visual": "Mujer hablando a cámara con cartel de ciudad",
+  "tipo": "curiosidad",
+  "patron": "[City] — does everyone in [country] talk the same?",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "paises",
+  "posta": "Do all Argentines sound like Buenos Aires? Not even close."
+ },
+ {
+  "key": "tiktok-7704610373424483598",
+  "texto": "How do you say ?",
+  "visual": "Cuaderno con insultos y frases de enojo",
+  "tipo": "prohibido",
+  "patron": "Notebook list of [rude phrases], a pen points to each",
+  "slug": "swear-words-in-x",
+  "tema": "espanol",
+  "posta": "Argentine swear words your textbook skipped."
+ },
+ {
+  "key": "tiktok-7701272626919918878",
+  "texto": "How do you say?",
+  "visual": "Cuaderno con insultos, lapicera verde",
+  "tipo": "prohibido",
+  "patron": "Notebook list of [rude phrases], a pen points to each",
+  "slug": "swear-words-in-x",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-wY7PmEQk3os",
+  "texto": "NO’BA’?",
+  "visual": "Mujer sorprendida en un supermercado",
+  "tipo": "curiosidad",
+  "patron": "[Slang word]? as a reaction to hearing it",
+  "slug": "reaction-to-slang-word",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-CTJU5m4XjdM",
+  "texto": "BOGOTÁ",
+  "visual": "Hombre en un parque con cartel de ciudad",
+  "tipo": "curiosidad",
+  "patron": "[City] — does everyone in [country] talk the same?",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7548857637429890309",
+  "texto": "EL MEJOR COMERCIAL DE APPLE",
+  "visual": "Hombre de anteojos con cara de duda",
+  "tipo": "escena",
+  "patron": "The best [brand] ad ever (comedy sketch)",
+  "slug": "sketch-x",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698505311128243478",
+  "texto": "How do you say “knowledge” in Spanish?",
+  "visual": "Chico acostado en la cama",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-OyP1FuN-EQQ",
+  "texto": "CÓRDOBA",
+  "visual": "Hombre con remera negra abriendo los brazos, cartel de ciudad",
+  "tipo": "curiosidad",
+  "patron": "[City] — does everyone in [country] talk the same?",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7617639721014922509",
+  "texto": "Mecánico: ¿cómo que no escuchaste el ruido del carro?",
+  "visual": "Hombre con peluca rubia y anteojos rosas en un auto",
+  "tipo": "escena",
+  "patron": "[Job]: [absurd line] (character sketch)",
+  "slug": "sketch-x",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-6pitW2nADRA",
+  "texto": "CHINA 🇨🇳",
+  "visual": "Chico frente a un portón con bandera de China",
+  "tipo": "escena",
+  "patron": "[Flag] + [language] name over a street clip",
+  "slug": "language-challenge-by-country",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705866974991060246",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico con tablet, fotos de Aristóteles y un cantante",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7702082597572119828",
+  "texto": "How do you say “octopus” in Spanish?",
+  "visual": "Chica en un Snap mirando a cámara",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7631762227422448917",
+  "texto": "Camiseta",
+  "visual": "Dos remeras rojas con banderas España y Argentina",
+  "tipo": "comparacion",
+  "patron": "The same [object] under two flags, each country’s word",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "argentina",
+  "posta": "Same shirt. Spain says camiseta. Argentina says remera."
+ }
+]

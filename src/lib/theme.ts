@@ -113,6 +113,9 @@ export const colors = {
   success: SALVIA_INK,
   successSoft: 'rgba(168, 213, 186, 0.5)',
 
+  /** Salvia as words on the coral wash: the right part of a missed answer. */
+  successOnWash: '#2F6446',
+
   // Danger — warm coral -----------------------------------------------------
   danger: CORAL,
   dangerSoft: 'rgba(201, 85, 62, 0.14)',

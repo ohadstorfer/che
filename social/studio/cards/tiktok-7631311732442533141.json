@@ -1,0 +1,106 @@
+{
+  "key": "tiktok-7631311732442533141",
+  "resumen": "En formato de entrevista, un tipo de traje le pregunta al papa Francisco si es cierto que comió choripán un Viernes Santo, y el remate es «Acá somos todos pecadores».",
+  "hook": {
+    "visual": "El papa Francisco sentado, mirando al entrevistador, con un título de tres líneas arriba.",
+    "texto": "EL DÍA QUE EL PAPÁ ME DIJO QUE COMIÓ UN CHORIPAN 🤣",
+    "dicho": "¿Es verdad que una vuelta…",
+    "tipo": "escena",
+    "concreto": 5,
+    "promesa_en": 0.5,
+    "por_que_frena": "Junta en una línea a alguien solemne y una comida de cancha, y el título ya cuenta el hecho en primera persona."
+  },
+  "valor": {
+    "promesa": "Ver al papa contestar si comió choripán un Viernes Santo.",
+    "paga_en": 12.3,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "cara del papa y título"
+      },
+      {
+        "t": 1,
+        "que": "pregunta: «¿Es verdad que una vuelta Grabois le trajo choripanes…»"
+      },
+      {
+        "t": 4.5,
+        "que": "«aunque era Viernes Santo»"
+      },
+      {
+        "t": 8,
+        "que": "el papa se ríe: «¿Cómo lo sabe?»"
+      },
+      {
+        "t": 9.3,
+        "que": "«¿Pero eso no es pecado?»"
+      },
+      {
+        "t": 10.6,
+        "que": "«La iglesia de Santos… no sé dónde está»"
+      },
+      {
+        "t": 12,
+        "que": "«Acá somos todos pecadores.»"
+      }
+    ],
+    "tension": "Si lo va a admitir (8 s) y cómo zafa de la palabra pecado (12 s).",
+    "motivo": [
+      "risa",
+      "ternura",
+      "identidad"
+    ],
+    "a_quien_se_lo_mandas": "A tu vieja o a la tía católica que lo quería, y al que come carne en Semana Santa."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Un famoso mundial en el primer cuadro",
+      "13 segundos contra 75 y 51",
+      "El título cuenta el chiste entero antes de empezar",
+      "Pregunta y respuesta con un solo remate",
+      "Guardados 1,97 y likes 1,95 sobre lo usual; compartidos en lo usual (0,96) y comentarios muy abajo (0,24)"
+    ],
+    "igual_en_los_normales": [
+      "Humor argentino de diálogo entre dos, con subtítulos en el medio",
+      "Referencias que solo entiende un argentino (Grabois; trapitos en los otros)",
+      "Sin CTA",
+      "El humor del control del perro también tiene guardados altos por vista (2,47)"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Publicado el 21/4/2026, justo un año después de la muerte de Francisco: tema del momento",
+    "personaje ya conocido en todo el mundo",
+    "No se puede saber mirando si la charla es real o si el creador se metió en una entrevista ya hecha",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "famoso-en-lo-cotidiano",
+    "nombre": "El famoso en lo cotidiano",
+    "jugada": "Alguien intocable contesta una pregunta de barrio sobre algo cotidiano, y el choque entre los dos mundos es el chiste."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "La estructura (título que cuenta el chiste, charla corta, una respuesta de remate) sirve para los reels de famosos. Pero el peso lo lleva la persona, y Posta no puede poner palabras en boca de nadie: solo clips reales. Compartidos normales: no es un formato que se mande más.",
+    "hook_en": "Listen for the food. You get one guess.",
+    "valor": [
+      "Clip real y corto de un argentino conocido que nombra una comida",
+      "Se oye una vez sin ayuda",
+      "Se repite con las palabras prendidas",
+      "La respuesta y qué es (por ejemplo choripán: a sausage sandwich)"
+    ],
+    "cta_en": "Comment what you heard",
+    "se_hace_con": "celeb (clip real, sin inventar diálogo)",
+    "prueba": "Solo el título: el que cuenta el hecho entero contra «Can you understand…?»; mirar retención a los 3 s."
+  },
+  "nota": "D"
+}

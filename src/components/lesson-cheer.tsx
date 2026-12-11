@@ -263,6 +263,21 @@ export function CheerScreen({
   const done = useRef(onDone);
   done.current = onDone;
   const finish = () => done.current();
+  // The streak screen goes on with its button and, once the button is due,
+  // with a tap anywhere, like the other cheers: someone who never saw the
+  // button (onboarding's Day 1, 2026-12-10) tapped the middle for minutes.
+  // Once only: the button and a tap must not both count.
+  const ctaAt = reduced ? 0 : 1100;
+  const shownAt = useRef(Date.now());
+  const pressed = useRef(false);
+  const proceed = () => {
+    if (pressed.current) return;
+    pressed.current = true;
+    done.current();
+  };
+  const tapAnywhere = () => {
+    if (Date.now() - shownAt.current >= ctaAt) proceed();
+  };
 
   const leave = () => {
     if (leaving.current) return;
@@ -446,12 +461,12 @@ export function CheerScreen({
 
       {streak ? (
         <>
-          <View style={[styles.content, { paddingBottom: insets.bottom + 96 }]} accessible accessibilityLabel={`${title}. ${n} ${days} in a row`}>
+          <Pressable style={[styles.content, { paddingBottom: insets.bottom + 96 }]} onPress={tapAnywhere} accessibilityLabel={`${title}. ${n} ${days} in a row`}>
             {body}
-          </View>
-          <In delay={reduced ? 0 : 1100} style={[styles.action, { bottom: insets.bottom + 20 }]}>
+          </Pressable>
+          <In delay={ctaAt} style={[styles.action, { bottom: insets.bottom + 20 }]}>
             {/* On rosa the rosa button would vanish, so it turns to card there. */}
-            <Button title={cta} variant={c.tint === 'rosa' ? 'secondary' : 'primary'} onPress={onDone} />
+            <Button title={cta} variant={c.tint === 'rosa' ? 'secondary' : 'primary'} onPress={proceed} />
           </In>
         </>
       ) : (

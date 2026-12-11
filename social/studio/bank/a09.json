@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-8HlvjieSR_0",
+  "texto": "JAPAN 🇯🇵",
+  "visual": "chico en la calle con la bandera de Japón, manos en la cintura",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7684015857395174669",
+  "texto": "Fluency Illusion",
+  "visual": "hombre barbudo con la frase en letras de colores",
+  "tipo": "curiosidad",
+  "patron": "Don't fall for [named learning trap]",
+  "slug": "dont-fall-for-x",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-Q4SgSihdIaU",
+  "texto": "driven",
+  "visual": "chicas caminando de noche por calle adoquinada",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-mQW2OctdThk",
+  "texto": "PROTEGIDO",
+  "visual": "mapa de regiones de España con sello",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7710767680902483213",
+  "texto": "How do you \"dangerous\" in Spanish 😭💔",
+  "visual": "hombre mirando a cámara, luz rosa",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7707589039452441886",
+  "texto": "How do you say ?",
+  "visual": "cuaderno con lista de insultos con emojis",
+  "tipo": "lista",
+  "patron": "Notebook list of [N] [forbidden/useful] phrases to say in [language]",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7697247632346909965",
+  "texto": "SPANISH VS PUERTO RICAN SPANISH - Ese hombre es un mentiroso / THAT MAN IS A LIAR",
+  "visual": "dos hombres lado a lado, uno en blanco y negro",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705724719093353759",
+  "texto": "How do you say ?",
+  "visual": "cuaderno con Thank you, Hello, Please…",
+  "tipo": "lista",
+  "patron": "Notebook list of [N] [forbidden/useful] phrases to say in [language]",
+  "slug": "lista-de-frases-utiles",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698129171913968909",
+  "texto": "Normal Spanish / Puerto Rican Spanish: ¿Qué tal? = ¿Qué es la que hay?, Enojado = Enfogona'o…",
+  "visual": "dos hombres en un sillón con tabla de equivalencias",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": "Spain vs Argentina: 10 words that are totally different"
+ },
+ {
+  "key": "tiktok-7425821231674428677",
+  "texto": "MASSA RE SINCERO",
+  "visual": "entrevista falsa, hombre de traje frente a micrófono",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-J7bAwym-jNA",
+  "texto": null,
+  "visual": "chico despeinado sonriendo a cámara",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-X7OIaVs2XEQ",
+  "texto": "Would you like some soda, then?",
+  "visual": "mujer con vaso de agua, subtítulo amarillo",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-PQGSLHQ44Iw",
+  "texto": "THE T YOU SWALLOW / Written",
+  "visual": "chico con pregunta en texto sobre un sonido",
+  "tipo": "curiosidad",
+  "patron": "The [sound] [group] swallow in [words]",
+  "slug": "sounds-x-people-drop",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-ifG8RS8ydUA",
+  "texto": "TOO DIRECT VS POLITE ENGLISH 🇺🇸 \"I don't like it.\"",
+  "visual": "chico con título y frase en rojo",
+  "tipo": "contra",
+  "patron": "Too direct vs polite: [sentence] says it two ways",
+  "slug": "rude-vs-polite-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube--aRxaMOkbZ0",
+  "texto": "ASÍ HABLABAN LOS ESPAÑOLES DE ARGENTINA EN EL MUNDIAL",
+  "visual": "video de reacción con streamer arriba",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-Aw537VGe304",
+  "texto": "Egypt",
+  "visual": "pirámides con bandera y camellos",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698907700289129759",
+  "texto": "How do you say \"stinky\" in Spanish?",
+  "visual": "mujer llorando",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7703274956204887309",
+  "texto": "Say 'octopus' en Español!",
+  "visual": "chico llorando con la mano en la cabeza",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-ImPtYg0P6m0",
+  "texto": "HOW AMERICANS SAY PRICES 🇺🇸 $1.50 → A dollar fifty ✅ … $2.99 →",
+  "visual": "chico con lista de precios y la última sin resolver",
+  "tipo": "prueba",
+  "patron": "How [group] says [numbers/prices]: list that ends blank for you",
+  "slug": "tabla-que-se-completa",
+  "tema": "idioma",
+  "posta": "How Argentines say prices: $1,000 → una luca"
+ },
+ {
+  "key": "youtube-DQgrRU_wlDU",
+  "texto": "NOT THE SHARPEST TOOL IN THE BOX either!",
+  "visual": "mujer en ferretería con una herramienta",
+  "tipo": "escena",
+  "patron": "Idiom acted out literally with a prop",
+  "slug": "idiom-acted-literally",
+  "tema": "idioma",
+  "posta": null
+ }
+]

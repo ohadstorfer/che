@@ -9,7 +9,7 @@ import { type ArPack, arPacks, arThemes, packTone, packsOf, prefetchCourseWords 
 import { useAuth } from '@/lib/auth';
 import { themeObject } from '@/lib/argentine-art';
 import { type PackScore, useShowAdult } from '@/lib/argentine-scores';
-import { learnedCount } from '@/lib/argentine-words';
+import { learnedCount, learnedCountNow, PRACTICE_MIN, prepareWordRounds } from '@/lib/argentine-words';
 import { clay, colors, font, gradients, pastel, pastelGrad, press, radius } from '@/lib/theme';
 import { FitText } from '@/components/fit-text';
 import { OutlinedHeadline, tiltAt, useSlap } from '@/components/sticker';
@@ -164,9 +164,6 @@ function ThemeTile({ theme, index, scores }: { theme: (typeof arThemes)[number];
   );
 }
 
-/** Fewer learned words than this and "Practice again" would be a pack replay. */
-const PRACTICE_MIN = 4;
-
 /**
  * The two ways to practise across packs (argentine-round, ?mode=): the
  * learned words that need it most, and a shuffle of any words — new ones are
@@ -174,10 +171,14 @@ const PRACTICE_MIN = 4;
  * stays "All done"; these are how its words come back.
  */
 function PracticeButtons({ scores, adult }: { scores: Record<string, PackScore>; adult: boolean }) {
-  const [learned, setLearned] = useState(0);
+  // Counted from the stats already in memory when there are any, so the
+  // "Practice again" card is there on the first frame instead of popping in.
+  const [learned, setLearned] = useState(() => learnedCountNow(scores, adult) ?? 0);
   useEffect(() => {
     let cancelled = false;
     void learnedCount(scores, adult).then((n) => !cancelled && setLearned(n));
+    // Both rounds drawn now, their first screens loading while she looks.
+    void prepareWordRounds(scores, adult);
     return () => {
       cancelled = true;
     };

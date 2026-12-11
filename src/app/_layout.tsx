@@ -119,8 +119,14 @@ function RootLayout() {
                     name="sections"
                     options={{ presentation: 'transparentModal', animation: 'none', gestureEnabled: false }}
                   />
+                  {/* "How's Posta going?" slides up over the course; the screen animates itself. */}
+                  <Stack.Screen
+                    name="checkin"
+                    options={{ presentation: 'transparentModal', animation: 'none', gestureEnabled: false }}
+                  />
                   {/* Her words rise from the bottom, over the road, and close back down. */}
                   <Stack.Screen name="my-words" options={{ animation: 'slide_from_bottom' }} />
+                  <Stack.Screen name="streak" options={{ animation: 'slide_from_bottom' }} />
                   <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
                   <Stack.Screen name="ready" options={{ gestureEnabled: false }} />
                 </Stack>

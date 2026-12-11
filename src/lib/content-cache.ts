@@ -154,7 +154,8 @@ function disk(): Promise<ContentDisk | null> {
       return {
         read: async (name) => {
           const f = fileOf(name);
-          return f.exists ? f.text() : null;
+          // Awaited so `f` outlives the native read (see nativeClip in audio.ts).
+          return f.exists ? await f.text() : null;
         },
         write: async (name, text) => {
           fileOf(name).write(text);

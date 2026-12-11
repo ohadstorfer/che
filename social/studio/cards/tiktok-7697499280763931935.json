@@ -1,0 +1,111 @@
+{
+  "key": "tiktok-7697499280763931935",
+  "resumen": "Una chica llama a los que hicieron cuatro años de español y no se acuerdan de nada, y le da lugar a un video de otra persona que cuenta su método (input comprensible) y la app que usa; ella queda chiquita en la esquina mirando.",
+  "hook": {
+    "visual": "Cara de la chica muy cerca, recortada sobre otro video donde apenas asoma alguien atrás; cartel fijo arriba",
+    "texto": "I learn languages TOO fast (steal my method) 📌",
+    "dicho": "Okay, if you also took four years of Spanish in high school and still can't remember anything",
+    "tipo": "identidad",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "Nombra una experiencia muy común y vergonzosa, y el cartel promete un método que se puede robar."
+  },
+  "valor": {
+    "promesa": "El método concreto de alguien que dice hablar cinco idiomas.",
+    "paga_en": 34,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "llamado al que hizo cuatro años de español"
+      },
+      {
+        "t": 5.5,
+        "que": "entra la otra persona: aprende idiomas demasiado rápido"
+      },
+      {
+        "t": 16,
+        "que": "historia: la mamá neuróloga y Stephen Krashen"
+      },
+      {
+        "t": 24.7,
+        "que": "la idea: el cerebro absorbe el idioma"
+      },
+      {
+        "t": 34.1,
+        "que": "nombre del método"
+      },
+      {
+        "t": 43.7,
+        "que": "la app Palteca, sin IA ni traducciones"
+      },
+      {
+        "t": 54.5,
+        "que": "duda: cómo se aprende sin traducción"
+      },
+      {
+        "t": 65,
+        "que": "respuesta: como un bebé"
+      },
+      {
+        "t": 80,
+        "que": "resumen"
+      }
+    ],
+    "tension": "Cuál es el método (hasta los 34 s) y cómo se puede aprender sin traducir (hasta los 65 s).",
+    "motivo": [
+      "identidad",
+      "utilidad"
+    ],
+    "a_quien_se_lo_mandas": "Al compañero de secundaria que cursó español con vos y tampoco se acuerda de nada."
+  },
+  "cta": {
+    "pedido": "app",
+    "texto": "I started learning this through this app called Palteca",
+    "en": 43.7,
+    "donde": "contenido",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Primera frase que elige al público (los que hicieron cuatro años de español), en vez de \"the fastest way\"",
+      "Dos personas: una presenta y reacciona, otra cuenta en primera persona con dudas propias",
+      "Historia personal (la mamá, los cinco idiomas) antes de la teoría",
+      "El plano cambia fuerte a los 5 s, con la chica que se achica hasta la esquina",
+      "84 s contra 40 y 14: los saves por vista son 2,5 veces lo habitual"
+    ],
+    "igual_en_los_normales": [
+      "La misma idea (input comprensible, Krashen, no traducir) y la misma app en los tres",
+      "La misma chica, cartel fijo arriba y subtítulos palabra por palabra",
+      "Publicados en los mismos dos días"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "Promoción de una app rival (Palteca) en los tres videos; no se ve aviso de pauta en los cuadros, pero no se puede descartar",
+    "El video de adentro tiene marca de agua de otra cuenta y quizás ya había funcionado",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "gancho-propio-video-ajeno",
+    "nombre": "Te presento a alguien que lo resolvió",
+    "jugada": "Una persona llama al público por su frustración en 5 s y le deja la pantalla a otra que cuenta en primera persona cómo lo resolvió; la primera queda en la esquina reaccionando."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "El llamado a \"los que estudiaron y no entienden\" le calza a Posta, y los saves son altos, pero el contenido es una promo de un rival con afirmaciones científicas que no queremos repetir, y 84 s no es nuestro terreno hoy (la gente se va a los 4 s).",
+    "hook_en": "Your Spanish class never taught you “vos.” Watch this.",
+    "valor": [
+      "0–4 s: selfie que llama al que estudió español y en Buenos Aires no entendió nada",
+      "4 s: aparece una creadora (con su permiso) que cuenta el momento exacto en que se perdió",
+      "Las tres cosas que le faltaban: vos, la \"sh\" de yo, y re; dichas con audio",
+      "La selfie reacciona en la esquina y cierra con una frase para guardar"
+    ],
+    "cta_en": "Save this before your trip.",
+    "se_hace_con": "Selfie IA para el gancho y un clip de una creadora del programa, con permiso; celular con la app sólo en la última parte.",
+    "prueba": "Misma pieza con el gancho de identidad contra un gancho genérico (\"learn Argentine Spanish\"); mirar retención a los 3 s y saves por vista."
+  },
+  "nota": "D"
+}

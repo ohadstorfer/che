@@ -1,0 +1,109 @@
+{
+  "key": "tiktok-7704736257166806286",
+  "resumen": "Examen de 10 comidas en español sobre una toma de dron: una voz pregunta, una barra de tiempo corre y la respuesta se anota en una lista Easy / Medium / Hard.",
+  "hook": {
+    "visual": "Toma de dron en una cascada con una lista numerada vacía: Easy, Medium, Hard",
+    "texto": "LEARN SPANISH — EASY: 1. 2. 3. Medium: 4. 5. 6. 7. Hard: 8. 9. 10.",
+    "dicho": "How do you say bread in Spanish?",
+    "tipo": "desafio",
+    "concreto": 4,
+    "promesa_en": 1,
+    "por_que_frena": "La lista vacía con niveles muestra cuánto falta y la primera pregunta la puede contestar casi cualquiera."
+  },
+  "valor": {
+    "promesa": "Saber cuántas de 10 sabés",
+    "paga_en": 5,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Pregunta 1 sin presentación"
+      },
+      {
+        "t": 3,
+        "que": "Barra de tiempo"
+      },
+      {
+        "t": 5,
+        "que": "'Pan'"
+      },
+      {
+        "t": 15,
+        "que": "Pide like si vas bien en las tres primeras"
+      },
+      {
+        "t": 29,
+        "que": "'¿Quién habla mejor, vos o el primero que sale al tocar compartir?'"
+      },
+      {
+        "t": 45,
+        "que": "Pide guardar"
+      },
+      {
+        "t": 57,
+        "que": "Pide comentar el puntaje"
+      },
+      {
+        "t": 64,
+        "que": "Respuesta 10 y fin"
+      }
+    ],
+    "tension": "El puntaje no se cierra hasta la 10 y los huecos de 'Hard' se ven desde el principio.",
+    "motivo": [
+      "desafio",
+      "identidad"
+    ],
+    "a_quien_se_lo_mandas": "Al primero que sale al tocar compartir, para ver quién sabe más (lo pide el video)."
+  },
+  "cta": {
+    "pedido": "comentar",
+    "texto": "Prove you can speak Spanish by commenting your score!",
+    "en": 57,
+    "donde": "contenido",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Arranca con la pregunta en el segundo 0,1 (los normales gastan 2 s en 'How well can you speak Spanish?')",
+      "Tema comida, palabras de todos los días (los normales: cielo y naturaleza)",
+      "La barra de tiempo ya corre a los 3 s (a los 4,5 s en los normales)",
+      "Alcanza a mostrar la respuesta 10 en la lista (en los normales no aparece escrita en los cuadros que vi)"
+    ],
+    "igual_en_los_normales": [
+      "La plantilla entera: título, bandera, lista Easy/Medium/Hard, dron, barra",
+      "El mismo texto de publicación con 'Comment Your Score'",
+      "Los mismos pedidos de like, compartir y comentar",
+      "La misma duración (65–66 s)"
+    ],
+    "formato_en_controles": [
+      true,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "el formato no es la diferencia: los dos controles usan la misma plantilla y quedaron en 0,6 y 1,5",
+    "tema más fácil y universal (comida)",
+    "suerte en un molde que se publica seguido",
+    "el pedido de comentar el puntaje infla los comentarios (1,94), pero los controles también lo piden"
+  ],
+  "formato": {
+    "slug": "quiz-que-podes-contestar",
+    "nombre": "Examen que podés contestar",
+    "jugada": "Preguntas cortas con tiempo para responder; al final contás tu puntaje."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "El molde solo no separa el éxito de los normales, pero arrancar con la pregunta, niveles visibles y el pedido de compartir como duelo son detalles baratos de probar. 65 s es demasiado para una cuenta que retiene 4 s: bajarlo a 5 preguntas.",
+    "hook_en": "How do you say avocado in Argentina?",
+    "valor": [
+      "Segundo 0: primera pregunta, sin presentación; lista 1–5 con Easy / Hard",
+      "avocado → palta; corn → choclo",
+      "strawberry → frutilla; pineapple → ananá",
+      "butter → manteca",
+      "Barra de 2 s por pregunta, total unos 22 s"
+    ],
+    "cta_en": "Who knows more: you or the first person you'd send this to?",
+    "se_hace_con": "Plantilla nueva en Remotion con Pancho y las fotos de palabras de la app",
+    "prueba": "Primera pregunta en el segundo 0 vs saludo de 2 s; mirar retención al segundo 3 y compartidas por vista."
+  },
+  "nota": "D"
+}

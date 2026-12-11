@@ -26,6 +26,17 @@ export interface RevenueEventRow {
   usd: number | null;
   from_trial: boolean;
   who: string;
+  /** trial_started rows only: when that trial ends, null once it ended or paid. */
+  trial_ends_at?: string | null;
+}
+
+export interface RunningTrial {
+  store: 'APP_STORE' | 'PLAY_STORE';
+  product_id: string | null;
+  started_at: string | null;
+  ends_at: string;
+  cancelling: boolean;
+  who: string;
 }
 
 export interface Revenue {
@@ -35,7 +46,7 @@ export interface Revenue {
   active_subs: number;
   active_trials: number;
   cancelling: number;
-  by_plan: Partial<Record<'monthly' | 'yearly', number>>;
+  by_plan: Partial<Record<'weekly' | 'monthly' | 'yearly', number>>;
   by_store: Partial<Record<'APP_STORE' | 'PLAY_STORE', number>>;
   trials_by_store?: Partial<Record<'APP_STORE' | 'PLAY_STORE', number>>;
   revenue: number;
@@ -51,6 +62,7 @@ export interface Revenue {
   daily: RevenueDay[];
   unconverted: string[];
   recent: RevenueEventRow[];
+  trials?: RunningTrial[];
 }
 
 export async function loadRevenue(days: number): Promise<Revenue> {

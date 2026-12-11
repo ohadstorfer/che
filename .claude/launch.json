@@ -58,6 +58,20 @@
       "port": 8082
     },
     {
+      "name": "metro-8082-big",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "NODE_OPTIONS=--max-old-space-size=8192",
+        "npx",
+        "expo",
+        "start",
+        "--dev-client",
+        "--port",
+        "8082"
+      ],
+      "port": 8082
+    },
+    {
       "name": "metro-8085",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
@@ -102,6 +116,17 @@
       "port": 4580
     },
     {
+      "name": "posta-content",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "PORT=4581",
+        "node",
+        "--no-warnings",
+        "social/library-server.mjs"
+      ],
+      "port": 4581
+    },
+    {
       "name": "metro-tour",
       "cwd": "/Users/ohadstorfer/che/che/.claude/worktrees/welcome-tour-755fa5",
       "runtimeExecutable": "npx",
@@ -113,6 +138,20 @@
         "8083"
       ],
       "port": 8083
+    },
+    {
+      "name": "metro-8084-big",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "NODE_OPTIONS=--max-old-space-size=8192",
+        "npx",
+        "expo",
+        "start",
+        "--dev-client",
+        "--port",
+        "8084"
+      ],
+      "port": 8084
     }
   ]
 }

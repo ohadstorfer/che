@@ -33,6 +33,14 @@ export function In({ delay, children, style }: { delay: number; children: React.
     t.value = reduced
       ? withDelay(Math.min(delay, 200), withTiming(1, { duration: 150, reduceMotion: ReduceMotion.Never }), ReduceMotion.Never)
       : withDelay(delay, withSpring(1, { duration: 460, dampingRatio: 0.62 }));
+    // A backstop: an app sent to the background mid-way (an update's reload, a
+    // call) can leave the spring short of 1 and a button unseen — onboarding's
+    // Day 1 kept someone there for minutes (2026-12-10). Past its time, it is
+    // simply there; a timer that came due in the background fires on return.
+    const backstop = setTimeout(() => {
+      t.value = 1;
+    }, delay + 900);
+    return () => clearTimeout(backstop);
   }, [delay, reduced, t]);
   const a = useAnimatedStyle(() => ({
     opacity: Math.min(1, t.value * 2),

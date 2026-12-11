@@ -645,7 +645,9 @@ async function nativeClip(path: string): Promise<string | null> {
     return fail(path, /\b4\d\d\b/.test(String((e as Error)?.message ?? e)) ? 'missing' : 'offline');
   }
   try {
-    got.move(file);
+    // Awaited: move() is async, and left running on its own it outlives `file`,
+    // which Android then finds already released.
+    await got.move(file);
     onDevice.set(path, file.uri);
     return file.uri;
   } catch {

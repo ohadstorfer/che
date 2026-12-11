@@ -11,6 +11,7 @@
     "npm:@supabase/postgrest-js@2.117.1": "2.117.1",
     "npm:@supabase/realtime-js@2.117.1": "2.117.1",
     "npm:@supabase/storage-js@2.117.1": "2.117.1",
+    "npm:aws4fetch@1.0.20": "1.0.20",
     "npm:reflect-metadata@0.2.2": "0.2.2",
     "npm:web-push@3.6.7": "3.6.7"
   },
@@ -238,6 +239,9 @@
         "pvutils",
         "tslib@2.8.1"
       ]
+    },
+    "aws4fetch@1.0.20": {
+      "integrity": "sha512-/djoAN709iY65ETD6LKCtyyEI04XIBP5xVvfmNxsEP0uJB5tyaGBztSryRr4HqMStr9R06PisQE7m9zDTXKu6g=="
     },
     "bn.js@4.12.5": {
       "integrity": "sha512-3aRg6/JxfffFD+OlOjOFR3Vo79l39ooBTFucxx+MT3dhCtzn3EmiUPQo+6/OZuI2jbXi3YKgmiTFBgChQMwIRQ=="

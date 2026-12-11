@@ -1,0 +1,1271 @@
+[
+ {
+  "id": "ud-la-fiesta-es-a-las-nueve",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@mqzzy.soul (reality-check, pasa de sonrisa a cara muerta)"
+  },
+  "nombre": "La fiesta es a las nueve",
+  "en_una": "Está sola en una cocina vacía y el texto dice que la fiesta ya empezó: la imagen desmiente al texto y la app explica por qué.",
+  "molde": "imagen que desmiente al texto",
+  "mecanismo": "La cara sola ya es el remate; el que mira busca la fiesta en el cuadro y no está.",
+  "original": "Una cara cansada contradice una situación que debería ser buena.",
+  "sobrevive": "La cocina vacía de la foto que ya tenemos es la prueba: no hay que contar nada.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Harta, cara apoyada en la mano, cocina vacía y apagada atrás",
+   "texto": "Party starts at 9. It’s 9. This is the party."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie quieta, nadie entra. Sin música: zumbido de heladera",
+    "texto": "Party starts at 9. It’s 9. This is the party.",
+    "ugc": "harta"
+   },
+   {
+    "t": 3.4,
+    "que": "La app, clase «Going out», pregunta real con las tres opciones; se toca una",
+    "texto": "You get to Tomi’s at nine. What do you find?",
+    "app": "cultura"
+   },
+   {
+    "t": 6.4,
+    "que": "La respuesta real queda en verde",
+    "texto": "Tomi alone, nothing ready yet",
+    "app": "cultura"
+   },
+   {
+    "t": 8.4,
+    "que": "Vuelve la misma cocina, ella ni se movió; corta al arranque",
+    "texto": "Come back at midnight.",
+    "ugc": "harta"
+   }
+  ],
+  "variantes": [
+   "“Dinner’s at nine.” It’s nine. This is the kitchen.",
+   "The host is still in the shower. You’re on time.",
+   "“Ya salgo,” she texted. That was an hour ago.",
+   "Everyone’s five minutes away. For forty minutes.",
+   "“Come hungry at eight.” It’s ten. You came hungry."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 10,
+  "episodios": [
+   "Cena a las 9 y el anfitrión en la ducha",
+   "El boliche a las 11, vacío",
+   "El restaurante a las 7, ella sola con 40 mesas"
+  ],
+  "cta": "La app es la explicación; en el posteo, una línea",
+  "verificar": [
+   "La pregunta en pantalla es la de la clase; el texto grande la acorta."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: con y sin el primer segundo mudo.",
+  "costo": 0.18,
+  "costo_nota": "El clip de «harta» se paga una vez y sirve para todos los que lo usan (los 16: US$0,72).",
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-esta-cara-tiene-nombre",
+  "es": "reel",
+  "de": {
+   "tipo": "idea",
+   "ref": "p-palabra-para-ella"
+  },
+  "nombre": "Esta cara tiene nombre",
+  "en_una": "Sostiene una cara agria sin moverse y la app le pone el nombre argentino, que en inglés suena mucho peor.",
+  "molde": "la cara es la definición",
+  "mecanismo": "La cara es la pregunta y la palabra es el remate: no hay historia que creer, se puede mandar como chiste a alguien con esa cara.",
+  "original": "Una palabra argentina para un tipo de persona, con dibujos.",
+  "sobrevive": "Con una cara humana inmóvil la definición entra sin leer y hace loop solo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Primer plano harta, mirando fijo, cero gesto",
+   "texto": "Argentina has a name for exactly this face."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie quieta, zoom muy lento a la cara",
+    "texto": "Argentina has a name for exactly this face.",
+    "ugc": "harta"
+   },
+   {
+    "t": 3,
+    "que": "Tarjeta real de la palabra; suena el audio",
+    "texto": "cara de culo",
+    "app": "palabras"
+   },
+   {
+    "t": 4.8,
+    "que": "Traducción pegada abajo, como cartel",
+    "texto": "Literally “butt face.” It means angry, sour.",
+    "app": "palabras"
+   },
+   {
+    "t": 7.4,
+    "que": "Otra vez ella, idéntica: no le hizo gracia; loop",
+    "texto": "She’s having a great day, by the way.",
+    "ugc": "harta"
+   }
+  ],
+  "variantes": [
+   "English has “sour face.” Argentina went lower.",
+   "Show this face to an Argentine. They’ll name it.",
+   "Your face before coffee has a Spanish name.",
+   "She’s not mad. In Argentina it’s a whole noun.",
+   "POV: your Argentine friend names your resting face."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "duracion": 10,
+  "episodios": [
+   "fiaca (misma cara, frazada)",
+   "colgado: mirada perdida",
+   "estar al horno: pánico quieto"
+  ],
+  "cta": "La palabra se ve y se escucha en la app",
+  "verificar": [
+   "Pack vulgar; la nota dice «a bit crude»."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: palabra cruda vs. «fiaca» con la misma cara.",
+  "costo": 0.18,
+  "costo_nota": "El clip de «harta» se paga una vez y sirve para todos los que lo usan (los 16: US$0,72).",
+  "revisado": "ojo: la palabra es del pack vulgar: aprobar que salga en las cuentas."
+ },
+ {
+  "id": "ud-quien-es-lucas",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@glazednglowy (frase oída de otro)"
+  },
+  "nombre": "¿Quién es Lucas?",
+  "en_una": "Alguien oye «diez lucas» en una charla ajena y sospecha de un tal Lucas; son mil pesos cada uno.",
+  "molde": "frase oída y mal entendida",
+  "mecanismo": "Un secreto de pareja en la cara; el que sabe se siente vivo y el que no sabe necesita el final.",
+  "original": "Una selfie cuenta algo que escuchó de paso.",
+  "sobrevive": "La mirada de costado ya acusa a alguien antes de leer.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Ceño fruncido, no le cierra, cerca de la cámara",
+   "texto": "“Dinner was ten lucas.” Who is Lucas?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie, ceño fruncido",
+    "texto": "“Dinner was ten lucas.” Who is Lucas?",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 3,
+    "que": "Mismo plano más cerca; el nombre se acumula en pantalla",
+    "texto": "“My rent is 600 lucas.” SIX HUNDRED?",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 5.4,
+    "que": "Tarjeta real de la palabra y su ejemplo con audio: «Me salió diez lucas la cena»",
+    "texto": "luca = a thousand pesos",
+    "app": "palabras"
+   },
+   {
+    "t": 8,
+    "que": "Ella, sin cambiar la cara",
+    "texto": "Lucas, if you’re real: hi.",
+    "ugc": "no-entiende"
+   }
+  ],
+  "variantes": [
+   "“He doesn’t have a mango.” Why would he?",
+   "“The car cost ten sticks.” Ten what?",
+   "“My shrimp hurts from walking.” His what?",
+   "“Sunday I’m at the old lady’s.” Again? Who?",
+   "“My rent is 600 lucas.” That’s a lot of Lucas."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "duracion": 10,
+  "episodios": [
+   "mango: «no tengo un mango»",
+   "palo: el auto de diez palos",
+   "gamba: le duele la gamba"
+  ],
+  "cta": "La tarjeta resuelve el malentendido",
+  "verificar": [
+   "Que 600 lucas siga siendo un alquiler creíble al publicar."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: «Lucas» contra «mango» en el mismo cuadro.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-pasame-tu-alias",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@angelinesdiary (chat desastroso y reacción)"
+  },
+  "nombre": "Pasame tu alias",
+  "en_una": "En un chat de segunda cita le piden «tu alias» y contesta como si fuera un espía: le estaban por devolver la plata.",
+  "molde": "mensaje que llega en el medio",
+  "mecanismo": "La charla se completa delante tuyo y sabés que la respuesta está mal un segundo antes de saber por qué.",
+  "original": "Una cara mira cómo una charla se arruina.",
+  "sobrevive": "El chat inventado hace el trabajo; la cara sólo juzga.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-chat"
+  ],
+  "hook": {
+   "visual": "Ceño fruncido, lee y no entiende",
+   "texto": "Second date. He texts: “Pasame tu alias.” Spy?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie; entra la burbuja de él sobre el hombro",
+    "texto": "Second date. He texts: “Pasame tu alias.” Spy?",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 3.2,
+    "que": "Ella escribe, borra, manda",
+    "texto": "Black Falcon 🦅",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 5,
+    "que": "App, clase «Paying like a local», pregunta real; «the nickname your friends call you» tienta",
+    "texto": "“Pasame tu alias.” What is she asking for?",
+    "app": "cultura"
+   },
+   {
+    "t": 7.8,
+    "que": "Respuesta real en verde",
+    "texto": "The short name of your bank account",
+    "app": "cultura"
+   },
+   {
+    "t": 10.2,
+    "que": "Vuelve la cara; última burbuja de él: «…¿Black Falcon?»",
+    "texto": "He was paying her back for dinner.",
+    "ugc": "no-entiende"
+   }
+  ],
+  "variantes": [
+   "“¿De qué cuadro sos?” Which painting are you?",
+   "“¿Tenés más chico?” A smaller boy? No.",
+   "“¿En cuotas?” You gave him quotes.",
+   "“¿Qué hacés?” You sent your whole schedule.",
+   "She asked for your alias. You said Batman."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 12.5,
+  "episodios": [
+   "cuadro: ¿qué cuadro sos? (contesta Van Gogh)",
+   "¿Tenés más chico? (contesta que no tiene hijos)",
+   "En cuotas"
+  ],
+  "cta": "La pregunta de la app es la explicación",
+  "verificar": [
+   "Chat propio sin logos; la clase habla de una amiga («she») y se ve tal cual."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: burbuja desde el cuadro 0 o a 1 s.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-te-beso-tu-jefe",
+  "es": "reel",
+  "de": {
+   "tipo": "hook",
+   "ref": "you-are-x-first-day-in-y"
+  },
+  "nombre": "Te besó tu jefe",
+  "en_una": "Primer día en una oficina porteña: te besa tu jefe y después Recursos Humanos, porque es el saludo.",
+  "molde": "la consecuencia que sube",
+  "mecanismo": "La primera línea parece un escándalo, la segunda lo empeora y la tercera lo vuelve normal.",
+  "original": "Te pone en el primer día en otro país, en el momento en que no sabés qué hacer.",
+  "sobrevive": "El susto de la mano en la boca, recortado sobre la pregunta de la app.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-fondo",
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Mano en la boca, ojos enormes a cámara",
+   "texto": "Day one in Buenos Aires. Your boss kissed you hello."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie directa",
+    "texto": "Day one in Buenos Aires. Your boss kissed you hello.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 3.2,
+    "que": "Salta el zoom con un golpe",
+    "texto": "Then HR did.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 4.8,
+    "que": "Ella recortada abajo; atrás, la pregunta real de «Hello, with a kiss»",
+    "texto": "How do your coworkers greet you in the morning?",
+    "app": "cultura"
+   },
+   {
+    "t": 7.8,
+    "que": "Respuesta en verde y la frase de la clase",
+    "texto": "“Nobody thinks it’s intimate. It’s just hello.”",
+    "app": "cultura"
+   },
+   {
+    "t": 10.5,
+    "que": "Mano en la boca otra vez",
+    "texto": "Every morning. Right cheek.",
+    "ugc": "mano-boca"
+   }
+  ],
+  "variantes": [
+   "Twelve people at dinner. You have to kiss everyone.",
+   "You waved from the door. The table went quiet.",
+   "You said bye. That’s twelve more kisses.",
+   "Two guys walked in and kissed hello.",
+   "You offered a handshake. Everyone else got a kiss."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 12,
+  "episodios": [
+   "La cena de doce: un beso a cada uno",
+   "Los dos amigos que se saludan con un beso",
+   "La despedida: los doce de nuevo"
+  ],
+  "cta": "La clase aclara el malentendido",
+  "verificar": [
+   "La clase dice «not everywhere»: no poner «always»."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: con o sin «Then HR did».",
+  "costo": 0.0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-como-te-agendo",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@aaricll (paranoia de pareja con la app adentro)"
+  },
+  "nombre": "Cómo te agendó",
+  "en_una": "Ves que tu novio te tiene agendada como «Gordi», que suena a gordita y es «amor»; abajo hay una «Flaca».",
+  "molde": "el secreto en la cara",
+  "mecanismo": "Todo el mundo miró un celular ajeno: la cara promete algo grave y la palabra lo da vuelta dos veces.",
+  "original": "Una selfie con una sospecha de pareja que cualquiera reconoce.",
+  "sobrevive": "La cara de susto y una lista de contactos dibujada; la segunda vuelta (Flaca) vale más que la primera.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-chat"
+  ],
+  "hook": {
+   "visual": "Mano en la boca, mirando a cámara en voz baja",
+   "texto": "POV: you find your contact name on his phone."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "POV: you find your contact name on his phone.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 3.2,
+    "que": "Lista de contactos inventada, sube despacio y frena",
+    "texto": "Gordi ❤️ (gordo = fat)"
+   },
+   {
+    "t": 5.2,
+    "que": "Tarjeta real: honey, «has nothing to do with weight»",
+    "texto": "gordi = honey",
+    "app": "palabras"
+   },
+   {
+    "t": 7.4,
+    "que": "La lista sigue bajando sola un renglón más",
+    "texto": "Flaca ❤️ (flaca = skinny)"
+   },
+   {
+    "t": 9,
+    "que": "Mano en la boca, la misma toma",
+    "texto": "Okay. So who’s Flaca?",
+    "ugc": "mano-boca"
+   }
+  ],
+  "variantes": [
+   "POV: his mom’s contact says “La Vieja ❤️.”",
+   "You’re in his phone as “Flaca.” Skinny.",
+   "You’re in his phone as “Vieja.” You’re 26.",
+   "His 70-year-old uncle is saved as “The Kid.”",
+   "He saved his best friend as “El Dormido.” Sleepy."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 11,
+  "episodios": [
+   "El Colo: pelirrojo",
+   "El Nene: 70 años",
+   "El Dormido: se durmió en una fiesta"
+  ],
+  "cta": "La tarjeta de la palabra",
+  "verificar": [
+   "El corazón se ve al lado de cada apodo y la lista no imita ningún teléfono."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: terminar en «honey» o en «Flaca».",
+  "costo": 0.0,
+  "revisado": "ojo: el chiste sale de apodos sobre el peso; aprobar o cambiar por «Vieja»."
+ },
+ {
+  "id": "ud-no-sabes-lo-que-me-paso",
+  "es": "reel",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7708983061265845534"
+  },
+  "nombre": "No sabés lo que me pasó",
+  "en_una": "Llora como si fuera el fin del mundo y la causa, según la propia clase de la app, es que el bondi vino tarde.",
+  "molde": "llanto enorme, causa mínima",
+  "mecanismo": "Es el mecanismo de las caras llorosas que más rinden: la cara y el motivo no pegan, y la cara vuelve igual.",
+  "original": "Cara destruida haciendo una pregunta facilísima.",
+  "sobrevive": "El gesto que ya tenemos es exactamente ese y es mudo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Llora en la cama, cara apretada contra la almohada",
+   "texto": "“You have NO idea what happened to me.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie de noche, sólo se oye la habitación",
+    "texto": "“You have NO idea what happened to me.”",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 3,
+    "que": "Más cerca, la imagen tiembla",
+    "texto": "“It’s a DISASTER.”",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 4.4,
+    "que": "La app, clase «A little drama», tarjeta real",
+    "texto": "“What happened: the bus was late.”",
+    "app": "cultura"
+   },
+   {
+    "t": 7.2,
+    "que": "Vuelve a llorar igual o más; loop",
+    "texto": "Four minutes late.",
+    "ugc": "llora-cama"
+   }
+  ],
+  "variantes": [
+   "“Worst day of my LIFE.” She forgot her charger.",
+   "“It’s a DISASTER.” The bakery ran out of medialunas.",
+   "“I can’t go on.” The mate went cold.",
+   "“Nobody has EVER suffered this much.” It’s Monday.",
+   "“This is the END.” Ice cream place: closed."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "listo",
+  "duracion": 9,
+  "episodios": [
+   "Se olvidó el cargador (pregunta real de la clase)",
+   "Se lavó el mate",
+   "No quedaban medialunas"
+  ],
+  "cta": "La tarjeta de cultura es el remate",
+  "verificar": [
+   "Burla de los argentinos a sí mismos; nunca «they’re dramatic»."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: causa en la app o causa en texto sobre la cara.",
+  "costo": 0.0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-tres-letras",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@krissy.single.era (pensamiento obsesivo de pareja)"
+  },
+  "nombre": "Tres letras",
+  "en_una": "Escribís «I love you» y te contesta «tqm»: son las tres letras con las que cierran los chats familiares.",
+  "molde": "final triste con traducción",
+  "mecanismo": "La cara ya está destruida; las tres letras sin traducir obligan a esperar, y la traducción suena linda hasta que entendés a quién se le dice.",
+  "original": "Un pensamiento de ruptura escrito sobre una cara.",
+  "sobrevive": "Llanto que ya tenemos más un chat de dos burbujas.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-chat"
+  ],
+  "hook": {
+   "visual": "Llora en la cama, luz de velador",
+   "texto": "You typed “I love you.” He typed three letters."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie llorando",
+    "texto": "You typed “I love you.” He typed three letters.",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 3.2,
+    "que": "Chat inventado: «escribiendo…» dura demasiado y cae una sola burbuja",
+    "texto": "tqm"
+   },
+   {
+    "t": 5,
+    "que": "App, clase «Hands and texts», tarjeta real: tqm, te quiero mucho, «closes many family chats»",
+    "texto": "tqm = te quiero mucho",
+    "app": "cultura"
+   },
+   {
+    "t": 8,
+    "que": "Vuelve a llorar",
+    "texto": "Same three letters he sends his grandma.",
+    "ugc": "llora-cama"
+   }
+  ],
+  "variantes": [
+   "He saw it at nine. It’s midnight.",
+   "You sent three paragraphs. He sent “dale.”",
+   "“Saturday?” “Vamos viendo.” It’s over, right?",
+   "“Do you like me?” “Bue.”",
+   "You sent a heart. He sent “genia.”"
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 11,
+  "episodios": [
+   "Me clavó el visto",
+   "Vamos viendo",
+   "Dale (cierra el chat)"
+  ],
+  "cta": "La tarjeta del chat",
+  "verificar": [
+   "Chat sin logos."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: «tqm» contra «visto».",
+  "costo": 0.0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-feliz-cumple-manana",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@finleyylavv (pánico por algo que saltó en el celular)"
+  },
+  "nombre": "Feliz cumple, es mañana",
+  "en_una": "Le mandás feliz cumple un día antes para ser el primero y en Argentina eso trae mala suerte.",
+  "molde": "la regla que rompiste sin saber",
+  "mecanismo": "Todos lo hicieron alguna vez de buena gente; la culpa está en la cara antes de que haya delito.",
+  "original": "Cara de pánico ante algo que pasó en la pantalla.",
+  "sobrevive": "Morderse el labio es justo la cara de «ya lo mandé».",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-chat"
+  ],
+  "hook": {
+   "visual": "Se tapa la cara con la mano, de noche",
+   "texto": "You texted her happy birthday. It’s tomorrow."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "You texted her happy birthday. It’s tomorrow.",
+    "ugc": "verguenza"
+   },
+   {
+    "t": 2.8,
+    "que": "Chat inventado: tu «¡Feliz cumple!» y tres burbujas de ella seguidas",
+    "texto": "NOOO / ES MAÑANA / qué yeta 😭"
+   },
+   {
+    "t": 5,
+    "que": "App, clase «The calendar», pregunta real",
+    "texto": "When do you send your message?",
+    "app": "cultura"
+   },
+   {
+    "t": 7.2,
+    "que": "Respuesta y explicación: yeta, bad luck",
+    "texto": "Tomorrow, never today.",
+    "app": "cultura"
+   },
+   {
+    "t": 9.2,
+    "que": "La cara, peor",
+    "texto": "Sorry about your year.",
+    "ugc": "verguenza"
+   }
+  ],
+  "variantes": [
+   "You said “gracias” for the mate. You’re out.",
+   "You wiped the straw first. Everyone saw.",
+   "You left without a goodbye. They still bring it up.",
+   "You arrived exactly on time. She’s in the shower.",
+   "You moved the straw. Somebody gasped."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 11,
+  "episodios": [
+   "Martes 13",
+   "Decir «gracias» en la ronda de mate",
+   "Irse sin saludar"
+  ],
+  "cta": "La pregunta de la app te absuelve o te condena",
+  "verificar": [
+   "Chat propio; no mostrar la mención al Papa de la explicación."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: terminar en la regla o en «Sorry about your year».",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-cafe-perfecto",
+  "es": "reel",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7680822581271842061"
+  },
+  "nombre": "Pediste el café perfecto",
+  "en_una": "Pedís un café con la frase traducida palabra por palabra, sin errores, y el mozo sonríe: la app muestra cómo lo dice un porteño.",
+  "molde": "la respuesta correcta que está mal",
+  "mecanismo": "Contradice lo que el alumno cree: no hubo error. Y muestra la corrección real, que otras apps no tienen.",
+  "original": "Un tutor de voz maltrata al alumno por una palabra.",
+  "sobrevive": "La corrección como remate, pero amable: Pancho no reta a nadie. Sin insultos se pierde golpe y se gana el «yo digo eso».",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "llamada"
+  ],
+  "hook": {
+   "visual": "Duda y sonríe apretado",
+   "texto": "You ordered coffee in perfect Spanish. Why’s he smiling?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "You ordered coffee in perfect Spanish. Why’s he smiling?",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 3.4,
+    "que": "Llamada real «At the café»: Pancho mozo pregunta «¡Buenas! ¿Qué te traigo?» y alguien del equipo contesta",
+    "texto": "“¿Puedo tener un café, por favor?”",
+    "app": "llamada"
+   },
+   {
+    "t": 6.6,
+    "que": "Resumen real de esa llamada, la línea con su versión argentina",
+    "texto": "More natural: “¿Me traés un café?”",
+    "app": "correccion"
+   },
+   {
+    "t": 9.4,
+    "que": "Vuelve la cara",
+    "texto": "You asked for permission to own a coffee.",
+    "ugc": "sonrisa-incomoda"
+   }
+  ],
+  "variantes": [
+   "You said “adiós.” She asked if you’re moving away.",
+   "You translated “can I have.” Word by word.",
+   "You said “lo siento” to get off the bus.",
+   "No mistakes. Everyone still knew you’re not local.",
+   "You answered “¿qué hacés?” with your whole schedule."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "duracion": 12,
+  "episodios": [
+   "«Adiós» al irte del kiosco",
+   "«Lo siento» para bajar del bondi",
+   "«Mantequilla» en el súper"
+  ],
+  "cta": "La llamada y el resumen son la historia",
+  "verificar": [
+   "Llamada real, voz del equipo; se muestra lo que el resumen diga."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: mostrar la corrección a 6 s o a 3 s.",
+  "costo": 0,
+  "revisado": "ojo: depende de que el resumen real marque esa línea; si no, se cambia la frase."
+ },
+ {
+  "id": "ud-te-hablo-el-padre",
+  "es": "reel",
+  "de": {
+   "tipo": "hook",
+   "ref": "you-are-x-first-day-in-y"
+  },
+  "nombre": "Te habló el padre",
+  "en_una": "En la primera cena el padre te pregunta algo, corre una cuenta de tres y contestás «igualmente»; sólo preguntaba si llegaste bien.",
+  "molde": "el desafío con reloj",
+  "mecanismo": "La pregunta queda sin traducir y el reloj te obliga a contestar a vos antes que él.",
+  "original": "Te hacen una pregunta que no entendés y tenés que reaccionar.",
+  "sobrevive": "La llamada real ya hace esa pregunta con esa voz.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "llamada"
+  ],
+  "hook": {
+   "visual": "Duda, sonríe apretado y se toca la cara",
+   "texto": "His dad just asked you something. Three seconds."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie, ruido de cubiertos",
+    "texto": "His dad just asked you something. Three seconds.",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 2.8,
+    "que": "Llamada real «Dinner with the family»: la pregunta con audio, sin traducir",
+    "texto": "“Pasá, pasá… ¿Llegaste bien?”",
+    "app": "llamada"
+   },
+   {
+    "t": 5,
+    "que": "Cara; 3, 2, 1 grande en pantalla",
+    "texto": "3… 2… 1…",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 7.6,
+    "que": "Llamada real: se contesta «Igualmente» y sigue la reacción que haya dado Pancho",
+    "texto": "“Igualmente.” (Likewise.)",
+    "app": "llamada"
+   },
+   {
+    "t": 9.6,
+    "que": "La cara, peor; loop",
+    "texto": "He asked if you found the house okay.",
+    "ugc": "sonrisa-incomoda"
+   }
+  ],
+  "variantes": [
+   "The barber asked something. He’s holding the scissors.",
+   "Taxi driver: “¿Adónde vamos?” Three seconds.",
+   "Job interview: “Contame un poco de vos.” Go.",
+   "Pharmacy. The whole line is listening. Speak.",
+   "The waiter’s been looking at you for nine seconds."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "medio",
+  "duracion": 12.5,
+  "episodios": [
+   "El mozo",
+   "El taxista: «¿Adónde vamos?»",
+   "La entrevista de trabajo"
+  ],
+  "cta": "La llamada es la escena",
+  "verificar": [
+   "Sesión real con voz del equipo; la cuenta de 3 s es montaje, no la velocidad de Pancho."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: con o sin cuenta regresiva.",
+  "costo": 0,
+  "revisado": "ojo: falta grabar la llamada real y usar la respuesta que salga."
+ },
+ {
+  "id": "ud-deci-amarillo",
+  "es": "reel",
+  "de": {
+   "tipo": "hook",
+   "ref": "pronunciation-challenge"
+  },
+  "nombre": "Decí Amarillo",
+  "en_una": "Te pide que digas «Amarillo» en voz alta, espera mirándote mal y Buenos Aires lo pronuncia con sh: perdiste.",
+  "molde": "desafío: decilo en voz alta",
+  "mecanismo": "Se juega sin sonido, la espera con esa mirada da risa, y el que es de Texas comenta.",
+  "original": "Te desafían a pronunciar una palabra y te corrigen.",
+  "sobrevive": "La mirada de costado juzga mientras hablás: con un dibujo no da vergüenza, con una cara sí.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Sonrisa cómplice, te mira y espera",
+   "texto": "Say “Amarillo” out loud. I’ll wait."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "Say “Amarillo” out loud. I’ll wait.",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 2.8,
+    "que": "Sigue la sonrisa, silencio total",
+    "texto": "…",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 4.4,
+    "que": "App, clase «Sho, che and the melody», tarjeta real: y y ll suenan sh; suena calle",
+    "texto": "y and ll sound like “sh”",
+    "app": "cultura"
+   },
+   {
+    "t": 7,
+    "que": "Texto por sílabas",
+    "texto": "ah-mah-REE-sho",
+    "app": "cultura"
+   },
+   {
+    "t": 8.8,
+    "que": "Vuelve la mirada; loop",
+    "texto": "Texas, sit down.",
+    "ugc": "sonrisa-complice"
+   }
+  ],
+  "variantes": [
+   "Say “calle” out loud. I’ll know.",
+   "Say “me llamo” and your name. I’m listening.",
+   "Say “pollo.” Don’t look at me.",
+   "Say “yo.” Louder. Again.",
+   "Read this out loud: “llave.” Go on."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "listo",
+  "duracion": 10,
+  "episodios": [
+   "pollo",
+   "me llamo + tu nombre",
+   "lluvia"
+  ],
+  "cta": "La tarjeta da la respuesta",
+  "verificar": [
+   "Decir «Buenos Aires», no «Argentina»; sin audio nuevo."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: 0,6 s o 1,6 s de espera.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-un-consejo-al-asador",
+  "es": "reel",
+  "de": {
+   "tipo": "idea",
+   "ref": "p-no-le-muestres-esto"
+  },
+  "nombre": "Le diste un consejo al asador",
+  "en_una": "Le das un consejo al que hace el asado y Pancho pasa por todas las caras en silencio hasta despedirte.",
+  "molde": "confesión y consecuencia actuada",
+  "mecanismo": "La culpa en la cara y enfrente un carpincho que no dice nada: la consecuencia se ve, no se cuenta.",
+  "original": "Avisa a quién le va a doler una foto de carne.",
+  "sobrevive": "La reacción de Pancho en cuatro poses; la selfie pone la culpa humana que el dibujo solo no tiene.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-pancho"
+  ],
+  "hook": {
+   "visual": "Duda y sonríe apretado",
+   "texto": "You gave the guy at the grill one tip."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "You gave the guy at the grill one tip.",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 2.8,
+    "que": "Pancho frente al asado, feliz",
+    "texto": "“Maybe more heat?”",
+    "pose": "capybara-asado-figure",
+    "objeto": "parrilla-figure"
+   },
+   {
+    "t": 4.6,
+    "que": "Corte: congelado, el fuego se apaga de golpe",
+    "texto": "…",
+    "pose": "pancho-stunned"
+   },
+   {
+    "t": 5.6,
+    "que": "Más cerca, entrecierra los ojos",
+    "texto": "…",
+    "pose": "pancho-suspicious"
+   },
+   {
+    "t": 6.8,
+    "que": "App, clase «You’re invited. Now what?», regla real",
+    "texto": "“Golden rule: don’t tell the asador how to cook.”",
+    "app": "cultura"
+   },
+   {
+    "t": 9.8,
+    "que": "Pancho saluda desde la puerta, con tu tupper en el piso",
+    "texto": "“Thanks for coming.”",
+    "pose": "pancho-waving-goodbye"
+   }
+  ],
+  "variantes": [
+   "You touched the tongs.",
+   "You said “where I’m from, we use gas.”",
+   "He yelled “¡A comer!” You finished your story first.",
+   "Everyone clapped for the grill. You checked your phone.",
+   "You asked when it’s ready. Twice."
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "duracion": 11,
+  "episodios": [
+   "Tocaste la pinza",
+   "Llegaste tarde al «¡A comer!»",
+   "No aplaudiste"
+  ],
+  "cta": "La regla sale de la clase",
+  "verificar": [
+   "Que se lea como broma."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: Pancho a 2,8 s o a 1,5 s.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-contale-los-chau",
+  "es": "reel",
+  "de": {
+   "tipo": "idea",
+   "ref": "p-chau-del-medio-oeste"
+  },
+  "nombre": "Contale los chau",
+  "en_una": "La suegra argentina está cortando el teléfono y hay que contar los chau; cuando parece que corta, vuelve a empezar.",
+  "molde": "loop que no termina",
+  "mecanismo": "Contar engancha, el contador nunca cierra y el corte cae justo en el principio.",
+  "original": "Dos relojes comparan cuánto tarda cada uno en irse.",
+  "sobrevive": "Sólo la espera: una cara que ya perdió la fe y subtítulos de un altavoz.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "En el auto, mano en la frente, no da más",
+   "texto": "Your Argentine mother-in-law is hanging up. Count the goodbyes."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie; subtítulos como si viniera del altavoz",
+    "texto": "Your Argentine mother-in-law is hanging up. Count the goodbyes.",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 3.4,
+    "que": "Contador chico arriba: 1, 2, 3, 4",
+    "texto": "Bueno, chau. Chau, chau. Beso. Chau.",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 6,
+    "que": "Tarjeta real de la palabra con su dibujo (Pancho saluda) y audio",
+    "texto": "“Often doubled: chau, chau.”",
+    "app": "palabras"
+   },
+   {
+    "t": 8,
+    "que": "Vuelve la cara, contador 7 (la tarjeta sumó 5 y 6); corte al inicio en la misma posición",
+    "texto": "Chau. Ah, wait, one more thing…",
+    "ugc": "auto-agotada"
+   }
+  ],
+  "variantes": [
+   "“Bueno, me voy yendo.” Start the clock.",
+   "“One last thing.” That was eleven minutes ago.",
+   "You said you’re leaving. His dad opened another bottle.",
+   "Hang-up attempt number nine.",
+   "She said “chau, chau.” Beginners think that’s bye."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "listo",
+  "duracion": 10,
+  "episodios": [
+   "La despedida en la puerta",
+   "El audio de seis minutos",
+   "«Bueno, me voy yendo»"
+  ],
+  "cta": "La tarjeta de la palabra, adentro del loop",
+  "verificar": [
+   "Sólo suena el «chau» de la app; lo demás va mudo."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: contador visible o no; mirar cuántos la ven dos veces.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-una-sola-persona",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@islaa.westt (reacción de noche en la cama)"
+  },
+  "nombre": "Una sola persona preguntó",
+  "en_una": "Viernes a la noche, llora, y la única persona que preguntó por su finde es un carpincho que habla castellano.",
+  "molde": "quién es el que falta",
+  "mecanismo": "Deja un hueco («one person») que sólo se llena cuando aparece la llamada, y es un carpincho.",
+  "original": "Selfie de noche en la cama reaccionando a algo fuera de cuadro.",
+  "sobrevive": "El llanto que ya tenemos y la primera frase real de una llamada real.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "llamada"
+  ],
+  "hook": {
+   "visual": "Llora en la cama, de noche",
+   "texto": "Friday night. Exactly one person asked about your weekend."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "Friday night. Exactly one person asked about your weekend.",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 3.4,
+    "que": "Llamada real «Weekend plans», ya empezada: Pancho pregunta con su voz",
+    "texto": "“¡Che! ¿Qué hacés el sábado? ¿Tenés planes?”",
+    "app": "llamada"
+   },
+   {
+    "t": 6.4,
+    "que": "Misma llamada, subtítulo en inglés",
+    "texto": "“Hey! What are you doing Saturday? Got plans?”",
+    "app": "llamada"
+   },
+   {
+    "t": 9.2,
+    "que": "Vuelve a llorar; loop",
+    "texto": "He’s a capybara.",
+    "ugc": "llora-cama"
+   }
+  ],
+  "variantes": [
+   "He invited you out until sunrise. He’s a rodent.",
+   "Only one guy remembered to ask. He has whiskers.",
+   "Your only Saturday plan has four legs.",
+   "Someone finally asked: beach or mountains? It’s complicated.",
+   "Four group chats. Zero plans. One capybara."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "listo",
+  "duracion": 11,
+  "episodios": [
+   "Nivel Advanced: te invita al boliche hasta las 6",
+   "Nivel Local: ¿Mar del Plata o Mendoza?",
+   "¿Qué hiciste el finde?"
+  ],
+  "cta": "La llamada es el remate",
+  "verificar": [
+   "Nunca como llamada entrante: la empieza el usuario. Chiste, no remedio contra la soledad."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: «one person» contra decir capybara en el gancho.",
+  "costo": 0.0,
+  "revisado": "ok"
+ },
+ {
+  "id": "ud-cuatro-medialunas",
+  "es": "reel",
+  "de": {
+   "tipo": "hook",
+   "ref": "same-word-different-thing"
+  },
+  "nombre": "Pediste el ticket, te dio facturas",
+  "en_una": "Pedís «una factura» creyendo que es el recibo y cada vez te dan una medialuna más: en la panadería es eso.",
+  "molde": "error que se acumula",
+  "mecanismo": "El gancho ya trae el absurdo (cuatro croissants); querés saber qué palabra lo causó y no podés ganar.",
+  "original": "Le pidieron una cosa y trajo otra porque la palabra era la misma.",
+  "sobrevive": "El dibujo de la palabra en la app es la prueba; se multiplica en pantalla.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-demo"
+  ],
+  "hook": {
+   "visual": "Se tapa la cara con la mano",
+   "texto": "You asked for the receipt. Now you have four croissants."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Selfie",
+    "texto": "You asked for the receipt. Now you have four croissants.",
+    "ugc": "verguenza"
+   },
+   {
+    "t": 3.4,
+    "que": "Frase real del curso con su audio",
+    "texto": "“Una factura, por favor.”",
+    "app": "clase"
+   },
+   {
+    "t": 5.2,
+    "que": "Tarjeta real con el dibujo de las facturas; a cada golpe cae otra",
+    "texto": "factura = pastry",
+    "app": "palabras",
+    "objeto": "facturas-figure"
+   },
+   {
+    "t": 7.6,
+    "que": "Vuelve la cara; loop",
+    "texto": "It also means receipt. Not in this bakery.",
+    "ugc": "verguenza"
+   }
+  ],
+  "variantes": [
+   "You asked for a light bulb. You got a straw.",
+   "You asked for the pool. They showed you the sink.",
+   "You ordered a submarine. It came with chocolate.",
+   "You ordered “a tear.” It’s mostly milk.",
+   "You asked for panties. They brought gaucho pants."
+  ],
+  "nuevo": [],
+  "voz": "app",
+  "esfuerzo": "listo",
+  "duracion": 10.5,
+  "episodios": [
+   "bombilla: pediste luz, te dieron un sorbete de metal",
+   "pileta: pediste nadar, te mostraron la de la cocina",
+   "submarino"
+  ],
+  "cta": "Palabra y frase del curso",
+  "verificar": [
+   "El final («It also means receipt») no se saca."
+  ],
+  "prueba": "Contra los UGC que ya publicamos (molde «like wtf»): % que llega al segundo 3 y compartidos por 1.000 (hoy 3,9 s y 0,6). Variable: cuatro croissants o una docena en el gancho.",
+  "costo": 0,
+  "revisado": "ok"
+ },
+ {
+  "id": "no-ud-lo-encontre-recien",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@dariainitali (arrepentimiento + paneo a la compu)"
+  },
+  "nombre": "No: «recién lo encuentro»",
+  "en_una": "El molde de nuestras 14 pruebas: años de algo y recién ahora encontró esto.",
+  "original": "Una cara arrepentida dice cuánto tiempo perdió antes de la app.",
+  "sobrevive": "nada que podamos usar",
+  "que_se_pierde": "La gracia es que le pasó a alguien de verdad, y acá no le pasó a nadie.",
+  "sirve": "no",
+  "kit": [],
+  "por_que_no": "La cara es inventada: es un testimonio falso con años inventados. Y la línea sirve igual para cualquier app de cualquier idioma.",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-ud-funciono-mira",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@dariasimhony («wait it worked» + captura de saldo)"
+  },
+  "nombre": "No: «pará, funcionó»",
+  "en_una": "Cara de shock y una captura con el resultado: antes mudo, ahora conversa con la suegra.",
+  "original": "Grito de sorpresa y la prueba del resultado en pantalla.",
+  "sobrevive": "nada que podamos usar",
+  "que_se_pierde": "Sin un resultado real no hay sorpresa.",
+  "sirve": "no",
+  "kit": [],
+  "por_que_no": "Promete un resultado que ningún usuario nos dio, con una persona que no existe. Usar rachas o puntajes armados es fabricar la prueba.",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-ud-ranking-de-apps",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@lucia.legendd (ranking de rivales con movimientos)"
+  },
+  "nombre": "No: ranking de apps con gestos",
+  "en_una": "Rankea apps de idiomas con caras, y la nuestra gana.",
+  "original": "Cada competidor recibe un gesto de distinta intensidad.",
+  "sobrevive": "nada que podamos usar",
+  "que_se_pierde": "La risa depende de nombrar a los otros.",
+  "sirve": "no",
+  "kit": [],
+  "por_que_no": "No nombramos a la competencia, y el veredicto lo daría una clienta inventada. Es un aviso disfrazado de opinión.",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-ud-app-en-comentarios",
+  "es": "reel",
+  "de": {
+   "tipo": "formato",
+   "ref": "movies:@heal.with.angel (vulnerabilidad; el producto sale en comentarios)"
+  },
+  "nombre": "No: pregunta desesperada y la app «aparece» en los comentarios",
+  "en_una": "Llora preguntando cómo aprender para su novio y alguien responde Posta abajo.",
+  "original": "Una cara al borde del llanto pide ayuda y el producto llega como consejo ajeno.",
+  "sobrevive": "nada que podamos usar",
+  "que_se_pierde": "El pedido real de ayuda es lo que engancha.",
+  "sirve": "no",
+  "kit": [],
+  "por_que_no": "Son dos mentiras: el drama y el que contesta. Además manda gente de verdad a consolar a un personaje hecho con IA.",
+  "revisado": "ok"
+ }
+]

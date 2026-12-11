@@ -1,0 +1,202 @@
+[
+{
+"key": "tiktok-7708134931821513997",
+"texto": "The talking wall in Rome nobody knows about..",
+"visual": "chico apoyado en una pared de ladrillo en Roma",
+"tipo": "curiosidad",
+"patron": "The [odd place] in [city] nobody knows about",
+"slug": "hidden-place-nobody-knows",
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7710771635560795412",
+"texto": null,
+"visual": "mujer discutiendo en la calle, imagen borrosa",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7593859441892592927",
+"texto": "I'M GONNA",
+"visual": "dos hombres en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7704042812332920097",
+"texto": "When you finally understand the lyrics",
+"visual": "chica rubia a cámara con banderas de España y Reino Unido",
+"tipo": "identidad",
+"patron": "When you finally understand the lyrics",
+"slug": "when-you-finally-understand-x",
+"tema": "idioma",
+"posta": "When you finally understand the lyrics of an Argentine song"
+},
+{
+"key": "tiktok-7649850905981947166",
+"texto": "The Racial Profiling in Argentina",
+"visual": "chico a cámara con estantería de libros",
+"tipo": "curiosidad",
+"patron": "The [uncomfortable topic] in [country]",
+"slug": "topic-in-country-exposed",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7699149526514486531",
+"texto": "HANDS",
+"visual": "cara de filtro con manos sobre la boca",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7651378092681743646",
+"texto": "DONT Come to Argentina",
+"visual": "chico a cámara en un aeropuerto",
+"tipo": "prohibido",
+"patron": "Don't come to [country] if you [x]",
+"slug": "dont-come-to-x",
+"tema": "argentina",
+"posta": "Don't come to Argentina if you hate eating at 10 pm"
+},
+{
+"key": "tiktok-7711502992251325716",
+"texto": "Lo mejor de la tv argentina",
+"visual": "hombre en un clip viejo de TV",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7693558192495725855",
+"texto": "A COLOMBIAN WILL NEVER SAY / COLOMBIANS ASKING A FAVOR VERSUS GRINGOS",
+"visual": "comediante con micrófono",
+"tipo": "comparacion",
+"patron": "[Group] don't say: [phrase]",
+"slug": "things-x-people-dont-say",
+"tema": "idioma",
+"posta": "An Argentine will never say \"tú\""
+},
+{
+"key": "tiktok-7239395344084127002",
+"texto": "Culture Shocks I had in Argentina being from U.K. P2",
+"visual": "chico británico a cámara con campera",
+"tipo": "identidad",
+"patron": "Culture shocks I had in [country] being [nationality]",
+"slug": "culture-shocks-in-x",
+"tema": "argentina",
+"posta": "5 culture shocks in Argentina I wasn't ready for"
+},
+{
+"key": "tiktok-7572945966181960982",
+"texto": null,
+"visual": "grupo con banderas de varios países en un patio",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "paises",
+"posta": null
+},
+{
+"key": "tiktok-7674440893109226782",
+"texto": "Argentina",
+"visual": "comediante con micrófono, club de comedia",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7709569351858408717",
+"texto": "I GREW UP IN A SMALL TOWN",
+"visual": "comediante con camiseta roja en el escenario",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7691343793248914718",
+"texto": "I HAD AN ARGENTINIAN FRIEND WHEN I WAS IN / Argentinians have always been proud of being Always",
+"visual": "comediante con micrófono",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7216475251021024517",
+"texto": "5 reasons why you have to visit Buenos Aires",
+"visual": "terraza al atardecer en Buenos Aires",
+"tipo": "lista",
+"patron": "[n] reasons why you have to visit [city]",
+"slug": "n-reasons-to-visit-x",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7270815458272480544",
+"texto": "My 5 favourite places in Argentina",
+"visual": "chico con camiseta de Argentina frente al espejo",
+"tipo": "lista",
+"patron": "My [n] favourite places in [country]",
+"slug": "n-favourite-places",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7572716059384368392",
+"texto": "CUANDO TE DICE QUE TIENE 3 BENDIS DE 3 PADRES DISTINTOS",
+"visual": "chica con campera de cuero a cámara",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7648400942383090952",
+"texto": "centros de mesa de puchos",
+"visual": "chica a cámara con cara de queja",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7597105774996835614",
+"texto": "SO I DID",
+"visual": "chico con gorra en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7710349051161627926",
+"texto": "4",
+"visual": "mujer con pelo blanco y una cuadrícula de naranjas",
+"tipo": "desafio",
+"patron": "Count the [objects] challenge",
+"slug": "count-the-x-challenge",
+"tema": "general",
+"posta": null
+}
+]

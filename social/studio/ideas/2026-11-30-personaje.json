@@ -1,0 +1,739 @@
+[
+ {
+  "id": "treinta-segundos-callado",
+  "area": "general",
+  "tipo": "formato",
+  "titulo": "Treinta segundos callado",
+  "en_una": "Dos carpinchos en un agua termal: el primo Yuzu es la calma misma y Pancho gana 100 dólares si se queda callado 30 segundos, cosa que nunca le sale.",
+  "hook": {
+   "visual": "Dos carpinchos con el agua al cuello y vapor, una naranja en la cabeza de cada uno, un billete de 100 en el borde y un reloj enorme en 0:30. Uno tiene los ojos cerrados; el otro ya mira de costado.",
+   "texto": "This capybara gets $100 if he's quiet for 30 seconds",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Los dos quietos. Se oye sólo el agua. El reloj arranca y baja en tiempo real; nada más que parpadeos",
+    "texto": "0:30"
+   },
+   {
+    "t": 3,
+    "que": "A Pancho se le van los ojos hacia el primo. Vuelven al frente",
+    "texto": "0:27"
+   },
+   {
+    "t": 5,
+    "que": "Pancho toma aire. Yuzu, sin abrir los ojos, dice una sola palabra y Pancho lo suelta",
+    "texto": "Yuzu: “No.”"
+   },
+   {
+    "t": 8,
+    "que": "Susurra. Chicharra seca, el reloj vuelve a 30",
+    "texto": "Pancho: “¿Todo bien?” [Everything okay?] → 0:30"
+   },
+   {
+    "t": 10,
+    "que": "Segundo intento: aguanta dos segundos. Chicharra",
+    "texto": "Pancho: “No, como te quedaste callado…” [It's just that you went quiet.] → 0:30"
+   },
+   {
+    "t": 13,
+    "que": "Tercero: un segundo. Chicharra",
+    "texto": "Pancho: “¿Estás enojado conmigo?” [Are you mad at me?] → 0:30"
+   },
+   {
+    "t": 15,
+    "que": "Cuarto intento, con salto de tiempo: el reloj ya está en 8. Pancho transpira, la naranja le tiembla",
+    "texto": "0:08 … 0:07 … 0:06"
+   },
+   {
+    "t": 19,
+    "que": "Yuzu abre un ojo, por primera vez, y habla bajito",
+    "texto": "Yuzu: “So. What did your therapist say?”"
+   },
+   {
+    "t": 21,
+    "que": "Pancho mira a cámara, mudo. 0:03. 0:02. Cambio de dibujo: boca abierta del todo, las manos afuera del agua",
+    "texto": "Pancho: “¡MENOS MAL QUE ALGUIEN PREGUNTA!” [FINALLY somebody asks!]"
+   },
+   {
+    "t": 23,
+    "que": "Chicharra en 0:01. Sin apuro, la mano de Yuzu se lleva el billete. Marcador fijo en la esquina",
+    "texto": "Pancho has lost: $400"
+   }
+  ],
+  "variantes": [
+   "He has never made it to 30 seconds",
+   "$100. All he has to do is stay quiet.",
+   "One of these capybaras is from Buenos Aires",
+   "The calmest animal on earth. And his cousin."
+  ],
+  "episodios": [
+   "En un ascensor con un desconocido: 12 pisos",
+   "En el cine, y Pancho ya vio la película",
+   "Meditación guiada: “notice your breath” y él tiene preguntas",
+   "Alguien dice “Bwaynos Airs” tres veces en un minuto",
+   "Al lado de uno que dibuja mal una parrilla y opina de asado",
+   "En el avión, en el medio, los dos de al lado durmiendo",
+   "Le cuentan un chisme y no puede preguntar quién",
+   "Revancha: Yuzu es el que tiene que hablar 30 segundos seguidos"
+  ],
+  "por_que": "El reloj y el billete se entienden sin sonido y obligan a esperar; la trampa del primo hace que perder sea mejor que ganar. El carpincho calmo ya lo conoce todo internet: acá el chiste es el otro.",
+  "a_quien": "Al amigo que no se puede quedar callado: “you have 30 seconds”.",
+  "pruebas": [
+   "tiktok-7536193381853187350",
+   "tiktok-7535050160385051926",
+   "tiktok-7709569351858408717"
+  ],
+  "que_cambia": "De rascappy queda el carpincho metido en una prueba con números; cambia todo lo demás: dibujo, casi sin movimiento, dos personajes opuestos y un marcador de plata perdida que sigue en el próximo.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos con el agua tapándoles el cuerpo (no hay que animar nada abajo del cuello), bocas que ya tenemos, dos dibujos nuevos: ojo abierto de Yuzu y Pancho explotando. Voces Tomás y Agustín.",
+  "duracion": 25,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ojo: Yuzu es calmo y punto, sin ningún rasgo ni decorado japonés; la naranja y el agua termal ya alcanzan.",
+  "riesgo": "Que Yuzu parezca una caricatura de japonés: sin acento, sin letras, sin bandera; es el primo calmo y punto.",
+  "prueba": {
+   "variable": "reloj con billete contra el mismo video sin reloj",
+   "numero": "segundos promedio mirados contra los 3,9 de hoy, y cuántos llegan al 0:01"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "perdon-por-ser-puntual",
+  "area": "argentina",
+  "tipo": "formato",
+  "titulo": "Pancho pide perdón",
+  "en_una": "Pancho graba el típico video de disculpas de influencer, buzo gris y suspiro, por pecados que sólo en Argentina son pecado: llegar a las nueve cuando te dijeron a las nueve.",
+  "hook": {
+   "visual": "Pancho sentado en el piso contra una pared blanca, buzo gris con capucha, ojeras, sin mate, mirando para abajo: se reconoce en el acto el video de disculpas",
+   "texto": "He's apologizing for arriving on time",
+   "dicho": "(suspiro) So… Saturday."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Suspiro de dos segundos. No mira a cámara",
+    "texto": "“So… Saturday.”"
+   },
+   {
+    "t": 3,
+    "que": "Levanta los ojos",
+    "texto": "“Flor told me: nine o'clock.”"
+   },
+   {
+    "t": 5,
+    "que": "Pausa. Traga saliva",
+    "texto": "“And I… arrived at nine.”"
+   },
+   {
+    "t": 8,
+    "que": "Mismo plano, zoom apenas",
+    "texto": "“She opened the door in a towel. Her mom was vacuuming.”"
+   },
+   {
+    "t": 12,
+    "que": "Se tapa los ojos con una mano",
+    "texto": "“The ice… was still water.”"
+   },
+   {
+    "t": 14,
+    "que": "Vuelve",
+    "texto": "“There was one chair out. I sat in it. For fifty minutes.”"
+   },
+   {
+    "t": 18,
+    "que": "Imita a los dos",
+    "texto": "“I said ‘¿Te ayudo en algo?’ [Can I help?] She said ‘No, tranqui.’ [No, relax.] It was not tranqui.”"
+   },
+   {
+    "t": 23,
+    "que": "Mano en el pecho",
+    "texto": "“I'm working on it. My therapist says I can be a person who shows up at ten.”"
+   },
+   {
+    "t": 27,
+    "que": "Vibra el teléfono. Mensaje en pantalla",
+    "texto": "Flor: “Mañana a las 8 en casa!” [Tomorrow, 8, my place!]"
+   },
+   {
+    "t": 29,
+    "que": "Cambio de dibujo: por primera vez sonríe, en paz",
+    "texto": "“I'll be there at nine.”"
+   }
+  ],
+  "variantes": [
+   "An apology for saying hi to everyone at once",
+   "I want to address the last empanada",
+   "I took a nap. He takes full responsibility.",
+   "What I said about your mom's milanesa"
+  ],
+  "episodios": [
+   "Saludó a 22 personas con un “hola” general en vez de un beso a cada una",
+   "Dijo “gracias” con el primer mate y no le dieron más en toda la tarde",
+   "Se fue de una fiesta a la una, sin despedirse",
+   "Le preguntaron “¿qué hacés?” y contestó lo que estaba haciendo",
+   "Abrió la parrilla del asador para “mirar cómo venía”",
+   "Cayó a un asado con una ensalada y nada más",
+   "Se comió la última empanada sin ofrecerla",
+   "Cerró fuerte la puerta del auto de un amigo"
+  ],
+  "por_que": "La cara y el buzo prometen un escándalo y la culpa es llegar puntual: esa distancia frena y hace quedarse a oír la confesión. El final lo muestra “recuperado”, que es peor.",
+  "a_quien": "Al que llega siempre puntual (o al que nunca): “this is you, please apologize”.",
+  "pruebas": [
+   "pregunta: is it rude to be on time in argentina",
+   "youtube-obAEktYv3hU",
+   "tiktok-7707022192655060237"
+  ],
+  "que_cambia": "Del video de disculpas queda la puesta; el acusado es un carpincho, la culpa es una costumbre real que la gente busca en Google, y cada episodio enseña una sin explicarla.",
+  "se_hace": "hoy",
+  "con": "Un dibujo nuevo de Pancho con buzo gris y sus bocas, uno sonriendo, pared lisa, voz en inglés de Estados Unidos con dos líneas en rioplatense.",
+  "duracion": 31,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ojo: es el tercer video sobre llegar puntual (con argentine-911 e informe-del-accidente); empezar por otro pecado.",
+  "riesgo": "Que el primer suspiro largo haga pasar de largo: el texto tiene que estar desde el cuadro cero.",
+  "prueba": {
+   "variable": "el mismo guion con Pancho de buzo gris contra Pancho con camiseta y fondo de siempre",
+   "numero": "cuántos pasan del segundo 3, y compartidos cada 1.000 vistas contra 0,6"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "tenemos-que-juntarnos",
+  "area": "general",
+  "tipo": "video",
+  "titulo": "Tenemos que juntarnos",
+  "en_una": "Dos amigos se cruzan por la calle cada tantos años y dicen siempre lo mismo, “tenemos que juntarnos”, desde 2009 hasta que son viejitos.",
+  "hook": {
+   "visual": "Dos carpinchos de mochila se chocan en una vereda de Buenos Aires, abrazo, y arriba un año gigante: 2009",
+   "texto": "“We should hang out soon” — 2009",
+   "dicho": "¡Che, tenemos que juntarnos!"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "2009, mochilas. Frase entera, con ganas",
+    "texto": "“¡Che, tenemos que juntarnos!” “¡Sí, dale! ¡Organicemos!” [We have to hang out! — Yes! Let's plan something!]"
+   },
+   {
+    "t": 4,
+    "que": "2013, corbata y cartera. Mismo lugar, mismos dibujos con otra ropa, un poco más rápido",
+    "texto": "“¡Tenemos que juntarnos!” “¡Dale!”"
+   },
+   {
+    "t": 7,
+    "que": "2017, uno con un bebé en la mochila de adelante",
+    "texto": "“Tenemos que…” “¡Sí, sí, organicemos!”"
+   },
+   {
+    "t": 9,
+    "que": "2020, los dos en la pantalla de un teléfono",
+    "texto": "“Cuando pase esto.” [When this is over.]"
+   },
+   {
+    "t": 11,
+    "que": "2026, canas. Por primera vez alguien pone un día",
+    "texto": "“¿El jueves?” “Uh. El jueves no puedo.” [Thursday? — Ugh, can't do Thursday.]"
+   },
+   {
+    "t": 14,
+    "que": "2051, bastones, la misma vereda. Muy lento",
+    "texto": "“¿El viernes?”"
+   },
+   {
+    "t": 16,
+    "que": "Dos segundos de silencio. Se miran. Parpadean",
+    "texto": "“…El viernes puedo.” [Friday works.]"
+   },
+   {
+    "t": 19,
+    "que": "Cambio de dibujo: los dos en una mesa de bar, dos cafés. Nadie dice nada. Sonrisa",
+    "texto": "2051. Friday."
+   },
+   {
+    "t": 22,
+    "que": "Uno suspira, feliz. Corte a negro sobre la última palabra",
+    "texto": "“Tenemos que juntarnos más seguido.” [We should do this more often.]"
+   }
+  ],
+  "variantes": [
+   "You and your best friend, 2009 to 2051",
+   "The plan you've been making for 17 years",
+   "Send this to the friend you never see"
+  ],
+  "por_que": "Una sola frase que todos dijimos, cada vez más rápida, y el año que salta hace esperar si algún día se juntan. Termina tierno y con la frase de siempre, que es lo que se manda.",
+  "a_quien": "Al amigo con el que hace años que “hay que juntarse”: “ok, which Friday”.",
+  "pruebas": [
+   "tiktok-7712467888384363790",
+   "youtube-obAEktYv3hU",
+   "tiktok-7709569351858408717"
+  ],
+  "que_cambia": "De los cruces entre culturas queda una escena mínima que se reconoce al toque; lo nuevo es una vida entera con dos dibujos quietos que cambian de ropa y una frase en rioplatense que se aprende sola de oírla varias veces.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos lado a lado con las bocas que ya hay, seis cambios de ropa dibujados, fondo fijo de vereda porteña y uno de bar. Voces Tomás y Agustín; para 2051, la misma voz más lenta.",
+  "duracion": 25,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "Es emoción con subtítulos: si el inglés tapa las caras o va lento, se pierde el ritmo.",
+  "prueba": {
+   "variable": "final en la mesa contra el mismo video cortado en “el jueves no puedo”",
+   "numero": "compartidos cada 1.000 vistas contra 0,6"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "el-pajaro-interprete",
+  "area": "espanol",
+  "tipo": "formato",
+  "titulo": "Kevin, el intérprete",
+  "en_una": "Pancho habla largo y apasionado en rioplatense y Kevin, el pajarito que vive parado en su cabeza, lo traduce para el otro: nueve segundos de discurso son “He said no”, y un “Y…” son treinta y una palabras.",
+  "hook": {
+   "visual": "Pancho en la mesa de un restaurante con un pajarito amarillo parado en la cabeza, credencial colgada que dice INTERPRETER, los dos muy serios",
+   "texto": "The bird on his head is his interpreter",
+   "dicho": "Mirá, yo te voy a ser sincero."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La mano del mozo apoya la cuenta. La pregunta en texto",
+    "texto": "Waiter: “How was the steak, sir?”"
+   },
+   {
+    "t": 2,
+    "que": "Pancho arranca, la mano en montoncito; subtítulos sólo en español, a propósito",
+    "texto": "“Mirá, yo te voy a ser sincero: la carne, bien. Ahora, mi tío Rubén, con dos ladrillos y una parrilla prestada, un domingo, lloviendo…”"
+   },
+   {
+    "t": 11,
+    "que": "Silencio. Kevin: un solo pío",
+    "texto": "*pip* → “He said no.”"
+   },
+   {
+    "t": 13,
+    "que": "La mano del mozo escribe en la libreta",
+    "texto": "Waiter: “Would you like dessert?”"
+   },
+   {
+    "t": 15,
+    "que": "Pancho inclina apenas la cabeza (Kevin se inclina con él)",
+    "texto": "“Y…”"
+   },
+   {
+    "t": 16,
+    "que": "Kevin pía ocho segundos sin respirar y el texto corre casi ilegible",
+    "texto": "“He says it depends. He's not hungry. But he could eat. He'd share one. Not if he's the only one. What are you having? Is the flan homemade? Who made it?”"
+   },
+   {
+    "t": 24,
+    "que": "Pausa. El mozo",
+    "texto": "Waiter: “…Is that a yes?”"
+   },
+   {
+    "t": 26,
+    "que": "Pancho, en inglés perfecto, con toda calma",
+    "texto": "“Just the check, man. The bird's paying.”"
+   },
+   {
+    "t": 29,
+    "que": "Cambio de dibujo: Kevin con el pico abierto mirando para abajo",
+    "texto": "*pip?*"
+   }
+  ],
+  "variantes": [
+   "He talked for 9 seconds. The bird said three words.",
+   "How this bird translates “Y…”",
+   "His interpreter came for two weeks in 2019",
+   "The bird is from Ohio. Long story."
+  ],
+  "episodios": [
+   "En migraciones: “purpose of your visit?”",
+   "Primera cita: Kevin traduce los piropos y los corrige",
+   "Entrevista de trabajo: “my weakness” según Kevin",
+   "En el médico: “¿te duele?” y la historia empieza en 1998",
+   "La mamá de Pancho por teléfono: audio de ocho minutos, Kevin: “Eat.”",
+   "Compra de un auto usado: Kevin traduce los silencios",
+   "Kevin se va de vacaciones y lo reemplaza una paloma que no sabe inglés",
+   "Kevin hace su primera clase de español en la app y descubre qué venía traduciendo mal"
+  ],
+  "por_que": "La credencial del pájaro es el chiste en un cuadro; después cada traducción sorprende en la dirección contraria y querés ver la próxima. El que sabe algo de español se ríe dos veces, porque oye lo que Kevin se comió.",
+  "a_quien": "A quien traduce siempre a su familia: “you translating for your mom”.",
+  "pruebas": [
+   "tiktok-7687150322401266976",
+   "tiktok-7687274820421160214",
+   "tiktok-7515229447553830200"
+  ],
+  "que_cambia": "Del teléfono descompuesto queda que sólo el espectador sabe las dos versiones; acá hay un solo dibujo con dos personajes, uno que no mueve más que el pico, y un problema que sigue: Kevin vino por dos semanas en 2019 y nunca se fue.",
+  "se_hace": "hoy",
+  "con": "Pancho con las bocas que ya hay y brazo en montoncito, Kevin pegado a la cabeza (dos dibujos), pío de archivo, mano del mozo fija. Sin voz nueva: Kevin y el mozo son texto.",
+  "duracion": 31,
+  "cta": "ninguno, salvo el episodio en que Kevin estudia: ahí se ve su clase",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "Nueve segundos de español sin traducir pueden perder gente: medir, y si cae ahí, acortarlo a seis.",
+  "prueba": {
+   "variable": "discurso de nueve segundos contra uno de cinco antes del “He said no”",
+   "numero": "cuántos siguen mirando en el segundo 11"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "recursos-humanos",
+  "area": "espanol",
+  "tipo": "formato",
+  "titulo": "Pancho en Recursos Humanos",
+  "en_una": "Una mano le pasa a Pancho, de corbata, las quejas de la gente con la que practica español por teléfono, y él defiende cada una como si tuviera razón; la última no es una queja.",
+  "hook": {
+   "visual": "Pancho con corbata mal anudada, sentado frente a un escritorio, carpeta gordísima con su foto, y una mano de saco que le desliza una hoja",
+   "texto": "The capybara got called into HR. Again.",
+   "dicho": "Before you start: I can explain the Kevin thing."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano fijo. Se abre la carpeta",
+    "texto": "“Before you start: I can explain the Kevin thing.”"
+   },
+   {
+    "t": 3,
+    "que": "La mano desliza una hoja, letra grande",
+    "texto": "COMPLAINT 14: “I asked how to order a coffee. He asked why I drink it alone.”"
+   },
+   {
+    "t": 7,
+    "que": "Pancho mira la hoja, mira a la mano",
+    "texto": "“…And? Why does he?”"
+   },
+   {
+    "t": 9,
+    "que": "Segunda hoja. Debajo, la diferencia en chico",
+    "texto": "COMPLAINT 15: “I said ‘soy aburrido.’ He agreed.” — soy aburrido = I'm boring · estoy aburrido = I'm bored"
+   },
+   {
+    "t": 14,
+    "que": "Ofendido",
+    "texto": "“He told me he's boring. I was being supportive.”"
+   },
+   {
+    "t": 17,
+    "que": "Tercera hoja",
+    "texto": "COMPLAINT 16: “He said he'd call back ‘en un toque’ [in a sec]. That was Tuesday.”"
+   },
+   {
+    "t": 21,
+    "que": "Pausa larga. Sólo los ojos, hacia la ventana",
+    "texto": "“…It's a long sec.”"
+   },
+   {
+    "t": 24,
+    "que": "Última hoja, más chica, escrita a mano",
+    "texto": "17: “He hasn't called in three days. Is he okay?”"
+   },
+   {
+    "t": 27,
+    "que": "Cambio de dibujo: ojos brillosos, orejas bajas. La mano le arrima una caja de pañuelos",
+    "texto": "“Can I keep that one?”"
+   }
+  ],
+  "variantes": [
+   "HR has questions about the capybara",
+   "He was hired to teach Spanish. He gives life advice.",
+   "Complaint 22: he gave me dating advice"
+  ],
+  "episodios": [
+   "Pide un aumento, pero pide perdón por pedirlo",
+   "Capacitación en “límites personales con el usuario”",
+   "Evaluación anual: pone “mis amigos” donde decía “clientes”",
+   "Usó el teléfono del trabajo para un audio de ocho minutos a su mamá",
+   "Empleado del mes: compite con la planta y pierde",
+   "Alguien dijo “yo soy listo” para empezar la clase y él contestó “we'll see”",
+   "Le asignan un pasante: Kevin",
+   "Un usuario aprobó el examen y Pancho pide el día para festejar"
+  ],
+  "por_que": "Un carpincho retado en la oficina se entiende sin sonido, y cada hoja es una promesa chica de chiste que paga en tres segundos. El giro a ternura es lo contrario de la mascota que amenaza.",
+  "a_quien": "Al que está aprendiendo español y le cuenta la vida al profe: “my tutor about me”.",
+  "pruebas": [
+   "tiktok-7680822581271842061",
+   "tiktok-7712159779283668238",
+   "tiktok-7707022192655060237"
+  ],
+  "que_cambia": "De la pelea con el tutor de IA queda que el tutor es el problema; acá no insulta, se mete en tu vida, y contamos su lado. El error de español es el chiste y no la lección.",
+  "se_hace": "hoy",
+  "con": "Pancho con corbata (dibujo nuevo con bocas), mano fija, hojas en texto, dibujo final emocionado. Voz en inglés de Estados Unidos; Recursos Humanos no habla.",
+  "duracion": 30,
+  "cta": "adentro: las quejas hablan de las llamadas con Pancho; el encabezado de las hojas dice “Posta — complaints box” (buzón de quejas: las escribe la gente, nadie escucha las llamadas)",
+  "verificar": ["Que nadie entienda que Posta escucha o archiva las llamadas"],
+  "revisado": "ojo: las quejas pueden leerse como llamadas reales de usuarios; tiene que notarse que es un buzón inventado.",
+  "riesgo": "Que parezcan reseñas reales: son un guion y se tiene que notar; nunca usar nombres ni capturas.",
+  "prueba": {
+   "variable": "con la hoja 17 tierna contra terminar en la 16",
+   "numero": "compartidos cada 1.000 vistas contra 0,6, y visitas al perfil"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "seis-emociones",
+  "area": "general",
+  "tipo": "video",
+  "titulo": "Las seis emociones de un carpincho",
+  "en_una": "Las seis emociones de un carpincho: las primeras cinco son exactamente el mismo dibujo, y la sexta, cuando alguien habla mal de Messi, lo rompe.",
+  "hook": {
+   "visual": "Retrato de frente de Pancho, cara de nada, como foto carnet, con un cartel abajo: HAPPY. Corte seco al mismo dibujo: SAD",
+   "texto": "The 6 emotions of a capybara",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cara de nada. Nota de piano alegre",
+    "texto": "1. Happy"
+   },
+   {
+    "t": 1.2,
+    "que": "Mismo dibujo exacto. Nota triste",
+    "texto": "2. Sad"
+   },
+   {
+    "t": 2.4,
+    "que": "Mismo dibujo. Un golpe de tambor",
+    "texto": "3. Furious"
+   },
+   {
+    "t": 3.6,
+    "que": "Mismo dibujo. Violín",
+    "texto": "4. In love"
+   },
+   {
+    "t": 4.8,
+    "que": "Mismo dibujo, medio segundo más largo. Parpadea una vez",
+    "texto": "5. Won the lottery"
+   },
+   {
+    "t": 6.5,
+    "que": "Mismo dibujo. Silencio total",
+    "texto": "6. Someone said Messi is overrated"
+   },
+   {
+    "t": 8,
+    "que": "Cambio de dibujo: boca enorme, cejas arriba, brazos al cielo, la cámara tiembla",
+    "texto": "“¡¿QUÉ DIJISTE?!” [What did you say?!]"
+   },
+   {
+    "t": 9.5,
+    "que": "Corte seco a la cara de nada, despeinado; empalma con el principio",
+    "texto": "1. Happy"
+   }
+  ],
+  "variantes": [
+   "Can you spot his angry face?",
+   "Capybaras have 6 emotions. Here they are.",
+   "This is his furious face. No, really."
+  ],
+  "por_que": "A los dos segundos entendés que es la misma cara y te quedás para ver si alguna cambia; son diez segundos, hay una sola explosión y vuelve a empezar solo.",
+  "a_quien": "Al amigo que tiene una sola cara, o al fanático de Messi: “your 6 emotions”.",
+  "pruebas": [
+   "tiktok-7546230813382216982",
+   "tiktok-7705751777899007254",
+   "tiktok-7545811242867363094"
+  ],
+  "que_cambia": "Del juego de encontrar la diferencia queda mirar fijo buscando un cambio; lo nuevo es que no hay, y que la calma del carpincho es la trampa para mostrar que este es argentino.",
+  "se_hace": "hoy",
+  "con": "Un retrato nuevo de frente, uno explotado y uno despeinado; carteles; cinco sonidos cortos. Una sola línea de voz.",
+  "duracion": 10,
+  "cta": "ninguno",
+  "verificar": ["Dar el OK para grabar el grito, si no existe"],
+  "revisado": "ok",
+  "riesgo": "Si los cinco primeros van lentos es aburrido: ninguno más de 1,2 segundos. Messi sólo como nombre, sin imagen.",
+  "prueba": {
+   "variable": "la sexta: “Someone said Messi is overrated” contra “Someone said we need to talk”",
+   "numero": "veces que se vuelve a mirar (promedio mirado sobre 100 %) y compartidos contra 0,6"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "le-preguntaste-como-esta",
+  "area": "general",
+  "tipo": "video",
+  "titulo": "Le preguntaste cómo está",
+  "en_una": "Sos el cajero de un café en Estados Unidos, decís “how are you?” por costumbre y el argentino de adelante te lo contesta en serio mientras la fila crece.",
+  "hook": {
+   "visual": "Desde atrás de la caja: Pancho del otro lado del mostrador, muy cerca, con los ojos enormes de alguien al que por fin le preguntaron. Atrás, siluetas en fila y un contador: IN LINE 3",
+   "texto": "POV: you asked an Argentinian “how are you?”",
+   "dicho": "…Are you asking me?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Dos segundos mirándote. Tu línea ya está en pantalla",
+    "texto": "You: “Hi, how are you?” — Pancho: “…Are you asking me?”"
+   },
+   {
+    "t": 3,
+    "que": "Apoya los dos brazos en el mostrador, se acomoda",
+    "texto": "“So. My therapist is on vacation until March.” — IN LINE: 9"
+   },
+   {
+    "t": 7,
+    "que": "Saca el teléfono",
+    "texto": "“My mom sent me a voice message. Eight minutes. Listen from minute six.” — IN LINE: 17"
+   },
+   {
+    "t": 11,
+    "que": "Tu línea",
+    "texto": "You: “Sir, I just need a name for the cup.”"
+   },
+   {
+    "t": 13,
+    "que": "Se le ilumina la cara",
+    "texto": "“The name! Great question. My father wanted Rubén.” — IN LINE: 31"
+   },
+   {
+    "t": 17,
+    "que": "Tu línea, después de una pausa",
+    "texto": "You: “…my mom sends those too.”"
+   },
+   {
+    "t": 19,
+    "que": "Se apaga todo el ruido del café. Pancho, bajito, por primera vez en español",
+    "texto": "“Contame.” [Tell me.]"
+   },
+   {
+    "t": 22,
+    "que": "Cambio de dibujo: Pancho con el delantal, de tu lado de la caja; vos llorás fuera de cuadro y hay un pañuelo. Al siguiente de la fila",
+    "texto": "“Hi. How are you?”"
+   },
+   {
+    "t": 25,
+    "que": "El siguiente",
+    "texto": "Man: “Good.”"
+   },
+   {
+    "t": 26,
+    "que": "Pancho se inclina sobre el mostrador",
+    "texto": "“No. How ARE you?” — IN LINE: 64"
+   }
+  ],
+  "variantes": [
+   "Never ask an Argentinian this at a register",
+   "He said “how are you” and someone answered",
+   "The most Argentinian coffee order ever",
+   "All you wanted was his name for the cup"
+  ],
+  "por_que": "Todos dijimos “how are you” sin querer saberlo: el terror de que te contesten se entiende al toque y la fila mide cuánto empeora. El “Contame” da vuelta el chiste y la gente se queda del lado de él.",
+  "a_quien": "Al que trabaja atendiendo gente: “this is every shift”, o al amigo que contesta en serio.",
+  "pruebas": [
+   "tiktok-7709569351858408717",
+   "tiktok-7676478988633656609",
+   "comentario: As an American who doesn’t like people talking too much, we talk way too much bro."
+  ],
+  "que_cambia": "De la “interacción más alemana” queda la cultura que choca en un saludo; lo nuevo es que el que mira es el cajero, que el raro tiene razón y que termina con el trabajo tuyo.",
+  "se_hace": "hoy",
+  "con": "Un fondo de café, Pancho apoyado en el mostrador (dibujo con bocas), Pancho con delantal, siluetas quietas que se suman, contador. Las líneas tuyas son texto; voz en inglés de Estados Unidos y una palabra en rioplatense.",
+  "duracion": 29,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "El final con el mundo al revés tiene que ser un solo corte; si se explica, se muere.",
+  "prueba": {
+   "variable": "con contador de fila contra sin contador",
+   "numero": "segundos promedio mirados contra 3,9 y cuántos llegan al “Contame”"
+  },
+  "lente": "personaje"
+ },
+ {
+  "id": "saco-tu-foto",
+  "area": "argentina",
+  "tipo": "formato",
+  "titulo": "Pancho saca tu foto",
+  "en_una": "Una mano real hace en la mesa de Pancho algo que en Argentina no se hace, él no dice nada, y saca tu foto de la pared.",
+  "hook": {
+   "visual": "Mesa real con un mate de verdad; una mano humana, filmada, avanza despacio hacia la bombilla. Atrás, Pancho dibujado, inmóvil, con los ojos clavados en la mano. En la pared, retratos: uno dice YOU",
+   "texto": "Don't touch the straw.",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La mano avanza. Sólo la heladera de fondo. Los ojos de Pancho la siguen",
+    "texto": "Don't touch the straw."
+   },
+   {
+    "t": 3,
+    "que": "La mano se frena a un centímetro. Los ojos van a la mano, a cámara, a la mano",
+    "texto": "—"
+   },
+   {
+    "t": 5,
+    "que": "Dos dedos agarran la bombilla",
+    "texto": "don't"
+   },
+   {
+    "t": 6,
+    "que": "Un cuarto de vuelta. Crrrk. La heladera se apaga",
+    "texto": "crrrk"
+   },
+   {
+    "t": 7,
+    "que": "Dos segundos y medio de nada. Un parpadeo",
+    "texto": "—"
+   },
+   {
+    "t": 10,
+    "que": "Cambio de dibujo: brazo levantado, la foto YOU ya no está, queda el clavo",
+    "texto": "(clic)"
+   },
+   {
+    "t": 12,
+    "que": "Con toda amabilidad, sin parpadear",
+    "texto": "“Estás en tu casa, eh.” [Make yourself at home.]"
+   },
+   {
+    "t": 15,
+    "que": "Texto chico, al pasar",
+    "texto": "Moving the straw can clog the mate. Only the person serving does that."
+   },
+   {
+    "t": 18,
+    "que": "La cámara sube por la pared: clavos vacíos y sólo dos fotos, la mamá y Kevin, un poco torcida",
+    "texto": "Left on the wall: 2"
+   }
+  ],
+  "variantes": [
+   "He's going to do it. Watch the capybara.",
+   "You have one job: don't stir it",
+   "Watch his eyes, not the hand",
+   "He saw that."
+  ],
+  "episodios": [
+   "Decís “gracias” con el primer mate (quiere decir que no querés más)",
+   "Le cerrás fuerte la puerta del auto",
+   "Manoteás la última empanada sin preguntar",
+   "Le das vuelta la carne mientras él es el que asa",
+   "Te levantás apenas terminaste de comer, sin sobremesa",
+   "Ponés azúcar en su mate, que lo toma amargo",
+   "Te vas sin saludar uno por uno",
+   "Alguien hace todo bien y Pancho vuelve a colgar la foto: apenas torcida"
+  ],
+  "por_que": "Una orden corta y una mano que se acerca: nadie se va antes de ver si la toca. Los ojos hacen todo el trabajo, la venganza es chiquita y la pared vacía pide el episodio que viene.",
+  "a_quien": "Al que toma mate y al gringo que le revolvió la bombilla: “he saw you”.",
+  "pruebas": [
+   "youtube-xQn-7MwoZMM",
+   "tiktok-7673875639765699872",
+   "comentario: Soy argentino y al ver este video casi me da un infarto"
+  ],
+  "que_cambia": "Del pecado con el mate queda el error que indigna; en lugar de contarlo, lo hacés vos con tu mano, en suspenso y sin palabras, y un dibujo dentro de una cocina real te juzga con los ojos.",
+  "se_hace": "grabar",
+  "con": "El fundador filma su mano y un mate con la cámara fija y lugar vacío atrás; Pancho compuesto encima con los ojos del títere, un dibujo con el brazo en la pared, retratos dibujados. Una línea de voz.",
+  "duracion": 20,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "Si la mano y el dibujo no comparten luz, se nota el pegote: sombra debajo de Pancho y la mesa tapándole el cuerpo.",
+  "prueba": {
+   "variable": "mano filmada contra mano dibujada",
+   "numero": "cuántos llegan al segundo 6 (cuando la toca) y segundos promedio contra 3,9"
+  },
+  "lente": "personaje"
+ }
+]

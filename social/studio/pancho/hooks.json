@@ -1,0 +1,2398 @@
+[
+ {
+  "id": "si-sin-entender-arquero",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "you-are-x-first-day-in-y"
+  },
+  "nombre": "Dije que sí y ahora soy el arquero",
+  "en_una": "Pancho contestó «sí» a una pregunta que no entendió y la consecuencia ya está dibujada: está atajando.",
+  "original": "Te pone en el primer día en otro país, justo cuando te preguntan algo que no entendés (Paris, el agua en el restaurante).",
+  "sobrevive": "El susto de contestar cualquier cosa. El dibujo muestra la consecuencia volando por el aire en el segundo 0; a una persona habría que filmarla en una cancha.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-goalkeeper en el aire, guantes puestos, cara de no entender nada, sobre soccer-goal",
+   "texto": "I said “sí” without understanding. Now I’m the goalkeeper."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Corte directo: Pancho ya está volando en el arco",
+    "pose": "pancho-goalkeeper",
+    "texto": "I said “sí” without understanding. Now I’m the goalkeeper.",
+    "objeto": "soccer-goal"
+   },
+   {
+    "t": 2,
+    "que": "Rebobina: alguien le pregunta en la vereda; el globo en castellano queda 1,5 s sin traducir",
+    "pose": "pancho-listening",
+    "texto": "“Che, nos falta uno. ¿Atajás?”"
+   },
+   {
+    "t": 4,
+    "que": "Sonríe y asiente como si nada",
+    "pose": "pancho-smiling",
+    "texto": "“Sí.”"
+   },
+   {
+    "t": 5,
+    "que": "Cae la traducción, golpe de bombo",
+    "pose": "pancho-stunned",
+    "texto": "= “We’re one short. Do you play in goal?”"
+   },
+   {
+    "t": 7,
+    "que": "Pelotazo, zoom, la agarra de casualidad",
+    "pose": "pancho-saving-goal",
+    "texto": "…"
+   },
+   {
+    "t": 9,
+    "que": "Copa en la mano, sigue sin entender; alguien pregunta otra cosa y contesta igual",
+    "pose": "pancho-holding-trophy",
+    "texto": "“¿Venís el domingo?” “Sí.”",
+    "objeto": "soccer-field"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Now I’m the fireman (“¿Me das una mano?”, pancho-firefighter)",
+   "Now I’m grilling for 30 (“¿Hacés vos el asado?”, capybara-asado-figure)",
+   "Now I’m moving a couch (“¿Me ayudás con la mudanza?”, pancho-moving-house)",
+   "Now I’m singing (“¿Te animás?”, pancho-singing)"
+  ],
+  "cta": "ninguno en el video; en el texto del posteo: las mismas preguntas las hace Pancho por teléfono en la app",
+  "verificar": [],
+  "prueba": "Cuánta gente llega al segundo 3 y cuántos lo mandan por cada 1.000 vistas, contra nuestro promedio (3,9 s y 0,6)",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-parpadea-desde-entonces",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "ai-tutor-judges-you"
+  },
+  "nombre": "No parpadeó desde entonces",
+  "en_una": "Pediste «uno cerveza» y Pancho te sostiene la misma mirada, quieto, con un cronómetro que sube, hasta que decís «una».",
+  "original": "El alumno dice algo simple y el profe de la app lo mira como si lo hubiera ofendido.",
+  "sobrevive": "El juicio en la cara. Un dibujo puede no parpadear todo lo que dure: la quietud es el chiste y a una persona le queda actuado.",
+  "que_se_pierde": "La cara del alumno sufriendo: acá el alumno es el que mira.",
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "contador"
+  ],
+  "hook": {
+   "visual": "capybara-sideeye-figure enorme, mano en montoncito, 100% quieto; cronómetro 00:00 que arranca",
+   "texto": "I said “uno cerveza.” He hasn’t blinked since."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mirada fija; arranca el cronómetro",
+    "pose": "capybara-sideeye-figure",
+    "texto": "I said “uno cerveza.” He hasn’t blinked since. 00:00",
+    "objeto": "beer-mug"
+   },
+   {
+    "t": 3,
+    "que": "Mismo dibujo, zoom lento; pasa el subte por atrás, se hace de noche",
+    "pose": "capybara-sideeye-figure",
+    "texto": "00:41"
+   },
+   {
+    "t": 6,
+    "que": "El mismo dibujo, primerísimo plano, silencio; texto chiquito",
+    "pose": "capybara-sideeye-figure",
+    "texto": "un cerveza…?"
+   },
+   {
+    "t": 8,
+    "que": "Cara de puteada medio segundo y vuelve",
+    "pose": "capybara-puteadas-figure",
+    "texto": "un-A cerveza?"
+   },
+   {
+    "t": 10,
+    "que": "Corte: cervezas, abrazos, sol",
+    "pose": "pancho-having-fun",
+    "texto": "¡UNA cerveza! (beer is a she)",
+    "objeto": "beer-mug"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“la problema” (el problema)",
+   "“el mano” (la mano)",
+   "“la agua” (el agua)",
+   "“quiero dos pizza”"
+  ],
+  "cta": "La app hace lo mismo en la llamada, pero con paciencia: una línea en el texto del posteo",
+  "verificar": [
+   "Agrandar el dibujo (unos 300 px) antes del primer plano"
+  ],
+  "prueba": "Que el pico de salida no esté en el segundo 3: si se quedan a ver si parpadea, la quietud funciona",
+  "revisado": "ok"
+ },
+ {
+  "id": "se-olvido-la-palabra",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "guess-the-x-quiz"
+  },
+  "nombre": "Se olvidó la palabra",
+  "en_una": "Pancho se olvidó una palabra y la actúa con cuatro dibujos; el que mira la adivina sin saber castellano.",
+  "original": "Adiviná el animal sólo por el sonido, uno por uno y en cuenta.",
+  "sobrevive": "El juego es el mismo y con dibujos es mejor: cada pose es una pista limpia, como un dígalo con mímica.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-cold temblando, globo vacío con «___» y reloj de 8 segundos",
+   "texto": "He forgot the Spanish word. What does he want?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Pista 1: frío",
+    "pose": "pancho-cold",
+    "texto": "He forgot the Spanish word. What does he want?"
+   },
+   {
+    "t": 2,
+    "que": "Pista 2: abre una puerta",
+    "pose": "pancho-opening-door",
+    "texto": "clue 2"
+   },
+   {
+    "t": 4,
+    "que": "Le traen una campera; niega. Le traen una puerta; niega",
+    "pose": "pancho-fed-up",
+    "texto": "una campera? NO. una puerta? NO.",
+    "objeto": "jacket"
+   },
+   {
+    "t": 6,
+    "que": "Pista 3: hambre a las 3 de la mañana",
+    "pose": "pancho-hungry",
+    "texto": "clue 3 (it’s 3 a.m.)"
+   },
+   {
+    "t": 8,
+    "que": "La tiene",
+    "pose": "pancho-idea",
+    "texto": "¡LA HELADERA! (the fridge)",
+    "objeto": "fridge"
+   },
+   {
+    "t": 9,
+    "que": "Se enamora de la heladera abierta",
+    "pose": "pancho-in-love",
+    "texto": "Spain says nevera. Good luck, Spain.",
+    "objeto": "fridge"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "paraguas (umbrella)",
+   "mosquito, o sea el repelente",
+   "ascensor (elevator)",
+   "curita (band-aid): con pancho-hurt"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Comentarios por 1.000 vistas contra «palabra del día»",
+  "revisado": "ok"
+ },
+ {
+  "id": "constipado-en-la-farmacia",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "same-word-different-thing"
+  },
+  "nombre": "Constipado en la farmacia",
+  "en_una": "Pancho con mocos y frazada le dice al farmacéutico «estoy constipado», como aprendió en España, y le dan otra cosa.",
+  "original": "Un amigo pide «limas» y el otro le lleva lo que no era, porque la palabra cambia de país.",
+  "sobrevive": "El malentendido se entiende mirando: la nariz roja dice resfrío y el remate dice otra cosa.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-sick-cold envuelto en la frazada, nariz roja, y al lado pharmacy-sign",
+   "texto": "I told an Argentine pharmacist I was “constipado”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Resfriadísimo, en la farmacia",
+    "pose": "pancho-sick-cold",
+    "texto": "I told an Argentine pharmacist I was “constipado”",
+    "objeto": "pharmacy-sign"
+   },
+   {
+    "t": 2,
+    "que": "El que enseñó la palabra fue España: resfriado",
+    "pose": "pancho-sneezing",
+    "texto": "In Spain: I have a cold.",
+    "objeto": "flag-spain"
+   },
+   {
+    "t": 4,
+    "que": "El doctor lo mira, le da un frasco y le palmea el hombro",
+    "pose": "pancho-doctor",
+    "texto": "“Esta noche, sólo una.” (Tonight, just one.)",
+    "objeto": "pills"
+   },
+   {
+    "t": 6,
+    "que": "2:00 a.m., sale de la cama",
+    "pose": "pancho-scared",
+    "texto": "2:00 a.m."
+   },
+   {
+    "t": 7,
+    "que": "Corre",
+    "pose": "pancho-running",
+    "texto": "In Argentina: constipated.",
+    "objeto": "toilet"
+   },
+   {
+    "t": 9,
+    "que": "Otra vez en la farmacia, señalándose la nariz",
+    "pose": "pancho-pointing-nose",
+    "texto": "RESFRIADO. I have a cold. A COLD."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“bombilla” (Spain: light bulb / Argentina: mate straw)",
+   "“remera” vs “camiseta”: pide una y le dan la de fútbol",
+   "“judías verdes” en la verdulería (Argentina: chauchas)",
+   "“pastel” (Argentina: pastel de papa, con carne)"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Que hoy «constipado» te suene a estreñido"
+  ],
+  "prueba": "Veces que se manda por 1.000 vistas, contra un Versus España",
+  "revisado": "ojo: no todos en Argentina entienden «constipado» como estreñido; probalo con dos o tres personas."
+ },
+ {
+  "id": "todavia-en-la-palabra-tres",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "when-you-finally-understand-x"
+  },
+  "nombre": "Todavía en la palabra tres",
+  "en_una": "Cinco Panchos se matan de risa y uno sigue con la lupa; entiende el chiste ocho días después, solo, a las tres de la mañana.",
+  "original": "La cara cuando por fin entendés la letra de la canción.",
+  "sobrevive": "El momento de entender tarde. Cinco Panchos iguales riéndose y uno no: eso se lee en un segundo y con actores son seis personas.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta",
+   "reaccion"
+  ],
+  "hook": {
+   "visual": "Cuatro pancho-laughing-hard y un pancho-laughing en ronda; en el medio pancho-searching con lupa, serio",
+   "texto": "Everyone laughed. I’m still translating word three."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La ronda a las carcajadas y él con la lupa",
+    "pose": "pancho-searching",
+    "texto": "Everyone laughed. I’m still translating word three."
+   },
+   {
+    "t": 2,
+    "que": "El chiste, en dos globos",
+    "pose": "pancho-talking",
+    "texto": "“Mamá, en la escuela me dicen distraído.”"
+   },
+   {
+    "t": 4,
+    "que": "El remate, sin traducir; todos en el piso",
+    "pose": "pancho-laughing-hard",
+    "texto": "“Nene, vos vivís enfrente.”"
+   },
+   {
+    "t": 6,
+    "que": "Se ríe por compromiso, a destiempo",
+    "pose": "pancho-smiling",
+    "texto": "ha. ha ha."
+   },
+   {
+    "t": 8,
+    "que": "Ocho días después, en la cama",
+    "pose": "pancho-resting-in-bed",
+    "texto": "8 days later, 3:12 a.m.",
+    "objeto": "night-sky"
+   },
+   {
+    "t": 10,
+    "que": "Se sienta de golpe y se mata de risa solo; recién ahí la traducción",
+    "pose": "pancho-laughing-hard",
+    "texto": "“Mom, they say I’m distracted.” “Kid, you live across the street.”"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Chiste de Jaimito",
+   "El chiste del loro",
+   "El chiste que hace el tío en todos los asados",
+   "El audio que todos reenviaron"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Que lleguen al remate (segundo 10) más que en los literal",
+  "revisado": "ok"
+ },
+ {
+  "id": "hacer-la-plancha-en-el-trabajo",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "untranslatable-phrases"
+  },
+  "nombre": "Hacer la plancha",
+  "en_una": "Pancho flota inmóvil en el agua con una laptop que nadie toca, y la Argentina tiene un nombre para esa forma de trabajar.",
+  "original": "Un profe lista frases argentinas que no se pueden traducir.",
+  "sobrevive": "La frase es una imagen: flotar sin hundirse ni avanzar. Pancho flotando la explica antes de leerla.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-swimming quieto, meciéndose apenas; arriba un reloj de oficina 9:00 → 5:00 y una notificación que vibra",
+   "texto": "Argentina has a name for how I work"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Flota. El reloj corre",
+    "pose": "pancho-swimming",
+    "texto": "Argentina has a name for how I work",
+    "objeto": "laptop"
+   },
+   {
+    "t": 2,
+    "que": "Llegan mensajes del trabajo; no cambia nada",
+    "pose": "pancho-swimming",
+    "texto": "“quick call?” “any update?” “hello?”"
+   },
+   {
+    "t": 4,
+    "que": "Medio segundo con la laptop, tecla, y vuelve al agua",
+    "pose": "pancho-programmer",
+    "texto": "“Great point!” 👍"
+   },
+   {
+    "t": 5,
+    "que": "Definición",
+    "pose": "pancho-swimming",
+    "texto": "HACER LA PLANCHA: to float on your back. Also: to do the bare minimum."
+   },
+   {
+    "t": 7,
+    "que": "5:00 (reloj de la plantilla): sale del agua, orgulloso",
+    "pose": "pancho-proud",
+    "texto": "5:00. Employee of the month."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Estar al horno (pancho-hot + stove)",
+   "Irse al mazo (pancho-leaving-door)",
+   "Dormirse en los laureles (pancho-napping)",
+   "Pisar el palito (pancho-falling)"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Que no esté ya entre los literal"
+  ],
+  "prueba": "Guardados y envíos contra un literal publicado, misma frase en los dos formatos",
+  "revisado": "ok"
+ },
+ {
+  "id": "nadie-dijo-que-fue-el",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "idiom-acted-literally"
+  },
+  "nombre": "Nadie dijo que fue él",
+  "en_una": "Pancho grita «¡YO NO FUI!» con migas de alfajor en la cara cuando nadie lo acusó; la frase argentina es tener cola de paja, y se prende fuego.",
+  "original": "Un modismo dicho en una ferretería con la herramienta de verdad en la mano.",
+  "sobrevive": "El dibujo hace literal lo que la persona sólo puede señalar: una cola de paja que se prende.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "capybara-alfajor-figure, migas de chocolate en el hocico, ojos cerrados; texto a los gritos",
+   "texto": "Nobody said it was him. “IT WASN’T ME!”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Migas en la cara",
+    "pose": "capybara-alfajor-figure",
+    "texto": "Nobody said it was him. “IT WASN’T ME!”"
+   },
+   {
+    "t": 2,
+    "que": "Alguien pregunta la hora; se sobresalta",
+    "pose": "pancho-startled",
+    "texto": "“What time is it?” “I WASN’T EVEN HERE!”"
+   },
+   {
+    "t": 4,
+    "que": "Interroga el policía, que no preguntó nada",
+    "pose": "pancho-police",
+    "texto": "“I… didn’t ask anything.”"
+   },
+   {
+    "t": 6,
+    "que": "De espaldas; la paja de la escoba le hace de cola y se prende (fire encima)",
+    "pose": "pancho-pointing-back",
+    "texto": "TENER COLA DE PAJA = to have a straw tail",
+    "objeto": "broom"
+   },
+   {
+    "t": 8,
+    "que": "Corre soltando humo",
+    "pose": "pancho-running",
+    "texto": "= to act guilty before anyone accuses you"
+   },
+   {
+    "t": 10,
+    "que": "Otra vez sentado, otra miga",
+    "pose": "capybara-alfajor-figure",
+    "texto": "Send this to whoever ate yours."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Se le quemaron los papeles (pancho-stressed + fire)",
+   "Se hace el sota (pancho-shushing)",
+   "Se lava las manos (pancho-washing)",
+   "Mirar para otro lado (pancho-suspicious)"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Veces que se manda por 1.000 vistas contra un literal",
+  "revisado": "ok"
+ },
+ {
+  "id": "una-letra-y-uruguay",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "basically-the-same-word"
+  },
+  "nombre": "Una letra y Uruguay",
+  "en_una": "Le dijeron «derecho» y dobló a la derecha todo el viaje: terminó en Uruguay.",
+  "original": "«Es básicamente la misma palabra»: pares que difieren en una letra y no tienen nada que ver.",
+  "sobrevive": "El mapa y la bandera cuentan el error sin leer; el par de palabras llega como explicación.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-driving feliz en su auto rojo frente a flag-uruguay gigante",
+   "texto": "One wrong letter. Now I’m in Uruguay."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Auto y bandera",
+    "pose": "pancho-driving",
+    "texto": "One wrong letter. Now I’m in Uruguay.",
+    "objeto": "flag-uruguay"
+   },
+   {
+    "t": 2,
+    "que": "En Buenos Aires, pregunta",
+    "pose": "pancho-asking",
+    "texto": "“¿El obelisco?” “Seguí derecho.”",
+    "objeto": "city-street"
+   },
+   {
+    "t": 4,
+    "que": "Dobla, dobla, dobla",
+    "pose": "pancho-pointing-right",
+    "texto": "(turns right) (turns right)"
+   },
+   {
+    "t": 5,
+    "que": "Campo, puente, mate de otro color",
+    "pose": "pancho-lost",
+    "texto": "Hour 4.",
+    "objeto": "bridge"
+   },
+   {
+    "t": 7,
+    "que": "Las dos palabras, una letra en rojo",
+    "pose": "pancho-pointing-finger",
+    "texto": "derechO = straight. derechA = right."
+   },
+   {
+    "t": 9,
+    "que": "Brazos caídos; el uruguayo le señala la vuelta",
+    "pose": "pancho-pointing-left",
+    "texto": "“Volvé todo derecho.” (Go back. All straight.) …",
+    "objeto": "flag-uruguay"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "sesenta / setenta (pancho-broke)",
+   "pelo / pelado",
+   "“puerta / puerto” (pancho-closing-door, port)",
+   "hombre / hambre (pancho-hungry)"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Retención en el segundo 7 (la explicación) contra un Versus",
+  "revisado": "ok"
+ },
+ {
+  "id": "su-nombre-es-pancho-hot-dog",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "you-wont-believe-x-means"
+  },
+  "nombre": "Su nombre es pancho",
+  "en_una": "Pancho descubre que en Argentina un pancho es un hot dog; el consuelo es que «lo más pancho» quiere decir tranquilísimo.",
+  "original": "«No vas a creer lo que significa…» con la tarjeta tapada.",
+  "sobrevive": "La palabra tiene cara: la del que la lleva de nombre. Ninguna persona lo puede hacer tan rápido como un dibujo al lado de una salchicha.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-stunned mirando un hot-dog del mismo tamaño que él, frente a frente",
+   "texto": "His name means hot dog. He just found out."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Pancho y la salchicha, cara a cara",
+    "pose": "pancho-stunned",
+    "texto": "His name means hot dog. He just found out.",
+    "objeto": "hot-dog"
+   },
+   {
+    "t": 2,
+    "que": "Lee la carta del puesto",
+    "pose": "pancho-reading",
+    "texto": "PANCHO. SUPER PANCHO. PANCHO + DRINK.",
+    "objeto": "hot-dog-stand"
+   },
+   {
+    "t": 4,
+    "que": "Alguien grita su nombre y se da vuelta contento; le pasan mostaza",
+    "pose": "pancho-waving",
+    "texto": "“¡Dos panchos!” (two hot dogs!)"
+   },
+   {
+    "t": 5,
+    "que": "Llanto a chorros",
+    "pose": "capybara-crying-figure",
+    "texto": "…with everything"
+   },
+   {
+    "t": 7,
+    "que": "Le explican el otro uso",
+    "pose": "pancho-listening",
+    "texto": "But “lo más pancho” means totally relaxed."
+   },
+   {
+    "t": 9,
+    "que": "Hamaca, anteojos, paz",
+    "pose": "pancho-resting",
+    "texto": "Ah. Then yes."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Nacho (nombre y nacho)",
+   "Coco (apodo, coconut y cabeza)",
+   "Rosa y Celeste (nombres y colores)",
+   "Un Vigilante pide postre: postre-vigilante-figure"
+  ],
+  "cta": "El nombre lo hace inolvidable: sirve para presentar a Pancho sin decir la app",
+  "verificar": [],
+  "prueba": "Seguidores nuevos por 1.000 vistas: es una presentación",
+  "revisado": "ok"
+ },
+ {
+  "id": "a-mitad-de-la-frase",
+  "es": "hook",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-you-are-x"
+  },
+  "nombre": "A mitad de la frase",
+  "en_una": "Congelado en plena caída, Pancho se da cuenta de que la frase pide subjuntivo; lo salva el vos.",
+  "original": "Contás algo en castellano y de golpe se te termina el vocabulario.",
+  "sobrevive": "El segundo en que sabés que te vas a caer: un dibujo se queda colgado en el aire lo que haga falta.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-falling congelado en el aire, sin banana a la vista, líneas de viento quietas",
+   "texto": "Me, mid-sentence, realizing I need the subjunctive"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Congelado en el aire",
+    "pose": "pancho-falling",
+    "texto": "Me, mid-sentence, realizing I need the subjunctive"
+   },
+   {
+    "t": 2,
+    "que": "Baja un píxel por intento",
+    "pose": "pancho-falling",
+    "texto": "“Quiero que… ven… vien… veng…”"
+   },
+   {
+    "t": 4,
+    "que": "Papeles, tablas, sudor; sigue en el aire",
+    "pose": "pancho-stressed",
+    "texto": "venga? vengas? vengás?"
+   },
+   {
+    "t": 6,
+    "que": "La salida argentina",
+    "pose": "pancho-idea",
+    "texto": "“…VENÍ.”"
+   },
+   {
+    "t": 7,
+    "que": "Aterriza parado, como si nada",
+    "pose": "pancho-proud",
+    "texto": "Vení = come here. No subjunctive. You’re welcome."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“Espero que…” → “Ojalá.” y se va",
+   "“Si yo tendría” → cambiar de tema (pancho-waving-goodbye)",
+   "Pasado raro → “no sabés lo que pasó”",
+   "Número de teléfono dictado en decenas"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "La banana del dibujo se recorta"
+  ],
+  "prueba": "Guardados por 1.000 vistas contra «palabra del día»",
+  "revisado": "ok"
+ },
+ {
+  "id": "pasto-para-los-camellos",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "x-without-context"
+  },
+  "nombre": "El pasto de los camellos",
+  "en_una": "Los chicos dejaron pasto y agua para los camellos de los Reyes; un carpincho satisfecho no tiene nada que declarar.",
+  "original": "«Argentina sin contexto»: una escena rara y ninguna explicación.",
+  "sobrevive": "La escena sin explicar. Y el culpable sólo funciona si es un carpincho: come pasto.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-full, panza y ojos cerrados, al lado de un empty-glass y unos shoe; briznas en el hocico",
+   "texto": "The kids left grass for the camels. It’s gone."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Panza llena, vaso vacío",
+    "pose": "pancho-full",
+    "texto": "The kids left grass for the camels. It’s gone.",
+    "objeto": "empty-glass"
+   },
+   {
+    "t": 2,
+    "que": "La noche anterior: los zapatos y el pasto",
+    "pose": "pancho-around-the-corner",
+    "texto": "Argentina, January 5. Grass + water + shoes by the door.",
+    "objeto": "shoe"
+   },
+   {
+    "t": 4,
+    "que": "Mira a los costados",
+    "pose": "pancho-suspicious",
+    "texto": "The Three Kings bring the gifts. Their camels get hungry."
+   },
+   {
+    "t": 6,
+    "que": "Lupa: huellas que no son de camello",
+    "pose": "pancho-searching",
+    "texto": "These are not camel tracks."
+   },
+   {
+    "t": 8,
+    "que": "Los chicos encuentran regalos igual; lo abrazan a él",
+    "pose": "pancho-hugging",
+    "texto": "The kids: “The camel was here!!”",
+    "objeto": "gift"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Las uvas / el brindis de las doce",
+   "El arbolito que se arma el 8 de diciembre, en pleno calor",
+   "La carta a los Reyes en el buzón",
+   "El 1 de enero a las 3 de la tarde"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Publicar entre el 2 y el 6 de enero"
+  ],
+  "prueba": "Envíos por 1.000 vistas, en la semana de Reyes, contra un posteo de cultura común",
+  "revisado": "ok"
+ },
+ {
+  "id": "un-kilo-de-hojas-en-la-aduana",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-odd-thing"
+  },
+  "nombre": "Un kilo de hojas en la aduana",
+  "en_una": "Pancho transpira en la aduana de Estados Unidos con un kilo de hojas secas en la valija: es yerba.",
+  "original": "Algo rarísimo hecho en serio, visto desde la mano del que lo hace (bananas arriba del auto).",
+  "sobrevive": "La culpa en la cara con algo legal en la mano. pancho-nervous come uñas mejor que nadie.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-nervous comiéndose las uñas, yerba-pack al lado sin cartel, cinta de valijas",
+   "texto": "Two pounds of dried leaves. U.S. customs. Act natural."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sudor y paquete",
+    "pose": "pancho-nervous",
+    "texto": "Two pounds of dried leaves. U.S. customs. Act natural.",
+    "objeto": "yerba-pack"
+   },
+   {
+    "t": 2,
+    "que": "La fila avanza; ensaya la cara",
+    "pose": "pancho-calm",
+    "texto": "calm. calm. calm."
+   },
+   {
+    "t": 4,
+    "que": "El oficial abre la valija",
+    "pose": "pancho-police",
+    "texto": "“Sir. What is this?”",
+    "objeto": "suitcase"
+   },
+   {
+    "t": 5,
+    "que": "Se le va el alma",
+    "pose": "capybara-collapsed-figure",
+    "texto": "“It’s… tea.”"
+   },
+   {
+    "t": 7,
+    "que": "El oficial huele el paquete, mira a los lados, saca un termo",
+    "pose": "pancho-pouring-mate",
+    "texto": "“…got hot water?”"
+   },
+   {
+    "t": 9,
+    "que": "Los dos con mate, la fila frenada",
+    "pose": "capybara-mate-figure",
+    "texto": "Line wait: 4 hours"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Doce alfajores en el equipaje de mano",
+   "La bombilla en el detector de metales (es un caño de metal)",
+   "El dulce de leche: ¿es líquido?",
+   "El termo en la mano en pleno julio de Miami"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "En EE. UU. se declara siempre; la norma que encontré habla de té, no de yerba",
+   "No mostrar marca"
+  ],
+  "prueba": "Comentarios de argentinos que viven afuera y envíos por 1.000 vistas",
+  "revisado": "ojo: no encontré una norma oficial que nombre la yerba; no afirmes que se puede pasar."
+ },
+ {
+  "id": "hacelo-llorar-al-asador",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "how-to-instantly-x"
+  },
+  "nombre": "Hacelo llorar",
+  "en_una": "El tipo más duro de la parrilla se quiebra con cinco palabras: «¡Un aplauso para el asador!».",
+  "original": "Cómo caerle bien a cualquiera en castellano, al toque, con un solo truco.",
+  "sobrevive": "La promesa es igual de concreta y se paga con el cambio de cara: de gruñón a ojos llenos de agua, en un corte.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "capybara-asado-figure con la pinza, ceño fruncido, humo; medidor TEARS 0%",
+   "texto": "He grilled for five hours. Make him cry."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cara de pocos amigos",
+    "pose": "capybara-asado-figure",
+    "texto": "He grilled for five hours. Make him cry. TEARS 0%"
+   },
+   {
+    "t": 2,
+    "que": "Elogios que no lo mueven",
+    "pose": "pancho-tasting",
+    "texto": "“It’s good!” 0%. “Delicious!” 0%. “Five stars!” 0%."
+   },
+   {
+    "t": 4,
+    "que": "Le piden kétchup: peor",
+    "pose": "pancho-grumpy",
+    "texto": "“Got any ketchup?” -20%"
+   },
+   {
+    "t": 6,
+    "que": "Las cinco palabras, y aplauden todos",
+    "pose": "pancho-clapping",
+    "texto": "“¡UN APLAUSO PARA EL ASADOR!”"
+   },
+   {
+    "t": 7,
+    "que": "Primer plano, ojos de agua",
+    "pose": "pancho-moved",
+    "texto": "= a round of applause for the grill guy. 100%"
+   },
+   {
+    "t": 9,
+    "que": "Se da vuelta para que no lo vean",
+    "pose": "pancho-pointing-back",
+    "texto": "“It’s the smoke.”"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "La abuela: “¿me das la receta?”",
+   "El tío que arregló algo: “quedó como nuevo”",
+   "El que ceba: “qué rico mate”",
+   "El arquero del picado: “la sacaste de adentro”"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Agrandar el dibujo (unos 300 px) antes del primer plano"
+  ],
+  "prueba": "Cuántos llegan al segundo 7, contra la escena de cultura sin medidor",
+  "revisado": "ok"
+ },
+ {
+  "id": "el-edificio-grito-primero",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "reaction-split-screen"
+  },
+  "nombre": "El edificio gritó primero",
+  "en_una": "El edificio entero grita gol y en tu pantalla la pelota sigue en la mitad de la cancha; y además no era un gol.",
+  "original": "Pantalla partida donde sólo ves la cara del que se entera.",
+  "sobrevive": "La reacción antes de la causa. El dibujo se queda duro mientras el texto tiembla.",
+  "que_se_pierde": "Las caras reales en vivo.",
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-stunned duro frente a tv; el edificio (apartment-building) salta de lado a lado con GOOOOL saliendo de las ventanas",
+   "texto": "The whole building screamed. My stream is 20 seconds behind."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El edificio tiembla, él duro",
+    "pose": "pancho-stunned",
+    "texto": "The whole building screamed. My stream is 20 seconds behind.",
+    "objeto": "apartment-building"
+   },
+   {
+    "t": 2,
+    "que": "Cuenta regresiva; en la tele todavía sacan del arco",
+    "pose": "pancho-nervous",
+    "texto": "0:18… was that a good scream?",
+    "objeto": "tv"
+   },
+   {
+    "t": 4,
+    "que": "Oreja en la pared",
+    "pose": "pancho-listening",
+    "texto": "someone said “no”. someone said “mamá”."
+   },
+   {
+    "t": 7,
+    "que": "Sale al balcón a preguntar",
+    "pose": "pancho-watching-balcony",
+    "texto": "“¿QUIÉN LO HIZO?” (who scored?)",
+    "objeto": "balcony"
+   },
+   {
+    "t": 9,
+    "que": "La respuesta",
+    "pose": "pancho-startled",
+    "texto": "“¡UNA CUCARACHA!” (a cockroach!)",
+    "objeto": "cockroach"
+   },
+   {
+    "t": 10,
+    "que": "Escoba en mano, partido 0 a 0",
+    "pose": "pancho-sweeping",
+    "texto": "0 – 0"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El portero eléctrico suena en el penal",
+   "El grupo de la familia escribe GOL antes",
+   "La radio del taxi va adelantada",
+   "El perro del vecino ladra antes que el gol"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas, publicado un día de partido y otro sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "el-psicologo-del-psicologo",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "life-as-x-in-country"
+  },
+  "nombre": "El psicólogo del psicólogo",
+  "en_una": "Un paciente en un diván cuenta que su psicólogo está raro; la cámara se aleja y el psicólogo está en otro diván, y así hasta volver al primero.",
+  "original": "Cómo es vivir en la Argentina siendo de tal clase, contado a cámara.",
+  "sobrevive": "El dato se vuelve imagen: el mismo carpincho diez veces, cada uno en el diván del otro. Con personas no se hace.",
+  "que_se_pierde": "El testimonio: acá no hay vida de nadie.",
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-lazy en el sofá y pancho-writing detrás; el zoom se aleja y aparece otro sofá",
+   "texto": "In Argentina, even the therapist’s therapist has a therapist"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Primer par: sofá y libreta",
+    "pose": "pancho-lazy",
+    "texto": "In Argentina, even the therapist’s therapist has a therapist",
+    "objeto": "armchair"
+   },
+   {
+    "t": 2,
+    "que": "Zoom para atrás: el de la libreta está en otro sofá",
+    "pose": "pancho-writing",
+    "texto": "“My patient thinks I’m distracted.”"
+   },
+   {
+    "t": 4,
+    "que": "Otro",
+    "pose": "pancho-listening",
+    "texto": "“My patient talks about HIS patient.”"
+   },
+   {
+    "t": 6,
+    "que": "Diez filas de Panchos, cada vez más chicos",
+    "pose": "pancho-bored",
+    "texto": "therapists so far: 10"
+   },
+   {
+    "t": 8,
+    "que": "El último es el primero, acostado: el video empalma",
+    "pose": "pancho-lazy",
+    "texto": "“And how did that make you feel?”",
+    "objeto": "armchair"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El terapeuta de vacaciones en febrero",
+   "“Lo hablé en terapia” en una cena",
+   "Dos amigos con el mismo psicólogo",
+   "El taxista que hace de psicólogo"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Si se cita un número: OPS/OCDE 2023, más de 286 psicólogos cada 100.000, primero de América Latina"
+  ],
+  "prueba": "Veces que se vuelve a ver (empalma) y envíos por 1.000 vistas",
+  "revisado": "ok"
+ },
+ {
+  "id": "cuatro-cucharitas",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-you-order-x-in-country"
+  },
+  "nombre": "Cuatro cucharitas",
+  "en_una": "A la una de la mañana llega un kilo de helado con cuatro cucharitas, y Pancho vive solo.",
+  "original": "Pedís pizza en Italia y te cae una enorme entera para vos.",
+  "sobrevive": "La vergüenza del pedido grande; el dibujo después hace algo que una persona no: se multiplica en cuatro para usar las cuatro.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-embarrassed tapándose la cara; adelante helado-pote-figure y cuatro spoon en fila",
+   "texto": "They sent four spoons. I live alone."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Vergüenza y cuatro cucharas",
+    "pose": "pancho-embarrassed",
+    "texto": "They sent four spoons. I live alone.",
+    "objeto": "spoon"
+   },
+   {
+    "t": 2,
+    "que": "Antes: 1:07 a.m., el timbre",
+    "pose": "pancho-opening-door",
+    "texto": "1:07 a.m. One kilo (2.2 lb). Four flavors.",
+    "objeto": "helado-pote-figure"
+   },
+   {
+    "t": 4,
+    "que": "El repartidor mira para adentro",
+    "pose": "pancho-suspicious",
+    "texto": "“¿Son muchos?” (big group?)"
+   },
+   {
+    "t": 5,
+    "que": "Saluda a nadie",
+    "pose": "pancho-shouting",
+    "texto": "“¡CHICOS, LLEGÓ EL HELADO!”"
+   },
+   {
+    "t": 7,
+    "que": "Cuatro Panchos distintos en la mesa, cada uno con su gusto",
+    "pose": "pancho-having-fun",
+    "texto": "Me, me, me and me.",
+    "objeto": "table"
+   },
+   {
+    "t": 9,
+    "que": "Uno solo, panza llena; el pote ya no está y las cuatro cucharas sí",
+    "pose": "pancho-full",
+    "texto": "1:31 a.m.",
+    "objeto": "spoon"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Doce empanadas, cuatro servilletas",
+   "Dos pizzas “para la familia”",
+   "Torta con velas para uno",
+   "Sushi para uno: tres pares de palitos"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas: es «sos vos» puro",
+  "revisado": "ok"
+ },
+ {
+  "id": "cena-para-uno-vivo-aca",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "my-first-x-in-y"
+  },
+  "nombre": "Cena para uno",
+  "en_una": "Pidió una milanesa para uno y es tan grande que se mudó arriba.",
+  "original": "«Mi primera vez en tal lugar, no tengo palabras», y la montaña ocupa todo.",
+  "sobrevive": "El asombro por el tamaño, llevado adonde sólo llega un dibujo: Pancho mide tres centímetros y duerme arriba de la comida.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "milanesa-figure ocupa toda la pantalla; pancho-napping chiquito, en su hamaca, colgado entre dos papas fritas",
+   "texto": "I ordered dinner for one. I live here now."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Pancho diminuto durmiendo arriba",
+    "pose": "pancho-napping",
+    "texto": "I ordered dinner for one. I live here now.",
+    "objeto": "milanesa-figure"
+   },
+   {
+    "t": 2,
+    "que": "Día 1: la explora con mochila",
+    "pose": "pancho-backpacking",
+    "texto": "Day 1. Still haven’t seen the edge."
+   },
+   {
+    "t": 4,
+    "que": "Día 3: muda los muebles",
+    "pose": "pancho-moving-house",
+    "texto": "Day 3. Nice neighborhood."
+   },
+   {
+    "t": 6,
+    "que": "Día 5: nada en la salsa",
+    "pose": "pancho-swimming",
+    "texto": "Day 5. There’s a lake (tomato).",
+    "objeto": "tuco-figure"
+   },
+   {
+    "t": 8,
+    "que": "El mozo, gigante, desde arriba",
+    "pose": "pancho-waiter",
+    "texto": "“¿Postre?” (dessert?)"
+   },
+   {
+    "t": 9,
+    "que": "Cara de que sí",
+    "pose": "pancho-excited",
+    "texto": "“Para uno.” (for one)"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El helado de un kilo con pileta",
+   "La picada “para dos” como ciudad",
+   "La fugazzeta como sofá",
+   "El flan mixto como cerro"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Retención al segundo 3 contra «cena para uno» con foto real",
+  "revisado": "ok"
+ },
+ {
+  "id": "se-recibio-de-medico",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "culture-shocks-in-x"
+  },
+  "nombre": "Se recibió de médico",
+  "en_una": "Pancho cubierto de mugre y feliz: se acaba de recibir y los amigos lo bañaron en huevo y harina, como se hace en Argentina.",
+  "original": "Un inglés cuenta a cámara los choques culturales que tuvo en Argentina.",
+  "sobrevive": "El choque se ve en vez de contarse: diploma y mugre juntos son la pregunta.",
+  "que_se_pierde": "La credibilidad del extranjero que lo vivió.",
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-dirty sentado en su charco, sonriendo; al lado aparece el birrete de pancho-graduating",
+   "texto": "He just became a doctor. His friends did this."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mugre y sonrisa",
+    "pose": "pancho-dirty",
+    "texto": "He just became a doctor. His friends did this."
+   },
+   {
+    "t": 2,
+    "que": "Rebobina: último examen",
+    "pose": "pancho-nervous",
+    "texto": "11:40 a.m. Last exam. Seven years."
+   },
+   {
+    "t": 4,
+    "que": "Aprobó",
+    "pose": "pancho-jumping",
+    "texto": "11:52. He passed!"
+   },
+   {
+    "t": 5,
+    "que": "Salen de atrás de la pared con huevos",
+    "pose": "pancho-around-the-corner",
+    "texto": "11:53. His best friends were waiting.",
+    "objeto": "egg"
+   },
+   {
+    "t": 7,
+    "que": "Huevazo, harina, todo",
+    "pose": "pancho-startled",
+    "texto": "Eggs. Flour. Ketchup. In Argentina, that’s the party."
+   },
+   {
+    "t": 9,
+    "que": "Otra vez la mugre y la sonrisa",
+    "pose": "pancho-dirty",
+    "texto": "The diploma comes months later."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El cumpleaños de 15 a las 4 de la mañana",
+   "El viaje de egresados a Bariloche, todos con la misma campera",
+   "La despedida de soltero en la plaza",
+   "Egresados con buzo"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Algunas facultades y municipios prohíben tirar comida: puede haber quejas"
+  ],
+  "prueba": "Comentarios («por qué») y retención en el segundo 2",
+  "revisado": "ojo: tirar comida está prohibido en algunos lugares y puede traer quejas."
+ },
+ {
+  "id": "ganamos-y-sigue-arriba",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "x-core-clip"
+  },
+  "nombre": "Sigue ahí arriba",
+  "en_una": "Argentina ganó en 2022, Pancho se subió a un semáforo a festejar y todavía no bajó; nadie se anima a contarle la final de 2026.",
+  "original": "Argentina core: un clip viejo y raro que cualquiera reconoce.",
+  "sobrevive": "La imagen reconocible de los festejos. Un dibujo se puede quedar cuatro años arriba del mismo semáforo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta",
+   "contador"
+  ],
+  "hook": {
+   "visual": "traffic-light altísimo y, arriba de todo, capybara-futbol-gol-figure gritando; contador de días",
+   "texto": "Argentina won in 2022. He’s still up there."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Arriba del semáforo, gritando",
+    "pose": "capybara-futbol-gol-figure",
+    "texto": "Argentina won in 2022. He’s still up there. Day 1,461",
+    "objeto": "traffic-light"
+   },
+   {
+    "t": 2,
+    "que": "Lluvia",
+    "pose": "pancho-wet",
+    "texto": "2023.",
+    "objeto": "storm"
+   },
+   {
+    "t": 4,
+    "que": "Siesta arriba, mate arriba",
+    "pose": "pancho-drinking-mate",
+    "texto": "2024. Friends send up mate.",
+    "objeto": "traffic-light"
+   },
+   {
+    "t": 6,
+    "que": "La mamá desde abajo",
+    "pose": "pancho-shouting",
+    "texto": "“¡BAJÁ, QUE SE ENFRÍA LA COMIDA!” (come down, food’s getting cold)"
+   },
+   {
+    "t": 8,
+    "que": "Abajo, uno le pide silencio a todos",
+    "pose": "pancho-shushing",
+    "texto": "2026. Nobody’s told him about the final."
+   },
+   {
+    "t": 9,
+    "que": "Vuelve a gritar, empalma",
+    "pose": "capybara-futbol-gol-figure",
+    "texto": "GOOOOOL"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El que no se sacó la camiseta",
+   "El tatuaje que ya no entiende nadie",
+   "El que duerme con la copa",
+   "El que sigue sin hablar con el que dijo «yo me voy en el alargue»"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Número del contador = días entre el 18/12/2022 y el día de publicación (18/12/2026 = 1.461; cada día antes, uno menos)",
+   "Que el chiste de la final perdida te guste"
+  ],
+  "prueba": "Envíos por 1.000 vistas el 18/12 contra otro posteo de fútbol",
+  "revisado": "ojo: poné los días según la fecha en que salga y aprobá el chiste de la final de 2026."
+ },
+ {
+  "id": "cirugia-del-pan-dulce",
+  "es": "hook",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "sketch-x"
+  },
+  "nombre": "La cirugía del pan dulce",
+  "en_una": "Pancho médico sale del quirófano: le sacó toda la fruta abrillantada al pan dulce.",
+  "original": "Un sketch que trata algo chiquito con la seriedad de un comercial o un drama.",
+  "sobrevive": "La seriedad del doctor con una torta de paciente: en dibujo no hace falta decorado.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-doctor de frente, cara grave; adelante pan-dulce-figure en una camilla (bed)",
+   "texto": "The surgery took four hours. No fruit survived."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "El doctor sale a hablar con la familia",
+    "pose": "pancho-doctor",
+    "texto": "The surgery took four hours. No fruit survived.",
+    "objeto": "pan-dulce-figure"
+   },
+   {
+    "t": 2,
+    "que": "La familia espera",
+    "pose": "pancho-worried",
+    "texto": "“Doctor… the raisins?”"
+   },
+   {
+    "t": 3,
+    "que": "Lupa y pinza",
+    "pose": "pancho-searching",
+    "texto": "Argentine Christmas cake. 214 pieces of candied fruit.",
+    "objeto": "pan-dulce-figure"
+   },
+   {
+    "t": 5,
+    "que": "Cuenta de lo extraído, pip, pip",
+    "pose": "pancho-writing",
+    "texto": "Cherry: 31. Green thing: 88. Unknown: 95."
+   },
+   {
+    "t": 7,
+    "que": "La abuela prueba y encuentra una",
+    "pose": "pancho-disgusted",
+    "texto": "…we missed one."
+   },
+   {
+    "t": 8,
+    "que": "Se lo llevan de vuelta corriendo",
+    "pose": "pancho-running",
+    "texto": "Send it back in. SEND IT BACK IN.",
+    "objeto": "ambulance"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Trasplante de pasas",
+   "La autopsia de la ensalada rusa",
+   "Guardia: cebolla encontrada en la empanada",
+   "El vitel toné que nadie tocó"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Publicar del 15 al 25/12"
+  ],
+  "prueba": "Envíos por 1.000 vistas en la semana de Navidad",
+  "revisado": "ok"
+ },
+ {
+  "id": "esperando-que-salga-el-vecino",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "relatable-small-moment"
+  },
+  "nombre": "Esperando que salga el vecino",
+  "en_una": "Pancho espía para salir sin cruzarse al vecino; el vecino está haciendo exactamente lo mismo.",
+  "original": "Un momentito que le pasó a todos, actuado en silencio (el pozo en la calle).",
+  "sobrevive": "La cara asomada lo dice todo. Y el remate es de dibujo: el mismo Pancho espejado del otro lado de la pared.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-around-the-corner, sólo media cara; contador 00:11:00",
+   "texto": "Waiting for my neighbor to leave so I can leave"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Media cara; cronómetro",
+    "pose": "pancho-around-the-corner",
+    "texto": "Waiting for my neighbor to leave so I can leave"
+   },
+   {
+    "t": 2,
+    "que": "Oreja",
+    "pose": "pancho-listening",
+    "texto": "keys. he has keys. wait."
+   },
+   {
+    "t": 4,
+    "que": "Abre un centímetro y cierra",
+    "pose": "pancho-closing-door",
+    "texto": "false alarm. 11 minutes."
+   },
+   {
+    "t": 6,
+    "que": "La pared en el medio: dos Panchos espejados asomados a la vez",
+    "pose": "pancho-around-the-corner",
+    "texto": "also my neighbor:"
+   },
+   {
+    "t": 8,
+    "que": "Se ven. Sonrisa de muerte",
+    "pose": "pancho-embarrassed",
+    "texto": "“Heyyy.”"
+   },
+   {
+    "t": 9,
+    "que": "Los dos: caminan para el mismo lado",
+    "pose": "pancho-walking",
+    "texto": "…same direction."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El compañero en el ascensor",
+   "El ex en el supermercado",
+   "Alguien del colegio en el colectivo",
+   "Saludar dos veces a la misma persona"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas, contra 0,6",
+  "revisado": "ok"
+ },
+ {
+  "id": "tu-nombre-y-un-dato",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "easy-right-then-hard"
+  },
+  "nombre": "Tu nombre y un dato divertido",
+  "en_una": "Le piden el nombre y un dato divertido, se le va el alma del cuerpo, y el dato es que tiene nariz.",
+  "original": "Pregunta fácil, y una sola palabra la rompe.",
+  "sobrevive": "La caída de confianza. El alma saliendo del cuerpo ya está dibujada.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "capybara-collapsed-figure: tirado en el piso, el alma subiendo",
+   "texto": "“Say your name and a fun fact.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Alma afuera",
+    "pose": "capybara-collapsed-figure",
+    "texto": "“Say your name and a fun fact.”"
+   },
+   {
+    "t": 2,
+    "que": "Los demás: esquí, tres idiomas, paracaídas",
+    "pose": "pancho-backpacking",
+    "texto": "“I climbed Aconcagua.”",
+    "objeto": "mountain"
+   },
+   {
+    "t": 4,
+    "que": "Le toca en dos; suda",
+    "pose": "pancho-nervous",
+    "texto": "do I have… anything"
+   },
+   {
+    "t": 6,
+    "que": "Se para",
+    "pose": "pancho-standing-up",
+    "texto": "“Hi. I’m Pancho.”"
+   },
+   {
+    "t": 8,
+    "que": "Señala",
+    "pose": "pancho-pointing-nose",
+    "texto": "“…I have a nose.”"
+   },
+   {
+    "t": 10,
+    "que": "Silencio; el mismo dibujo, grillo",
+    "pose": "capybara-collapsed-figure",
+    "texto": "30 people nodded."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“Any questions?”",
+   "“Tell me about yourself”",
+   "“Do something funny”",
+   "“You’re so quiet!”"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos y comentarios con su propio «dato»",
+  "revisado": "ok"
+ },
+ {
+  "id": "nueve-cuadras-igual",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-odd-thing"
+  },
+  "nombre": "Nueve cuadras para el mismo lado",
+  "en_una": "Vas detrás de Pancho por la calle sin querer, nueve cuadras, y los dos viven en el mismo edificio.",
+  "original": "Algo incómodo o raro en primera persona (POV).",
+  "sobrevive": "El que mira es el que incomoda: sólo se ve una espalda. Pancho de espaldas es el único dibujo que no tiene cara y alcanza.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-pointing-back, sólo la espalda, el fondo amarillo igual que el halo; pasos y BLOCK 9",
+   "texto": "We’ve been walking the same way for 9 blocks"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La espalda; contador",
+    "pose": "pancho-pointing-back",
+    "texto": "We’ve been walking the same way for 9 blocks"
+   },
+   {
+    "t": 2,
+    "que": "Acelera",
+    "pose": "pancho-walking",
+    "texto": "he’s walking faster"
+   },
+   {
+    "t": 4,
+    "que": "Mira de reojo",
+    "pose": "pancho-suspicious",
+    "texto": "I should cross the street. he crossed too."
+   },
+   {
+    "t": 6,
+    "que": "Corre",
+    "pose": "pancho-running",
+    "texto": "I SWEAR I JUST LIVE HERE"
+   },
+   {
+    "t": 8,
+    "que": "Misma puerta, mismo botón",
+    "pose": "pancho-opening-door",
+    "texto": "Floor 4?",
+    "objeto": "elevator"
+   },
+   {
+    "t": 9,
+    "que": "Cara a cara en el ascensor",
+    "pose": "pancho-scared",
+    "texto": "“…4 for me too.”",
+    "objeto": "elevator"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El auto que te sigue hasta tu casa",
+   "Te reís del chiste del teléfono del otro",
+   "Lo saludaste y no era a vos",
+   "Le sostenés la puerta y está lejísimos"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Tapar el halo con fondo amarillo y agrandar el dibujo (unos 300 px)"
+  ],
+  "prueba": "Que lleguen al segundo 8, y envíos por 1.000 vistas",
+  "revisado": "ok"
+ },
+ {
+  "id": "k-tarjeta-amarilla",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-break-local-rule"
+  },
+  "nombre": "«k»: tarjeta amarilla",
+  "en_una": "Contestar «k» es falta: el árbitro Pancho para el partido, amonesta y va al VAR.",
+  "original": "Rompés una regla chiquita (cappuccino después de las 11) y alguien te mira como si fuera un delito.",
+  "sobrevive": "La regla absurda cobrada en serio: hay un árbitro dibujado, con silbato y tarjeta.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "chat",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "Un chat: mensaje largo y abajo «k»; pancho-referee entra de un salto con la amarilla",
+   "texto": "He texted back “k.” Yellow card."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La burbuja «k» y la tarjeta",
+    "pose": "pancho-referee",
+    "texto": "He texted back “k.” Yellow card."
+   },
+   {
+    "t": 2,
+    "que": "Protesta",
+    "pose": "pancho-furious",
+    "texto": "“It means okay!!”"
+   },
+   {
+    "t": 3,
+    "que": "Revisa la repetición con lupa: tardó 4 horas",
+    "pose": "pancho-searching",
+    "texto": "REVIEW: 4 hours. One letter. No period.",
+    "objeto": "smartphone"
+   },
+   {
+    "t": 5,
+    "que": "Mira a la cámara, 2 s",
+    "pose": "pancho-suspicious",
+    "texto": "also: he’s online"
+   },
+   {
+    "t": 7,
+    "que": "Segunda amarilla",
+    "pose": "pancho-referee",
+    "texto": "second yellow. he’s out.",
+    "objeto": "warning-triangle"
+   },
+   {
+    "t": 8,
+    "que": "Se va solo, castigado",
+    "pose": "pancho-sad",
+    "texto": "“k” (again)"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“we need to talk” y se desconecta",
+   "El que deja un dedo de leche",
+   "“Seen 9:41”",
+   "El que pone el nombre y no habla: “Hey.” …",
+   "El que dice “I’m 5 minutes away” en la ducha"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Cuántos etiquetan a alguien en los comentarios; es serie: comparar el 1 con el 3",
+  "revisado": "ok"
+ },
+ {
+  "id": "arreglo-de-diez-minutos",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-small-mishap"
+  },
+  "nombre": "Un arreglo de diez minutos",
+  "en_una": "El video decía diez minutos; Pancho nada tranquilo en su propio living.",
+  "original": "Un contratiempo chico que se fue de las manos (la operación de rodilla con demasiada anestesia).",
+  "sobrevive": "Empezar por el final. Un living inundado con un carpincho en paz no se filma: se dibuja.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "living-room inundado hasta la mitad y pancho-swimming cruzándolo, tranquilo",
+   "texto": "The video said it was a 10-minute repair"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Nada en el living",
+    "pose": "pancho-swimming",
+    "texto": "The video said it was a 10-minute repair",
+    "objeto": "living-room"
+   },
+   {
+    "t": 2,
+    "que": "Minuto 1: confianza",
+    "pose": "pancho-fixing",
+    "texto": "Minute 1. Easy.",
+    "objeto": "dripping-tap"
+   },
+   {
+    "t": 4,
+    "que": "Minuto 9",
+    "pose": "pancho-wet",
+    "texto": "Minute 9. That was not the tap.",
+    "objeto": "pipe"
+   },
+   {
+    "t": 6,
+    "que": "Hora 2: bomberos",
+    "pose": "pancho-firefighter",
+    "texto": "Hour 2. New friends."
+   },
+   {
+    "t": 8,
+    "que": "Flota; al lado pasan el sillón y la pava",
+    "pose": "pancho-swimming",
+    "texto": "Hour 5. Honestly? Nicer.",
+    "objeto": "armchair"
+   },
+   {
+    "t": 9,
+    "que": "El video sigue",
+    "pose": "pancho-stunned",
+    "texto": "“Step 2…”",
+    "objeto": "tv"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Pintar una sola pared",
+   "Cambiar una lamparita",
+   "Sacar una mancha",
+   "Colgar un solo cuadro"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas; probar otra vez con el orden normal (minuto 1 primero)",
+  "revisado": "ok"
+ },
+ {
+  "id": "ganando-una-discusion-de-2019",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "basic-vs-advanced-same-sentence"
+  },
+  "nombre": "Ganando una discusión de 2019",
+  "en_una": "Pancho en la bañera, lleno de espuma, gana por nocaut una discusión de 2019; en la de verdad dijo «ok».",
+  "original": "La misma emoción dicha en nivel básico y en nivel avanzado.",
+  "sobrevive": "Los dos niveles siguen: el de la ducha y el real. En dibujo la ducha se vuelve estadio de un corte al otro.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-clean en la espuma, cepillo en alto como micrófono, gritando feliz",
+   "texto": "Me, winning an argument from 2019"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Espuma y grito de victoria",
+    "pose": "pancho-clean",
+    "texto": "Me, winning an argument from 2019",
+    "objeto": "bathtub"
+   },
+   {
+    "t": 2,
+    "que": "Argumento 1",
+    "pose": "pancho-talking",
+    "texto": "“And ANOTHER thing, Brenda.”"
+   },
+   {
+    "t": 3,
+    "que": "Nocaut",
+    "pose": "pancho-punching",
+    "texto": "“…per your own email.”"
+   },
+   {
+    "t": 5,
+    "que": "Copa, papelitos",
+    "pose": "pancho-holding-trophy",
+    "texto": "the crowd: YES",
+    "objeto": "confetti"
+   },
+   {
+    "t": 7,
+    "que": "Corte: 2019, real",
+    "pose": "pancho-shy",
+    "texto": "What I actually said in 2019:"
+   },
+   {
+    "t": 8,
+    "que": "Plano largo, silencio",
+    "pose": "pancho-stunned",
+    "texto": "“ok sorry”"
+   },
+   {
+    "t": 10,
+    "que": "Vuelve a la bañera, agua fría",
+    "pose": "pancho-cold",
+    "texto": "round 2 tomorrow",
+    "objeto": "showerhead"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "La respuesta que se me ocurrió en el auto",
+   "La renuncia que di en el espejo (pancho-trying-on)",
+   "La entrevista que gané a las 3 a.m.",
+   "El brindis perfecto, ya en casa"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas contra el mismo texto con clip de Pancho riéndose",
+  "revisado": "ok"
+ },
+ {
+  "id": "sobran-tres-tornillos",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "count-the-x-challenge"
+  },
+  "nombre": "Sobran tres tornillos",
+  "en_una": "Armó la silla, sobran tres tornillos, y está a un centímetro de sentarse.",
+  "original": "Un número en pantalla y algo que tenés que mirar con cuidado para contar.",
+  "sobrevive": "Mirar fijo esperando. El dibujo se congela a mitad de sentarse y no se cansa: la tensión la pone el número.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-sitting-down congelado, la cola a un centímetro de la silla; abajo tres tornillos dibujados y «3»",
+   "texto": "Built it myself. Three screws left over."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Congelado",
+    "pose": "pancho-sitting-down",
+    "texto": "Built it myself. Three screws left over."
+   },
+   {
+    "t": 2,
+    "que": "Baja un píxel. Cruje. Sube",
+    "pose": "pancho-sitting-down",
+    "texto": "creak"
+   },
+   {
+    "t": 5,
+    "que": "Se para, despacio",
+    "pose": "pancho-standing-up",
+    "texto": "no."
+   },
+   {
+    "t": 7,
+    "que": "Señala la silla: que se siente la visita",
+    "pose": "pancho-pointing-right",
+    "texto": "“Guests first.”",
+    "objeto": "chair"
+   },
+   {
+    "t": 9,
+    "que": "La visita llega contenta; él se tapa los ojos",
+    "pose": "pancho-embarrassed",
+    "texto": "*sits*"
+   },
+   {
+    "t": 10,
+    "que": "Ruido en negro",
+    "pose": "pancho-falling",
+    "texto": "four screws left over"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "La estantería que se apoya en la pared",
+   "El cuadro: “it’s level”",
+   "La carpa con una vara de más",
+   "El pastel de 3 pisos"
+  ],
+  "cta": "ninguno",
+  "verificar": [
+   "Los tornillos se dibujan en la plantilla"
+  ],
+  "prueba": "Cuántos llegan al segundo 10: suspenso puro",
+  "revisado": "ok"
+ },
+ {
+  "id": "el-amigo-con-camioneta",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "nationality-always-does-x"
+  },
+  "nombre": "El amigo con camioneta",
+  "en_una": "El amigo que tiene camioneta hace la misma mudanza todos los sábados; el día de la suya no viene nadie.",
+  "original": "«Los [italianos] siempre [hacen tal cosa]», con alguien haciéndola.",
+  "sobrevive": "El grupo señalado es más mandable: todos tienen ese amigo. El mismo dibujo pegado cinco veces es el chiste.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "historieta",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-moving-house con caja y camión; arriba un almanaque, SATURDAY #1",
+   "texto": "One friend owns a truck. This is every Saturday."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Caja y camión",
+    "pose": "pancho-moving-house",
+    "texto": "One friend owns a truck. This is every Saturday."
+   },
+   {
+    "t": 2,
+    "que": "El mismo dibujo, cada vez más rápido, #2 #3 #17",
+    "pose": "pancho-moving-house",
+    "texto": "#2 #3 #17 #41",
+    "objeto": "weekly-calendar"
+   },
+   {
+    "t": 4,
+    "que": "Pago",
+    "pose": "pancho-grateful",
+    "texto": "paid: one slice of pizza",
+    "objeto": "porcion-figure"
+   },
+   {
+    "t": 6,
+    "que": "Su mudanza: llama",
+    "pose": "pancho-phone-call",
+    "texto": "#52: HIS move."
+   },
+   {
+    "t": 7,
+    "que": "Excusas en globos",
+    "pose": "pancho-sad",
+    "texto": "“oh no I’m sick” “this Saturday?? ugh”"
+   },
+   {
+    "t": 9,
+    "que": "Solo, con la caja arriba de la cabeza",
+    "pose": "pancho-lifting",
+    "texto": "Send this to the friend with the truck. Then help."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El amigo que arregla computadoras",
+   "La amiga que sabe de fotos en los casamientos",
+   "El que tiene pileta",
+   "El que habla inglés en el viaje"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas: el objetivo es que se lo manden a uno",
+  "revisado": "ok"
+ },
+ {
+  "id": "jubilado-mirando-un-pozo",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "x-core"
+  },
+  "nombre": "Jubilado mirando un pozo",
+  "en_una": "Un papá jubilado supervisa desde la baranda un pozo que nadie le pidió que mire.",
+  "original": "«Tal cosa core»: una imagen quieta que todo el mundo reconoce.",
+  "sobrevive": "Es una imagen quieta, así que no pierde nada: los brazos en la baranda son el chiste entero.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "historieta"
+  ],
+  "hook": {
+   "visual": "pancho-watching-balcony apoyado en la baranda, ojos cerrados de satisfacción, mirando construction-site",
+   "texto": "Retired dad core: inspecting a hole he didn’t dig"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Apoyado, en paz",
+    "pose": "pancho-watching-balcony",
+    "texto": "Retired dad core: inspecting a hole he didn’t dig",
+    "objeto": "construction-site"
+   },
+   {
+    "t": 2,
+    "que": "El mismo dibujo, lluvia, sol, otoño",
+    "pose": "pancho-watching-balcony",
+    "texto": "Week 3."
+   },
+   {
+    "t": 4,
+    "que": "Llama a otro: ya son cuatro Panchos en la baranda",
+    "pose": "pancho-watching-balcony",
+    "texto": "The committee."
+   },
+   {
+    "t": 6,
+    "que": "Señala algo mal",
+    "pose": "pancho-grumpy",
+    "texto": "“That’s not gonna hold.”"
+   },
+   {
+    "t": 8,
+    "que": "El obrero, tapado de ladrillos, mira la pared: se cae",
+    "pose": "pancho-building",
+    "texto": "…it didn’t hold."
+   },
+   {
+    "t": 9,
+    "que": "Vuelve a casa. Nada que reportar",
+    "pose": "pancho-proud",
+    "texto": "“How was your day?” “Busy.”"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Mom core: “it was on sale”",
+   "Grandma core: “you’re too thin”",
+   "Dog core: 4 p.m. at the door",
+   "Older brother core: el control sin pilas"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas («mirá, papá»)",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-tengo-hambre-cuatro-minutos",
+  "es": "hook",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "things-x-people-dont-say"
+  },
+  "nombre": "No tengo hambre",
+  "en_una": "Dijo que no tenía hambre y cuatro minutos después mira tus papas con largavistas.",
+  "original": "Frases que tal grupo no dice nunca, dichas por alguien que sí las dice.",
+  "sobrevive": "La frase contra el hecho. Los largavistas a un metro de las papas son una exageración que sólo aguanta un dibujo.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "reaccion",
+   "contador"
+  ],
+  "hook": {
+   "visual": "pancho-looking con largavistas apuntando a papas-fritas-figure, que está a diez centímetros",
+   "texto": "“I’m not hungry.” Four minutes later:"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Largavistas y papas",
+    "pose": "pancho-looking",
+    "texto": "“I’m not hungry.” Four minutes later:",
+    "objeto": "papas-fritas-figure"
+   },
+   {
+    "t": 2,
+    "que": "Contador de papas: 14",
+    "pose": "pancho-smiling",
+    "texto": "Fries: 14. “Those look good.”",
+    "objeto": "papas-fritas-figure"
+   },
+   {
+    "t": 4,
+    "que": "Desaparecen de a una; él mira para otro lado",
+    "pose": "pancho-calm",
+    "texto": "13… 9… 4…"
+   },
+   {
+    "t": 6,
+    "que": "Contador 0; sigue igual",
+    "pose": "pancho-full",
+    "texto": "0. “I only had one.”",
+    "objeto": "plate"
+   },
+   {
+    "t": 8,
+    "que": "La dueña de las papas",
+    "pose": "capybara-puteadas-figure",
+    "texto": "next time I’m ordering you your own"
+   },
+   {
+    "t": 9,
+    "que": "Bis",
+    "pose": "capybara-begging-figure",
+    "texto": "“but I’m not hungry”"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "“I’m five minutes away”",
+   "“I’m fine.”",
+   "“Just one drink”",
+   "“I’m not tired” (pancho-napping)"
+  ],
+  "cta": "ninguno",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 vistas, sobre todo mensajes directos",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-preguntar-a-desconocidos",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "ask-strangers-x"
+  },
+  "nombre": "Preguntarle a desconocidos en la calle",
+  "en_una": "No se adapta: preguntarle a desconocidos en la calle.",
+  "original": "Un desconocido con micrófono recibe una pregunta difícil y contesta en vivo.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "La duda real: no sabés qué va a decir. Si lo escribimos nosotros es un sketch con aire de entrevista, y además fabricaría una respuesta.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-hablarle-en-su-idioma",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "foreigner-speaks-their-language"
+  },
+  "nombre": "Hablarle en su idioma a un desconocido en videollamada",
+  "en_una": "No se adapta: hablarle en su idioma a un desconocido en videollamada.",
+  "original": "En una videollamada al azar, alguien contesta en el idioma del otro y al otro se le cae la cara.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "La sorpresa es de una persona de verdad que no se la esperaba; un Pancho sorprendido por otro Pancho no sorprende a nadie.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-hacerse-el-extranjero",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "pretending-to-be-foreigner"
+  },
+  "nombre": "Hacerse el extranjero",
+  "en_una": "No se adapta: hacerse el extranjero.",
+  "original": "Un tipo finge ser extranjero en el supermercado para ver cómo lo tratan.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "Depende de engañar a gente real y de cómo reacciona; un carpincho dibujado no engaña a nadie.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-pagar-para-reirse",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "paying-strangers-to-x"
+  },
+  "nombre": "Pagarle a desconocidos para que se rían",
+  "en_una": "No se adapta: pagarle a desconocidos para que se rían.",
+  "original": "Le paga a desconocidos para que se rían un minuto, con cronómetro.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "La risa contagiosa es de una cara que se quiebra de verdad. La risa dibujada se repite igual y no contagia.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-extranjero-prueba",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "foreigner-tries-x"
+  },
+  "nombre": "Un extranjero prueba la comida",
+  "en_una": "No se adapta: un extranjero prueba la comida.",
+  "original": "Alguien prueba por primera vez fernet, empanadas o pionono y vemos la primera cara.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "La primera cara y la comida real: con un dibujo ya sabemos qué va a pasar porque lo dibujamos. El humor de comida va por otro lado (la milanesa gigante).",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-corazon-roto-al-irse",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "heartbreak-leaving-x"
+  },
+  "nombre": "El corazón roto al irse del país",
+  "en_una": "No se adapta: el corazón roto al irse del país.",
+  "original": "Una chica cuenta, llorando, que se va de Argentina después de vivir ahí.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "El diario personal. Pancho no se fue de ningún lado, y usar pancho-crying para fingir una historia vivida es mentira.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-pedirle-a-mi-mama",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "asking-my-x-mum"
+  },
+  "nombre": "Pedirle algo a mi mamá",
+  "en_una": "No se adapta: pedirle algo a mi mamá.",
+  "original": "Le pide una receta a su mamá de verdad y la mamá es la mamá.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "La mamá: la cara, la cocina, el «a ojo». Con Pancho de mamá queda un chiste que ya hace cualquiera, y perdés que sea cierto.",
+  "sirve": "no",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-baile-por-pais",
+  "es": "hook",
+  "de": {
+   "tipo": "hook",
+   "ref": "x-dance-by-country"
+  },
+  "nombre": "Baile por país",
+  "en_una": "No se adapta: baile por país.",
+  "original": "Un clip de gente de tal país bailando, sin explicar nada.",
+  "sobrevive": "Nada que valga un video.",
+  "que_se_pierde": "El cuerpo moviéndose a la música es todo el video. Nuestros dibujos son cuadros sueltos: pancho-dancing no baila, posa.",
+  "sirve": "no",
+  "revisado": "ok"
+ }
+]

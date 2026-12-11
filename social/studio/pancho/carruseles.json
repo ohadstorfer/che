@@ -1,0 +1,1821 @@
+[
+ {
+  "id": "notas-en-la-heladera",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "idea",
+   "ref": "nota-corregida"
+  },
+  "nombre": "Me corrige las notas enojadas",
+  "en_una": "Pancho le deja a su compañero una nota furiosa por día y él se la devuelve corregida con puntaje, hasta que el viernes la nota que aparece es una cena.",
+  "original": "Un papel escrito a mano que una birome corrige renglón por renglón: la gracia es ver qué se tacha.",
+  "sobrevive": "La nota y la birome roja son gráfica pura; el enojo que sube día a día se lee en la cara de Pancho mejor que en un actor, porque cada lámina es otra cara entera.",
+  "que_se_pierde": "La mano real escribiendo en vivo: acá la corrección ya está hecha, por eso cada lámina es un día nuevo y no un trazo nuevo.",
+  "sirve": "alta",
+  "kit": [
+   "historieta-c"
+  ],
+  "hook": {
+   "visual": "Heladera con una nota pegada, un 4/10 rojo enorme encima y Pancho mirándola con cara de ofendido",
+   "texto": "My roommate grades my angry notes."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-writing",
+    "objeto": "fridge",
+    "texto": "My Argentine roommate grades my angry notes."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-angry",
+    "objeto": "notepad",
+    "texto": "Mon: «Tú no comes mi comida.» → «No te comas mi comida.» (Don't eat my food.) 4/10"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-fed-up",
+    "objeto": "milk",
+    "texto": "Tue: «¡No toca mi leche!» → «¡No toques mi leche!» (Don't touch my milk!) 6/10"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-furious",
+    "objeto": "cheese",
+    "texto": "Wed: «¿Dónde está mi queso?» (Where's my cheese?) 9/10. He ate the cheese."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-suspicious",
+    "objeto": "notepad",
+    "texto": "Thu: «Te odio.» (I hate you.) 10/10. Perfect grammar."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-startled",
+    "objeto": "fridge",
+    "texto": "Fri: I wrote nothing. He left ME a note."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-moved",
+    "objeto": "empanadas-figure",
+    "texto": "«Cociné para vos. No comí nada.» (Cooked for you. Ate nothing.)"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-full",
+    "objeto": "plate",
+    "texto": "10/10. He ate half anyway. Send this to your food thief."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El vecino del taladro: notas pegadas en el ascensor, corregidas",
+   "La jefa que corrige los mensajes donde pedís el viernes",
+   "La ex que te devuelve la carta con nota"
+  ],
+  "cta": "Ninguno en las láminas; en el pie: Pancho también te corrige, pero sin comerse el queso.",
+  "verificar": [
+   "Que «Te odio» se lea como pelea de convivencia"
+  ],
+  "prueba": "Guardadas y compartidas por 1.000 contra los carruseles de «dejá de decir» (casi cero), y % que llega a la lámina 7.",
+  "revisado": "ojo: es la misma idea que p-nota-corregida.",
+  "misma": "p-nota-corregida"
+ },
+ {
+  "id": "lamina-4-para-tu-ex",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "formato",
+   "ref": "frases-por-emocion"
+  },
+  "nombre": "La lámina 4 es para tu ex",
+  "en_una": "Cada lámina está dirigida a una persona de tu vida con un mensaje en argentino sin traducir: se la mandás, el otro no la entiende, y la traducción está sólo en la última.",
+  "original": "Seis frases para un ánimo que todos conocen, actuadas con cara de harta y la traducción al lado.",
+  "sobrevive": "La emoción de cada frase la lleva una pose distinta, y el dibujo se puede mandar como si fuera un sticker tuyo; con una actriz desconocida no lo mandás.",
+  "que_se_pierde": "La gracia de oír cómo suena el enojo: no hay voz.",
+  "sirve": "alta",
+  "kit": [
+   "poses-c"
+  ],
+  "hook": {
+   "visual": "Pancho con el dedo en la boca pidiendo silencio y un «4» gigante detrás",
+   "texto": "Send slide 4 to your ex. Don't translate it."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-shushing",
+    "objeto": "number-4",
+    "texto": "Send slide 4 to your ex. Don't translate it."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-hugging",
+    "objeto": null,
+    "texto": "SLIDE 2: YOUR MOM. «Ya comí, ma. Posta.»"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-exhausted",
+    "objeto": "laptop",
+    "texto": "SLIDE 3: YOUR BOSS. «Hoy no doy más.»"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-waving-goodbye",
+    "objeto": null,
+    "texto": "SLIDE 4: YOUR EX. «Te deseo lo mejor. Lejos.»"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-laughing-hard",
+    "objeto": null,
+    "texto": "SLIDE 5: BEST FRIEND. «Sos un desastre. Te adoro.»"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-bored",
+    "objeto": "smartphone",
+    "texto": "SLIDE 6: NEVER TEXTS BACK. «¿Estás vivo o qué?»"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-blushing",
+    "objeto": "red-heart",
+    "texto": "SLIDE 7: YOUR CRUSH. «¿Salimos o seguimos mirando historias?»"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-teacher",
+    "objeto": null,
+    "texto": "They asked what it means? Only you have this slide.",
+    "tabla": [
+     [
+      "2",
+      "I already ate, mom. Seriously."
+     ],
+     [
+      "3",
+      "I've got nothing left today."
+     ],
+     [
+      "4",
+      "I wish you the best. Far away."
+     ],
+     [
+      "5",
+      "You're a mess. I adore you."
+     ],
+     [
+      "6",
+      "Are you alive or what?"
+     ],
+     [
+      "7",
+      "Are we going out or just watching each other's stories?"
+     ]
+    ]
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Slide 3 is for your landlord",
+   "Slide 5 is for the group chat that never makes plans",
+   "Slide 2 is for your situationship (edición verano)"
+  ],
+  "cta": "Ninguno: la marca va chica en cada lámina, porque cada una viaja sola.",
+  "verificar": [
+   "Que las seis te suenen a alguien de 25 a 30"
+  ],
+  "prueba": "Envíos por 1.000 de alcance contra los carruseles de palabras; y en comentarios, cuántos nombran un número de lámina.",
+  "revisado": "ok"
+ },
+ {
+  "id": "me-esta-amenazando",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "literal-translation-of-x"
+  },
+  "nombre": "¿Me está amenazando?",
+  "en_una": "Le contás a tu amiga argentina que te casás y, traducida palabra por palabra, su respuesta es una amenaza de muerte que se acerca; la última lámina dice qué quiso decir.",
+  "original": "Una tarjeta blanca con «Che, boludo» y su traducción literal, que suena a insulto y es cariño.",
+  "sobrevive": "El choque entre lo literal y lo real es puro texto; Pancho pone el miedo creciente de quien lee el chat.",
+  "que_se_pierde": "La voz haría obvio que está feliz: acá es ventaja que no se oiga.",
+  "sirve": "alta",
+  "kit": [
+   "chat-c"
+  ],
+  "hook": {
+   "visual": "Globo de chat con «¡Te mato!» y abajo «(I kill you!)»; al lado, Pancho temblando con una cajita de anillo",
+   "texto": "I said I'm engaged. Is she threatening me?"
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-scared",
+    "objeto": "engagement-ring",
+    "texto": "I said I'm engaged. Is she threatening me?"
+   },
+   {
+    "n": 2,
+    "pose": "pancho-startled",
+    "objeto": "smartphone",
+    "texto": "«¡Te mato!» (I kill you!)"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-nervous",
+    "objeto": "smartphone",
+    "texto": "«Me muero. ME MUERO.» (I die. I DIE.)"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-confused",
+    "objeto": "smartphone",
+    "texto": "«¿Me estás jodiendo?» (Are you bothering me?)"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-crying",
+    "objeto": "smartphone",
+    "texto": "«Te odio. Estoy llorando en el bondi.» (I hate you. Crying, bus.)"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-worried",
+    "objeto": "map-pin",
+    "texto": "«Voy para allá.» (I go there.) Location shared: 4 minutes."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-scared",
+    "objeto": "doorbell",
+    "texto": "She's at the door. Do I open?"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-hugging",
+    "objeto": null,
+    "texto": "Every text meant: I'm so happy. Send it to your loudest friend.",
+    "tabla": [
+     [
+      "¡Te mato!",
+      "I can't believe you didn't tell me!"
+     ],
+     [
+      "Me muero",
+      "I'm dying (of happiness)"
+     ],
+     [
+      "¿Me estás jodiendo?",
+      "Are you kidding me?"
+     ],
+     [
+      "Te odio, estoy llorando en el bondi",
+      "I hate you, I'm crying on the bus"
+     ],
+     [
+      "Voy para allá",
+      "I'm on my way"
+     ]
+    ]
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Le contaste que adoptaste un perro",
+   "Le contaste que volviste con tu ex (esta vez sí es amenaza)",
+   "Le contaste que te mudás a Buenos Aires"
+  ],
+  "cta": "Ninguno; el pie puede decir que esto lo practicás hablando con Pancho.",
+  "verificar": [],
+  "prueba": "% que llega a la lámina 8 y envíos por 1.000, contra el chat de los cinco «ja».",
+  "revisado": "ok"
+ },
+ {
+  "id": "numero-equivocado",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "formato",
+   "ref": "frases-en-una-escena"
+  },
+  "nombre": "Número equivocado: dale",
+  "en_una": "Un desconocido te escribe «¿Traés hielo?», la única palabra que sabés es «dale», y ocho láminas después sos de la familia de gente que no conocés.",
+  "original": "Un sketch lento en español en el que una confusión cambia de objeto en objeto hasta darse vuelta.",
+  "sobrevive": "La escalada de una mentira chica: cada viñeta empeora y un dibujo puede estar en el súper, en la puerta y en el asado sin filmar nada.",
+  "que_se_pierde": "El suspenso del audio y la actuación de los otros: los once desconocidos no se ven.",
+  "sirve": "alta",
+  "kit": [
+   "chat-c",
+   "historieta-c"
+  ],
+  "hook": {
+   "visual": "Globo de chat: «¿Traés hielo?», respuesta «Dale.»; Pancho con cara de no entender y tres cubos de hielo",
+   "texto": "Wrong number. I said yes. Now I'm bringing ice."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-confused",
+    "objeto": "ice-cubes",
+    "texto": "Wrong number. I said yes. Now I'm bringing ice."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-calling",
+    "objeto": "smartphone",
+    "texto": "«¿Traés hielo?» (Bringing ice?) «Dale.» (Sure.) My only Spanish word."
+   },
+   {
+    "n": 3,
+    "pose": "pancho-nervous",
+    "objeto": "vino-tinto-figure",
+    "texto": "«¿Y vino?» «Dale.» «¿Y postre?» (And dessert?) «Dale.»"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-shopping",
+    "objeto": "helado-pote-figure",
+    "texto": "I'm buying dessert for people I've never met."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-opening-door",
+    "objeto": "party",
+    "texto": "The door opens. Eleven strangers: «¡POR FIN!» (Finally!)"
+   },
+   {
+    "n": 6,
+    "pose": "capybara-asado-figure",
+    "objeto": null,
+    "texto": "Nobody asks who I am. «¿Jugoso o a punto?» (Rare or medium?)"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-stunned",
+    "objeto": "doorbell",
+    "texto": "2 a.m. Doorbell. A guy with a bag of ice."
+   },
+   {
+    "n": 8,
+    "pose": "pancho-having-fun",
+    "objeto": "ice-cubes",
+    "texto": "Now we both bring ice. Send this to your yes-person."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Te dicen «¿venís a jugar?» y sos arquero titular",
+   "Te piden «una mano con la mudanza»",
+   "Te preguntan si sos el padrino y decís dale"
+  ],
+  "cta": "Ninguno; opcional en el pie: una palabra más en la app y esto no pasaba.",
+  "verificar": [],
+  "prueba": "% que llega a la última y envíos por 1.000; contra la versión con tapa «My only Spanish word got me a family».",
+  "revisado": "ok"
+ },
+ {
+  "id": "menos-palabras-mas-cafe",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "hook",
+   "ref": "basic-vs-advanced-same-sentence"
+  },
+  "nombre": "Cuanto mejor hablás, menos decís",
+  "en_una": "El sí de cada lámina es el no de la siguiente: pedir un café baja de siete palabras a cero… y el día que cambia el mozo volvés a siete.",
+  "original": "La misma idea dicha en nivel básico y en nivel avanzado, una al lado de la otra.",
+  "sobrevive": "Los dos niveles enfrentados; con dos caras de Pancho (rechaza y aprueba) el chiste de que lo aprobado caduca se ve sin leer.",
+  "que_se_pierde": "El gesto real de pedir con los dedos, que es lo más lindo del café porteño.",
+  "sirve": "alta",
+  "kit": [
+   "drake-c"
+  ],
+  "hook": {
+   "visual": "Arriba Pancho mirando de costado la frase larga con un 7; abajo Pancho feliz con un café y un 0",
+   "texto": "The better your Spanish, the fewer words you need."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-student",
+    "objeto": "cafe-con-leche-figure",
+    "texto": "The better your Spanish, the fewer words you need."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-smiling",
+    "objeto": "number-4",
+    "texto": "✗ «Quisiera un café con leche, por favor.» ✓ «¿Me das un cafecito?»",
+    "pose_no": "capybara-sideeye-figure",
+    "contador": "7 → 4",
+    "glosa": "I would like a coffee with milk, please → Can I get a coffee?"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-proud",
+    "objeto": "number-3",
+    "texto": "✗ «¿Me das un cafecito?» ✓ «Lo de siempre.» (The usual.)",
+    "pose_no": "pancho-bored",
+    "contador": "4 → 3"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-waving",
+    "objeto": "number-2",
+    "texto": "✗ «Lo de siempre.» ✓ «¡Cacho querido!» (Cacho, my man!)",
+    "pose_no": "pancho-fed-up",
+    "contador": "3 → 2"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-waiter",
+    "objeto": "number-0",
+    "texto": "✗ «¡Cacho querido!» ✓ (he saw you crossing the street)",
+    "pose_no": "pancho-shushing",
+    "contador": "2 → 0"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-crying",
+    "objeto": "cafe-figure",
+    "texto": "Then Cacho retires. New waiter: «¿Qué te traigo?» (What'll it be?)"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-embarrassed",
+    "objeto": "number-7",
+    "texto": "«Quisiera un café con leche, por favor.» Back to 7. Send to a fellow regular."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Subirse al colectivo: de 12 palabras a un «hola»",
+   "Pedir la cuenta: de una frase a un garabato en el aire",
+   "Despedirse de tu suegra: la única que va para arriba"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Guardadas y % que vuelve a deslizar desde la 1, contra un carrusel drake-c de vocabulario (140–200 vistas).",
+  "revisado": "ok"
+ },
+ {
+  "id": "cinco-jas",
+  "es": "carrusel",
+  "area": "espanol",
+  "de": {
+   "tipo": "idea",
+   "ref": "te-contesto-ja"
+  },
+  "nombre": "El mismo chiste, cinco jas",
+  "en_una": "Le mandás el mismo chiste a cinco personas, cada una contesta una risa distinta, votás quién se rió de verdad y la tabla final te dice quién te quiere.",
+  "original": "Una respuesta mínima («ja») bajo una lupa que cuenta letras, con una escala de lo que significa cada largo.",
+  "sobrevive": "Es una prueba de lectura: en carrusel decidís cuánto mirás cada respuesta antes de la tabla, y Pancho actúa al que está del otro lado.",
+  "que_se_pierde": "El ritmo de la tabla que se completa sola.",
+  "sirve": "alta",
+  "kit": [
+   "guardable-c",
+   "chat-c"
+  ],
+  "hook": {
+   "visual": "Un chiste en un globo y abajo cinco globos chiquitos: ja · jajaja · JAJAJAJA · jsjsjs · jaja dale; Pancho muerto de risa solo",
+   "texto": "Same joke, 5 people. Who actually laughed?"
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-laughing",
+    "objeto": "smartphone",
+    "texto": "Same joke, 5 people. Who actually laughed?"
+   },
+   {
+    "n": 2,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "number-1",
+    "texto": "«ja» (It's “ha.” The j sounds like an h.)"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-smiling",
+    "objeto": "number-2",
+    "texto": "«jajaja» Laughed? Decide before you swipe."
+   },
+   {
+    "n": 4,
+    "pose": "pancho-laughing-hard",
+    "objeto": "number-3",
+    "texto": "«JAJAJAJA» Caps. Show-off or real?"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-exhausted",
+    "objeto": "number-4",
+    "texto": "«jsjsjsjs» Broken keyboard or broken person?"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-waving-goodbye",
+    "objeto": "number-5",
+    "texto": "«jaja dale» (Haha, ok.) Uh-oh."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-teaching",
+    "objeto": null,
+    "texto": "The answers. A joke, not a law.",
+    "tabla": [
+     [
+      "ja",
+      "Not funny"
+     ],
+     [
+      "jaja",
+      "Being nice"
+     ],
+     [
+      "jajaja",
+      "Ok, funny"
+     ],
+     [
+      "JAJAJAJA",
+      "Showed it to someone"
+     ],
+     [
+      "jsjsjsjs",
+      "Laughing too hard to type"
+     ],
+     [
+      "jaja dale",
+      "This conversation is over"
+     ]
+    ]
+   },
+   {
+    "n": 8,
+    "pose": "pancho-taking-photo",
+    "objeto": "smartphone",
+    "texto": "Screenshot their last «ja». Send it to them with this."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Los cinco «ok» de tu jefe argentino",
+   "Los cinco «bueno»",
+   "Los cinco puntos suspensivos de tu mamá"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [
+   "Que «jsjsjs» se siga usando"
+  ],
+  "prueba": "Guardadas por 1.000 contra la versión sin juego (sólo la tabla en una lámina).",
+  "revisado": "ojo: es la misma idea que p-te-contesto-ja.",
+  "misma": "p-te-contesto-ja"
+ },
+ {
+  "id": "elegi-tu-mate",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "pov-break-local-rule"
+  },
+  "nombre": "Te pasan un mate: elegí",
+  "en_una": "Un elegí tu propia aventura de nueve láminas: te pasan un mate, saltás a la 3, la 4 o la 5 según lo que hagas, y la respuesta final estaba en la lámina donde perdiste.",
+  "original": "POV en Italia: alguien pide un capuchino después de las 11 y todo el lugar reacciona.",
+  "sobrevive": "La regla local que no sabías que rompías; acá la rompés vos, y la cara de Pancho es el castigo.",
+  "que_se_pierde": "La reacción exagerada de gente real alrededor.",
+  "sirve": "alta",
+  "kit": [
+   "adivina-c"
+  ],
+  "hook": {
+   "visual": "Pancho extiende un mate hacia quien mira, con termo en la otra mano",
+   "texto": "They hand you this. One polite word and you're out."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-pouring-mate",
+    "objeto": null,
+    "texto": "They hand you this. One polite word and you're out."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-asking",
+    "objeto": "mate-figure",
+    "texto": "Your move. Say thanks → 3. Fix the straw → 4. Drink → 5."
+   },
+   {
+    "n": 3,
+    "pose": "pancho-waving-goodbye",
+    "objeto": null,
+    "texto": "«Gracias» means “no more for me.” You're out. Back to 2."
+   },
+   {
+    "n": 4,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "bombilla-figure",
+    "texto": "You moved the straw. It clogs. Nobody blinks. Back to 2."
+   },
+   {
+    "n": 5,
+    "pose": "capybara-mate-amargo-figure",
+    "objeto": null,
+    "texto": "Bitter! Ask for sugar → 6. Drink till it slurps → 7."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-shouting",
+    "objeto": "sugar",
+    "texto": "Sugar? You just started a two-hour debate. Wait it out → 7."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-proud",
+    "objeto": "mate-figure",
+    "texto": "Slurp. Hand it back. Say nothing. Welcome to round two."
+   },
+   {
+    "n": 8,
+    "pose": "pancho-full",
+    "objeto": "thermos",
+    "texto": "Round nine. You want out. The word was on slide 3."
+   },
+   {
+    "n": 9,
+    "pose": "capybara-mate-sorbiendo-figure",
+    "objeto": null,
+    "texto": "Send this to someone who says thank you first."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Te saluda el suegro: ¿beso, mano o nada?",
+   "Te invitan «a las nueve»: ¿cuándo llegás?",
+   "Te ofrecen el último pedazo de pizza"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Láminas vistas por persona (si vuelven para atrás pasa de 9) y guardadas, contra el carrusel de bandera roja.",
+  "revisado": "ok"
+ },
+ {
+  "id": "bandera-roja-o-argentino",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7425661202375773471"
+  },
+  "nombre": "¿Bandera roja o argentino?",
+  "en_una": "Estás saliendo con un argentino: seis cosas raras, decidís si es alarma o normal, la respuesta llega al deslizar y la única alarma de verdad es lavar el mate con detergente.",
+  "original": "POV: salís con un argentino; él toma mate mirando para abajo y con eso alcanza.",
+  "sobrevive": "La identificación de quien sale con uno: no hace falta verlo a él, hace falta reconocer la situación y votar.",
+  "que_se_pierde": "El argentino lindo de la pantalla, que era parte del imán.",
+  "sirve": "alta",
+  "kit": [
+   "adivina-c"
+  ],
+  "hook": {
+   "visual": "Pancho con corazones alrededor y, encima, un triángulo de advertencia",
+   "texto": "Dating an Argentine: red flag or just Tuesday?"
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-in-love",
+    "objeto": "warning-triangle",
+    "texto": "Dating an Argentine: red flag or just Tuesday?"
+   },
+   {
+    "n": 2,
+    "pose": "pancho-blowing-kiss",
+    "objeto": null,
+    "texto": "1. He kissed your dad hello. Red flag or normal?"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-in-a-hurry",
+    "objeto": "doorbell",
+    "texto": "Normal: cheek kiss, men too. 2. He arrived exactly on time."
+   },
+   {
+    "n": 4,
+    "pose": "pancho-startled",
+    "objeto": "red-heart",
+    "texto": "Not red, just rare: he's nervous. 3. He calls you «bichito». (Little bug.)"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-washing",
+    "objeto": "mate-figure",
+    "texto": "Normal: it's “babe.” 4. He washed the mate with soap."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-phone-call",
+    "objeto": "plate",
+    "texto": "RED FLAG. Run. 5. His mom called. Twice. During dinner."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-calling",
+    "objeto": "smartphone",
+    "texto": "Normal. She said hi to you. 6. «Te llamo.» (I'll call you.)"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-confused",
+    "objeto": null,
+    "texto": "Nobody knows. Not even him. Count your score."
+   },
+   {
+    "n": 9,
+    "pose": "pancho-smiling",
+    "objeto": "ring",
+    "texto": "5 out of 6 is perfect. You're already dating one. Send it to them."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Edición suegra",
+   "Edición grupo de amigos: ¿pelea o cariño?",
+   "Edición compañero de trabajo"
+  ],
+  "cta": "Ninguno; en comentarios se pide la bandera que falta para la parte 2.",
+  "verificar": [
+   "Que «bichito» te suene a apodo de pareja"
+  ],
+  "prueba": "Envíos por 1.000 y comentarios con casos propios, contra el de elegí tu mate.",
+  "revisado": "ojo: cambié «gorda» por «bichito» para no tocar el cuerpo de nadie; aprobalo."
+ },
+ {
+  "id": "facturas-contra-la-policia",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "posteo",
+   "ref": "youtube-UUHnroYeDxY"
+  },
+  "nombre": "El desayuno que insulta a la policía",
+  "en_una": "Las facturas tienen nombre de policía, de cañón y de cura porque, se cuenta, las bautizaron panaderos anarquistas en huelga; y hoy un policía pide una docena.",
+  "original": "Un mapa y una palabra que usás siempre: de dónde viene el «ji» de jitomate.",
+  "sobrevive": "El «lo digo todos los días y no sabía»: cada factura ya está dibujada y cada una es una lámina con su blanco.",
+  "que_se_pierde": "El mapa y la voz que explica sin que leas.",
+  "sirve": "alta",
+  "kit": [
+   "historieta-c",
+   "guardable-c"
+  ],
+  "hook": {
+   "visual": "Una factura larga y brillante sola, enorme, y Pancho con gorra de policía mirándola ofendido",
+   "texto": "This breakfast was an insult to the police."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-police",
+    "objeto": "vigilante-figure",
+    "texto": "This breakfast was an insult to the police."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-furious",
+    "objeto": "bakery-shop",
+    "texto": "Buenos Aires, 1880s. The bakers strike. Many are anarchists."
+   },
+   {
+    "n": 3,
+    "pose": "pancho-police",
+    "objeto": "vigilante-figure",
+    "texto": "The story goes, they renamed the pastries. «Vigilante»: the beat cop."
+   },
+   {
+    "n": 4,
+    "pose": "pancho-startled",
+    "objeto": "canoncito-figure",
+    "texto": "«Cañoncito»: little cannon. For the army. Filled with dulce de leche."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-embarrassed",
+    "objeto": "bola-de-fraile-figure",
+    "texto": "«Bola de fraile»: friar's ball. Yes, that."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-shushing",
+    "objeto": "sacramento-figure",
+    "texto": "«Sacramento». The church again. They weren't subtle."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-paying",
+    "objeto": "facturas-figure",
+    "texto": "Some 140 years later, a cop orders a dozen: «Con vigilantes.» (With cops.)"
+   },
+   {
+    "n": 8,
+    "pose": "capybara-facturas-figure",
+    "objeto": null,
+    "texto": "Screenshot this. Order your breakfast by insult.",
+    "tabla": [
+     [
+      "vigilante",
+      "the beat cop"
+     ],
+     [
+      "cañoncito",
+      "little cannon (the army)"
+     ],
+     [
+      "bola de fraile",
+      "friar's ball (the church)"
+     ],
+     [
+      "sacramento",
+      "sacrament (the church)"
+     ]
+    ]
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "El revuelto Gramajo y de quién es el apellido (a confirmar)",
+   "Por qué el postre vigilante se llama así",
+   "La milanesa «napolitana» que no nació en Nápoles"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [
+   "No sacar «the story goes»: la huelga de 1888 es cierta, el bautismo es tradición"
+  ],
+  "prueba": "Guardadas por 1.000 y % que llega a la lámina 7, contra la misma historia en reel.",
+  "revisado": "ok"
+ },
+ {
+  "id": "tu-numero-argentino",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "idea",
+   "ref": "tu-cumple-tiene-nombre"
+  },
+  "nombre": "Tu cumpleaños tiene nombre (para buscarse)",
+  "en_una": "Los 31 números y su personaje en dos láminas para frenar y buscarte, y después los más crueles con Pancho actuándolos para que se los mandes al que le tocó.",
+  "original": "Una tabla entera a la vista en la que buscás tu mes o tu fecha y lo que te toca no es lindo.",
+  "sobrevive": "Buscarse en una grilla es mejor quieto que en video: frenás, hacés zoom y la capturás; Pancho puede ser el loco, el borracho y la mala suerte.",
+  "que_se_pierde": "La presión del tiempo que obligaba a pausar el video.",
+  "sirve": "alta",
+  "kit": [
+   "guardable-c"
+  ],
+  "hook": {
+   "visual": "Un 14 celeste enorme y Pancho tambaleando al lado; abajo una fila de números sin nombre",
+   "texto": "Argentines named every number. Yours might be “the drunk.”"
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-dancing",
+    "objeto": "number-14",
+    "texto": "Argentines named every number. Yours might be “the drunk.”"
+   },
+   {
+    "n": 2,
+    "pose": "pancho-looking",
+    "objeto": null,
+    "texto": "Find your birthday: 1 to 15.",
+    "tabla": [
+     [
+      "1",
+      "el agua · water"
+     ],
+     [
+      "2",
+      "el niño · the kid"
+     ],
+     [
+      "3",
+      "San Cono · Saint Cono"
+     ],
+     [
+      "4",
+      "la cama · the bed"
+     ],
+     [
+      "5",
+      "el gato · the cat"
+     ],
+     [
+      "6",
+      "el perro · the dog"
+     ],
+     [
+      "7",
+      "el revólver · the gun"
+     ],
+     [
+      "8",
+      "el incendio · the fire"
+     ],
+     [
+      "9",
+      "el arroyo · the creek"
+     ],
+     [
+      "10",
+      "la leche · milk"
+     ],
+     [
+      "11",
+      "el minero · the miner"
+     ],
+     [
+      "12",
+      "el soldado · the soldier"
+     ],
+     [
+      "13",
+      "la yeta · bad luck"
+     ],
+     [
+      "14",
+      "el borracho · the drunk"
+     ],
+     [
+      "15",
+      "la niña bonita · the pretty girl"
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "pose": "pancho-searching",
+    "objeto": null,
+    "texto": "16 to 31. No refunds.",
+    "tabla": [
+     [
+      "16",
+      "el anillo · the ring"
+     ],
+     [
+      "17",
+      "la desgracia · disaster"
+     ],
+     [
+      "18",
+      "la sangre · blood"
+     ],
+     [
+      "19",
+      "el pescado · the fish"
+     ],
+     [
+      "20",
+      "la fiesta · the party"
+     ],
+     [
+      "21",
+      "la mujer · the woman"
+     ],
+     [
+      "22",
+      "el loco · the crazy one"
+     ],
+     [
+      "23",
+      "el cocinero · the cook"
+     ],
+     [
+      "24",
+      "el caballo · the horse"
+     ],
+     [
+      "25",
+      "la gallina · the hen"
+     ],
+     [
+      "26",
+      "la misa · mass"
+     ],
+     [
+      "27",
+      "el peine · the comb"
+     ],
+     [
+      "28",
+      "el cerro · the hill"
+     ],
+     [
+      "29",
+      "San Pedro · Saint Peter"
+     ],
+     [
+      "30",
+      "Santa Rosa · Saint Rose"
+     ],
+     [
+      "31",
+      "la luz · light"
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "pose": "pancho-startled",
+    "objeto": "number-22",
+    "texto": "22: «el loco». (The crazy one.) You already knew."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-worried",
+    "objeto": "number-13",
+    "texto": "13: «la yeta». (Bad luck.) Happy birthday, though."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-confused",
+    "objeto": "number-27",
+    "texto": "27: «el peine». You're a comb. No further questions."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-pointing-right",
+    "objeto": "number-17",
+    "texto": "You know a 17: «la desgracia». (Disaster.) Send it. They'll understand."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Tu número de casa",
+   "La edad que cumplís este año (32 a 60)",
+   "El número de tu camiseta"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [
+   "Decir en el pie que la lista cambia (10, 11 y 23); nada de apuestas"
+  ],
+  "prueba": "Guardadas y envíos por 1.000 contra la misma tabla en reel.",
+  "revisado": "ojo: es la misma idea que p-tu-cumple-tiene-nombre.",
+  "misma": "p-tu-cumple-tiene-nombre"
+ },
+ {
+  "id": "no-deslices-es-la-siesta",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "dont-come-to-x"
+  },
+  "nombre": "No deslices: es la siesta",
+  "en_una": "Pancho duerme la siesta y la tapa te pide que no deslices; cada vez que deslizás lo despertás un poco más, hasta que se levanta la abuela.",
+  "original": "«NO vengas a Argentina»: una prohibición que da ganas de hacer justo eso.",
+  "sobrevive": "La prohibición; en un carrusel la desobedecés con el dedo y el dibujo acusa el golpe en la lámina siguiente.",
+  "que_se_pierde": "El paisaje real que hacía irónico el «no vengas».",
+  "sirve": "alta",
+  "kit": [
+   "historieta-c"
+  ],
+  "hook": {
+   "visual": "Pancho dormido en la cama, cuarto a media luz, un reloj en las 2:00 y la flecha de deslizar tachada",
+   "texto": "Shh. It's 2 p.m. Do NOT swipe."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-sleeping",
+    "texto": "Shh. It's 2 p.m. Do NOT swipe."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-waking-up",
+    "objeto": null,
+    "texto": "You swiped. One eye is open. Stop."
+   },
+   {
+    "n": 3,
+    "pose": "pancho-sleepy",
+    "objeto": null,
+    "texto": "Last chance. Go back one. Nobody gets hurt."
+   },
+   {
+    "n": 4,
+    "pose": "pancho-getting-out-of-bed",
+    "objeto": null,
+    "texto": "He's up. This is a siesta town, genius."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-grumpy",
+    "objeto": "shop-shutter-half-up",
+    "texto": "Shops closed. Bank closed. Even the dog clocked out."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-furious",
+    "objeto": "doorbell",
+    "texto": "«¿Quién toca timbre a esta hora?» (Who rings at this hour?)"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-scared",
+    "objeto": "broom",
+    "texto": "Now his grandma's awake too. Run."
+   },
+   {
+    "n": 8,
+    "pose": "pancho-resting-in-bed",
+    "objeto": null,
+    "texto": "Quiet again. Send it to someone who'd swipe."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Don't swipe: the ref is checking the goal",
+   "Don't swipe: the water is almost at mate temperature",
+   "Don't swipe: grandma is counting the empanadas"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [
+   "El pie aclara: pueblos y ciudades del interior, no Buenos Aires",
+   "El 2:00 se dibuja en la plantilla"
+  ],
+  "prueba": "% que pasa de la lámina 1 a la 2 contra la tapa normal de cualquier otro carrusel: la tapa más desobedecida gana.",
+  "revisado": "ok"
+ },
+ {
+  "id": "una-mano-cinco-frases",
+  "es": "carrusel",
+  "area": "argentina",
+  "de": {
+   "tipo": "hook",
+   "ref": "one-word-many-meanings"
+  },
+  "nombre": "Una mano, cinco frases",
+  "en_una": "El gesto de la mano en montoncito no es una palabra: son cinco frases argentinas según lo que acaba de pasar, y la última lámina es la mano sola para contestar cualquier mensaje.",
+  "original": "«DALE!»: una sola palabra que sirve para todo, actuada en varias situaciones.",
+  "sobrevive": "Una cosa que cambia de sentido según la escena; que sea un gesto y no una palabra la vuelve perfecta para un dibujo quieto: ya está congelado.",
+  "que_se_pierde": "El movimiento de muñeca: la mano argentina se sacude y acá queda quieta.",
+  "sirve": "alta",
+  "kit": [
+   "palabra-c"
+  ],
+  "hook": {
+   "visual": "Pancho de costado, mano en montoncito, mirada de reproche; nada más en el cuadro",
+   "texto": "This isn't a word. It's five sentences."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "capybara-sideeye-figure",
+    "objeto": null,
+    "texto": "This isn't a word. It's five sentences."
+   },
+   {
+    "n": 2,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "alarm-clock",
+    "texto": "You're an hour late. = «¿Qué pasó?» (What happened?)"
+   },
+   {
+    "n": 3,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "cafe-figure",
+    "texto": "Coffee costs what? = «¿Me estás cargando?» (Are you kidding me?)"
+   },
+   {
+    "n": 4,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "fork",
+    "texto": "Empanada with a fork. = «¿Qué hacés?» (What are you doing?)"
+   },
+   {
+    "n": 5,
+    "pose": "capybara-sideeye-figure",
+    "objeto": "smartphone",
+    "texto": "He explained it twice. = «¿De qué hablás?» (What are you talking about?)"
+   },
+   {
+    "n": 6,
+    "pose": "capybara-puteadas-figure",
+    "objeto": "soccer-ball",
+    "texto": "No penalty?! = «¡¿Qué cobrás?!» (What was that call?!)"
+   },
+   {
+    "n": 7,
+    "pose": "capybara-sideeye-figure",
+    "objeto": null,
+    "texto": "Screenshot it. Next “almost there” you get, send only this."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Un hombro que sube: cuatro frases",
+   "La cabeza que se tira para atrás: «qué sé yo»",
+   "El «tsk»: no, pero con sonido"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Guardadas por 1.000 y cuántos comentan sólo 🤌, contra un carrusel palabra-c de los de siempre.",
+  "revisado": "ok"
+ },
+ {
+  "id": "seis-caras-iguales",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "idea",
+   "ref": "seis-emociones"
+  },
+  "nombre": "Las seis emociones, deslizando",
+  "en_una": "Prometemos seis emociones, deslizás y el dibujo es exactamente el mismo con otra etiqueta; dudás si se trabó el teléfono hasta que alguien habla mal de Messi.",
+  "original": "Un retrato idéntico que cambia de cartel cada segundo y explota en el sexto.",
+  "sobrevive": "Funciona mejor que en reel: al deslizar y no ver cambio creés que no deslizaste, y volvés para comparar.",
+  "que_se_pierde": "El golpe de sonido del grito.",
+  "sirve": "alta",
+  "kit": [
+   "poses-c"
+  ],
+  "hook": {
+   "visual": "Primer plano de Pancho aburrido apoyado en la mano, y un cartel: 1. HAPPY",
+   "texto": "A capybara's 6 emotions. Watch his face closely."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "A capybara's 6 emotions. Watch his face closely."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "1. Happy"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "2. Terrified"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "3. Madly in love"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "4. Just won the lottery"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "5. Furious"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-furious",
+    "objeto": null,
+    "texto": "6. “Messi is overrated.” «¿QUÉ DIJISTE?» (WHAT did you say?)"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-bored",
+    "objeto": null,
+    "texto": "Fine again. Which slide are you today? Send it."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "My face at the surprise party",
+   "My face in the meeting / when the meeting ends early",
+   "A cat's six emotions, versión Pancho: cinco iguales y una empanada"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Láminas vistas por persona y % que llega a la 7, contra la versión reel de la misma idea.",
+  "revisado": "ojo: es la misma idea que p-seis-emociones.",
+  "misma": "p-seis-emociones"
+ },
+ {
+  "id": "los-siete-del-equipo",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "which-type-are-you"
+  },
+  "nombre": "Los siete del equipo de los jueves",
+  "en_una": "Siete tipos que hay en cualquier equipo amateur, una pose de fútbol por lámina, y al final la grilla para escribirle un nombre a cada uno y mandarla al grupo.",
+  "original": "«¿Sabés a qué clase pertenecés?»: una pregunta arriba y te quedás a ver dónde caés.",
+  "sobrevive": "Buscarse en una lista; con un solo personaje haciendo de los siete, cualquiera pone la cara de su amigo.",
+  "que_se_pierde": "Ver gente real haciendo el ridículo.",
+  "sirve": "alta",
+  "kit": [
+   "poses-c"
+  ],
+  "hook": {
+   "visual": "Siete Panchos de fútbol en formación de equipo, uno comiendo un choripán",
+   "texto": "7 people on every rec soccer team. Find yours."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-cheering-football",
+    "objeto": null,
+    "texto": "7 people on every rec soccer team. Find yours.",
+    "grilla": [
+     "pancho-goalkeeper",
+     "pancho-dribbling",
+     "pancho-referee",
+     "pancho-hurt",
+     "pancho-in-a-hurry",
+     "pancho-shouting",
+     "capybara-choripan-figure"
+    ]
+   },
+   {
+    "n": 2,
+    "pose": "pancho-goalkeeper",
+    "objeto": null,
+    "texto": "THE GOALIE. Not his choice. He was last to arrive."
+   },
+   {
+    "n": 3,
+    "pose": "pancho-dribbling",
+    "objeto": null,
+    "texto": "THE STAR. Has never passed. Not even the salt."
+   },
+   {
+    "n": 4,
+    "pose": "pancho-referee",
+    "objeto": null,
+    "texto": "THE LAWYER. Isn't the ref. Nobody's told him."
+   },
+   {
+    "n": 5,
+    "pose": "pancho-hurt",
+    "objeto": null,
+    "texto": "THE INJURY. Pulled something in the parking lot."
+   },
+   {
+    "n": 6,
+    "pose": "pancho-in-a-hurry",
+    "objeto": null,
+    "texto": "THE GHOST. Shows up at halftime. “Are we winning?”"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-shouting",
+    "objeto": null,
+    "texto": "THE COACH. Last played in 2014. Full of advice."
+   },
+   {
+    "n": 8,
+    "pose": "capybara-choripan-figure",
+    "objeto": null,
+    "texto": "THE THIRD HALF. Came to eat. Argentina named it: «tercer tiempo»."
+   },
+   {
+    "n": 9,
+    "pose": "pancho-taking-photo",
+    "objeto": null,
+    "texto": "Write a name on each. Drop it in the team chat.",
+    "grilla": [
+     "pancho-goalkeeper",
+     "pancho-dribbling",
+     "pancho-referee",
+     "pancho-hurt",
+     "pancho-in-a-hurry",
+     "pancho-shouting",
+     "capybara-choripan-figure"
+    ]
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "9 people in every family group chat",
+   "6 people on every road trip",
+   "7 people at every office potluck"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 contra cualquier carrusel nuestro (hoy casi cero) y comentarios que etiquetan.",
+  "revisado": "ok"
+ },
+ {
+  "id": "estornude-una-vez",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "formato",
+   "ref": "telefono-descompuesto"
+  },
+  "nombre": "Estornudé una vez",
+  "en_una": "Un estornudo entra al chat de la familia y cada pariente lo empeora una lámina más, hasta que hay diecinueve personas y una olla de sopa en la puerta.",
+  "original": "Una frase pasa al oído de persona en persona y sólo quien mira sabe la original.",
+  "sobrevive": "Saber la verdad mientras todos la deforman; Pancho se va enfermando dibujo a dibujo por lo que dicen los demás.",
+  "que_se_pierde": "Las caras de quienes no entienden lo que repiten.",
+  "sirve": "alta",
+  "kit": [
+   "chat-c",
+   "historieta-c"
+  ],
+  "hook": {
+   "visual": "Pancho estornudando y arriba una notificación: «Familia (19)»",
+   "texto": "I sneezed once. My aunt told the family chat."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-sneezing",
+    "objeto": null,
+    "texto": "I sneezed once. My aunt told the family chat."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-sick-cold",
+    "objeto": "smartphone",
+    "texto": "AUNT: «Está un poco resfriado.» (He's got a little cold.)"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-fever",
+    "objeto": "smartphone",
+    "texto": "COUSIN: «Tiene fiebre.» (He has a fever.)"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-doctor",
+    "objeto": "smartphone",
+    "texto": "UNCLE: «Lo vio el médico.» (The doctor saw him.)"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-sick",
+    "objeto": "ambulance",
+    "texto": "OTHER UNCLE: «¿En qué hospital está?» (Which hospital?)"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-startled",
+    "objeto": "smartphone",
+    "texto": "GRANDMA is typing… GRANDMA has left the house."
+   },
+   {
+    "n": 7,
+    "pose": "pancho-stunned",
+    "objeto": "doorbell",
+    "texto": "Doorbell. Nineteen relatives. One pot of soup."
+   },
+   {
+    "n": 8,
+    "pose": "pancho-eating",
+    "objeto": "sopa-figure",
+    "texto": "«¿Viste? Ya tiene mejor cara.» (See? He looks better.)"
+   },
+   {
+    "n": 9,
+    "pose": "pancho-hugging",
+    "objeto": null,
+    "texto": "I'm fine. I was always fine. Send this to your aunt."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Le dijeron a la familia que «estoy conociendo a alguien»",
+   "Le dije a mi mamá que tengo frío",
+   "Publiqué una foto con una valija"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 y % que llega a la lámina 7, contra el de los siete del equipo.",
+  "revisado": "ok"
+ },
+ {
+  "id": "todo-bien",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "youtube-TLXVJy4K9u0"
+  },
+  "nombre": "Todo bien",
+  "en_una": "Le preguntás a Pancho cómo está y contesta «todo bien» en todas las láminas, empapado, con el brazo roto y sin un peso, hasta que le preguntás por segunda vez.",
+  "original": "La tabla de lo que de verdad quiere decir tu «ok» según cómo lo escribís.",
+  "sobrevive": "Una respuesta mínima que esconde otra cosa; el texto no cambia nunca y toda la verdad la dice el dibujo.",
+  "que_se_pierde": "La utilidad de tabla: esto emociona más de lo que enseña.",
+  "sirve": "alta",
+  "kit": [
+   "palabra-c",
+   "poses-c"
+  ],
+  "hook": {
+   "visual": "Pancho chorreando agua sobre un charco, con un globo tranquilo: «Todo bien.»",
+   "texto": "Ask him how he is. Same answer every time."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-wet",
+    "objeto": "rain",
+    "texto": "Ask him how he is. Same answer every time."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-broken-arm",
+    "objeto": null,
+    "texto": "— Your arm? — «Todo bien.» (All good.)"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-broke",
+    "objeto": null,
+    "texto": "— Money? — «Todo bien.»"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-exhausted",
+    "objeto": "bed",
+    "texto": "— Sleeping at all? — «Todo bien.»"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-missing-someone",
+    "objeto": null,
+    "texto": "— And her? — «Todo bien.»"
+   },
+   {
+    "n": 6,
+    "pose": "capybara-sad-figure",
+    "objeto": null,
+    "texto": "— No. «¿Posta?» (For real?)"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-crying",
+    "objeto": null,
+    "texto": "…"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-hugging",
+    "objeto": null,
+    "texto": "Ask twice. Send this to your friend who's “all good.”"
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "«No pasa nada» (it's nothing): la versión mamá",
+   "«Tranqui» (no worries): la versión jefe",
+   "«Ya fue» (whatever): la versión ex"
+  ],
+  "cta": "La palabra de la lámina 6 es «posta»: la marca queda adentro de la historia, sin nombrarla.",
+  "verificar": [],
+  "prueba": "Envíos por 1.000 y guardadas, contra el de los cinco «ja»; leer en comentarios si lo mandan en serio.",
+  "revisado": "ok"
+ },
+ {
+  "id": "la-ultima-empanada",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "hook",
+   "ref": "count-the-x-challenge"
+  },
+  "nombre": "¿Quién se comió la última empanada?",
+  "en_una": "Seis sospechosos y una pista por lámina que los va descartando a todos menos a «el que lee»: la huella de grasa estuvo en tu dedo desde la lámina 1.",
+  "original": "Un desafío visual imposible: contá los objetos de la foto antes de que se termine el tiempo.",
+  "sobrevive": "Mirar fijo y desconfiar de la imagen; sin reloj, y con la trampa escondida donde el dedo ya estaba apoyado.",
+  "que_se_pierde": "El juego contra el tiempo y la gente equivocándose en la calle.",
+  "sirve": "alta",
+  "kit": [
+   "adivina-c"
+  ],
+  "hook": {
+   "visual": "Plato vacío con migas, Pancho con lupa y una mancha de grasa chiquita abajo a la derecha que nadie mira",
+   "texto": "Someone ate the last empanada. Solve it by slide 8."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-searching",
+    "objeto": "plate",
+    "texto": "Someone ate the last empanada. Solve it by slide 8.",
+    "huella": "chica, abajo a la derecha"
+   },
+   {
+    "n": 2,
+    "pose": "pancho-looking",
+    "objeto": null,
+    "texto": "Suspects: Sleeper, Athlete, Muddy, Cook, Stuffed, Reader.",
+    "grilla": [
+     "pancho-sleeping",
+     "pancho-working-out",
+     "pancho-dirty",
+     "pancho-cook",
+     "pancho-full",
+     "pancho-reading"
+    ],
+    "huella": "un poco más clara"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-dirty",
+    "objeto": "plate",
+    "texto": "No mud on the plate. Muddy is out.",
+    "huella": "sí"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-sleeping",
+    "texto": "It happened at 2 p.m. Sleeper was… sleeping. Out.",
+    "huella": "sí"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-working-out",
+    "objeto": "empanadas-figure",
+    "texto": "Here the fold tells the filling: beef. Athlete's vegetarian. Out.",
+    "huella": "sí"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-full",
+    "objeto": null,
+    "texto": "Stuffed can't stand up. He ate the other eleven. Out.",
+    "huella": "sí"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-cook",
+    "objeto": null,
+    "texto": "Cook: “I never eat the last one.” Only the Reader's left.",
+    "huella": "nítida"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-pointing-right",
+    "objeto": "napkin",
+    "texto": "The reader is you. See slide 1, bottom right: your thumb.",
+    "huella": "enorme"
+   },
+   {
+    "n": 9,
+    "pose": "pancho-suspicious",
+    "objeto": "empanadas-figure",
+    "texto": "Send it to your next suspect. Don't say anything."
+   }
+  ],
+  "nuevo": [
+   "huella de grasa (una mancha simple, no es una pose)"
+  ],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "¿Quién terminó el dulce de leche y dejó el frasco?",
+   "¿Quién bajó el aire a 16 grados?",
+   "¿Quién tocó el control? (el dedo en la pantalla es la prueba)"
+  ],
+  "cta": "Ninguno.",
+  "verificar": [
+   "La hora (2 p. m.) va en la plantilla"
+  ],
+  "prueba": "% que vuelve a la lámina 1 después de la 8 (láminas vistas por persona) y envíos.",
+  "revisado": "ok"
+ },
+ {
+  "id": "le-cambie-el-nombre",
+  "es": "carrusel",
+  "area": "general",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7712931640007281933"
+  },
+  "nombre": "Dijo que no, le cambié el nombre",
+  "en_una": "Pancho rechaza cinco planes aburridos; le ofrecés exactamente lo mismo con nombre argentino y dice que sí a todos, hasta a estudiar.",
+  "original": "Una lista de apodos en español que suenan mejor que «babe».",
+  "sobrevive": "Que lo mismo suene mejor en español; acá se prueba con una cara de no y una de sí, que es lo que dos dibujos hacen mejor que nadie.",
+  "que_se_pierde": "El romanticismo de la voz.",
+  "sirve": "media",
+  "kit": [
+   "drake-c"
+  ],
+  "hook": {
+   "visual": "Pancho cruzado de brazos diciendo que no; abajo, el mismo plan con otra palabra y Pancho encantado",
+   "texto": "He said no. So I changed the name."
+  },
+  "laminas": [
+   {
+    "n": 1,
+    "pose": "pancho-fed-up",
+    "objeto": null,
+    "texto": "He said no. So I changed the name."
+   },
+   {
+    "n": 2,
+    "pose": "pancho-napping",
+    "objeto": "hammock",
+    "texto": "✗ a nap. ✓ «la siesta».",
+    "pose_no": "pancho-fed-up"
+   },
+   {
+    "n": 3,
+    "pose": "pancho-kicking-ball",
+    "objeto": "soccer-goal",
+    "texto": "✗ cardio. ✓ «un fulbito». (A little soccer.)",
+    "pose_no": "pancho-exhausted"
+   },
+   {
+    "n": 4,
+    "pose": "pancho-laughing",
+    "objeto": "table",
+    "texto": "✗ three hours at the table. ✓ «la sobremesa». (After-meal talk.)",
+    "pose_no": "pancho-bored"
+   },
+   {
+    "n": 5,
+    "pose": "pancho-snack",
+    "objeto": "medialuna-figure",
+    "texto": "✗ a fourth meal. ✓ «la merienda». (5 p.m. snack.)",
+    "pose_no": "pancho-full"
+   },
+   {
+    "n": 6,
+    "pose": "pancho-listening",
+    "objeto": "smartphone",
+    "texto": "✗ a 9-minute voice note. ✓ «te cuento un chisme». (Got gossip.)",
+    "pose_no": "pancho-stressed"
+   },
+   {
+    "n": 7,
+    "pose": "pancho-talking",
+    "objeto": null,
+    "texto": "✗ Spanish homework. ✓ gossiping with a capybara. «Dale.» (Sure.)",
+    "pose_no": "pancho-grumpy"
+   },
+   {
+    "n": 8,
+    "pose": "pancho-idea",
+    "objeto": null,
+    "texto": "Rename it. Send it to someone who keeps saying no."
+   }
+  ],
+  "nuevo": [],
+  "voz": "sin",
+  "esfuerzo": "medio",
+  "episodios": [
+   "Se lo cambié a mi jefe: reunión → «cafecito»",
+   "Se lo cambié a mi hijo: verduras → «milanesa de algo»",
+   "Se lo cambié a mi suegro: bailar → «dos pasitos»"
+  ],
+  "cta": "La lámina 7: charlar con Pancho es lo que hace la app, y es el mejor chiste de la serie.",
+  "verificar": [],
+  "prueba": "Vistas y envíos contra los drake-c publicados (36, ~140–200 vistas): misma plantilla, con y sin historia.",
+  "revisado": "ok"
+ }
+]

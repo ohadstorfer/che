@@ -32,7 +32,7 @@ export interface StoreState {
 /** What Posta sells (src/lib/billing-shared.ts PRODUCTS). Anything else in the
  *  store, now or added later, opens nothing until it is listed here, or in
  *  STORE_PRODUCT_IDS (comma-separated), which replaces this list. */
-export const PRODUCT_IDS = ["posta_premium_annual", "posta_premium_monthly", "posta_premium_annual_offer"];
+export const PRODUCT_IDS = ["posta_premium_annual", "posta_premium_monthly", "posta_premium_annual_offer", "posta_premium_weekly"];
 
 export function sellable(productId: string, listed = typeof Deno === "undefined" ? undefined : Deno.env.get("STORE_PRODUCT_IDS")): boolean {
   const ids = listed ? listed.split(",").map((s) => s.trim()).filter(Boolean) : PRODUCT_IDS;

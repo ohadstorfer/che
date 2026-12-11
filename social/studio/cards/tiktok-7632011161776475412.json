@@ -1,0 +1,107 @@
+{
+  "key": "tiktok-7632011161776475412",
+  "resumen": "Un profe compara verbos de España y Argentina con la misma foto dos veces: primero aparece la palabra con la bandera española y un instante después la argentina.",
+  "hook": {
+    "visual": "Dos fotos iguales de un hombre comiendo, banderas de España y Argentina, y solo la de España con palabra; abajo, la cara del profe.",
+    "texto": "Comer (bajo 🇪🇸); el lado 🇦🇷 está vacío hasta los 2 s",
+    "dicho": null,
+    "tipo": "pregunta",
+    "concreto": 5,
+    "promesa_en": 0.5,
+    "por_que_frena": "Queda un hueco debajo de la bandera argentina y dan ganas de llenarlo."
+  },
+  "valor": {
+    "promesa": "Saber cómo se dice cada verbo en argentino.",
+    "paga_en": 2,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Comer / …"
+      },
+      {
+        "t": 2,
+        "que": "Morfar"
+      },
+      {
+        "t": 3,
+        "que": "Beber / … → Tomar (4,5)"
+      },
+      {
+        "t": 6,
+        "que": "Trabajar → Laburar (8)"
+      },
+      {
+        "t": 8.9,
+        "que": "Mentir → Chamuyar (10,8)"
+      },
+      {
+        "t": 12.7,
+        "que": "Robar → Afanar (13,6)"
+      },
+      {
+        "t": 14.6,
+        "que": "Enojarse → Calentarse (16,5)"
+      }
+    ],
+    "tension": "Un hueco nuevo cada tres segundos; cada uno se resuelve en uno o dos.",
+    "motivo": [
+      "identidad",
+      "utilidad",
+      "debate"
+    ],
+    "a_quien_se_lo_mandas": "A un amigo argentino para que diga si es verdad, o al que viaja a Buenos Aires con español de España."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Seis pares en 18 s; los otros explican una palabra en 35–42 s",
+      "La respuesta llega a los 2 s; en los otros, a los 7 y a los 11 s",
+      "Casi no hay que leer: foto, bandera, palabra",
+      "Habla de dos países a la vez, así que les toca a hablantes nativos, no solo a estudiantes",
+      "Compartidos 2,15 sobre lo usual"
+    ],
+    "igual_en_los_normales": [
+      "Mismo profe, plano fijo, pared blanca, bandera argentina",
+      "La idea «en Argentina no se dice así»; un control usa el mismo par beber/tomar",
+      "Sin CTA en pantalla",
+      "La palabra correcta arriba de la cara"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "No hay transcripción: no se sabe si usa un sonido de moda",
+    "Los controles son de cinco meses antes, con la cuenta más chica",
+    "El público nativo que comenta diferencias entre países es enorme",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "misma-cosa-dos-paises",
+    "nombre": "Misma cosa, dos países",
+    "jugada": "La misma imagen dos veces con dos banderas: una palabra ya está, la otra tarda un segundo, y pasás a la siguiente."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Es justo el tema de Posta, barato, mudo-compatible y con el pago a los 2 s. Ojo: hay equivalencias flojas (chamuyar no es exactamente mentir; en España se dice más enfadarse), y en nuestra versión conviene usar pares firmes.",
+    "hook_en": "Spanish class vs. Buenos Aires",
+    "valor": [
+      "dinero → guita",
+      "autobús → bondi",
+      "chico → pibe",
+      "cerveza → birra",
+      "fiesta → joda; el hueco argentino tarda un segundo en cada una"
+    ],
+    "cta_en": "How many did you know?",
+    "se_hace_con": "versus o literal con Pancho + fotos de las palabras que ya están en la app",
+    "prueba": "Solo el hueco: palabra argentina un segundo tarde contra las dos juntas; mirar tiempo medio de vista."
+  },
+  "nota": "D"
+}

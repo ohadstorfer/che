@@ -119,14 +119,15 @@ export function useFeedbackAccess(): FeedbackAccess {
   return useSyncExternalStore(feedbackStore.subscribe, feedbackStore.get, feedbackStore.get);
 }
 
-// Account asks the layer to open the chat (it owns the sheet).
-const openers = new Set<() => void>();
-export function onOpenFeedback(fn: () => void) {
+// Account (or the check-in) asks the layer to open the chat (it owns the sheet).
+export type FeedbackOpener = 'account' | 'checkin';
+const openers = new Set<(from: FeedbackOpener) => void>();
+export function onOpenFeedback(fn: (from: FeedbackOpener) => void) {
   openers.add(fn);
   return () => void openers.delete(fn);
 }
-export function openFeedback() {
-  openers.forEach((fn) => fn());
+export function openFeedback(from: FeedbackOpener = 'account') {
+  openers.forEach((fn) => fn(from));
 }
 
 /** Hide the bubble, or bring it back. The chat stays in Account either way. */

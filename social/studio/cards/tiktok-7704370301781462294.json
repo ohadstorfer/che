@@ -1,0 +1,99 @@
+{
+  "key": "tiktok-7704370301781462294",
+  "resumen": "Una IA le toma un examen de ciudadanía: adivinar si cada frase es de Cervantes o de Anuel; las tres primeras son del Quijote y la última es una letra obscena.",
+  "hook": {
+    "visual": "Él serio mirando la tablet, con globos de cumpleaños atrás; encima un retrato antiguo con gorguera al lado de un cantante urbano",
+    "texto": "¿Quién dijo la frase?",
+    "dicho": null,
+    "tipo": "desafio",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "Un retrato de hace cuatro siglos al lado de un reguetonero: el choque se ve sin leer."
+  },
+  "valor": {
+    "promesa": "Adivinar quién dijo cada frase",
+    "paga_en": 34.2,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Pregunta y las dos fotos, unos 7 segundos"
+      },
+      {
+        "t": 7.7,
+        "que": "Frase 1: “Yo sé quién soy”, que podría ser de cualquiera"
+      },
+      {
+        "t": 13.9,
+        "que": "Retrato con tilde verde"
+      },
+      {
+        "t": 15.4,
+        "que": "Frase 2, del Quijote"
+      },
+      {
+        "t": 23.9,
+        "que": "Frase 3, refrán"
+      },
+      {
+        "t": 34.2,
+        "que": "Frase 4: letra obscena; él mira de costado y corta sin respuesta"
+      }
+    ],
+    "tension": "La primera frase engaña de verdad; después todas dan el mismo autor y se espera que rompa. Corta antes de la respuesta.",
+    "motivo": [
+      "risa",
+      "desafio"
+    ],
+    "a_quien_se_lo_mandas": "Al amigo que escucha reguetón y leyó (o dice que leyó) el Quijote."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": null,
+    "en": null,
+    "donde": "ninguno",
+    "producto_en_contenido": true
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Choque máximo entre los dos: el clásico de la lengua contra un reguetonero",
+      "La primera frase es ambigua de verdad y podés errarle; en el control de Homero las tres se reconocen al toque",
+      "Las frases previas son serias, así que la última cae de más alto",
+      "El control de “couple” es otra jugada: palabras sueltas que arman una letra"
+    ],
+    "igual_en_los_normales": [
+      "El control de Homero y Bad Bunny, tres días después, usa el mismo examen y quedó en 0,6x",
+      "Misma persona, misma tablet, sin llamado a la acción",
+      "El reguetón aparece en los tres: el tema solo no alcanza"
+    ],
+    "formato_en_controles": [
+      false,
+      true
+    ]
+  },
+  "otras_explicaciones": [
+    "Primera vez del formato entre los que se ven en este lote: pudo ayudar la novedad",
+    "Artista conocido y fans que lo buscan por la etiqueta",
+    "Público hispanohablante, más grande que el de los que aprenden",
+    "Suerte"
+  ],
+  "formato": {
+    "slug": "quien-dijo-la-frase",
+    "nombre": "¿Quién dijo la frase?",
+    "jugada": "Dos famosos opuestos, varias frases reales para adivinar de quién son; las serias van primero y la última rompe todo."
+  },
+  "posta": {
+    "sirve": "media",
+    "por_que": "Se entiende sin audio y se juega, pero pide conocer a los dos y leer español. Para nosotros conviene cambiar las personas por dos tipos de frase argentina que se puedan adivinar sin saber quién es nadie. Los guardados (1,31) son bajos: no es para estudiar, es para mandar.",
+    "hook_en": "Argentine grandma or soccer fan? Guess who said it",
+    "valor": [
+      "Dos Panchos: la abuela con mate y el hincha con bandera",
+      "“Abrigate que refresca” (bundle up, it’s getting chilly): 3 s para elegir",
+      "“¿Comiste algo?”: otra fácil",
+      "La última la grita la abuela: “¡La concha de la lora!” y ahí se rompe (aviso 18+ si va)"
+    ],
+    "cta_en": "Send it to someone with an Argentine grandma.",
+    "se_hace_con": "dos Panchos (versus) con el pizarrón de elegir",
+    "prueba": "Primera frase ambigua frente a primera frase obvia; mirar segundos vistos y mandados."
+  },
+  "nota": "D"
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7696552851518197012",
+  "texto": "this is what spring looks like in Chile",
+  "visual": "Pasarela de madera entre flores amarillas",
+  "tipo": "curiosidad",
+  "patron": "This is what [season] looks like in [place]",
+  "slug": "this-is-what-x-looks-like-in-y",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711102396469972237",
+  "texto": "Yo hace 10 años visitando a chile por primera vez, pensando que iba a ser un viaje normal",
+  "visual": "Rubia en auto con anteojos",
+  "tipo": "escena",
+  "patron": "Me [years] ago visiting [country], thinking it would be a normal trip",
+  "slug": "thought-trip-would-be-normal",
+  "tema": "paises",
+  "posta": "Me, visiting Argentina for one week, years ago"
+ },
+ {
+  "key": "tiktok-7449048938738371846",
+  "texto": null,
+  "visual": "Mujer hablando a cámara con cara de sorpresa",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7683941066759916807",
+  "texto": "ingiero excesivas cantidades de caldo (y sodio)",
+  "visual": "Mujer con una caja de caldo de verduras",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7689240113984933150",
+  "texto": "DO",
+  "visual": "Pareja en Times Square",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7663218211034352903",
+  "texto": null,
+  "visual": "Hombre hablando a cámara con fotos atrás",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7706975558013390093",
+  "texto": "OH, YOU'RE WEARING A DIRNDL?!",
+  "visual": "Humorista y público",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7378315047753321733",
+  "texto": "Dios dandole corazones a:",
+  "visual": "Chico con gorro amarillo y cielo",
+  "tipo": "escena",
+  "patron": "God giving [trait] to: [skit]",
+  "slug": "god-giving-x-to",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7686157137608723734",
+  "texto": "Trains in Spain be like",
+  "visual": "Rubia en un tren mirando la ventana",
+  "tipo": "escena",
+  "patron": "[Thing] in [country] be like",
+  "slug": "x-in-y-be-like",
+  "tema": "paises",
+  "posta": "Buses in Buenos Aires be like"
+ },
+ {
+  "key": "tiktok-7684048195332115733",
+  "texto": "\"Que escuchara la princesita?\" La Princesa:",
+  "visual": "Mujer en un boliche con cabina de DJ",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7525880627623693586",
+  "texto": "What I miss most from Argentina",
+  "visual": "Mujer con remera de texto",
+  "tipo": "identidad",
+  "patron": "What I miss most from [country]",
+  "slug": "what-i-miss-most-from-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711461367592570134",
+  "texto": null,
+  "visual": "Pareja bailando en una cocina",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7706077044844645653",
+  "texto": "NO VENGAS A ARGENTINA ❌",
+  "visual": "Plaza de la ciudad con gris de lluvia",
+  "tipo": "contra",
+  "patron": "Don't come to [country]. Don't say I didn't warn you",
+  "slug": "dont-come-to-x-warning",
+  "tema": "argentina",
+  "posta": "Don't visit Argentina if you hate staying up late"
+ },
+ {
+  "key": "tiktok-7710949613645090070",
+  "texto": "DIFFERENCE",
+  "visual": "Dos chicas y un cartel con dos estantes de frutas",
+  "tipo": "desafio",
+  "patron": "Street interview: [simple brain-teaser] with numbered answers on screen",
+  "slug": "street-quiz-brain-teaser",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708846583072165151",
+  "texto": "Italian discovers southern soul food",
+  "visual": "Chico comiendo con cara de sorpresa",
+  "tipo": "prueba",
+  "patron": "[Foreigner] discovers [local food]",
+  "slug": "foreigner-tries-x",
+  "tema": "paises",
+  "posta": "American tries a real Argentine asado"
+ },
+ {
+  "key": "tiktok-7348250154174024966",
+  "texto": "Pov: Insultas a un argentino en diminutivo para decirlo con amor",
+  "visual": "Chico tomando mate",
+  "tipo": "escena",
+  "patron": "POV: you [do small thing] to a [group] person",
+  "slug": "pov-you-are-x",
+  "tema": "argentina",
+  "posta": "POV: you call an Argentine “boludito” with love"
+ },
+ {
+  "key": "tiktok-7612315939136130326",
+  "texto": "Colombian dance",
+  "visual": "Dos mujeres bailando en la arena",
+  "tipo": "escena",
+  "patron": "[Nationality] dance (clip of dancers, flag in caption)",
+  "slug": "x-dance-by-country",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708859037764472094",
+  "texto": "MY FAA MIRACLE WAS PUERTO RICAN",
+  "visual": "Humorista en escenario",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7697069141856931079",
+  "texto": "México core:",
+  "visual": "Video viejo de un nene y una mujer con vasos",
+  "tipo": "escena",
+  "patron": "[Country] core:",
+  "slug": "x-core",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708503104848678157",
+  "texto": "Brit explains soup etiquette",
+  "visual": "Chico mirando un plato de sopa",
+  "tipo": "curiosidad",
+  "patron": "[Foreigner] explains [local custom]",
+  "slug": "foreigner-explains-x",
+  "tema": "general",
+  "posta": null
+ }
+]

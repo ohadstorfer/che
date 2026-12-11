@@ -1,0 +1,202 @@
+[
+{
+"key": "tiktok-7652061071175388434",
+"texto": "Cállate versión ACENTOS en México",
+"visual": "chico sin mangas a cámara",
+"tipo": "comparacion",
+"patron": "[Phrase] in [country] accents",
+"slug": "phrase-in-x-accents",
+"tema": "idioma",
+"posta": "\"Shut up\" in an Argentine accent"
+},
+{
+"key": "tiktok-7710709132696833301",
+"texto": "THIS GIRL WAS",
+"visual": "chico con lentes de sol y luz violeta",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7689588661515537694",
+"texto": "IN?",
+"visual": "pareja en Times Square, entrevista callejera",
+"tipo": "pregunta",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7692242333890252063",
+"texto": "everything my husband ate the day before going on SURVIVOR!",
+"visual": "mano sosteniendo un dumpling gigante",
+"tipo": "curiosidad",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7659847632478620959",
+"texto": "Commentator Dies after Messi Scores",
+"visual": "partido de Argentina sobre un teclado",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7701463968426020128",
+"texto": "How ASEREJÉ was created",
+"visual": "mujer con abanico rosa en una calle de Madrid",
+"tipo": "curiosidad",
+"patron": "How [famous song/word] was created",
+"slug": "how-x-was-created",
+"tema": "espanol",
+"posta": null
+},
+{
+"key": "tiktok-7663131485628615957",
+"texto": "Fingiendo ser extranjero",
+"visual": "carrito en un pasillo de supermercado",
+"tipo": "escena",
+"patron": "Pretending to be a foreigner in [place]",
+"slug": "pretending-to-be-foreigner",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7657902141217983765",
+"texto": "Incomodando a famosos:",
+"visual": "chico en la calle con lentes de sol",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7697280622288555284",
+"texto": null,
+"visual": "guardias desfilando frente a un edificio",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7587463794167794974",
+"texto": "THE OWNER",
+"visual": "hombre barbudo en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7701781107410341133",
+"texto": "Italian always calls his mom with your mom",
+"visual": "chico en una terraza de café",
+"tipo": "identidad",
+"patron": "[Nationality] always [stereotype habit]",
+"slug": "nationality-always-does-x",
+"tema": "general",
+"posta": "Argentines always greet with a kiss on the cheek"
+},
+{
+"key": "tiktok-7702484662052080927",
+"texto": "Worst Japanese Translator",
+"visual": "dos hombres con micrófono tras un partido",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "idioma",
+"posta": null
+},
+{
+"key": "tiktok-7608923535159086354",
+"texto": "TÍO, TÍO",
+"visual": "hombre y nena dentro de un auto",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "espanol",
+"posta": null
+},
+{
+"key": "tiktok-7681326085576871188",
+"texto": "Broma del traductor",
+"visual": "señora en la calle, celular con traductor",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "idioma",
+"posta": null
+},
+{
+"key": "tiktok-7705826199485844767",
+"texto": "about you",
+"visual": "hombre en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7695325339437780237",
+"texto": "¿Cuál es la comida que más extrañas de Chile? Debe ser la empanada no?",
+"visual": "mujer comiendo un sándwich en un festival con camiseta roja",
+"tipo": "pregunta",
+"patron": "What [local food] do you miss the most?",
+"slug": "what-food-do-you-miss",
+"tema": "paises",
+"posta": "Which Argentine food do expats miss the most?"
+},
+{
+"key": "tiktok-7376496638656908550",
+"texto": "Dios dando tiempo para sobrevivir sin comer a:",
+"visual": "chico con gorro y un peine en un cielo de nubes",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7696587669106625824",
+"texto": null,
+"visual": "dos amigos en la cocina con un bowl",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7651010771345755422",
+"texto": "4 Biggest Mistakes to Avoid in Argentina",
+"visual": "chico con camiseta de Argentina a cámara",
+"tipo": "lista",
+"patron": "[n] biggest mistakes to avoid in [country]",
+"slug": "n-mistakes-to-avoid-in-x",
+"tema": "argentina",
+"posta": "4 mistakes tourists make speaking Argentine Spanish"
+},
+{
+"key": "tiktok-7649091532196302087",
+"texto": "Tiembla en Cancún 4.2 pero se siente de 8",
+"visual": "chico sin remera junto a una pileta",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+}
+]

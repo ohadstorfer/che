@@ -1,0 +1,112 @@
+{
+  "key": "tiktok-7684371139581185293",
+  "resumen": "Dos manos mueven papelitos en una mesa: promete que 'I was' es fácil ('fui') y en cada ejemplo hay que cambiarlo (era, estaba, estuve, tenía), hasta terminar insistiendo con que 'I was' es 'fui'.",
+  "hook": {
+    "visual": "Mesa de madera vacía con un cartel; una mano trae un papelito que dice 'I was'",
+    "texto": "I WAS IN SPANISH... IT'S REALLY EASY!",
+    "dicho": "Let me show you just how easy Spanish is.",
+    "tipo": "contra",
+    "concreto": 4,
+    "promesa_en": 0.5,
+    "por_que_frena": "Quien estudia español sabe que es mentira y espera el golpe; además el objeto se mueve enseguida."
+  },
+  "valor": {
+    "promesa": "Una regla simple para 'I was'",
+    "paga_en": 11.5,
+    "ritmo": [
+      {
+        "t": 0,
+        "que": "Promesa: es facilísimo"
+      },
+      {
+        "t": 3,
+        "que": "I was = Fui, 'prestá atención a esta palabra'"
+      },
+      {
+        "t": 11.5,
+        "que": "'I was shy' → Era tímido: primera ruptura, dicho como si nada"
+      },
+      {
+        "t": 20,
+        "que": "'I was tired' → Estaba cansado"
+      },
+      {
+        "t": 27,
+        "que": "'Sick all week' → Estaba… no, Estuve"
+      },
+      {
+        "t": 34,
+        "que": "'25 years old' → Tenía"
+      },
+      {
+        "t": 42,
+        "que": "'The first one' → al fin, Fui"
+      },
+      {
+        "t": 46,
+        "que": "'So remember, I was in Spanish is Fui' 😅"
+      }
+    ],
+    "tension": "La regla del principio casi no sirve para nada y él sigue serio; cada ejemplo cambia de respuesta.",
+    "motivo": [
+      "risa",
+      "utilidad",
+      "identidad"
+    ],
+    "a_quien_se_lo_mandas": "Al compañero de clase que sufre con era / fui / estaba, o al profe."
+  },
+  "cta": {
+    "pedido": "ninguno",
+    "texto": "So logical… right? 🤪",
+    "en": null,
+    "donde": "caption",
+    "producto_en_contenido": false
+  },
+  "contraste": {
+    "tiene_y_los_normales_no": [
+      "Ironía: promete que es fácil y demuestra lo contrario, sin explicar la regla",
+      "Solo manos y papelitos, sin cara a cámara",
+      "Cada ejemplo es un error seguido de corrección que se ve moverse",
+      "Cierre que vuelve al principio y sirve de loop",
+      "Frustración compartida en lugar de lección"
+    ],
+    "igual_en_los_normales": [
+      "Cartel bordó con el tema en los primeros 3 s",
+      "Subtítulos blancos en mayúscula palabra por palabra",
+      "La misma voz y cuenta, tema de gramática para angloparlantes",
+      "Duración parecida al de 'llevar vs traer' (51 y 58 s); ese también usa objetos en la mesa un rato"
+    ],
+    "formato_en_controles": [
+      false,
+      false
+    ]
+  },
+  "otras_explicaciones": [
+    "tema que todo el que aprende sufre (era / fui / estaba)",
+    "cuenta chica (base de 1.596 vistas): el múltiplo se infla",
+    "estilo de papelitos parecido a otros videos de idiomas que circulan; no lo pude comprobar",
+    "suerte"
+  ],
+  "formato": {
+    "slug": "la-regla-se-rompe",
+    "nombre": "La regla que se rompe sola",
+    "jugada": "Se da una regla muy seguro y cada ejemplo nuevo la rompe; acá se cierra repitiendo la regla como si hubiera funcionado."
+  },
+  "posta": {
+    "sirve": "alta",
+    "por_que": "Compartidas 12,3 veces lo habitual, el número más alto de este grupo y justo lo que le falta a Posta. Es barato: manos o Pancho y papelitos, y con 'boludo' el material es propio y argentino.",
+    "hook_en": "“Boludo” means idiot. Easy, right?",
+    "valor": [
+      "Papelito: boludo = idiot",
+      "'¡Che, boludo!' → hey, dude (se cambia el papelito)",
+      "'No te hagas el boludo' → don't play dumb",
+      "'Es una boludez' → it's nothing / it's nonsense",
+      "'Estamos boludeando' → we're goofing around",
+      "Cierre serio: 'So remember: boludo means idiot.'"
+    ],
+    "cta_en": "Send this to someone who thinks they know what boludo means.",
+    "se_hace_con": "Pancho moviendo papelitos, o papelitos animados en Remotion con voz de Tomás; también carrusel",
+    "prueba": "Versión irónica vs la misma lista explicada en serio; mirar compartidas por vista."
+  },
+  "nota": "D"
+}

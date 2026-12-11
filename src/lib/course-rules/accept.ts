@@ -52,6 +52,18 @@ function droppablePronoun(tokens: T[], i: number) {
   return !!f && f.person === want.person && f.number === want.number;
 }
 
+/**
+ * "años" straight after "cumplir": "¿Cuándo cumplís años?" is just as much
+ * "¿Cuándo cumplís?" — Argentines say it that way all the time. Only right
+ * after the verb, with nothing between: "cumplo 30 años" counts them, and the
+ * number is the point.
+ */
+function droppableYears(tokens: T[], i: number) {
+  if (i === 0 || tokens[i].core.toLocaleLowerCase('es') !== 'años') return false;
+  const verb = tokens[i - 1];
+  return !split(verb.surface).tail && verb.forms.some((f) => f.pos === 'verb' && f.lemma === 'cumplir');
+}
+
 /** The sentence's first token, or one after punctuation or a conjunction. */
 const clauseStart = (tokens: T[], i: number) =>
   i === 0 || !!split(tokens[i - 1].surface).tail || tokens[i - 1].forms.some((f) => f.pos === 'conj');
@@ -60,7 +72,7 @@ const clauseStart = (tokens: T[], i: number) =>
 export function optionalTokens(tokens: T[]) {
   const out = new Set<number>();
   tokens.forEach((t, i) => {
-    if (isOptionalWord(t) || droppablePronoun(tokens, i)) out.add(i);
+    if (isOptionalWord(t) || droppablePronoun(tokens, i) || droppableYears(tokens, i)) out.add(i);
   });
   return out;
 }

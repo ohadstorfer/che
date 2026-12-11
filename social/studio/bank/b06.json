@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7703670365456731406",
+  "texto": null,
+  "visual": "Humorista en escenario con subtítulo suelto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7565477337177918742",
+  "texto": null,
+  "visual": "Policía multando a una mujer junto a un auto, Italia",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7566572547349908759",
+  "texto": null,
+  "visual": "Dos hombres discutiendo en un pasillo, subtítulo en italiano",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7653151112123387167",
+  "texto": "Mate Gives You Cancer",
+  "visual": "Chico con mate y título grande",
+  "tipo": "curiosidad",
+  "patron": "[Everyday thing] gives you [scary result]",
+  "slug": "scary-claim-about-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7685906530901724436",
+  "texto": "When you finally decide to date outside of your culture",
+  "visual": "Chico con gorra a cámara",
+  "tipo": "escena",
+  "patron": "When you finally decide to [big life step]",
+  "slug": "when-you-finally-decide-to-x",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7609393662421683476",
+  "texto": null,
+  "visual": "Hombre con máscara de tigre en un café",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7588532810260974860",
+  "texto": "Learnt Italian so I can argue like this",
+  "visual": "Rubia con suéter azul gesticulando",
+  "tipo": "resultado",
+  "patron": "Learnt [language] so I can [funny thing]",
+  "slug": "learnt-x-so-i-can-y",
+  "tema": "idiomas",
+  "posta": "Learned Argentine Spanish so I can argue like this"
+ },
+ {
+  "key": "tiktok-7708079944106118422",
+  "texto": "with the letter",
+  "visual": "Chica en la calle con tres cuadros vacíos",
+  "tipo": "desafio",
+  "patron": "Name [n] [things] that start with the letter [X] (empty boxes fill in)",
+  "slug": "name-countries-with-letter",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7650467857947577632",
+  "texto": "POV: you're first day in Paris",
+  "visual": "Hombre sentado en una terraza con cerveza",
+  "tipo": "escena",
+  "patron": "You're [nationality] on your first day in [country]",
+  "slug": "you-are-x-first-day-in-y",
+  "tema": "paises",
+  "posta": "POV: you're American on your first day in Buenos Aires"
+ },
+ {
+  "key": "tiktok-7709598762099887382",
+  "texto": null,
+  "visual": "Pareja besándose en la calle con una caja de GTA",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7326578449840164128",
+  "texto": "English people trying pionono salado",
+  "visual": "Pionono salado en una tabla",
+  "tipo": "prueba",
+  "patron": "[Foreigners] trying [local food]",
+  "slug": "foreigner-tries-x",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705179515357531413",
+  "texto": "after 4 days of rain in Pucón, Chile, I finally saw THIS",
+  "visual": "Volcán nevado",
+  "tipo": "resultado",
+  "patron": "After [bad thing] in [place], I finally saw THIS",
+  "slug": "after-x-i-finally-saw-this",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7577487024186199327",
+  "texto": null,
+  "visual": "Dos hombres en podcast, subtítulo suelto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7690259838743448862",
+  "texto": null,
+  "visual": "Chica en podcast japonés, subtítulo suelto",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7327609436602731809",
+  "texto": "My family trying Fernet con coca",
+  "visual": "Botella de fernet y vaso con hielo",
+  "tipo": "prueba",
+  "patron": "Gringo tries [Argentine food] for the first time",
+  "slug": "foreigner-tries-x",
+  "tema": "argentina",
+  "posta": "Americans try fernet con coca for the first time"
+ },
+ {
+  "key": "tiktok-7659034642527407381",
+  "texto": "Incomodando a famosos:",
+  "visual": "Chico en la calle mirando a un lado",
+  "tipo": "desafio",
+  "patron": "Bothering famous people: [prank]",
+  "slug": "bothering-famous-people",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7704428760874962198",
+  "texto": "Indonesia",
+  "visual": "Chica entrevistada con micrófono, bandera",
+  "tipo": "prueba",
+  "patron": "Street interview: name the country (flag appears)",
+  "slug": "street-quiz-name-the-country",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7684633335578037537",
+  "texto": "What about \"Seal\"?",
+  "visual": "Chico con gorra y marcador",
+  "tipo": "pregunta",
+  "patron": "What about \"[innocent word]\"? (sounds rude in another language)",
+  "slug": "word-that-sounds-dirty",
+  "tema": "idiomas",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7687249473654852894",
+  "texto": "Forgot that my girlfriend is Argentine...",
+  "visual": "Chico a cámara en un supermercado, subtítulo en español",
+  "tipo": "escena",
+  "patron": "Forgot that my [partner] is [nationality]…",
+  "slug": "forgot-my-partner-is-x",
+  "tema": "argentina",
+  "posta": "Forgot my girlfriend is Argentine, so I said “tú”"
+ },
+ {
+  "key": "tiktok-7703175566404390174",
+  "texto": "WATER?",
+  "visual": "Pareja en Times Square",
+  "tipo": "pregunta",
+  "patron": "Street interview on one word (pronunciation)",
+  "slug": "street-quiz-name-the-country",
+  "tema": "idiomas",
+  "posta": null
+ }
+]

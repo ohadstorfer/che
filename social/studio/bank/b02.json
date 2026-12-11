@@ -1,0 +1,202 @@
+[
+{
+"key": "tiktok-7705924292466232597",
+"texto": "Argentina sin contexto:",
+"visual": "tobogán rojo en una plaza",
+"tipo": "escena",
+"patron": "[Country] without context: a strange clip",
+"slug": "x-without-context",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7536193381853187350",
+"texto": "Watch this splash. Me a flyin fish now",
+"visual": "capibara musculoso en un trampolín de natación",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7461022185310735622",
+"texto": "\"Italian is easy\" / What does \"piano\" in Italian means?",
+"visual": "mujer a cámara, pregunta con bandera italiana",
+"tipo": "pregunta",
+"patron": "[Language] is easy, right? Then one word breaks it",
+"slug": "easy-right-then-hard",
+"tema": "idioma",
+"posta": "\"Spanish is easy.\" Then you hear \"che\"."
+},
+{
+"key": "tiktok-7603849559143501076",
+"texto": "Yucafresa quede",
+"visual": "hombre sin remera hablando a cámara",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7644642455169568007",
+"texto": "el único alfajor \"triple\" y no x3",
+"visual": "chica a cámara muy cerca",
+"tipo": "curiosidad",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7682562563871198495",
+"texto": "GENUINELY It's jealousy not hate",
+"visual": "comediante con micrófono en un club",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7705751777899007254",
+"texto": "A LITTLE",
+"visual": "dos chicas en la calle con un cartel de camión prohibido",
+"tipo": "desafio",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7545811242867363094",
+"texto": "So Rascappy, what's your day been like so far?",
+"visual": "capibara con campera caminando por Londres con micrófono",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7656766905994186004",
+"texto": null,
+"visual": "hombre y un nene sonriendo en la calle",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7582261973056818463",
+"texto": "IS THERE",
+"visual": "dos hombres en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7546229661836070166",
+"texto": null,
+"visual": "capibara con disfraz en una calle oscura",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7683199774421536018",
+"texto": "falleció mirtha?",
+"visual": "chica cansada sobre un tuit de noticias",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7226681990513184027",
+"texto": "Culture shocks I had in Argentina Being from the U.K.",
+"visual": "chico británico con buzo a cámara",
+"tipo": "identidad",
+"patron": "Culture shocks I had in [country] being [nationality]",
+"slug": "culture-shocks-in-x",
+"tema": "argentina",
+"posta": "Culture shocks nobody warns you about in Argentina"
+},
+{
+"key": "tiktok-7655347024379858196",
+"texto": "Bromas en el Ascensor",
+"visual": "mujer en un ascensor con el celular",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7583768076596923679",
+"texto": "HOW THE",
+"visual": "dos hombres en un podcast",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7546230813382216982",
+"texto": null,
+"visual": "capibara con buzo junto a una chica en un hospital",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "general",
+"posta": null
+},
+{
+"key": "tiktok-7656448103687474452",
+"texto": null,
+"visual": "hombre tomando cerveza en un café, banderas de Argentina y España",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7704524692698172690",
+"texto": null,
+"visual": "video casero de un asado con dos personas",
+"tipo": "escena",
+"patron": null,
+"slug": null,
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7687675501455887646",
+"texto": "Middle-Class in Argentina I MADE A",
+"visual": "chico a cámara en la calle, banderas",
+"tipo": "identidad",
+"patron": "[Class] in [country]: what it looks like",
+"slug": "life-as-x-in-country",
+"tema": "argentina",
+"posta": null
+},
+{
+"key": "tiktok-7669519069644606741",
+"texto": "POV: Poniendo bananas arriba de mi auto",
+"visual": "manos con bananas sobre un auto",
+"tipo": "escena",
+"patron": "POV: [odd thing you do to your car]",
+"slug": "pov-odd-thing",
+"tema": "general",
+"posta": null
+}
+]

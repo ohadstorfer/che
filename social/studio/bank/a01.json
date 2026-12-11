@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7698465158015880462",
+  "texto": "How do you say “sure” in Spanish?",
+  "visual": "Mujer de frente con gesto tenso",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": "How do you say “you” in Argentina? It’s not tú."
+ },
+ {
+  "key": "tiktok-7612149471069146382",
+  "texto": "How do you say “sure” in Spanish? 🇪🇸",
+  "visual": "Chica de remera negra mirando a cámara",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7708983061265845534",
+  "texto": "How do you say “come in” in Spanish?",
+  "visual": "Primer plano de mujer a punto de llorar",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698148646969298206",
+  "texto": "How do you say “poop” in Spanish?",
+  "visual": "Mujer llorando, lágrima cayendo",
+  "tipo": "pregunta",
+  "patron": "How do you say “[simple word]” in Spanish? (said straight to camera)",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-e1xgdsIkxk0",
+  "texto": "I’m very tired",
+  "visual": "Dos chicas juntas frente a cámara",
+  "tipo": "desafio",
+  "patron": "[English sentence] said by two friends, the Spanish version comes next",
+  "slug": "say-the-sentence-in-spanish",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7630947410600021268",
+  "texto": "Niño",
+  "visual": "Chico con pulgares arriba, banderas España y Argentina, y un hombre debajo",
+  "tipo": "comparacion",
+  "patron": "The same [object] under two flags, each country’s word",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "argentina",
+  "posta": "Same kid. Spain says niño. Argentina says pibe."
+ },
+ {
+  "key": "youtube-XoWr0o2hW-4",
+  "texto": "How to instantly make anyone like you in Spanish",
+  "visual": "Dos hombres iguales, PERRO y PERRITO, banderas",
+  "tipo": "curiosidad",
+  "patron": "How to instantly [get a result] in [language] using [one trick]",
+  "slug": "how-to-instantly-x",
+  "tema": "argentina",
+  "posta": "Make an Argentine like you with two letters."
+ },
+ {
+  "key": "tiktok-7704463173058972959",
+  "texto": "Spanish is easy right?",
+  "visual": "Hombre con gorro amarillo ante un micrófono",
+  "tipo": "desafio",
+  "patron": "[Language] is easy, right? Then the word gets hard",
+  "slug": "easy-right-then-hard",
+  "tema": "espanol",
+  "posta": "“Spanish is easy, right?” Now say “yo” the Argentine way."
+ },
+ {
+  "key": "youtube-WJaKDdZFApc",
+  "texto": null,
+  "visual": "Misa en una iglesia con una cruz gigante, noticia",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7706235925465959702",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico mirando arriba, dos fotos: García Márquez y un cantante",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": "Who said it: Borges or an Argentine rapper?"
+ },
+ {
+  "key": "tiktok-7632011161776475412",
+  "texto": "Comer",
+  "visual": "Chico con la misma foto de alguien comiendo, banderas España y Argentina",
+  "tipo": "comparacion",
+  "patron": "The same [action] under two flags, each country’s form",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "argentina",
+  "posta": "Spain says “comes”. Argentina says “comés”."
+ },
+ {
+  "key": "tiktok-7600947052557684023",
+  "texto": "POV you ask a Spanish speaker about grammar",
+  "visual": "Hombre con libreta y lapicera, cara de duda",
+  "tipo": "escena",
+  "patron": "POV: you [do small thing] to a [group] person",
+  "slug": "pov-you-are-x",
+  "tema": "espanol",
+  "posta": "POV: you ask an Argentine why we say “vos”."
+ },
+ {
+  "key": "tiktok-7616140768247287070",
+  "texto": "it’s so sad to me that when i speak spanish",
+  "visual": "Chico en un auto hablando a cámara",
+  "tipo": "curiosidad",
+  "patron": "It’s so sad that when I speak [language] [x]",
+  "slug": "sad-confession-speaking-x",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7704370301781462294",
+  "texto": "¿Quién dijo la frase?",
+  "visual": "Chico con cara cansada, fotos de Cervantes y Anuel",
+  "tipo": "prueba",
+  "patron": "Who said it: [classic author] or [pop star]?",
+  "slug": "quien-dijo-la-frase",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712931640007281933",
+  "texto": "Spanish nicknames that sound better than “babe”",
+  "visual": "Chico con lista de apodos en pantalla",
+  "tipo": "lista",
+  "patron": "[Language] [category] that sound better than [English one]",
+  "slug": "x-that-sound-better-than-y",
+  "tema": "espanol",
+  "posta": "Argentine pet names that beat “babe”."
+ },
+ {
+  "key": "tiktok-7684371139581185293",
+  "texto": "I WAS IN SPANISH... IT’S REALLY EASY!",
+  "visual": "Papel marrón con carteles “I was” y “Spanish is”",
+  "tipo": "contra",
+  "patron": "Confident rule, then each example breaks it",
+  "slug": "rule-then-broken",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7710098260152552717",
+  "texto": "How do you say pineapple in Spanish 😭💔",
+  "visual": "Hombre con cara de sufrimiento mirando cámara",
+  "tipo": "error",
+  "patron": "A learner tries to say [simple word] and the AI tutor shames the answer",
+  "slug": "ai-tutor-judges-you",
+  "tema": "argentina",
+  "posta": "How do you say “pineapple” in Argentina? Ananá."
+ },
+ {
+  "key": "youtube-NcoRPkWi_cg",
+  "texto": null,
+  "visual": "Streamer con auriculares, un nene en un video; titular de noticia",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-xmxvSN5x8_4",
+  "texto": "Oh wow, that’s gonna be a tough one, okay…",
+  "visual": "Chico con micrófono en la calle, parque",
+  "tipo": "escena",
+  "patron": "Street interview: stranger gets a hard [language] question",
+  "slug": "ask-strangers-x",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711414839276522782",
+  "texto": "How do you say nothing in Spanish?",
+  "visual": "Hombre de gorro amarillo con micrófono",
+  "tipo": "desafio",
+  "patron": "[Language] is easy, right? Then the word gets hard",
+  "slug": "easy-right-then-hard",
+  "tema": "espanol",
+  "posta": null
+ }
+]

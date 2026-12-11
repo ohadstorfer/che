@@ -8,11 +8,15 @@
 // Play Console (all three subscriptions, in one subscription group on Apple):
 //   · PRODUCTS.annual   yearly, with a free month as its introductory offer
 //                       (Apple: 1 month; Play: offer free-trial-7d, 30 days)
-//   · PRODUCTS.monthly  monthly, with a free week (Apple: 1 week; Play: offer
-//                       free-trial-7d, 7 days) — since 2026-11-15
+//   · PRODUCTS.monthly  monthly, no trial since 2026-12-10 (had a free week
+//                       2026-11-15 → 12-10; Play offer free-trial-7d now
+//                       inactive, Apple intro offer deleted)
 //   · PRODUCTS.winback  yearly, whose first year is cheaper (an introductory
 //                       price paid up front) — the one-time offer shown when
 //                       the first paywall is closed
+//   · PRODUCTS.weekly   weekly, no trial, charged at once — sold only on the
+//                       "Not ready to commit for a year?" sheet the X opens
+//                       before the offer (2026-12-09; Apple only so far)
 // On Play each is a subscription with one base plan; the trial and the cheaper
 // first year are offers on that base plan.
 //
@@ -24,6 +28,7 @@ export const PRODUCTS = {
   annual: 'posta_premium_annual',
   monthly: 'posta_premium_monthly',
   winback: 'posta_premium_annual_offer',
+  weekly: 'posta_premium_weekly',
 } as const;
 
 export type Period = 'year' | 'month' | 'week' | 'lifetime';
@@ -55,6 +60,10 @@ export interface Offer {
 export interface Catalog {
   main: Offer | null;
   winback: Offer | null;
+  /** The sheet the X opens first: the yearly plan beside the weekly one. Null
+   *  when the store has no weekly plan (Play, for now): the X goes straight to
+   *  the offer. */
+  downsell: Offer | null;
 }
 
 export type PurchaseOutcome = 'purchased' | 'cancelled' | 'pending' | { error: string };
@@ -78,7 +87,7 @@ export interface Billing {
   identify(userId: string): Promise<void>;
   forget(): Promise<void>;
   catalog(): Promise<Catalog>;
-  purchase(planId: string, offer: 'main' | 'winback'): Promise<PurchaseOutcome>;
+  purchase(planId: string, offer: 'main' | 'winback' | 'downsell'): Promise<PurchaseOutcome>;
   /** A discount code. On iOS Apple's own redeem sheet takes it (the code
    *  passed here is ignored: Apple's sheet is where it is typed); on Android
    *  redeem-code checks it and the plan is bought with the offer it opens. */
@@ -178,6 +187,20 @@ export function trialLabel(plan: Plan): { noun: string; adj: string } | null {
     return { noun: t.months === 1 ? '1 month' : `${t.months} months`, adj: `${t.months}-month` };
   }
   return { noun: `${plan.trialDays} days`, adj: `${plan.trialDays}-day` };
+}
+
+/** "$0.25": what a plan comes to each day ("Just $0.25 a day" under the
+ *  yearly card, tying it to the "less than a medialuna a day" headline).
+ *  Written the way the store wrote the price ("$89.99" → "$0.25", "89,99 €"
+ *  → "0,25 €"): Intl on the phone says "US$" for dollars outside the US. */
+export function perDay(plan: Pick<Plan, 'price' | 'priceString' | 'period'>): string | null {
+  const days = plan.period === 'year' ? 365 : plan.period === 'month' ? 365 / 12 : plan.period === 'week' ? 7 : 0;
+  const num = /\d[\d.,\s\u00a0\u202f]*/.exec(plan.priceString)?.[0]?.trimEnd();
+  if (!days || !num || !(plan.price > 0)) return null;
+  const dec = /[.,]\d{2}$/.test(num);
+  const value = plan.price / days;
+  const text = dec ? value.toFixed(2).replace('.', num[num.length - 3]) : String(Math.round(value));
+  return plan.priceString.replace(num, text);
 }
 
 /** "$8.25": a yearly price as what it comes to each month. */

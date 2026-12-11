@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-he1_1CyiJ0w",
+  "texto": "« ssssseessss » (6)",
+  "visual": "Chico en primer plano y lista de números 1 a 10 con animales",
+  "tipo": "desafio",
+  "patron": "Guess the animal, sound by sound",
+  "slug": "guess-the-x-quiz",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7703967482905627925",
+  "texto": "O ESPANHOL DO JANONES",
+  "visual": "Dos hombres en pantalla dividida",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7705950916523871519",
+  "texto": "BEHIND THE SCENES",
+  "visual": "Hombre con gorra mirando hacia arriba",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-LEVkaX6IGj8",
+  "texto": null,
+  "visual": "Dos hombres italianos gesticulando",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7696927666707926305",
+  "texto": "¿Sabes por…",
+  "visual": "Profe pelirroja explicando con las manos",
+  "tipo": "pregunta",
+  "patron": "Do you know why [odd thing]?",
+  "slug": "why-do-we-say-x",
+  "tema": "espanol",
+  "posta": "Why does Argentina say “ustedes”, not vosotros?"
+ },
+ {
+  "key": "tiktok-7710849959788023054",
+  "texto": "Btw spanish speakers say “te quiero” before “te amo” because love has LEVELS.",
+  "visual": "Mujer en un auto, texto largo",
+  "tipo": "curiosidad",
+  "patron": "Btw [language] speakers say [A] before [B] because [reason]",
+  "slug": "btw-speakers-do-x",
+  "tema": "espanol",
+  "posta": "In Spanish, “te quiero” comes before “te amo”."
+ },
+ {
+  "key": "youtube-DN_M0VZjOTE",
+  "texto": "NO SE NECESITA",
+  "visual": "Dos hombres abrazándose",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-9SH5_2FCEws",
+  "texto": "PROTECTED",
+  "visual": "Caballo en un campo con montañas",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-wJ9SW-Hvmwg",
+  "texto": "No, it’s not Albanian",
+  "visual": "Chico con micrófono en la calle",
+  "tipo": "escena",
+  "patron": "Street interview: stranger tries to guess a language",
+  "slug": "ask-strangers-x",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-ulTecVv2NkM",
+  "texto": "From standard to ELITE in one suffix 🇪🇸 -AZO / -AZA 🇦🇷",
+  "visual": "Dos hombres iguales con un termo y un mate",
+  "tipo": "curiosidad",
+  "patron": "Turn any word into [better word] with one suffix",
+  "slug": "turn-any-word-into-x",
+  "tema": "argentina",
+  "posta": "Add -azo to a word and Argentines hear “amazing”."
+ },
+ {
+  "key": "youtube-KAGTBu1ZgBE",
+  "texto": "what do you speak?",
+  "visual": "Chico con capucha y dos chicas en pantalla dividida",
+  "tipo": "escena",
+  "patron": "Video-chat stranger: “what do you speak?”",
+  "slug": "foreigner-speaks-their-language",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-q7N3KaDB3-I",
+  "texto": "ANDALUCÍA — CASA, CAZA Y CAJA:",
+  "visual": "Hombre con micrófono sobre un mapa",
+  "tipo": "curiosidad",
+  "patron": "[Region] — how [words] sound different",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-EsXXUa99iNE",
+  "texto": "SHE WAS RADICALIZED IN NORTH LONDON, GUYS.",
+  "visual": "Comediante en un escenario",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-D6L5JnMvVxg",
+  "texto": "Home / School — Oh my gosh",
+  "visual": "Dos chicas hablando juntas",
+  "tipo": "comparacion",
+  "patron": "Two settings, same word, different way to say it",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-UndTQFJKmKI",
+  "texto": "C = EIY — City",
+  "visual": "Mujer explicando una regla de pronunciación",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7694525210187336973",
+  "texto": "Puerto Ricans DON’T say:",
+  "visual": "Hombre con barba y anteojos hablando a cámara",
+  "tipo": "prohibido",
+  "patron": "[Group] don’t say: [phrase]",
+  "slug": "things-x-people-dont-say",
+  "tema": "paises",
+  "posta": "Argentines don’t say “tú tienes”. They say “tenés”."
+ },
+ {
+  "key": "youtube-OoPYr8aBJrQ",
+  "texto": "LIKE, REALLY, REALLY BAD.",
+  "visual": "Mujer riéndose en un show de stand-up",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7640966266919963911",
+  "texto": "¡ARGENTINA ES EL MEJOR PAÍS DEL MUNDO!",
+  "visual": "Mujer y hombre sentado en una plaza, titular",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7696153942970928405",
+  "texto": "DALE!",
+  "visual": "Chico sonriendo con la palabra DALE",
+  "tipo": "curiosidad",
+  "patron": "[Word]! — a word with many uses",
+  "slug": "one-word-many-meanings",
+  "tema": "argentina",
+  "posta": "“Dale” can mean yes, go, hurry up, or hit it."
+ },
+ {
+  "key": "youtube-obAEktYv3hU",
+  "texto": "DONDE EL TIEMPO 21:00PM ⏰",
+  "visual": "Dos hombres charlando en una mesa de restaurante",
+  "tipo": "comparacion",
+  "patron": "Where [x]… a time on the clock",
+  "slug": "cultura-comparada",
+  "tema": "argentina",
+  "posta": "Dinner in Argentina starts at 9 pm."
+ }
+]

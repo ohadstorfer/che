@@ -84,7 +84,8 @@ export const guides = [
 <h2>Learning for a trip, a move or a partner?</h2>
 <ul>
   <li><strong>Traveling:</strong> focus on ordering food, transport (<a href="/slang/colectivo">colectivo</a>, <a href="/slang/subte">subte</a>, <a href="/slang/sube">SUBE</a>), money (<a href="/slang/luca">luca</a>, <a href="/slang/vuelto">vuelto</a>) and greetings (<a href="/slang/buen-dia">buen día</a>, <a href="/slang/que-onda">qué onda</a>, <a href="/slang/chau">chau</a>).</li>
-  <li><strong>Moving to Buenos Aires:</strong> add renting (<a href="/slang/departamento">departamento</a>), work (<a href="/slang/laburo">laburo</a>, <a href="/slang/laburar">laburar</a>) and news words like <a href="/slang/paro">paro</a> (strike) and <a href="/slang/marcha">marcha</a> (protest march).</li>
+  <li><strong>Moving to Buenos Aires:</strong> start with <a href="/moving-to-argentina">our guide to moving to Argentina</a> and <a href="/learn-spanish-before-moving-to-argentina">the 90-day Spanish plan</a>. Add renting (<a href="/slang/departamento">departamento</a>), work (<a href="/slang/laburo">laburo</a>, <a href="/slang/laburar">laburar</a>) and news words like <a href="/slang/paro">paro</a> (strike) and <a href="/slang/marcha">marcha</a> (protest march).</li>
+  <li><strong>Taking a course in Argentina:</strong> see <a href="/spanish-schools-in-buenos-aires">how to choose a Spanish school in Buenos Aires</a> and <a href="/prepare-for-a-spanish-course-in-argentina">the 30-day plan before it</a>.</li>
   <li><strong>An Argentine partner or family:</strong> learn the family words (nono, nona), how people greet at a family lunch (one kiss on the cheek, with everyone), and what to say at an <a href="/slang/asado">asado</a> and when someone offers you <a href="/slang/mate">mate</a>.</li>
 </ul>
 

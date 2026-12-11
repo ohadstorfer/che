@@ -1,0 +1,1496 @@
+[
+ {
+  "id": "v-sin-manana-de-navidad",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7609289088465734932"
+  },
+  "nombre": "La mañana de Navidad no existe",
+  "en_una": "Pusiste el despertador para la mañana de Navidad en Argentina; hora por hora ves que todo pasó a medianoche y a las 8 la única persona despierta sos vos.",
+  "original": "Alguien muestra una costumbre chocando con un lugar (Ramadán con sol de medianoche): la regla de siempre no entra en el reloj de ahí.",
+  "sobrevive": "El reloj como villano: se entiende aunque no sepas nada del lugar. La calle vacía de las 8 hace el chiste sin texto.",
+  "que_se_pierde": "La persona que estuvo ahí de verdad.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Frazada hasta la nariz, despierta, mira para arriba; arriba un reloj 7:59",
+   "texto": "POV: alarm set for Argentine Christmas morning"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sólo los ojos. Reloj 7:59 fijo arriba",
+    "texto": "POV: alarm set for Argentine Christmas morning",
+    "ugc": "duerme"
+   },
+   {
+    "t": 2.8,
+    "que": "Luces del árbol; el reloj retrocede de golpe a 9 PM",
+    "texto": "9 PM. 90 degrees. Oven on.",
+    "broll": 35084696
+   },
+   {
+    "t": 5.2,
+    "que": "Mesa larga con velas, nadie se va (recorte: sólo velas y fondo fuera de foco; sin la pareja, que es de un casamiento)",
+    "texto": "11 PM. Dinner. Every kid is awake.",
+    "broll": 35256140
+   },
+   {
+    "t": 7.6,
+    "que": "Fuegos artificiales, corte con el estallido",
+    "texto": "12:00. Toast. Fireworks. Presents. All now.",
+    "broll": 19732710
+   },
+   {
+    "t": 10.4,
+    "que": "Multitud mirando el cielo",
+    "texto": "2 AM. Now people go out.",
+    "broll": 37044240
+   },
+   {
+    "t": 12.6,
+    "que": "Ruta vacía al amanecer, silencio total",
+    "texto": "8 AM. Your alarm.",
+    "broll": 20662157
+   },
+   {
+    "t": 14.4,
+    "que": "Vuelve la misma toma. Loop",
+    "texto": "Everyone wakes up at noon. Good night.",
+    "ugc": "duerme"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "There is no Christmas morning in Argentina.",
+   "8 AM, December 25, Argentina. Guess who’s up.",
+   "Your kids open presents at midnight here.",
+   "“What time do we open presents?” “Midnight.” “…what?”"
+  ],
+  "episodios": [
+   "31 de diciembre: la cuenta regresiva y después recién sale la gente",
+   "6 de enero: los zapatos y el pasto para los camellos",
+   "Domingo: el almuerzo que termina cuando empieza la merienda"
+  ],
+  "cta": "Ninguno. Pie: «Send this to whoever wakes the house at 6 AM.»",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "Las horas cambian por familia. Publicar del 10 al 23 de diciembre."
+  ],
+  "prueba": "Retención hasta las 12:00 (segundo 7,6) y envíos cada 1.000, contra 3,9 s y 0,6",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-sesenta-deseos",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7713209573527538958"
+  },
+  "nombre": "Te deben sesenta deseos",
+  "en_una": "En Estados Unidos pedís un deseo por cumpleaños y en Argentina tres: un contador hace la cuenta de cuántos te deben según tu edad.",
+  "original": "Un extranjero cuenta su primer cumpleaños argentino y no entiende qué pasa después de soplar la vela.",
+  "sobrevive": "La torta y la vela se entienden al toque; la sorpresa pasa de ser una anécdota a ser una deuda con tu nombre.",
+  "que_se_pierde": "La risa real de un cumpleaños filmado.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Mira para arriba contando",
+   "texto": "You’re owed birthday wishes. Let’s count."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cuenta mentalmente; arriba a la derecha, contador OWED: ?",
+    "texto": "You’re owed birthday wishes. Let’s count.",
+    "ugc": "ojos-arriba-risa"
+   },
+   {
+    "t": 2.4,
+    "que": "La torta dibujada, con velitas; aparece un 1",
+    "texto": "You blow out the candles. One wish.",
+    "objeto": "birthday-cake"
+   },
+   {
+    "t": 4.6,
+    "que": "La misma torta, idéntica; el 1 pasa a 3",
+    "texto": "Argentines blow out the same candles. Three wishes.",
+    "objeto": "birthday-cake"
+   },
+   {
+    "t": 7.4,
+    "que": "Fuegos artificiales; el contador sube 2, 4, 6… hasta 60",
+    "texto": "Age 30: you made 30. They made 90.",
+    "broll": 19732710
+   },
+   {
+    "t": 10.2,
+    "que": "El número queda quieto, enorme",
+    "texto": "You’re owed 60.",
+    "broll": 19732710
+   },
+   {
+    "t": 12.2,
+    "que": "La misma toma del principio: ahora sabés qué está contando",
+    "texto": "Your age times two. Comment what you’re owed.",
+    "ugc": "ojos-arriba-risa"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Argentines get 3 birthday wishes. You got 1.",
+   "One candle, one wish? Who told you that?",
+   "Your birthday has been shorting you since 1998",
+   "POV: you find out other countries get 3 wishes"
+  ],
+  "episodios": [
+   "Cuántas comidas te debe tu calendario (la merienda)",
+   "Cuántos besos debés por haberte ido sin saludar",
+   "Feliz cumpleaños un día antes: por qué nadie lo dice"
+  ],
+  "cta": "«Comment what you’re owed»: cada uno hace edad × 2. Sin guía.",
+  "verificar": [
+   "Tres deseos es lo común en Argentina; no decir que nadie más lo hace."
+  ],
+  "prueba": "Comentarios con un número cada 1.000 vistas, contra los quiz de Drake; y repeticiones en el segundo 7",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-la-cuarta-comida",
+  "de": {
+   "tipo": "formato",
+   "ref": "cultura-comparada"
+  },
+  "nombre": "La cuarta comida",
+  "en_una": "Contador MEAL 1/4: hay una comida a las seis de la tarde, es torta, y tu versión de las seis es ir parada en un subte.",
+  "original": "La misma hora en dos lugares, con el gesto que cada uno reconoce.",
+  "sobrevive": "Un número que no cierra (¿cuatro?) y la contradicción de dos clips: las galletitas y el subte lleno.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-fondo",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Ceño fruncido, recortada sobre la mesa de las galletitas; contador MEAL 1/4",
+   "texto": "There’s a fourth meal. You’ve been skipping it."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Recortada: ceño fruncido delante de la mesa",
+    "texto": "There’s a fourth meal. You’ve been skipping it.",
+    "ugc": "no-entiende",
+    "broll": 34521332
+   },
+   {
+    "t": 2.6,
+    "que": "Un café solo, chiquito",
+    "texto": "1. Breakfast. Coffee. Barely counts.",
+    "broll": 34490942
+   },
+   {
+    "t": 4.6,
+    "que": "Milanesa, corte con ruido a pan rallado",
+    "texto": "2. Lunch. Fine.",
+    "broll": 11557009
+   },
+   {
+    "t": 6.2,
+    "que": "Galletitas, dulce y café; el contador late",
+    "texto": "3. Every day, around six. This.",
+    "broll": 34521332
+   },
+   {
+    "t": 8.8,
+    "que": "Subte lleno, gente parada con el celular. Sin música",
+    "texto": "You, around six.",
+    "broll": 37689041
+   },
+   {
+    "t": 10.8,
+    "que": "Tortas en la mesa",
+    "texto": "It’s called merienda. Something sweet, on a schedule.",
+    "broll": 36377660
+   },
+   {
+    "t": 13.4,
+    "que": "Vino de noche",
+    "texto": "4. Dinner, 10 PM. Makes sense now.",
+    "broll": 32575083
+   },
+   {
+    "t": 15.9,
+    "que": "Vuelve la mesa de la merienda: loop con el primer cuadro",
+    "texto": "Send as a 6 PM meeting invite.",
+    "broll": 34521332
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Meal 3 of 4. You don’t know this one.",
+   "6 PM: what you do vs. what Argentina does",
+   "Argentina has a meal at 6 PM. You don’t.",
+   "Why dinner at 10 PM isn’t crazy (one trick)"
+  ],
+  "episodios": [
+   "Lo que cada país hace a las 6 de la tarde",
+   "La sobremesa: la comida que no tiene comida",
+   "El segundo desayuno del domingo"
+  ],
+  "cta": "Ninguno. El cierre te hace mandárselo a un compañero de trabajo.",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "En el pie: suele ser mate o café con algo dulce."
+  ],
+  "prueba": "Envíos cada 1.000 contra 0,6; la variable es el corte al subte (con y sin)",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-bauness-y-bauness",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7708134931821513997"
+  },
+  "nombre": "La esquina de Bauness y Bauness",
+  "en_una": "Te mandan una dirección imposible, «Bauness y Bauness», y la vista aérea de Parque Chas muestra por qué existe: la calle recta se encuentra con su propia curva y hace esquina con ella misma.",
+  "original": "Un chico muestra una pared de Roma que hace algo raro y que nadie conoce.",
+  "sobrevive": "El lugar hace algo que no se puede; acá se plantea como un error de tipeo y el dron lo prueba.",
+  "que_se_pierde": "Estar parado en la esquina. Cuando alguien pueda filmar el cartel, se suma.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Ceño fruncido, lee y no entiende",
+   "texto": "He texted: “Corner of Bauness and Bauness.”"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Lee con el ceño fruncido",
+    "texto": "He texted: “Corner of Bauness and Bauness.”",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 2.8,
+    "que": "Avenida 9 de Julio desde arriba, todo recto",
+    "texto": "Typo, right? Buenos Aires is a grid.",
+    "broll": 14907580
+   },
+   {
+    "t": 5.4,
+    "que": "Corte seco al dron. Medio segundo sin texto",
+    "texto": "Not here.",
+    "broll": 19912058
+   },
+   {
+    "t": 7.4,
+    "que": "Zoom; una línea rosa sigue la curva de las calles",
+    "texto": "Parque Chas. The streets go in circles.",
+    "broll": 19912058
+   },
+   {
+    "t": 10,
+    "que": "Plano dibujado sobre el dron apagado: la Bauness recta llega a la curva, que también se llama Bauness; ¡ding!",
+    "texto": "Bauness curves and makes a corner with Bauness.",
+    "broll": 19912058
+   },
+   {
+    "t": 12.6,
+    "que": "Punto rojo quieto en la esquina del plano",
+    "texto": "The corner is real.",
+    "broll": 19912058
+   },
+   {
+    "t": 14.2,
+    "que": "Misma toma del principio, llega otro mensaje. Loop",
+    "texto": "“I’m on Bauness.” “…Which one?”",
+    "ugc": "no-entiende"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "This street makes a corner with itself.",
+   "Find the way out. You have five seconds.",
+   "The address was right. That’s the problem.",
+   "POV: the corner is Main Street and Main Street"
+  ],
+  "episodios": [
+   "La calle que son escaleras",
+   "La avenida que cruzás en dos semáforos (9 de Julio)",
+   "El pasaje con forma de cruz (Butteler)"
+  ],
+  "cta": "Ninguno. Pie: «Send this to the friend who gets lost with GPS.»",
+  "verificar": [
+   "Copiar el trazado de un mapa; no inventar un lazo sobre el dron."
+  ],
+  "prueba": "Retención en el segundo 10 (la esquina) y repeticiones, contra 3,9 s",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ojo: en el mapa hace esquina con su curva (a la altura de Cádiz), no da la vuelta ni se cruza.",
+  "parecida": "gire-a-la-izquierda"
+ },
+ {
+  "id": "v-encontra-al-nene",
+  "de": {
+   "tipo": "idea",
+   "ref": "la-playa-que-aplaude"
+  },
+  "nombre": "Encontrá al nene en la playa",
+  "en_una": "Una playa llena vista de arriba y cinco segundos para encontrar a un nene: no se puede; entonces contamos qué hacen en Argentina cuando uno se pierde: alguien lo sube a los hombros y todos aplauden.",
+  "original": "Nuestra idea: toda una playa aplaude y no sabés por qué. Acá lo primero es el problema, no el aplauso.",
+  "sobrevive": "La respuesta que te deja un nudo. Nuevo: lo intentás vos y fallás, así el truco vale algo.",
+  "que_se_pierde": "El aplauso que se mueve, filmado; lo reemplazan el sonido y un círculo que avanza.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-fondo",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Mano en la boca, recortada abajo, sobre una playa llena vista de arriba; reloj 5",
+   "texto": "Find one kid on this beach. Five seconds."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Recortada sobre el clip de la playa; reloj 5",
+    "texto": "Find one kid on this beach. Five seconds.",
+    "ugc": "mano-boca",
+    "broll": 19735225
+   },
+   {
+    "t": 2.9,
+    "que": "Pantalla llena: la playa quieta; 4, 3, 2, 1",
+    "texto": "5… 4… 3… 2… 1…",
+    "broll": 19735225
+   },
+   {
+    "t": 7,
+    "que": "Círculo rojo que busca y no encuentra",
+    "texto": "You can’t. Nobody can.",
+    "broll": 19735225
+   },
+   {
+    "t": 8.8,
+    "que": "Playa de sombrillas; un solo aplauso, un punto blanco",
+    "texto": "Kid lost? A stranger lifts him up and claps.",
+    "broll": 30135061
+   },
+   {
+    "t": 11.8,
+    "que": "El punto crece y se vuelve mancha que avanza; el aplauso se llena",
+    "texto": "Then everyone around them claps.",
+    "broll": 31060274
+   },
+   {
+    "t": 14.4,
+    "que": "La mancha llega a un punto rosa",
+    "texto": "You don’t look. You walk to the noise.",
+    "broll": 31060274
+   },
+   {
+    "t": 17.2,
+    "que": "Olas solas en una playa argentina, se corta el aplauso",
+    "texto": "Argentine beaches do this. Steal it.",
+    "broll": 33287888
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "A whole beach is clapping. Nobody is on stage.",
+   "If you hear clapping on this beach, join in.",
+   "The best lost-kid alarm has no app",
+   "You have five seconds to find one kid."
+  ],
+  "episodios": [
+   "Qué hace un edificio entero cuando se corta la luz",
+   "La botella arriba del auto: qué quiere decir",
+   "El primero que termina de comer no se va: por qué"
+  ],
+  "cta": "Ninguno; se manda a alguien con hijos. «Steal it» es el valor.",
+  "verificar": [
+   "Pie: «No kid is lost in this video. Stock beach.» También se hace en Uruguay."
+  ],
+  "prueba": "Envíos cada 1.000 contra 0,6; variable: reloj de 5 s contra empezar con el aplauso",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ojo: el tema es un chico perdido; quedó como juego y sin alarma, aprobar el tono."
+ },
+ {
+  "id": "v-quejas-contra-el-carpincho",
+  "de": {
+   "tipo": "idea",
+   "ref": "denuncian-al-carpincho"
+  },
+  "nombre": "El vecino que no contesta las quejas",
+  "en_una": "Una vecina harta, tres quejas contra el vecino de al lado y cada clip es un carpincho de verdad que no piensa discutir; está inspirado en lo que pasó en Nordelta.",
+  "original": "Nuestra idea: el consorcio le lee quejas a Pancho. Con clips, el carpincho real no hace nada y eso es la respuesta.",
+  "sobrevive": "El trámite furioso contra un animal en paz. Gana: la cara real del carpincho masticando.",
+  "que_se_pierde": "Las contestaciones en castellano de Pancho.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "En el auto, mano en la frente, agotada",
+   "texto": "POV: the neighborhood votes on your neighbor. Again."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mano en la frente, agotada",
+    "texto": "POV: the neighborhood votes on your neighbor. Again.",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 2.6,
+    "que": "Carpincho comiendo pasto; sello rojo COMPLAINT 1. Cartelito: actor",
+    "texto": "Complaint 1: he ate the garden.",
+    "broll": 35416556
+   },
+   {
+    "t": 5,
+    "que": "Parado en la orilla, dueño de la laguna; COMPLAINT 2",
+    "texto": "Complaint 2: the lake is his bathroom.",
+    "broll": 28224621
+   },
+   {
+    "t": 7.6,
+    "que": "Cara enorme masticando a cámara; COMPLAINT 3",
+    "texto": "Complaint 3: refuses to discuss it.",
+    "broll": 37581509
+   },
+   {
+    "t": 10,
+    "que": "La misma toma, segunda mitad, zoom al perfil. Música de cine",
+    "texto": "His defense: he was here first.",
+    "broll": 28224621
+   },
+   {
+    "t": 12.4,
+    "que": "La misma cara, ahora sabés por qué",
+    "texto": "Inspired by Nordelta, Argentina: homes built on wetland.",
+    "ugc": "auto-agotada"
+   },
+   {
+    "t": 15.4,
+    "que": "Vuelve la cara, zoom mínimo; dos botones; cartelito: actor capybara",
+    "texto": "Him or the neighbors? Vote.",
+    "broll": 37581509
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Three complaints. Wait for his defense.",
+   "He won’t answer the letters. He can’t read.",
+   "Your neighbor is 140 pounds and eats roses",
+   "Everyone wants him out. He was here first."
+  ],
+  "episodios": [
+   "El guardia de la entrada contra el carpincho",
+   "Los perros del barrio presentan su versión",
+   "La reunión de vecinos: punto único, él"
+  ],
+  "cta": "Ninguno. El voto es el comentario.",
+  "verificar": [
+   "Cartelito «actor capybara» en todos; pie: «some neighbors, 2021»."
+  ],
+  "prueba": "Votos en comentarios y envíos, contra la versión con Pancho (p-denuncian-al-carpincho)",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-delitos-en-la-parrilla",
+  "de": {
+   "tipo": "idea",
+   "ref": "no-le-muestres-esto"
+  },
+  "nombre": "Delitos en la parrilla",
+  "en_una": "Una cara que niega despacio delante de una parrilla a gas, contador de delitos y el último no es de la carne: nadie aplaudió.",
+  "original": "Nuestra idea: «no le muestres esto a un tipo con ahumador». Acá en vez de envidia hay sentencia.",
+  "sobrevive": "Nombra a una persona que todos tenemos en el teléfono. Nuevo: un contador y un delito que no se ve venir.",
+  "que_se_pierde": "El cordero en cruz, que impresiona más que cualquier parrilla de archivo.",
+  "sirve": "alta",
+  "kit": [
+   "ugc-fondo",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Mueca de disgusto, recortada sobre costillas con salsa a la parrilla; CRIMES: 0 de 3",
+   "texto": "3 grill crimes. Argentina is watching."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Recortada sobre la parrilla; CRIMES: 0",
+    "texto": "3 grill crimes. Argentina is watching.",
+    "ugc": "tren",
+    "broll": 33525949
+   },
+   {
+    "t": 2.6,
+    "que": "Círculo rojo en la salsa; CRIMES: 1",
+    "texto": "Sauce first? Salt. That’s the whole recipe.",
+    "broll": 33525949
+   },
+   {
+    "t": 5.2,
+    "que": "Llamas contra la comida; CRIMES: 2",
+    "texto": "Flames. You cook over embers.",
+    "broll": 32854716
+   },
+   {
+    "t": 7.6,
+    "que": "El brasero: fuego arriba, brasas abajo. Tilde verde",
+    "texto": "Fire burns apart. Embers do the work.",
+    "broll": 36948098
+   },
+   {
+    "t": 10,
+    "que": "Corte de la carne, vapor. Silencio",
+    "texto": "Three hours later. Perfect. Still one crime.",
+    "broll": 32082663
+   },
+   {
+    "t": 12.2,
+    "que": "La misma mueca; CRIMES: 3",
+    "texto": "Nobody clapped for the cook.",
+    "ugc": "tren"
+   },
+   {
+    "t": 14,
+    "que": "Aplausos; el cartel baja de CRIMES: 3 a 2",
+    "texto": "“¡Un aplauso para el asador!”",
+    "broll": 32082663
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Show this to a grill dad. Count the sighs.",
+   "3 crimes in this clip. Dads see 2.",
+   "Don’t let an Argentine see this barbecue",
+   "Is this grill legal in Argentina?"
+  ],
+  "episodios": [
+   "Delitos en un mate",
+   "Delitos en una pizza",
+   "Delitos en una merienda"
+  ],
+  "cta": "Ninguno. Pie: «Send to the griller. Don’t say anything.»",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "En el pie: es broma, cada casa hace el asado a su manera."
+  ],
+  "prueba": "Envíos cada 1.000 contra 0,6; variable: contador a la vista desde el cuadro 1 contra sin contador",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-cuarenta-y-ocho-besos",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7712467888384363790"
+  },
+  "nombre": "Cuarenta y ocho besos",
+  "en_una": "Una fiesta de 23 personas en Argentina: hay que saludar una por una al llegar y otra vez al irse; saludaste de lejos con la mano y te descubrieron.",
+  "original": "Un extranjero compara: allá no hablás con nadie, acá te saludás con todos.",
+  "sobrevive": "La incomodidad de llegar a un lugar lleno. Nuevo: un contador y la peor parte, que es irse.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "ugc-pancho",
+   "broll"
+  ],
+  "ensena": false,
+  "hook": {
+   "visual": "Duda, sonríe apretado; contador KISSES 0/23",
+   "texto": "POV: Argentine party. 23 people. Greet each one."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "No parpadea; KISSES 0/23",
+    "texto": "POV: Argentine party. 23 people. Greet each one.",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 2.8,
+    "que": "Pancho tira un beso y se multiplica en fila; el contador sube con un «muac» cada vez más rápido",
+    "texto": "One kiss each. Yes, strangers too.",
+    "pose": "pancho-blowing-kiss"
+   },
+   {
+    "t": 5.4,
+    "que": "Llega a 23, festejo, se abre la puerta y baja: 23/24",
+    "texto": "Done! Someone’s cousin just arrived.",
+    "pose": "pancho-opening-door"
+   },
+   {
+    "t": 8,
+    "que": "Mesa larga, tres horas después; el contador quieto en 24 (recorte: sólo velas y fondo fuera de foco; sin la pareja, que es de un casamiento)",
+    "texto": "Midnight. You wave goodbye from the door.",
+    "broll": 35256140
+   },
+   {
+    "t": 10.4,
+    "que": "Zoom lento, silencio, nadie se mueve (mismo recorte)",
+    "texto": null,
+    "broll": 35256140
+   },
+   {
+    "t": 11.8,
+    "que": "La misma cara",
+    "texto": "Every head turns.",
+    "ugc": "sonrisa-incomoda"
+   },
+   {
+    "t": 13.2,
+    "que": "La fila de Panchos otra vez; el contador vuela de 25 a 48",
+    "texto": "Back inside. 24 more.",
+    "pose": "pancho-blowing-kiss"
+   },
+   {
+    "t": 15.4,
+    "que": "KISSES 48. Loop",
+    "texto": "Total: 48. You came for one beer.",
+    "ugc": "sonrisa-incomoda"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "You can’t leave this party without 24 kisses",
+   "Irish goodbye? Not in this country.",
+   "How many kisses does one beer cost?",
+   "You waved at the whole room. Big mistake."
+  ],
+  "episodios": [
+   "El ascensor: cuántos saludos en seis pisos",
+   "El primer día en la oficina",
+   "El cumpleaños donde no conocés al del cumpleaños"
+  ],
+  "cta": "Ninguno. Pie: «Tag whoever leaves without saying bye.»",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "Un beso por persona es lo común en casi todo el país."
+  ],
+  "prueba": "Etiquetas en comentarios y retención hasta la despedida (segundo 8)",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-un-ratito",
+  "de": {
+   "tipo": "posteo",
+   "ref": "youtube-obAEktYv3hU"
+  },
+  "nombre": "Un ratito, con reloj",
+  "en_una": "Te dijeron «quedate un ratito» a las nueve de la noche; el reloj avanza de clip en clip hasta las facturas del amanecer.",
+  "original": "Dos hombres en un restaurante y un cartel con la hora: dónde las 9 de la noche recién empiezan.",
+  "sobrevive": "El reloj en pantalla hace todo el chiste. Nuevo: la promesa chiquita («a little while») que se estira.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Cierra los ojos y sonríe, convencida; reloj 9:00 PM",
+   "texto": "He said “un ratito.” A little while."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cierra los ojos y sonríe, convencida; 9:00 PM",
+    "texto": "He said “un ratito.” A little while.",
+    "ugc": "cierra-los-ojos"
+   },
+   {
+    "t": 2.4,
+    "que": "Una copa; 9:20 PM",
+    "texto": "“One glass. Home by ten.”",
+    "broll": 32575083
+   },
+   {
+    "t": 4.6,
+    "que": "La mesa recién se llena; 11:40 PM (recorte: sólo velas y fondo fuera de foco; sin la pareja, que es de un casamiento)",
+    "texto": "11:40. The food just came out.",
+    "broll": 35256140
+   },
+   {
+    "t": 7,
+    "que": "Helado; 1:30 AM",
+    "texto": "1:30. Somebody ordered ice cream.",
+    "broll": 12662121
+   },
+   {
+    "t": 9.2,
+    "que": "Obelisco de noche; 3:00 AM",
+    "texto": "3:00. “So, are we going out?”",
+    "broll": 26543071
+   },
+   {
+    "t": 11.6,
+    "que": "Bandejas de facturas; 6:45 AM",
+    "texto": "6:45. Breakfast. Same people.",
+    "broll": 5930359
+   },
+   {
+    "t": 13.8,
+    "que": "El mismo gesto, ahora es otra cosa; 9:58 AM",
+    "texto": "He said ten. He didn’t say which.",
+    "ugc": "cierra-los-ojos"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "“Un ratito” is a unit of time. Watch the clock.",
+   "POV: “stay a little while” (9:00 PM)",
+   "How long is “a little while” in Argentina?",
+   "You said you’d be home by ten. You were."
+  ],
+  "episodios": [
+   "«Ahora»: de ya a nunca",
+   "«Al toque» con cronómetro",
+   "«Nos estamos viendo»: un año en 15 segundos"
+  ],
+  "cta": "Ninguno en pantalla; en el pie, que las palabras del tiempo están en la app.",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "Sólo el Obelisco es Argentina; exageración evidente."
+  ],
+  "prueba": "Retención hasta el final (la segunda lectura del «ten») y repeticiones, contra 3,9 s",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-dos-segundos-cuatro-tangos",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7651010771345755422"
+  },
+  "nombre": "Dos segundos, cuatro tangos",
+  "en_una": "En una milonga no se invita con palabras: miraste dos segundos a alguien y ahora debés cuatro canciones; la palabra para huir es «gracias».",
+  "original": "Una lista de errores de turista en Argentina, hablada a cámara.",
+  "sobrevive": "El error que te cuesta algo. Nuevo: es uno solo, lo cometés con los ojos y lo pagás canción por canción.",
+  "que_se_pierde": "La milonga real.",
+  "sirve": "media",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Sostiene la mirada con sonrisa cómplice; cuenta 1… 2",
+   "texto": "You looked two seconds. You owe four songs."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Sonrisa sostenida; 1, 2 y una campanita",
+    "texto": "You looked two seconds. You owe four songs.",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 2.6,
+    "que": "Pareja de tango, plano general",
+    "texto": "At tango nights, nobody asks out loud.",
+    "broll": 8281174
+   },
+   {
+    "t": 5,
+    "que": "La sonrisa del principio, congelada: CONTRACT SIGNED",
+    "texto": "A look and a nod. You’re in.",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 7.2,
+    "que": "Pareja bailando con músicos; SONG 1/4",
+    "texto": "Song one. Leaving now is the scandal.",
+    "broll": 8281164
+   },
+   {
+    "t": 9.8,
+    "que": "Sólo piernas, blanco y negro; SONG 3/4",
+    "texto": "Song three. “Gracias” means you want out.",
+    "broll": 27377096
+   },
+   {
+    "t": 12.6,
+    "que": "SONG 4/4, último compás",
+    "texto": "Song four. You survived.",
+    "broll": 27377096
+   },
+   {
+    "t": 14.2,
+    "que": "Otra vez la sonrisa: loop con el primer segundo",
+    "texto": "Now don’t look at anyone.",
+    "ugc": "sonrisa-complice"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Do NOT make eye contact at a tango night",
+   "He nodded. You nodded. That was a contract.",
+   "One wrong word ends this dance",
+   "How to ask without opening your mouth"
+  ],
+  "episodios": [
+   "El gesto para pedir la cuenta de lejos",
+   "El bocinazo que dice gracias",
+   "Las manos en montoncito"
+  ],
+  "cta": "Ninguno. Pie: se llama «cabeceo» y la ronda, «tanda».",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "Costumbre de milongas tradicionales; la tanda de tango es de cuatro (a veces tres)."
+  ],
+  "prueba": "Retención hasta el segundo 9,8 (la palabra) contra 3,9 s",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-el-perro-no-te-entiende",
+  "de": {
+   "tipo": "formato",
+   "ref": "la-regla-se-rompe"
+  },
+  "nombre": "El perro no te entiende",
+  "en_una": "Sabés castellano y el perro no se mueve: «ven», «mira», «corre», nada; le decís «vení» y aparece con un amigo.",
+  "original": "Se da una regla muy seguro y los ejemplos la van rompiendo.",
+  "sobrevive": "La seguridad que se cae. Nuevo: el que te corrige es un perro que no hace absolutamente nada.",
+  "que_se_pierde": "Es otro perro en el segundo clip (por eso «with a friend»).",
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "partida",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Ceño fruncido; abajo, recuadro con el perro quieto",
+   "texto": "You speak Spanish. This dog disagrees."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Partida: arriba ella, confundida; abajo el perro quieto. Un solo ladrido",
+    "texto": "You speak Spanish. This dog disagrees.",
+    "ugc": "no-entiende",
+    "broll": 27875229
+   },
+   {
+    "t": 2.2,
+    "que": "El perro echado mira a cámara. Cartelito: dog actor",
+    "texto": "“Ven.” (Come)",
+    "broll": 27875229
+   },
+   {
+    "t": 3.8,
+    "que": "La misma toma, sin cortar",
+    "texto": "“Mira.” “Corre.” …Nothing.",
+    "broll": 27875229
+   },
+   {
+    "t": 6.2,
+    "que": "Zoom a los ojos; dos segundos de silencio",
+    "texto": "Now in Argentine: “Vení.”",
+    "broll": 27875229
+   },
+   {
+    "t": 8.8,
+    "que": "Dos perros en una plaza, uno con correa; corte con ladrido",
+    "texto": "He brought a friend.",
+    "broll": 30015364
+   },
+   {
+    "t": 10.8,
+    "que": "La cuenta se escribe sobre el clip",
+    "texto": "venir → VENÍ. mirar → MIRÁ. (bye, r)",
+    "broll": 30015364
+   },
+   {
+    "t": 13.8,
+    "que": "La misma cara; el hueco titila",
+    "texto": "“Jump” is saltar. So you say…? ____",
+    "ugc": "no-entiende"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "This dog ignores textbook Spanish",
+   "Say “ven” to this dog. Watch what happens.",
+   "The dog won’t come. Try it the Argentine way.",
+   "“Ven”: zero movement. “Vení”: two dogs."
+  ],
+  "episodios": [
+   "El nene que no se baja del tobogán (bajá, vení, dale)",
+   "El mozo que no vuelve",
+   "El gato: no hay castellano que sirva"
+  ],
+  "cta": "«Comment VOS for the 50 verbs»: la hoja del vos tiene justo los mandatos, es la continuación exacta.",
+  "verificar": [
+   "Cartelito «dog actors». Primer comentario: saltá (y que ir es andá)."
+  ],
+  "prueba": "Comentarios con «saltá» o VOS cada 1.000, contra los pedidos de guía de siempre",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok",
+  "parecida": "el-perro-sabe-siete"
+ },
+ {
+  "id": "v-feca-al-reves",
+  "de": {
+   "tipo": "formato",
+   "ref": "escalera-a-trabalenguas"
+  },
+  "nombre": "FECA: dalo vuelta",
+  "en_una": "Cuatro palabras de Buenos Aires con las sílabas dadas vuelta y el clip como pista; la última es el nombre del juego y queda sin contestar.",
+  "original": "Varias preguntas fáciles seguidas que terminan armando una rareza.",
+  "sobrevive": "La escalera: entendés el truco en la primera y querés ganar las otras. Nuevo: la última se llama como el truco.",
+  "que_se_pierde": null,
+  "sirve": "media",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Sonrisa cómplice, mano en la mejilla; FE | CA en dos fichas",
+   "texto": "Buenos Aires orders a FECA. Flip it."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Las fichas FE y CA titilan",
+    "texto": "Buenos Aires orders a FECA. Flip it.",
+    "ugc": "sonrisa-complice"
+   },
+   {
+    "t": 2.4,
+    "que": "Dos cafés; las fichas se cruzan al segundo 3,6",
+    "texto": "FE-CA → CA-FÉ",
+    "broll": 16234549
+   },
+   {
+    "t": 5,
+    "que": "Pizza con queso; 1,5 s para pensar y se cruzan",
+    "texto": "ZA-PI → ?",
+    "broll": 16423978
+   },
+   {
+    "t": 7.6,
+    "que": "Pareja y músicos; más rápido",
+    "texto": "GO-TAN → ?",
+    "broll": 8281164
+   },
+   {
+    "t": 10,
+    "que": "Calle porteña; más difícil",
+    "texto": "RIO-BA → BA-RRIO (neighborhood)",
+    "broll": 33068676
+   },
+   {
+    "t": 12.6,
+    "que": "VES | RE quedan quietas, sin darse vuelta. Loop",
+    "texto": "The game is called VES-RE. Flip it.",
+    "ugc": "sonrisa-complice"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "Can you read this? ZAPI. (it’s food)",
+   "Buenos Aires says words backwards. Try one.",
+   "FECA. ZAPI. GOTAN. You know all three.",
+   "You can’t order this coffee left to right"
+  ],
+  "episodios": [
+   "Con personas: jermu, gomía, dorima",
+   "De cancha",
+   "Con frases enteras"
+  ],
+  "cta": "«Comment GUIDE»: el pack de 50 palabras de la calle sigue el tema. En el primer comentario: revés = backwards.",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "En el pie: feca es de broma y de café viejo."
+  ],
+  "prueba": "Comentarios con «revés» y retención por ronda, contra los 5 rondas de Drake",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-pedi-el-vacio",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7577577894172478727"
+  },
+  "nombre": "Pedí el vacío",
+  "en_una": "La carta argentina traducida palabra por palabra («empty», «steak on horseback», «a dozen invoices»): lo que se lee da miedo y lo que aparece en el clip da hambre.",
+  "original": "Una frase argentina y al lado su traducción literal.",
+  "sobrevive": "La distancia entre lo que dice y lo que es. Nuevo: hay que decidir antes de que aparezca el plato.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "ugc-pancho",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Mano en la boca, ojos abiertos; placa de menú con una sola línea: EMPTY … 1 lb",
+   "texto": "Argentine menu. Would you order “the empty”?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Lee la carta",
+    "texto": "Argentine menu. Would you order “the empty”?",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 2.6,
+    "que": "Cuchillo que corta un pedazo grande de carne asada",
+    "texto": "The empty (vacío): flank steak. So much.",
+    "broll": 32082663
+   },
+   {
+    "t": 5.2,
+    "que": "Un segundo: ORDER / RUN",
+    "texto": "“Steak on horseback”?",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 6.4,
+    "que": "Bife cortado; dos huevos dibujados caen encima",
+    "texto": "Bife a caballo: two fried eggs ride it.",
+    "broll": 41136913
+   },
+   {
+    "t": 9,
+    "que": "Facturas dibujadas, azúcar cayendo",
+    "texto": "“A dozen invoices” (facturas). Yes, breakfast.",
+    "objeto": "facturas-figure"
+   },
+   {
+    "t": 11.6,
+    "que": "La lágrima dibujada; cae una sola gota de café",
+    "texto": "“One tear” (lágrima): hot milk, a drop of coffee.",
+    "objeto": "lagrima-figure"
+   },
+   {
+    "t": 14.8,
+    "que": "ORDER / RUN titila. Loop",
+    "texto": "Order one blind. Comment it.",
+    "ugc": "mano-boca"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "I’ll have the empty and a dozen invoices",
+   "Steak on horseback. Order or run?",
+   "Google Translate vs. an Argentine menu",
+   "You’re thirsty. The menu says “one tear.”"
+  ],
+  "episodios": [
+   "Los postres: borracho, vigilante, bomba",
+   "La panadería: bolas de fraile, sacramentos",
+   "El kiosco"
+  ],
+  "cta": "Ninguno: GUIDE no es de comida. Comentás lo que pedirías.",
+  "verificar": [
+   "Vacío = flank (con flap): «flank steak» alcanza. Matambre salió: no hay clip que lo muestre."
+  ],
+  "prueba": "Comentarios con un plato cada 1.000 vistas, contra «Comment GUIDE»",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-gracias-es-basta",
+  "de": {
+   "tipo": "formato",
+   "ref": "la-regla-se-rompe"
+  },
+  "nombre": "Gracias es basta",
+  "en_una": "En la ronda de mate «gracias» quiere decir no quiero más; con la abuela, «no, gracias» quiere decir otro plato: contador de platos y ninguna salida.",
+  "original": "Se da una regla muy seguro y el ejemplo siguiente la da vuelta.",
+  "sobrevive": "Dos palabras que todo el mundo sabe, usadas al revés.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Mano en la boca: acaba de decir algo; placa GRACIAS = STOP",
+   "texto": "In Argentina, “thank you” can mean STOP."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Se da cuenta tarde",
+    "texto": "In Argentina, “thank you” can mean STOP.",
+    "ugc": "mano-boca"
+   },
+   {
+    "t": 2.6,
+    "que": "Mano que ceba un mate",
+    "texto": "They hand you mate. You say “gracias.”",
+    "broll": 17913958
+   },
+   {
+    "t": 5,
+    "que": "El mate solo, quieto",
+    "texto": "You’re out. The round skips you.",
+    "broll": 34329184
+   },
+   {
+    "t": 7.4,
+    "que": "Queso rallado sobre ñoquis; PLATES 1 (recorte al plato y el rallador, sin las manos)",
+    "texto": "Grandma hands you this. “No, gracias.”",
+    "broll": 6658843
+   },
+   {
+    "t": 10,
+    "que": "El queso no para; PLATES 2 (recorte al plato y el rallador, sin las manos)",
+    "texto": "That means MORE.",
+    "broll": 6658843
+   },
+   {
+    "t": 12,
+    "que": "Otro plato, PLATES 3",
+    "texto": "“Estoy lleno.” (I’m full.) Also more.",
+    "broll": 6753769
+   },
+   {
+    "t": 14.2,
+    "que": "La misma cara; PLATES 4. Loop",
+    "texto": "To stop the mate: gracias. Grandma: unknown.",
+    "ugc": "mano-boca"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "medio",
+  "costo": 0,
+  "variantes": [
+   "You said thank you. Now you get nothing.",
+   "“No, thank you” got you a second plate",
+   "Two words you’re using backwards in Argentina",
+   "How to stop an Argentine grandma (still testing)"
+  ],
+  "episodios": [
+   "«Ahora» que no es ahora",
+   "«Bueno» que es chau",
+   "«Sí, sí» que es no"
+  ],
+  "cta": "Ninguno; se manda al que tiene una abuela así.",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "«Grandma» es el personaje, no quien ralla."
+  ],
+  "prueba": "Retención entre el mate (segundo 5) y la abuela (7,4): si se queda, la vuelta sirve",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok",
+  "parecida": "decime-cuando"
+ },
+ {
+  "id": "v-nunca-dicen-te-quiero",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7425661202375773471"
+  },
+  "nombre": "Nunca dicen te quiero",
+  "en_una": "Cinco frases argentinas que quieren decir «te quiero» sin decirlo (¿comiste?, avisá cuando llegues, llevate un abrigo); la última es a las cuatro de la mañana.",
+  "original": "Un POV de salir con un argentino: la escena dice lo que la frase no.",
+  "sobrevive": "La ternura por debajo. Nuevo: cada clip muestra lo que cuesta la frase.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Llora en la cama, de noche, la luz del celular en la cara",
+   "texto": "They didn’t say “I love you.” They said:"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Mira el celular",
+    "texto": "They didn’t say “I love you.” They said:",
+    "ugc": "llora-cama"
+   },
+   {
+    "t": 2.6,
+    "que": "Manos con harina (recorte sin la cara)",
+    "texto": "“¿Comiste?” Did you eat?",
+    "broll": 7219072
+   },
+   {
+    "t": 5,
+    "que": "Calle mojada, de noche",
+    "texto": "“Avisá cuando llegues.” Text when you’re home.",
+    "broll": 35153704
+   },
+   {
+    "t": 7.8,
+    "que": "Playa a pleno sol",
+    "texto": "“Llevate un abrigo.” Take a jacket.",
+    "broll": 19735225
+   },
+   {
+    "t": 10,
+    "que": "Una porción guardada",
+    "texto": "“Te guardé un pedazo.” I saved you a slice.",
+    "broll": 36377660
+   },
+   {
+    "t": 13.2,
+    "que": "Aeropuerto al amanecer",
+    "texto": "“Yo te llevo.” I’ll drive you. (4 AM.)",
+    "broll": 36840856
+   },
+   {
+    "t": 15.8,
+    "que": "Ahora sabés por qué llora. Loop",
+    "texto": "Send one. Don’t translate it.",
+    "ugc": "llora-cama"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "listo",
+  "costo": 0,
+  "variantes": [
+   "5 ways to say it without saying it",
+   "“Did you eat?” is not about food.",
+   "POV: you finally understand your Argentine family",
+   "Nobody said “I love you.” Listen again."
+  ],
+  "episodios": [
+   "Los amigos: «boludo, llegá bien»",
+   "El papá: «¿tenés nafta?»",
+   "Cómo piden perdón sin pedirlo"
+  ],
+  "cta": "Ninguno: la última placa ya te hace mandarlo. LEARN no continúa este video.",
+  "verificar": [
+   "Cartelito chico «stock clips» en pantalla.",
+   "Música cálida: que el llanto no lea como tragedia."
+  ],
+  "prueba": "Guardados y envíos cada 1.000 contra 0,6; variable: el clip de la playa (chiste en el medio) con y sin",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "v-ya-salgo-mapa",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7693558192495725855"
+  },
+  "nombre": "Ya salgo: dónde está",
+  "en_una": "Pantalla partida: arriba el mensaje del que llega tarde («ya salgo», «estoy a cinco»), abajo dónde está de verdad, actuado por un gato, un carpincho, un perro y una ruta.",
+  "original": "Un comediante pone lado a lado cómo piden las cosas dos grupos.",
+  "sobrevive": "La frase y lo que esconde, a la vez. Nuevo: ninguna persona queda expuesta, los animales hacen de él.",
+  "que_se_pierde": null,
+  "sirve": "alta",
+  "kit": [
+   "ugc-lista",
+   "partida",
+   "broll"
+  ],
+  "ensena": true,
+  "hook": {
+   "visual": "Ceño fruncido, mira el celular; arriba, el mensaje «ya salgo ✓✓»",
+   "texto": "He texted “on my way.” Is he?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Ceño fruncido",
+    "texto": "He texted “on my way.” Is he?",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 2.4,
+    "que": "Arriba el mensaje; abajo, gato sentado que no se mueve",
+    "texto": "“Ya salgo.” Leaving now. (Hasn’t stood up.)",
+    "broll": 35433817
+   },
+   {
+    "t": 5.2,
+    "que": "Carpincho masticando, sin apuro",
+    "texto": "“Estoy saliendo.” Walking out. (Still eating.)",
+    "broll": 37581509
+   },
+   {
+    "t": 8,
+    "que": "Perro echado",
+    "texto": "“Estoy en camino.” (Looking for his keys.)",
+    "broll": 27875229
+   },
+   {
+    "t": 10.6,
+    "que": "Autopista de noche, vista aérea",
+    "texto": "“Estoy a cinco.” Five… what?",
+    "broll": 26256341
+   },
+   {
+    "t": 13,
+    "que": "Otra vez la misma mirada; tres puntitos: typing…",
+    "texto": "“Llegué.” (He’s parking. Another city.)",
+    "ugc": "no-entiende"
+   },
+   {
+    "t": 15.4,
+    "que": "Loop",
+    "texto": "Send him this. He’ll be late to it.",
+    "ugc": "no-entiende"
+   }
+  ],
+  "nuevo": [],
+  "esfuerzo": "mucho",
+  "costo": 0,
+  "variantes": [
+   "“Five minutes away” in Argentina. Follow the cat.",
+   "Where he says he is vs. where he is",
+   "Ranking lies by how far away he is",
+   "His texts are on time. He isn’t."
+  ],
+  "episodios": [
+   "El del grupo que dice «yo llevo»",
+   "El electricista: «paso a la tarde»",
+   "El mecánico: «mañana está»"
+  ],
+  "cta": "Ninguno; etiquetás al que llega tarde.",
+  "verificar": [
+   "Cartelito «actors» sobre los animales; es broma, los puntuales existen."
+  ],
+  "prueba": "Etiquetas en comentarios y envíos, contra v-un-ratito (la misma broma con y sin personaje)",
+  "es": "reel",
+  "voz": "sin",
+  "revisado": "ok"
+ },
+ {
+  "id": "no-precios-de-buenos-aires",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7687675501455887646"
+  },
+  "nombre": "No hacer: cuánto compra un dólar",
+  "en_una": "Precios de Buenos Aires clip por clip.",
+  "original": "Un norteamericano muestra cómo vive la clase media en Argentina, con datos de precios.",
+  "sobrevive": "Nada que no venza.",
+  "que_se_pierde": "El precio es verdad una semana; después la lista miente. Además termina en economía y política, y los clips genéricos harían pasar una cocina cualquiera por una de Buenos Aires.",
+  "sirve": "no",
+  "kit": [],
+  "nuevo": [],
+  "episodios": [],
+  "cta": "ninguno",
+  "variantes": [],
+  "es": "reel",
+  "voz": "sin",
+  "verificar": [],
+  "revisado": "ok"
+ },
+ {
+  "id": "no-razones-para-visitar",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7216475251021024517"
+  },
+  "nombre": "No hacer: 5 razones para visitar",
+  "en_una": "Cinco postales de Argentina con selfie y GUIDE.",
+  "original": "Un chico enumera cinco razones para ir a Buenos Aires desde una terraza.",
+  "sobrevive": "Sólo lo lindo.",
+  "que_se_pierde": "La prueba de que estuvo ahí: sin eso, los clips son decorado, servirían para cualquier ciudad y nadie manda una postal. Es exactamente lo que falló en las «3 cosas».",
+  "sirve": "no",
+  "kit": [],
+  "nuevo": [],
+  "episodios": [],
+  "cta": "ninguno",
+  "variantes": [],
+  "es": "reel",
+  "voz": "sin",
+  "verificar": [],
+  "revisado": "ok"
+ },
+ {
+  "id": "no-choques-culturales-vividos",
+  "de": {
+   "tipo": "posteo",
+   "ref": "tiktok-7226681990513184027"
+  },
+  "nombre": "No hacer: mis choques culturales",
+  "en_una": "Una selfie inventada cuenta sus choques culturales viviendo en Argentina.",
+  "original": "Un inglés real cuenta los choques culturales que tuvo en Argentina (67 veces lo normal de su cuenta).",
+  "sobrevive": "La lista, pero contada por la marca.",
+  "que_se_pierde": "Que sea su vida: vale porque es él y le pasó. Con una cara inventada es un testimonio falso, y con un extranjero de archivo, peor.",
+  "sirve": "no",
+  "kit": [],
+  "nuevo": [],
+  "episodios": [],
+  "cta": "ninguno",
+  "variantes": [],
+  "es": "reel",
+  "voz": "sin",
+  "verificar": [],
+  "revisado": "ok"
+ }
+]

@@ -84,6 +84,7 @@ import { usePremium } from '@/lib/premium';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { clay, colors, font, pastel, press, radius } from '@/lib/theme';
 import { FitText } from '@/components/fit-text';
+import { useStudyTime } from '@/lib/study-time';
 
 // ---------------------------------------------------------------------------
 // The conversation (§2.3–2.4), as a call: Pancho big on the rosa, and only
@@ -168,6 +169,8 @@ const LOOP_EARLY_S = 0.25;
 const CALL_BG = pastel.sage;
 
 export default function HablarChat() {
+  // Time here counts toward her minutes on the profile.
+  useStudyTime('pancho');
   useStatusBarColor(CALL_BG);
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();

@@ -1,0 +1,202 @@
+[
+ {
+  "key": "youtube-lSrtNGEj9IA",
+  "texto": "OPEN",
+  "visual": "calle de São Paulo con bandera de Brasil",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-1cXxbmiGEW0",
+  "texto": "I don't get it",
+  "visual": "dos italianos con cara de no entender",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-MPhb_AKkIhw",
+  "texto": "Basic / British — Very disappointed.",
+  "visual": "pantalla dividida: mujer rubia y famosa británica",
+  "tipo": "comparacion",
+  "patron": "Same feeling at [basic] level vs [advanced] level",
+  "slug": "basic-vs-advanced-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-JJQSoiqxNnM",
+  "texto": "Rude — Excuse me, why are you telling everyone about my business?",
+  "visual": "mujer con cartel rojo \"Rude\"",
+  "tipo": "contra",
+  "patron": "[Rude] version vs [polite] version of the same sentence",
+  "slug": "rude-vs-polite-same-sentence",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7606025414120672534",
+  "texto": null,
+  "visual": "profesora pelirroja hablando con las manos",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-Xu-PRaFtO_Q",
+  "texto": "You might know English, but do you know THIS? Try Fluently.",
+  "visual": "mujer con celular y mensaje FYI",
+  "tipo": "curiosidad",
+  "patron": "You might know [language], but do you know THIS?",
+  "slug": "you-know-x-but-do-you-know-this",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7649208715924589838",
+  "texto": "Frases en Argentina que no se puede traducir al inglés...",
+  "visual": "chico en aula, texto abajo",
+  "tipo": "curiosidad",
+  "patron": "[Country] phrases you can't translate into [language]",
+  "slug": "untranslatable-phrases",
+  "tema": "argentina",
+  "posta": "Argentine phrases you can't translate into English"
+ },
+ {
+  "key": "tiktok-7679565633142443284",
+  "texto": "JAPÓN",
+  "visual": "anime gritando con bandera de Japón",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-N6x95gjV5VM",
+  "texto": "Stop peeking in my book.",
+  "visual": "mujer con libro y cartel",
+  "tipo": "escena",
+  "patron": "Everyday sentence acted out with one key word highlighted",
+  "slug": "frases-en-una-escena",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7699659665650502942",
+  "texto": "How do you say money 💰 in Spanish 😭💔",
+  "visual": "mujer llorando con luz roja",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-SK3fONRoPYQ",
+  "texto": "ONE MEANING TWO COUNTRIES 🇨🇴 vs 🇦🇷 - Fresa / (foto de frutillas)",
+  "visual": "dos hombres en una mesa, foto de frutillas",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": "Strawberry: Argentines say frutilla, not fresa"
+ },
+ {
+  "key": "tiktok-7609718994831936786",
+  "texto": "¿Sabes a cual clase social perteneces?",
+  "visual": "mujer bailando con pregunta arriba",
+  "tipo": "curiosidad",
+  "patron": "Do you know which [class/type] you belong to?",
+  "slug": "which-type-are-you",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-VgWyU9SB_cQ",
+  "texto": "ONE MEANING TWO COUNTRIES 🇪🇸 vs 🇦🇷 - Aguacate (foto de palta)",
+  "visual": "dos hombres, foto de palta",
+  "tipo": "comparacion",
+  "patron": "[Word] in [country A] vs [country B]: same thing, two names",
+  "slug": "misma-cosa-dos-paises",
+  "tema": "espanol",
+  "posta": "Avocado: Spain says aguacate, Argentines say palta"
+ },
+ {
+  "key": "tiktok-7693309313430899975",
+  "texto": "Gringo tries Empanadas 🥟",
+  "visual": "hombre mirando vitrina de empanadas",
+  "tipo": "escena",
+  "patron": "Gringo tries [Argentine food] for the first time",
+  "slug": "foreigner-tries-x",
+  "tema": "argentina",
+  "posta": "Gringo tries real Argentine empanadas"
+ },
+ {
+  "key": "tiktok-7706205447832849694",
+  "texto": "How do you say octopus 🐙 in Spanish? 🇪🇸",
+  "visual": "mujer llorando",
+  "tipo": "pregunta",
+  "patron": "Crying learner + \"How do you say [simple word] in Spanish?\"",
+  "slug": "como-se-dice",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-tTYh43TF2A0",
+  "texto": "CAR TIRE BRANDS AND THEIR COUNTRIES",
+  "visual": "tabla con marcas de neumáticos y mano escribiendo",
+  "tipo": "prueba",
+  "patron": "Chart filled in by hand: [brand/item] and its country",
+  "slug": "tabla-que-se-completa",
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-yJXEvWWVLnw",
+  "texto": "SAME SPELLING DIFFERENT MEANING — Produce / Produce",
+  "visual": "chico con dos fotos y dos pronunciaciones",
+  "tipo": "curiosidad",
+  "patron": "Same spelling, different meaning: [word] vs [word]",
+  "slug": "same-word-different-meaning",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-A_maTVbASVg",
+  "texto": "WERE YOU ADMIRING THE ENGINEERING?",
+  "visual": "humorista en escenario con camiseta naranja",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "youtube-z7cz44QjhRU",
+  "texto": "Irlanda",
+  "visual": "hombre con bandera de Irlanda señalando",
+  "tipo": "comparacion",
+  "patron": "[Country flag] + one person acting how that country reacts to [same situation]",
+  "slug": "cultura-comparada",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-ZqD8hSYAbzI",
+  "texto": "Velvet, Tweed, Satin, Suede",
+  "visual": "mujer con telas y etiquetas a elegir",
+  "tipo": "desafio",
+  "patron": "Can you name these [things]? Labels appear over pictures",
+  "slug": "can-you-name-these",
+  "tema": "idioma",
+  "posta": null
+ }
+]

@@ -1,0 +1,672 @@
+[
+ {
+  "id": "beach-clap",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "cultura",
+  "titulo": "La playa que aplaude",
+  "en_una": "Una playa argentina vista desde arriba: alguien empieza a aplaudir, se contagia sombrilla por sombrilla y recién ahí entendés que es porque se perdió un nene y la mamá lo encuentra siguiendo el ruido.",
+  "hook": {
+   "visual": "Dibujo de una playa desde arriba, llena de sombrillas y puntitos; una onda de puntitos que se paran y aplauden crece desde el centro",
+   "texto": "A whole beach starts clapping. Guess why.",
+   "dicho": "Clap, clap, clap (un solo par de manos)"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Plano cenital: mar, arena, 200 puntitos quietos. Uno, en el medio, se para y aplaude. Se oye un solo par de manos.",
+    "texto": "A whole beach starts clapping. Guess why."
+   },
+   {
+    "t": 2,
+    "que": "Los de al lado se paran y aplauden. La onda crece en anillos y el sonido también.",
+    "texto": "Sunset? A proposal? Messi?"
+   },
+   {
+    "t": 5,
+    "que": "La cámara baja al centro: un carpinchito con baldecito, subido a los hombros de un señor en ojotas.",
+    "texto": "A kid got lost."
+   },
+   {
+    "t": 7,
+    "que": "De nuevo desde arriba. Lejos, un punto rojo corre para el lado equivocado.",
+    "texto": "That's his mom. Wrong way."
+   },
+   {
+    "t": 9,
+    "que": "El aplauso le llega. El punto rojo frena. Gira. Silencio de medio segundo en la música, quedan sólo las palmas.",
+    "texto": "In Argentina, you stop and listen."
+   },
+   {
+    "t": 12,
+    "que": "El punto rojo cruza la playa; la gente le abre camino sin dejar de aplaudir. Los dos puntos se juntan.",
+    "texto": null
+   },
+   {
+    "t": 14,
+    "que": "El aplauso cambia: ya no llama, festeja. Dos segundos y todos se acuestan de nuevo como si nada. Queda igual que el primer cuadro y hace loop.",
+    "texto": "Then everyone goes back to their nap."
+   }
+  ],
+  "variantes": [
+   "Lost your kid on this beach? Follow the clapping.",
+   "200 strangers stood up for one lost kid",
+   "POV: you're lost, you're four, and the whole beach claps",
+   "Why Argentinians clap at the beach (it's not the sunset)"
+  ],
+  "por_que": "Frena porque es una pregunta que se ve sin sonido y la respuesta es mejor que lo que adivinás. Se queda hasta el reencuentro y emociona sin pedirlo.",
+  "a_quien": "El argentino se lo manda al amigo de afuera: \"esto es verdad, pasa siempre\". El extranjero, a su argentino o a una amiga con hijos: \"is this real??\"",
+  "pruebas": [
+   "tiktok-7712467888384363790",
+   "tiktok-7702883693903367444",
+   "pregunta: is argentina a friendly country",
+   "pregunta: argentina culture facts"
+  ],
+  "que_cambia": "Del 'yanquis vs argentinos' de zacmorri dejamos la idea (extraños que se tratan como conocidos) y de Argentina core la escena que no se explica sola. Nuevo: nadie habla a cámara, se cuenta desde arriba con puntos y sonido, como un mapa.",
+  "se_hace": "hoy",
+  "con": "Animación en Remotion (puntos y anillos), dos dibujos de Pancho chiquito, aplausos grabados con el celular en capas",
+  "duracion": 16,
+  "cta": "ninguno",
+  "verificar": [
+   "En el pie del posteo no decir 'only in Argentina' (también se hace en Uruguay)"
+  ],
+  "revisado": "ojo: es la misma costumbre que la-playa-que-aplaude; hacer una sola.",
+  "riesgo": "Que el dibujo cenital no se lea como playa en el primer cuadro: tiene que haber mar con olas y sombrillas grandes.",
+  "prueba": {
+   "variable": "La pregunta en pantalla (Guess why) contra contar el final de entrada (Lost your kid on this beach? Follow the clapping)",
+   "numero": "Segundos vistos contra 3,9 y envíos por mil contra 0,6"
+  },
+  "parecida": "la-playa-que-aplaude"
+ },
+ {
+  "id": "argentine-911",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "cultura",
+  "titulo": "Argentine 911",
+  "en_una": "Llamadas al 911 de Buenos Aires por los delitos más graves del país: un invitado que llegó puntual, uno que se fue sin saludar con un beso a los catorce, uno que se comió la última empanada.",
+  "hook": {
+   "visual": "Pantalla de llamada de emergencia: onda de audio roja, hora 9:00 PM, Pancho con vincha de operador y cara de susto",
+   "texto": "911 CALL: \"He arrived… on time.\"",
+   "dicho": "911, what's your emergency? — He's HERE. It's nine and he's HERE."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Onda de audio, reloj 9:00 PM, Pancho operador. Ella susurra, se oye la ducha.",
+    "texto": "— 911, what's your emergency? — I invited people at nine. It's nine. Someone's at the DOOR."
+   },
+   {
+    "t": 4,
+    "que": "Pancho se endereza despacio.",
+    "texto": "— Ma'am… where are you? — In the SHOWER."
+   },
+   {
+    "t": 6.5,
+    "que": "Pancho se saca los anteojos.",
+    "texto": "— Is he… foreign? — He's English."
+   },
+   {
+    "t": 9,
+    "que": "Suena un mensaje.",
+    "texto": "— He texted \"I'm outside.\" And he's actually OUTSIDE. — My God. When WE say that, we're still in bed."
+   },
+   {
+    "t": 14,
+    "que": "Ella, al borde del llanto.",
+    "texto": "— He's asking if he can help. — Do NOT let him help. Has anyone bought the food? — …No."
+   },
+   {
+    "t": 19,
+    "que": "Pancho tapa el micrófono y grita para atrás.",
+    "texto": "— I need a cousin there with a guitar, NOW. Keep him busy till ten thirty."
+   },
+   {
+    "t": 23,
+    "que": "Prende otra línea roja al lado. Corte seco.",
+    "texto": "— Boss, we got another one. German. He's EARLY."
+   }
+  ],
+  "variantes": [
+   "911 CALL: \"He said bye once. And LEFT.\"",
+   "911 CALL: \"She ate the last empanada. Without asking.\"",
+   "911 CALL: \"It's 6 pm and he's eating DINNER.\"",
+   "911 CALL: \"He split the bill. To the cent.\""
+  ],
+  "episodios": [
+   "He said bye once and left: catorce personas sin besar, los sospechosos siguen en el living esperando",
+   "La última empanada: comió la de la vergüenza sin que nadie la cortara en ocho",
+   "Cena a las seis: 'Sir, is it a hospital? Is he in a hospital?'",
+   "Feliz cumple un día antes: 'she said it on TUESDAY' y toda la familia toca madera",
+   "Dividió la cuenta al centavo con la calculadora del celular",
+   "Dijo 'I'm good, I already ate' en la casa de la abuela: mandan refuerzos",
+   "Se tomó el café en dos minutos y pidió la cuenta: persecución a pie por Corrientes"
+  ],
+  "por_que": "El título ya es el chiste y contradice lo que todos creen (llegar puntual está bien). Cada respuesta sube la apuesta y se ríe de los dos: del inglés puntual y de la argentina que invita a las nueve y a las nueve se está bañando.",
+  "a_quien": "Al amigo que siempre llega a horario (o al que dice 'estoy llegando' desde la cama): \"this is about you\"",
+  "pruebas": [
+   "pregunta: is it rude to be on time in argentina",
+   "tiktok-7226681990513184027",
+   "youtube-xQn-7MwoZMM",
+   "youtube-obAEktYv3hU"
+  ],
+  "que_cambia": "De sigame_josh dejamos los choques de horarios y de 'cómo perder amigos argentinos' la falta contada como delito. Nuevo: no hay nadie explicando costumbres; es un género que todos conocen (audio de 911) y la regla se entiende por el pánico.",
+  "se_hace": "hoy",
+  "con": "Pancho con vincha (boca animada, inglés con acento de EE.UU.), una voz de mujer que ya tenemos, onda de audio y ducha",
+  "duracion": 25,
+  "cta": "Adentro: el operador es Pancho, el mismo de las llamadas de Posta; la pantalla de llamada es la nuestra. Sin placa final.",
+  "verificar": [
+   "Voz de mujer: usar una que ya tengamos o dar el OK para grabarla"
+  ],
+  "revisado": "ok",
+  "riesgo": "Que parezca un audio real: Pancho tiene que estar desde el primer cuadro. No usar heridos, robos ni policía de verdad.",
+  "prueba": {
+   "variable": "El delito del título (llegó puntual / se fue sin saludar / última empanada), todo lo demás igual",
+   "numero": "Envíos por mil contra 0,6 y % que llega al segundo 10"
+  },
+  "parecida": "perdon-por-ser-puntual"
+ },
+ {
+  "id": "polite-deadlock",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "contraste",
+  "titulo": "Nadie trae la cuenta",
+  "en_una": "Un inglés demasiado educado para pedir la cuenta y un mozo argentino demasiado educado para traerla: los dos sonríen, el reloj corre y se hace de día.",
+  "hook": {
+   "visual": "Pancho con paraguas y saco, sentado derechito ante un plato vacío; Pancho mozo al fondo; reloj de pared grande en 10:04 PM",
+   "texto": "British man has been waiting for the check since 10",
+   "dicho": "Everything good? — Lovely, thank you."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "10:04 PM. Plato vacío. Pancho inglés con el saco puesto, sonrisa tensa. El mozo pasa.",
+    "texto": "— ¿Todo bien? (everything okay?) — Lovely, thank you."
+   },
+   {
+    "t": 3,
+    "que": "11:20 PM. Dos carteles de pensamiento a la vez.",
+    "texto": "Him: \"Asking would be rude.\" / Waiter: \"Bringing it would be like kicking him out.\""
+   },
+   {
+    "t": 7,
+    "que": "1:05 AM. Sillas arriba de las mesas. El mozo pasa la escoba alrededor de sus pies y le sonríe.",
+    "texto": "— ¿Todo bien? — Perfect."
+   },
+   {
+    "t": 10,
+    "que": "3:30 AM. El mozo ya está sentado con él, mostrándole fotos de la nena.",
+    "texto": "— She's seven now. — She's lovely."
+   },
+   {
+    "t": 14,
+    "que": "7:04 AM. Sol por la ventana. Medialunas en la mesa. El inglés con barba.",
+    "texto": "— ¿Todo bien? — …Lovely."
+   },
+   {
+    "t": 17,
+    "que": "Una señora de la mesa de al lado, sin mirar, escribe en el aire con la mano.",
+    "texto": "(just do this)"
+   },
+   {
+    "t": 18.5,
+    "que": "La cuenta cae en la mesa en un cuadro. Se miran.",
+    "texto": "— I didn't want to be rude. — …Yo tampoco. (me neither)"
+   }
+  ],
+  "variantes": [
+   "Too polite to ask. Too polite to offer. Nine hours.",
+   "How long can two polite people sit here? (9 hours)",
+   "In Argentina, the check never comes unless you ask",
+   "POV: it's 3 am. You still don't have the check."
+  ],
+  "por_que": "Se entiende con una mirada al reloj, escala sola y los dos tienen razón: el choque no es grosero contra educado, es educado contra educado. La salida es un gesto que te sirve de verdad.",
+  "a_quien": "Al amigo que no se anima a molestar al mozo: \"you, literally\"; al argentino que se queda tres horas con un café.",
+  "pruebas": [
+   "youtube-obAEktYv3hU",
+   "youtube-DGJBJ_XvgvE",
+   "tiktok-7704059356794375438",
+   "tiktok-7226681990513184027"
+  ],
+  "que_cambia": "De 'allá terminás y te vas, acá recién empieza' dejamos el reloj y la mesa; de Aurora, el extranjero que sonríe y dice que sí a todo. Nuevo: no gana ningún país, es un empate que dura nueve horas.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos (mozo e inglés) con boca animada, un solo fondo de bodegón, reloj y luz que cambian",
+  "duracion": 20,
+  "cta": "ninguno",
+  "verificar": [],
+  "revisado": "ok",
+  "riesgo": "Ritmo: si cada salto de hora dura más de 3 s se enfría. Cortar a 16 s si hace falta.",
+  "prueba": {
+   "variable": "British man contra American man en el título",
+   "numero": "Segundos vistos contra 3,9 y % que llega al gesto (segundo 17)"
+  }
+ },
+ {
+  "id": "london-or-buenos-aires",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "contraste",
+  "titulo": "¿Londres o Buenos Aires?",
+  "en_una": "Adiviná la ciudad con una foto, y perdés siempre: la fila perfecta es porteña, el té con sanguchitos sin corteza es porteño, y el local lleno de gauchos y cuero de vaca está en Londres.",
+  "hook": {
+   "visual": "Foto real de una cola perfecta de 30 personas en una parada de colectivo, partida por dos botones: LONDON y BUENOS AIRES",
+   "texto": "London or Buenos Aires? Bet you don't get 6/6",
+   "dicho": "London or Buenos Aires?"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cola larguísima y prolija contra la pared. Botones. 2 s.",
+    "texto": "London or Buenos Aires?"
+   },
+   {
+    "t": 2.5,
+    "que": "Se prende BUENOS AIRES. Inserto (licencia libre): parada londinense sin fila.",
+    "texto": "Buenos Aires. We line up for the bus."
+   },
+   {
+    "t": 5,
+    "que": "Té, sanguchitos triangulares sin corteza, cinco de la tarde.",
+    "texto": "Buenos Aires. Tea around five. We call it merienda."
+   },
+   {
+    "t": 8,
+    "que": "Edificio antiguo enorme con el nombre Harrods.",
+    "texto": "Buenos Aires. Harrods' only full store abroad (closed in 1998)."
+   },
+   {
+    "t": 11,
+    "que": "Torre de reloj de ladrillo rojo con aire de Big Ben.",
+    "texto": "Buenos Aires. A gift from its British residents."
+   },
+   {
+    "t": 13.5,
+    "que": "Camiseta roja y negra del club donde Messi jugó de chico, en Rosario.",
+    "texto": "Argentina. Newell's Old Boys, named after an English teacher."
+   },
+   {
+    "t": 17,
+    "que": "Restaurante con cuero de vaca en las sillas, un gaucho en la pared y tango de fondo. Pausa larga.",
+    "texto": "…London. Obviously."
+   },
+   {
+    "t": 19,
+    "que": "Pancho con saco de tweed, tomando té, levanta la taza.",
+    "texto": "We're cousins. With better weather."
+   }
+  ],
+  "variantes": [
+   "Is this the most British city outside Britain?",
+   "One of these is London. Good luck.",
+   "British people, rate how Argentina queues",
+   "English village or Argentine soccer club?"
+  ],
+  "episodios": [
+   "English village or Argentine soccer club? (Banfield, Temperley, All Boys, Claypole…)",
+   "Tube o Subte: de qué lado van los trenes",
+   "¿A qué hora y dónde? Cinco de la tarde: quién está tomando el té de verdad",
+   "Clubes: Racing, River Plate, Arsenal, Newell's — cuál es inglés",
+   "Barrios: Hurlingham, Ranelagh, Wilde, City Bell: cuál queda en Inglaterra",
+   "Italia o Buenos Aires: apellidos, helado, gritos",
+   "París o Buenos Aires: la foto del balcón"
+  ],
+  "por_que": "Es un juego que se juega sin sonido y que perdés por tu prejuicio, no por no saber. El último da vuelta todo y se ríe de los dos.",
+  "a_quien": "El argentino a su amigo inglés: \"hacemos mejor la cola que ustedes\". El inglés a todos los ingleses: \"we've been replaced\"",
+  "pruebas": [
+   "tiktok-7710349051161627926",
+   "tiktok-7631311732442533141",
+   "pregunta: why do argentinians have italian names",
+   "pregunta: why does argentina look like europe",
+   "youtube-obAEktYv3hU"
+  ],
+  "que_cambia": "De los quiz de calle dejamos el 'mirá y contestá ya'. Nuevo: no son dos países enfrentados, es la misma foto que podría ser de los dos, y la respuesta siempre es la que no querías.",
+  "se_hace": "hoy",
+  "con": "Fotos reales con licencia libre (o del fundador), botones, Pancho al final; voz opcional",
+  "duracion": 21,
+  "cta": "ninguno",
+  "verificar": [
+   "Licencia de cada foto, y que la del restaurante no muestre ninguna marca",
+   "Que la foto de la fila sea de Buenos Aires de verdad",
+   "Episodios de clubes y pueblos: confirmar cada nombre antes de publicar"
+  ],
+  "revisado": "ojo: con público inglés los comentarios se pueden ir a Malvinas (la torre se rebautizó después de la guerra); moderar.",
+  "riesgo": "Nada de Malvinas ni guerra, tampoco en respuestas a comentarios. Si la foto tiene un cartel que delata, se arruina.",
+  "prueba": {
+   "variable": "Primera foto: la fila contra el té de las cinco",
+   "numero": "% que pasa el segundo 5 y comentarios por mil contra nuestros versus"
+  }
+ },
+ {
+  "id": "fight-or-pizza",
+  "area": "argentina",
+  "tipo": "formato",
+  "lente": "contraste",
+  "titulo": "¿Se pelean o piden pizza?",
+  "en_una": "Dos Panchos argentinos se gritan sin subtítulos y tenés que decidir si se están peleando o pidiendo pizza; todos los gritos son amor, y la única pelea de verdad es la que suena tranquila.",
+  "hook": {
+   "visual": "Dos Panchos nariz con nariz, bocas abiertas, manos en montoncito; abajo dos botones: FIGHTING / ORDERING PIZZA",
+   "texto": "Are they FIGHTING or ORDERING PIZZA?",
+   "dicho": "¡No, no, no, escuchame una cosa!"
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Grito sin subtítulos, botones titilando.",
+    "texto": "— ¡No, no, no, escuchame una cosa! ¡Cebolla NO! ¿Vos me estás cargando?"
+   },
+   {
+    "t": 3.5,
+    "que": "Se prende ORDERING PIZZA y aparece el subtítulo.",
+    "texto": "\"Listen to me. NO onions. Are you kidding me?\""
+   },
+   {
+    "t": 5.5,
+    "que": "Peor todavía, forcejeo con algo en el medio.",
+    "texto": "— ¡Guardá eso! ¡Guardá eso o no te hablo más!"
+   },
+   {
+    "t": 8.5,
+    "que": "Se ve qué es: una billetera.",
+    "texto": "\"Put that away!\" — Fighting to PAY."
+   },
+   {
+    "t": 10.5,
+    "que": "Uno se agarra la cabeza, el otro lo empuja.",
+    "texto": "— ¡Andaaá! ¡No te puedo creer! ¡Dejame de joder!"
+   },
+   {
+    "t": 13,
+    "que": "Se abrazan llorando.",
+    "texto": "\"No way! I can't believe it! You're kidding!\" — He's getting married."
+   },
+   {
+    "t": 15,
+    "que": "Silencio. Los dos quietos, voz bajita, amables.",
+    "texto": "— Bueno. Dale. Hacé como quieras."
+   },
+   {
+    "t": 18,
+    "que": "FIGHTING en rojo, sirena. Un tercer Pancho chiquito se va caminando para atrás.",
+    "texto": "\"Okay. Sure. Do whatever you want.\" — RUN."
+   }
+  ],
+  "variantes": [
+   "My Argentine neighbors are either fighting or ordering pizza",
+   "Fight, flirt or football?",
+   "3 of these are love. 1 is a fight. Pick.",
+   "The scariest sentence in Argentina is whispered"
+  ],
+  "episodios": [
+   "Fight, flirt or football? (tres gritos, tres respuestas)",
+   "¿Se pelean o se despiden? (llevan cuarenta minutos en la puerta)",
+   "¿Se odian o son mejores amigos? (cómo se saludan después de un año)",
+   "¿Está muriendo alguien o hizo un gol Argentina? (desde el balcón)",
+   "London edition: dos ingleses diciendo 'it's fine' — ¿pelea o no? (siempre pelea)",
+   "La mamá llama por teléfono: ¿está enojada o te invita a comer?"
+  ],
+  "por_que": "Cualquiera puede jugar por el tono, sin saber una palabra, y el final da vuelta la regla que acababas de aprender. El 'hacé como quieras' lo reconoce cualquier pareja del mundo.",
+  "a_quien": "El que sale con alguien argentino (o italiano): \"this is your family\". El argentino, a su pareja: \"ves que no estábamos peleando\"",
+  "pruebas": [
+   "youtube-tFe79UAPrTo",
+   "youtube-hYePX4MA37k",
+   "tiktok-7682562563871198495",
+   "pregunta: dating an argentinian man"
+  ],
+  "que_cambia": "De 'A2 contra C2' de Martín dejamos dos iguales lado a lado y el enojo actuado; nuevo: el que mira es jurado, no alumno, y no hay ninguna lista de frases.",
+  "se_hace": "hoy",
+  "con": "Dos Panchos con boca animada y manos, sprites del boxeo para el empujón, voces que ya tenemos grabando líneas nuevas (pedir OK)",
+  "duracion": 21,
+  "cta": "ninguno",
+  "verificar": [
+   "Dar el OK para grabar voces nuevas y oír que '¡Andaaá!' suene contento"
+  ],
+  "revisado": "ok",
+  "riesgo": "Si las voces suenan a actor enojado de verdad, la trampa no es justa: tienen que sonar a volumen, no a odio.",
+  "prueba": {
+   "variable": "Botones en pantalla (adiviná) contra el mismo audio con título que ya lo cuenta",
+   "numero": "Segundos vistos contra 3,9 y comentarios por mil"
+  }
+ },
+ {
+  "id": "santa-worst-route",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "cultura",
+  "titulo": "La peor ruta de Papá Noel",
+  "en_una": "Papá Noel entra callado en cualquier casa del mundo menos en Argentina: es verano, son las doce en punto, están todos despiertos en el patio y el cielo por donde vuela se llena de fuegos artificiales.",
+  "hook": {
+   "visual": "Pancho de Papá Noel con tapado y gorro, empapado, pegado a un ventilador de pie; termómetro al lado",
+   "texto": "Santa has ONE country he's scared of",
+   "dicho": "Every other house is asleep. Not this one."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Pancho Noel chorreando delante del ventilador.",
+    "texto": "Santa has ONE country he's scared of"
+   },
+   {
+    "t": 2.5,
+    "que": "Inglaterra: nieve, casa oscura, galletitas, entra y sale en 2 s.",
+    "texto": "England: asleep by 10. Easy."
+   },
+   {
+    "t": 5,
+    "que": "Argentina: 11:58 PM, patio lleno, veinte personas comiendo, cuatro generaciones, nene de tres años corriendo.",
+    "texto": "Argentina: it's midnight. It's summer. The BABY is awake."
+   },
+   {
+    "t": 8.5,
+    "que": "Las doce. Todos gritan y brindan. Brillan los fuegos de toda la ciudad (nadie de la casa prende nada, ni chicos cerca). A lo lejos, luces de colores; el trineo hace zigzag entre ellas.",
+    "texto": "And the whole city is lighting up the exact sky he's flying in."
+   },
+   {
+    "t": 12.5,
+    "que": "Una tía arrastra a los nenes a la vereda.",
+    "texto": "— ¡Miren, miren! ¿Lo vieron? (Look! Did you see him?)"
+   },
+   {
+    "t": 15,
+    "que": "Pancho Noel cae por la ventana del baño, deja todo bajo el arbolito con algodón de nieve, jadeando.",
+    "texto": "He has 40 seconds."
+   },
+   {
+    "t": 18,
+    "que": "La abuela lo agarra en el pasillo. No se asusta. Le alcanza un plato.",
+    "texto": "— ¿Ya comiste? (Have you eaten?)"
+   },
+   {
+    "t": 20,
+    "que": "3 AM: Pancho Noel sin saco, en la cabecera, cantando. Los renos en la pileta.",
+    "texto": "The US got its presents on the 27th."
+   }
+  ],
+  "variantes": [
+   "Summer. Fur coat. Fireworks. Merry Christmas.",
+   "Every other kid is asleep. Not these ones.",
+   "Santa's worst shift, minute by minute",
+   "Argentina waits for Santa AWAKE. With fireworks."
+  ],
+  "por_que": "Todos conocen la regla (los nenes duermen) y acá se rompe en un cuadro. Después escala como una película de acción y termina tierno, con la abuela.",
+  "a_quien": "El argentino a su amigo de afuera antes del 24: \"así es mi casa\". El de afuera a la familia argentina que lo invitó: \"explain the fireworks\"",
+  "pruebas": [
+   "tiktok-7713209573527538958",
+   "tiktok-7226681990513184027",
+   "youtube-6pitW2nADRA",
+   "pregunta: argentina culture and traditions"
+  ],
+  "que_cambia": "De 'mi primer cumple argentino' dejamos la fiesta vista por uno que no entiende nada. Nuevo: el que no entiende es Papá Noel, y el choque es con una regla que tiene todo el mundo.",
+  "se_hace": "hoy",
+  "con": "Pancho de Papá Noel (dibujos nuevos a partir del muñeco recortable), voz en inglés, efectos; publicar entre el 12 y el 23 de diciembre",
+  "duracion": 22,
+  "cta": "ninguno",
+  "verificar": [
+   "Mostrar sólo luces lejanas, nada prendido por gente de la casa"
+  ],
+  "revisado": "ojo: es el mismo chiste que santa-sigilo-argentina, con más dibujos; hacer una sola.",
+  "riesgo": "Ocho escenas de dibujo son mucho: si no llega, quedarse con patio, trineo y abuela (14 s).",
+  "prueba": {
+   "variable": "Primer cuadro: Papá Noel transpirado contra el trineo esquivando fuegos",
+   "numero": "% que pasa el segundo 3 y envíos por mil contra 0,6"
+  },
+  "parecida": "santa-sigilo-argentina"
+ },
+ {
+  "id": "nonno-portrait",
+  "area": "argentina",
+  "tipo": "video",
+  "lente": "cultura",
+  "titulo": "El retrato del nonno",
+  "en_una": "El retrato del bisabuelo italiano mira desde la pared lo que sus nietos argentinos le hicieron a la comida: en cada plato cambia de cara, se tapa los ojos, se cae del clavo… y al final tiene salsa en el bigote.",
+  "hook": {
+   "visual": "Retrato ovalado sepia de un Pancho bigotudo arriba de una mesa; abajo una mano pone un triángulo de fainá (masa fina de garbanzo) arriba de una porción de pizza y el retrato abre los ojos",
+   "texto": "My Italian great-grandpa watching Argentines make pizza",
+   "dicho": null
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "Cámara fija: pared, retrato, mesa. Una mano apoya un triángulo de fainá arriba de la pizza. El retrato abre los ojos.",
+    "texto": "My Italian great-grandpa watching Argentines make pizza"
+   },
+   {
+    "t": 3,
+    "que": "Otra pizza: cuatro dedos de queso, un cerro de cebolla. El retrato se persigna.",
+    "texto": "Two pounds of cheese. No sauce. (fugazzeta)"
+   },
+   {
+    "t": 6,
+    "que": "Milanesa con salsa, jamón y queso. El retrato lee el cartelito y mira a cámara.",
+    "texto": "We call it \"Neapolitan.\" Naples has never seen it."
+   },
+   {
+    "t": 9,
+    "que": "Sorrentinos en el plato. Alguien le pone salsa blanca Y roja. El retrato se da vuelta y queda de espaldas.",
+    "texto": "\"Sorrentinos.\" Not from Sorrento."
+   },
+   {
+    "t": 12,
+    "que": "Un sifón tira soda adentro del vino tinto. El retrato se cae del clavo.",
+    "texto": "…soda. In the wine."
+   },
+   {
+    "t": 14,
+    "que": "Silencio. Mesa vacía un segundo. Una mano bigotuda sale de abajo y se roba la porción con fainá.",
+    "texto": null
+   },
+   {
+    "t": 17,
+    "que": "El retrato de nuevo en la pared, derechito, serio, con salsa en el bigote.",
+    "texto": "He's never going back."
+   }
+  ],
+  "variantes": [
+   "Italians, look away for 15 seconds",
+   "Argentina vs Italian food, ranked by nonno's tears",
+   "This is called \"Neapolitan.\" Naples wants a word.",
+   "Chickpea bread. On the pizza. ON the pizza."
+  ],
+  "por_que": "Se entiende con una mirada y la cara del retrato te dice qué sentir sin saber nada de cocina. Cada plato es peor y el final lo perdona.",
+  "a_quien": "Al amigo italiano, para que se enoje; el argentino, a su familia con apellido italiano: \"es el nono\"",
+  "pruebas": [
+   "tiktok-7676478988633656609",
+   "pregunta: are argentinians italian",
+   "pregunta: why do argentinians have italian names",
+   "youtube-xQn-7MwoZMM"
+  ],
+  "que_cambia": "Del ananá en la pizza de jeremy.jey dejamos el pecado de comida contra un italiano. Nuevo: el italiano es de la familia, está muerto y colgado en la pared, y pierde.",
+  "se_hace": "grabar",
+  "con": "Celular fijo, marco ovalado, 7 caras de Pancho bigotudo en sepia puestas en edición, comida de una pizzería y una casa",
+  "duracion": 19,
+  "cta": "ninguno",
+  "verificar": [
+   "Que los platos filmados sean esos: fugazzeta sin salsa de tomate y milanesa con jamón, salsa y queso"
+  ],
+  "revisado": "ok",
+  "riesgo": "Grabar cinco platos cuesta un día. Versión mínima: fainá, napolitana y vino con soda (12 s).",
+  "prueba": {
+   "variable": "Con retrato que reacciona contra los mismos planos sin retrato",
+   "numero": "Segundos vistos contra 3,9; envíos por mil contra 0,6"
+  }
+ },
+ {
+  "id": "money-under-gnocchi",
+  "area": "argentina",
+  "tipo": "hook",
+  "lente": "cultura",
+  "titulo": "La plata abajo del plato (los 29)",
+  "en_una": "Una mano levanta un plato de ñoquis y abajo hay un billete: en Argentina se hace todos los 29, y cada uno esconde lo que puede (un dólar, uno de juguete, el celular con la transferencia).",
+  "hook": {
+   "visual": "Plano pegado a la mesa: una mano levanta un plato humeante de ñoquis y abajo hay un billete doblado",
+   "texto": "Check the date. Now check under your plate.",
+   "dicho": "It's the 29th. Don't eat yet."
+  },
+  "guion": [
+   {
+    "t": 0,
+    "que": "La mano levanta el plato. Billete abajo.",
+    "texto": "Check the date. Now check under your plate."
+   },
+   {
+    "t": 2,
+    "que": "Calendario: el 29 marcado.",
+    "texto": "On the 29th, a lot of Argentines eat gnocchi with money underneath."
+   },
+   {
+    "t": 5,
+    "que": "Otros platos, uno por segundo: un dólar.",
+    "texto": "The optimist: one dollar."
+   },
+   {
+    "t": 6.5,
+    "que": "Un billete de juguete, sin marca (nada que parezca Monopoly).",
+    "texto": "The student."
+   },
+   {
+    "t": 8,
+    "que": "Un papelito: 'te debo'.",
+    "texto": "My brother: \"IOU\""
+   },
+   {
+    "t": 9.5,
+    "que": "Un celular con una transferencia dibujada, sin app ni datos reales.",
+    "texto": "The modern one."
+   },
+   {
+    "t": 11,
+    "que": "La abuela levanta el suyo: un fajo grueso. Todos la miran. Ella sigue comiendo.",
+    "texto": "Grandma. Every month. Since forever."
+   }
+  ],
+  "variantes": [
+   "Why is there cash under this gnocchi?",
+   "It's the 29th. Argentines are hiding money right now.",
+   "Broke on the 29th? Argentina has a recipe.",
+   "POV: you lift your plate at an Argentine grandma's house",
+   "Nobody told me to look under the plate"
+  ],
+  "por_que": "Plata abajo de la comida es una imagen que no cierra y pide explicación en el primer segundo. La explicación llega a los 2 s y después es ver qué esconde cada uno. Se puede usar los 29 de cada mes.",
+  "a_quien": "A los amigos con los que comés, un 29: \"we're doing this tonight\". El argentino, al grupo de la familia: \"¿quién pone los ñoquis?\"",
+  "pruebas": [
+   "tiktok-7713209573527538958",
+   "tiktok-7676478988633656609",
+   "pregunta: argentina culture and traditions",
+   "pregunta: argentina food culture"
+  ],
+  "que_cambia": "De los videos de 'mi primera vez en' dejamos el ritual raro en la mesa. Nuevo: no hay nadie contando nada, es un solo gesto repetido y la gracia es qué hay abajo.",
+  "se_hace": "grabar",
+  "con": "Celular a la altura de la mesa, un paquete de ñoquis, seis cosas para esconder; publicar el 28 o 29 de diciembre",
+  "duracion": 13,
+  "cta": "ninguno",
+  "verificar": [
+   "En el pie no decir 'only' ni prometer plata (también se hace en Uruguay y Paraguay)"
+  ],
+  "revisado": "ok",
+  "riesgo": "Si se ve como receta, se pierde: el plato se levanta antes del segundo 0,5.",
+  "prueba": {
+   "variable": "El texto: la orden (check under your plate) contra la pregunta (why is there cash under this gnocchi?)",
+   "numero": "% que pasa el segundo 3 y envíos por mil contra 0,6"
+  }
+ }
+]

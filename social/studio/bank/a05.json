@@ -1,0 +1,202 @@
+[
+ {
+  "key": "tiktok-7694308738139720993",
+  "texto": "El artículo femenino",
+  "visual": "Profe en pizarra con “el agua”",
+  "tipo": "pregunta",
+  "patron": "Why do we say [odd thing]? A teacher explains",
+  "slug": "why-do-we-say-x",
+  "tema": "espanol",
+  "posta": "Why Spanish says “el agua”, not “la agua”."
+ },
+ {
+  "key": "tiktok-7713209573527538958",
+  "texto": "MI PRIMER CUMPLEAÑOS EN ARGENTINA 🇦🇷🤣",
+  "visual": "Chico rubio con una torta con vela",
+  "tipo": "escena",
+  "patron": "My first [event] in [country]",
+  "slug": "my-first-x-in-y",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-OVKo0zEu4bI",
+  "texto": "WHAT’S THE LONGEST WORD IN ENGLISH?",
+  "visual": "Chico con una lista de palabras por cantidad de letras",
+  "tipo": "curiosidad",
+  "patron": "What’s the longest word in [language]?",
+  "slug": "longest-word-in-x",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7698043031223569685",
+  "texto": "PERDI 7 MIL SEGUIDORES LOGO AGORA",
+  "visual": "Hombre con anteojos de sol en la salida del subte",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712546809209572621",
+  "texto": "Tengo una idea",
+  "visual": "Hombre con gorro rojo y micrófono",
+  "tipo": "desafio",
+  "patron": "Trending audio, one word at a time",
+  "slug": "easy-right-then-hard",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-1Le23spSfsQ",
+  "texto": "NO SE USAN EN ANDALUCÍA — USAN: Y TODAVÍA HAY",
+  "visual": "Estatua de Cristo en lo alto de un cerro",
+  "tipo": "curiosidad",
+  "patron": "[Thing] isn’t used in [region]",
+  "slug": "do-all-x-speak-the-same",
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-tFe79UAPrTo",
+  "texto": "A2 vs. C2: Argentine Anger",
+  "visual": "Dos hombres iguales en un sillón, uno enojado",
+  "tipo": "comparacion",
+  "patron": "A2 vs C2: how [group] [does a thing]",
+  "slug": "a2-vs-c2-x",
+  "tema": "argentina",
+  "posta": "Beginner Spanish vs Argentine Spanish when you’re mad."
+ },
+ {
+  "key": "tiktok-7576335488810880274",
+  "texto": "‘VOS’ or ‘TÚ’ ?",
+  "visual": "Gráfico con Tú y Vos y las banderas",
+  "tipo": "pregunta",
+  "patron": "“[A]” or “[B]”? with flags",
+  "slug": "x-or-y-flags",
+  "tema": "argentina",
+  "posta": "Argentines say vos, not tú."
+ },
+ {
+  "key": "tiktok-7700379824426093854",
+  "texto": "How do you say “nothing” in Spanish?",
+  "visual": "Mujer llorando con lágrimas",
+  "tipo": "error",
+  "patron": "A learner tries to say [simple word] and the AI tutor shames the answer",
+  "slug": "ai-tutor-judges-you",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "youtube-QVKpun5paLw",
+  "texto": "Jess ?",
+  "visual": "Mujer con ojos enormes y manos arriba en un súper",
+  "tipo": "escena",
+  "patron": "Sketch: [native speaker] reacts to a learner",
+  "slug": "sketch-x",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7712993263044545805",
+  "texto": "CUANDO POR FIN TE CONVERTÍS EN ARGENTINO",
+  "visual": "Dos hombres hablando en un patio",
+  "tipo": "identidad",
+  "patron": "When you finally become [nationality]",
+  "slug": "when-you-finally-become-x",
+  "tema": "argentina",
+  "posta": "When you finally say “che” without thinking."
+ },
+ {
+  "key": "tiktok-7703297187546926343",
+  "texto": "Argentina is USA in the 90s",
+  "visual": "Chico con gorra y mochila, bosque de fondo",
+  "tipo": "curiosidad",
+  "patron": "[Country] is [other country] in the [decade]",
+  "slug": "x-is-y-in-the-z",
+  "tema": "argentina",
+  "posta": null
+ },
+ {
+  "key": "youtube-VUwT-xdZqOA",
+  "texto": "Why is English so hard 😭😭",
+  "visual": "Mujer cocinando con la laptop y Fluently",
+  "tipo": "escena",
+  "patron": "Why is [language] so hard",
+  "slug": "why-is-x-so-hard",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7703628665204133134",
+  "texto": "School English — Home English",
+  "visual": "Dos chicas con etiquetas Home y School",
+  "tipo": "comparacion",
+  "patron": "Two settings, same word, different way to say it",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-Sp1lckLeP1E",
+  "texto": "Millennial English — Gen Z English — I have no money",
+  "visual": "Dos chicas con pantalla dividida",
+  "tipo": "comparacion",
+  "patron": "Two generations say the same thing differently",
+  "slug": "x-vs-y-same-thing",
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-qIGbTRUiDtY",
+  "texto": "native speaker",
+  "visual": "Chico en un jardín con un micrófono",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "idioma",
+  "posta": null
+ },
+ {
+  "key": "youtube-EnPeAdd7lt8",
+  "texto": "es duplicar la consonante CUBA",
+  "visual": "Chico con los dedos haciendo V",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "paises",
+  "posta": null
+ },
+ {
+  "key": "youtube-xQn-7MwoZMM",
+  "texto": null,
+  "visual": "Hombre canoso en una cocina con luz azul",
+  "tipo": null,
+  "patron": null,
+  "slug": null,
+  "tema": "general",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7711792412573584660",
+  "texto": "ENGLISH — SPANISH: Anyone / Cualquiera",
+  "visual": "Hoja a mano con inglés y español, marcadores",
+  "tipo": "lista",
+  "patron": "Table with blanks, answers appear one by one",
+  "slug": "tabla-que-se-completa",
+  "tema": "espanol",
+  "posta": null
+ },
+ {
+  "key": "tiktok-7629092198717459726",
+  "texto": "YOU’RE NOT GONNA",
+  "visual": "Chico mirando a cámara, tarjeta borrosa al fondo",
+  "tipo": "curiosidad",
+  "patron": "You’re not gonna believe what [word] means",
+  "slug": "you-wont-believe-x-means",
+  "tema": "espanol",
+  "posta": "“Embarazada” does not mean embarrassed."
+ }
+]
