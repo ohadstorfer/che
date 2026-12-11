@@ -498,7 +498,7 @@ function SectionEnd({
       <Text style={styles.sectionEyebrow}>UP NEXT · SECTION {section.ordinal}</Text>
       <Text style={styles.sectionEndTitle}>{section.title_en}</Text>
       <Text style={styles.sectionEndText}>
-        {section.cefr} · {units.length} units
+        {units.length} units
         {onOpen ? '' : ' · opens when you finish this section'}
       </Text>
       {onOpen ? (
@@ -819,7 +819,7 @@ function CoursePreview() {
         pill={{
           label: `Course · Section ${section.ordinal}`,
           onPress: NOOP,
-          accessibilityLabel: `Section ${section.ordinal}: ${section.title_en}, level ${section.cefr}`,
+          accessibilityLabel: `Section ${section.ordinal}: ${section.title_en}`,
         }}
         status={PREVIEW_STREAK}
         weekDone={previewWeek()}
@@ -1444,7 +1444,7 @@ function Home() {
             ? {
                 label: `Course · Section ${viewed.section.ordinal}`,
                 onPress: () => router.push('/sections'),
-                accessibilityLabel: `Section ${viewed.section.ordinal}: ${viewed.section.title_en}, level ${viewed.section.cefr}`,
+                accessibilityLabel: `Section ${viewed.section.ordinal}: ${viewed.section.title_en}`,
                 accessibilityHint: 'Shows every section of the course',
               }
             : null

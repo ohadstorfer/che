@@ -7,6 +7,7 @@ import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, type 
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useStreakWeek } from '@/components/app-header';
 import { IconButton, rise } from '@/components/onboarding-ui';
 import { Button } from '@/components/ui';
 import { HiddenFromReplay } from '@/lib/analytics';
@@ -17,15 +18,18 @@ import { isGuest } from '@/lib/guest';
 import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 import { goBack, resetTo } from '@/lib/nav';
 import { usePremium } from '@/lib/premium';
+import { loadProgressSummary, type ProgressSummary } from '@/lib/progress';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { supabase } from '@/lib/supabase';
-import { clay, colors, pastel, pastelGrad, type PastelName, press, radius, type } from '@/lib/theme';
+import { clay, colors, font, pastel, pastelGrad, type PastelName, press, radius, type } from '@/lib/theme';
 import { clearWidget } from '@/lib/widget';
 import { WIDGET_PROMO_SUPPORTED, widgetPlaced } from '@/lib/widget-promo';
 import { FitText } from '@/components/fit-text';
 
 // ---------------------------------------------------------------------------
-// Account — who she is signed in as, her plan, the legal links, and the two
+// Account — who she is signed in as, where she is in the course (with the way
+// to move to another section) and what she has done, her plan, the legal
+// links, and the two
 // ways out: signing out, and deleting the account for good. The stores require
 // the delete to live inside the app (App Store 5.1.1(v), Google Play's
 // account-deletion policy). It asks once, in place, saying exactly what goes
@@ -73,6 +77,21 @@ function Account() {
   useEffect(() => {
     void versionLabel().then(setVersion);
   }, []);
+
+  // Where she is and what she has done; read again on every visit, since a
+  // jump from the sections screen moves her.
+  const { status: streak } = useStreakWeek();
+  const userId = session?.user.id;
+  const [progress, setProgress] = useState<ProgressSummary | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      if (!userId) return;
+      loadProgressSummary(userId)
+        .then(setProgress)
+        .catch(() => {});
+    }, [userId]),
+  );
+  const streakDays = streak?.kind === 'alive' || streak?.kind === 'recovering' ? streak.days : 0;
 
   // "On" once a widget is on the home screen; checked again on every visit.
   const [widgetOn, setWidgetOn] = useState(false);
@@ -128,16 +147,55 @@ function Account() {
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <Animated.View entering={rise(0, reduced)} style={styles.heroWrap}>
           <LinearGradient colors={pastelGrad.sage} style={styles.hero}>
-            <FitText style={styles.name} lines={1}>
-              {profile?.display_name || 'You'}
-            </FitText>
-            <FitText style={styles.email} lines={1}>
-              {guest ? 'Not saved yet' : (session?.user.email ?? '')}
-            </FitText>
+            <View style={styles.heroHead}>
+              <View style={styles.heroNames}>
+                <FitText style={styles.name} lines={1}>
+                  {profile?.display_name || 'You'}
+                </FitText>
+                <FitText style={styles.email} lines={1}>
+                  {guest ? 'Not saved yet' : (session?.user.email ?? '')}
+                </FitText>
+              </View>
+              <View style={styles.avatar} accessible={false}>
+                <Text style={styles.avatarText}>{(profile?.display_name || 'Y').trim().charAt(0).toUpperCase()}</Text>
+              </View>
+            </View>
+            {progress?.section ? (
+              <View style={styles.sectionRow}>
+                <View style={styles.sectionChip}>
+                  <Text style={styles.sectionChipText}>Section {progress.section.ordinal}</Text>
+                </View>
+                <FitText style={styles.sectionTitle} lines={1}>
+                  {progress.section.title_en}
+                </FitText>
+              </View>
+            ) : null}
+            {/* Testers looked for this here: the sections screen is where she moves ahead (or back). */}
+            <Pressable
+              onPress={() => router.push('/sections')}
+              accessibilityRole="button"
+              accessibilityLabel="Change section"
+              style={({ pressed }) => [styles.change, { transform: [{ scale: pressed ? press.scale : 1 }] }, webPress]}>
+              <Text style={styles.changeText}>Change section</Text>
+              <Ionicons name="arrow-forward" size={18} color={colors.onPrimary} />
+            </Pressable>
           </LinearGradient>
         </Animated.View>
 
-        <Animated.View entering={rise(1, reduced)} style={styles.card}>
+        <Animated.View entering={rise(1, reduced)} style={styles.statsBlock}>
+          <View style={styles.stats}>
+            <Stat icon="flame" tone="peach" value={streak ? streakDays : null} label="day streak" />
+            <Stat icon="book" tone="butter" value={progress?.lessonsDone ?? null} label={progress?.lessonsDone === 1 ? 'lesson done' : 'lessons done'} />
+            <Stat icon="chatbubble-ellipses" tone="sky" value={progress?.wordsPracticed ?? null} label="words practiced" />
+          </View>
+          {progress && progress.lessonsSkipped > 0 ? (
+            <Text style={styles.skippedNote}>
+              +{progress.lessonsSkipped.toLocaleString('en')} {progress.lessonsSkipped === 1 ? 'lesson' : 'lessons'} skipped with a level test
+            </Text>
+          ) : null}
+        </Animated.View>
+
+        <Animated.View entering={rise(2, reduced)} style={styles.card}>
           <Row
             icon="star-outline"
             label={premium ? 'Posta Premium' : staff ? 'Staff access' : 'Free plan'}
@@ -185,7 +243,7 @@ function Account() {
           ) : null}
         </Animated.View>
 
-        <Animated.View entering={rise(2, reduced)} style={styles.actions}>
+        <Animated.View entering={rise(3, reduced)} style={styles.actions}>
           {guest ? (
             <>
               <Button title="Save your progress" onPress={() => router.push('/save-account?from=account')} />
@@ -197,7 +255,7 @@ function Account() {
         </Animated.View>
 
         {staff ? null : !confirming ? (
-          <Animated.View entering={rise(3, reduced)}>
+          <Animated.View entering={rise(4, reduced)}>
             <Pressable
               onPress={() => setConfirming(true)}
               accessibilityRole="button"
@@ -230,6 +288,31 @@ function Account() {
         {version ? <Text style={styles.version}>{version}</Text> : null}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** A number of hers on a pastel tile — the same tile Hablar's stats use. A dash until it loads. */
+function Stat({
+  icon,
+  tone,
+  value,
+  label,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  tone: PastelName;
+  value: number | null;
+  label: string;
+}) {
+  return (
+    <View style={[styles.stat, { backgroundColor: pastel[tone] }]} accessible accessibilityLabel={`${value ?? 'Loading'} ${label}`}>
+      <Ionicons name={icon} size={16} color={colors.onPastel} />
+      <FitText style={styles.statNum} lines={1}>
+        {value == null ? '–' : value.toLocaleString('en')}
+      </FitText>
+      <Text style={styles.statLabel} numberOfLines={2}>
+        {label}
+      </Text>
+    </View>
   );
 }
 
@@ -284,9 +367,49 @@ const styles = StyleSheet.create({
     boxShadow: clay.surface,
   },
   heroWrap: { borderRadius: radius.xl, boxShadow: clay.surface },
-  hero: { borderRadius: radius.xl, paddingHorizontal: 22, paddingVertical: 22 },
+  hero: { borderRadius: radius.xl, paddingHorizontal: 20, paddingVertical: 20 },
+  heroHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  heroNames: { flex: 1 },
   name: { ...type.title, fontSize: 28, letterSpacing: -0.5, color: colors.onPastel },
   email: { ...type.body, color: colors.onPastel, opacity: 0.8, marginTop: 2 },
+  avatar: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: pastel.butter,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: clay.trough,
+  },
+  avatarText: { ...font.display[900], fontSize: 24, color: colors.onPastel },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 },
+  sectionChip: {
+    backgroundColor: colors.card,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    boxShadow: clay.trough,
+  },
+  sectionChipText: { ...type.label, color: colors.onPastel },
+  sectionTitle: { ...type.label, color: colors.onPastel, opacity: 0.85, flex: 1 },
+  change: {
+    marginTop: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.primary,
+    borderRadius: radius.md,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    boxShadow: clay.button,
+  },
+  changeText: { ...font.display[800], fontSize: 16, color: colors.onPrimary },
+  statsBlock: { gap: 10 },
+  stats: { flexDirection: 'row', gap: 10 },
+  stat: { flex: 1, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 10, gap: 2, boxShadow: clay.surface },
+  statNum: { ...font.display[800], fontSize: 26, lineHeight: 30, color: colors.onPastel, fontVariant: ['tabular-nums'] },
+  statLabel: { ...font.body[800], fontSize: 12, color: colors.onPastel, opacity: 0.8 },
+  skippedNote: { ...type.caption, color: colors.muted, paddingHorizontal: 4 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
