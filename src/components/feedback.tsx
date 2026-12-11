@@ -39,6 +39,7 @@ import {
   imageUrls,
   loadThread,
   markFeedbackRead,
+  onOpenFeedback,
   sendFeedback,
 } from '@/lib/feedback';
 import { listenForFeedbackPush } from '@/lib/feedback-push';
@@ -126,6 +127,9 @@ export function FeedbackLayer() {
       }),
     [openSheet, refresh],
   );
+
+  // Account's "Send feedback": the thread, with no screenshot of Account in it.
+  useEffect(() => onOpenFeedback(() => void openSheet(false)), [openSheet]);
 
   const close = useCallback(() => {
     setSheetOpen(false);

@@ -51,6 +51,18 @@ export interface Attachment {
 }
 
 export const MAX_IMAGES = 4;
+
+// Opening the thread from a screen of the app (Account's "Send feedback"),
+// not only from the bubble. FeedbackLayer, mounted once at the root, listens.
+type OpenListener = () => void;
+const openListeners = new Set<OpenListener>();
+export function openFeedback() {
+  for (const l of openListeners) l();
+}
+export function onOpenFeedback(l: OpenListener): () => void {
+  openListeners.add(l);
+  return () => void openListeners.delete(l);
+}
 const BUCKET = 'feedback';
 
 export async function feedbackAccess(): Promise<{ open: boolean; unread: number }> {

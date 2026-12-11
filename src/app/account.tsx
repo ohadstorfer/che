@@ -13,7 +13,7 @@ import { Button } from '@/components/ui';
 import { HiddenFromReplay } from '@/lib/analytics';
 import { versionLabel } from '@/lib/app-updates';
 import { useAuth } from '@/lib/auth';
-import { loadInbox } from '@/lib/feedback';
+import { feedbackAccess, loadInbox, openFeedback } from '@/lib/feedback';
 import { isGuest } from '@/lib/guest';
 import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 import { goBack, resetTo } from '@/lib/nav';
@@ -101,6 +101,16 @@ function Account() {
     }, []),
   );
 
+  // Whether she can write to the team (feedback mode: everyone, or testers and
+  // she is one), and how many of its replies she hasn't read.
+  const [feedback, setFeedback] = useState({ open: false, unread: 0 });
+  useFocusEffect(
+    useCallback(() => {
+      if (staff) return;
+      void feedbackAccess().then(setFeedback);
+    }, [staff]),
+  );
+
   useFocusEffect(
     useCallback(() => {
       if (!staff) return;
@@ -184,9 +194,9 @@ function Account() {
 
         <Animated.View entering={rise(1, reduced)} style={styles.statsBlock}>
           <View style={styles.stats}>
-            <Stat icon="flame" tone="peach" value={streak ? streakDays : null} label="day streak" />
-            <Stat icon="book" tone="butter" value={progress?.lessonsDone ?? null} label={progress?.lessonsDone === 1 ? 'lesson done' : 'lessons done'} />
-            <Stat icon="chatbubble-ellipses" tone="sky" value={progress?.wordsPracticed ?? null} label="words practiced" />
+            <Stat icon="flame" fill={pastel.flame} tone="peach" value={streak ? streakDays : null} label="day streak" />
+            <Stat icon="book" fill={pastel.butter} tone="butter" value={progress?.lessonsDone ?? null} label={progress?.lessonsDone === 1 ? 'lesson done' : 'lessons done'} />
+            <Stat icon="chatbubble-ellipses" fill={pastel.sky} tone="sky" value={progress?.wordsPracticed ?? null} label="words practiced" />
           </View>
           {progress && progress.lessonsSkipped > 0 ? (
             <Text style={styles.skippedNote}>
@@ -218,6 +228,18 @@ function Account() {
                 detail={widgetOn ? 'On' : 'Add'}
                 detailColor={widgetOn ? colors.success : undefined}
                 onPress={widgetOn ? undefined : () => router.push('/widget')}
+              />
+            </>
+          ) : null}
+          {!staff && feedback.open ? (
+            <>
+              <View style={styles.divider} />
+              <Row
+                icon="chatbubbles-outline"
+                tone="sky"
+                label="Send feedback"
+                detail={feedback.unread > 0 ? `${feedback.unread} new` : undefined}
+                onPress={openFeedback}
               />
             </>
           ) : null}
@@ -291,21 +313,33 @@ function Account() {
   );
 }
 
-/** A number of hers on a pastel tile — the same tile Hablar's stats use. A dash until it loads. */
+/** The glyphs a stat can wear: each has a filled and an `-outline` cut. */
+type StatGlyph = 'flame' | 'book' | 'chatbubble-ellipses';
+
+/** A number of hers on a pastel tile — the same tile Hablar's stats use. A dash until it loads.
+ *  Its glyph is drawn the way the header's streak flame is: filled in colour,
+ *  outlined in ink, on a little cream sticker. */
 function Stat({
   icon,
+  fill,
   tone,
   value,
   label,
 }: {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: StatGlyph;
+  fill: string;
   tone: PastelName;
   value: number | null;
   label: string;
 }) {
   return (
     <View style={[styles.stat, { backgroundColor: pastel[tone] }]} accessible accessibilityLabel={`${value ?? 'Loading'} ${label}`}>
-      <Ionicons name={icon} size={16} color={colors.onPastel} />
+      <View style={styles.statBadge}>
+        <View style={styles.statGlyph}>
+          <Ionicons name={icon} size={17} color={fill} style={StyleSheet.absoluteFill} />
+          <Ionicons name={`${icon}-outline`} size={17} color={colors.onPastel} style={StyleSheet.absoluteFill} />
+        </View>
+      </View>
       <FitText style={styles.statNum} lines={1}>
         {value == null ? '–' : value.toLocaleString('en')}
       </FitText>
@@ -407,6 +441,17 @@ const styles = StyleSheet.create({
   statsBlock: { gap: 10 },
   stats: { flexDirection: 'row', gap: 10 },
   stat: { flex: 1, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 10, gap: 2, boxShadow: clay.surface },
+  statBadge: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: clay.trough,
+    marginBottom: 4,
+  },
+  statGlyph: { width: 17, height: 17 },
   statNum: { ...font.display[800], fontSize: 26, lineHeight: 30, color: colors.onPastel, fontVariant: ['tabular-nums'] },
   statLabel: { ...font.body[800], fontSize: 12, color: colors.onPastel, opacity: 0.8 },
   skippedNote: { ...type.caption, color: colors.muted, paddingHorizontal: 4 },
