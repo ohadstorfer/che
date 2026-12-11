@@ -1,11 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
+  useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -14,6 +16,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
 
 import { FitText } from '@/components/fit-text';
 import { IconButton, rise } from '@/components/onboarding-ui';
@@ -22,11 +25,12 @@ import { localDateStr } from '@/lib/dates';
 import { feedbackStore, useFeedbackAccess } from '@/lib/feedback';
 import { album, type Figurita, type NextFigurita } from '@/lib/figuritas';
 import { goBack } from '@/lib/nav';
-import { fetchProfileStats, peekProfileStats, type ProfileStats } from '@/lib/profile-stats';
+import { fetchProfileStats, peekProfileStats, profileStatsNow, type ProfileStats } from '@/lib/profile-stats';
+import { loadProgressSummary, peekProgressSummary, progressSummaryNow, type ProgressSummary } from '@/lib/progress';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { streakStatus } from '@/lib/streak';
 import { fetchStreakWeek, useStreakWeekValue } from '@/lib/streak-week';
-import { clay, colors, font, pastel, press, radius, type } from '@/lib/theme';
+import { clay, colors, font, pastel, pastelGrad, type PastelName, press, radius, type } from '@/lib/theme';
 
 // ---------------------------------------------------------------------------
 // Profile — her at a glance: where she is in the course (section, unit and
@@ -64,7 +68,6 @@ function formatMinutes(m: number): string {
   return rest ? `${h} h ${rest} min` : `${h} h`;
 }
 
-const num = (v: number) => v.toLocaleString('en-US');
 
 const dayLetter = (date: string) => {
   const [y, m, d] = date.split('-').map(Number);
@@ -88,10 +91,21 @@ export default function ProfileScreen() {
   const userId = session?.user.id;
   const feedback = useFeedbackAccess();
   const week = useStreakWeekValue(userId);
-  const [stats, setStats] = useState<ProfileStats | null>(null);
+  // This launch's last numbers paint the first frame; the phone's copy, then
+  // the real count, follow.
+  const [stats, setStats] = useState<ProfileStats | null>(() => (userId ? profileStatsNow(userId) : null));
   const [failed, setFailed] = useState(false);
   // True once the numbers arrived after a skeleton: only then do they fade in.
   const [waited, setWaited] = useState(false);
+
+  // Where she is and what she has actually done (placement skips set apart).
+  const [progress, setProgress] = useState<ProgressSummary | null>(() => (userId ? progressSummaryNow(userId) : null));
+  useEffect(() => {
+    if (!userId) return;
+    void peekProgressSummary(userId).then((p) => {
+      if (p) setProgress((cur) => cur ?? p);
+    });
+  }, [userId]);
 
   const load = useCallback(() => {
     if (!userId) return;
@@ -120,30 +134,19 @@ export default function ProfileScreen() {
       void feedbackStore.refresh();
       void fetchStreakWeek(userId).catch(() => {});
       load();
+      loadProgressSummary(userId)
+        .then(setProgress)
+        .catch(() => {});
     }, [userId, load]),
   );
 
   const status = week ? streakStatus(week.streak) : null;
   const streakDays = status?.kind === 'alive' || status?.kind === 'recovering' ? status.days : 0;
   const best = Math.max(week?.streak?.longest_streak ?? 0, streakDays);
-  const joined = session?.user.created_at ? new Date(session.user.created_at) : null;
   const fade = waited && !reduced ? FADE : undefined;
 
   const weekTotal = stats ? stats.minutes.reduce((a, b) => a + b, 0) : 0;
   const activeDays = stats ? stats.minutes.filter((m) => m > 0).length : 0;
-
-  const streakTitle =
-    streakDays > 0 ? `${streakDays}-day streak` : 'Start a new streak today';
-  const streakSub =
-    streakDays > 0
-      ? status?.kind === 'alive' && !status.today
-        ? 'Practice today to keep it going'
-        : best > streakDays
-          ? `Done for today. Your best is ${best} days`
-          : 'Done for today'
-      : best > 0
-        ? `Your best is ${best} days`
-        : 'One lesson starts it';
 
   const noData = !stats && failed;
 
@@ -168,51 +171,76 @@ export default function ProfileScreen() {
           </Animated.View>
         ) : null}
 
-        {/* Pancho, her name, and where she is in the course. */}
-        <Animated.View entering={rise(0, reduced)} style={styles.hero}>
-          <View style={styles.heroTop}>
-            <Image
-              source={require('@/assets/images/capybara-avatar.png')}
-              style={styles.avatar}
-              contentFit="cover"
-              accessible={false}
-            />
-            <View style={styles.heroText}>
-              <FitText style={styles.name} lines={1}>
-                {profile?.display_name || 'You'}
-              </FitText>
-              {joined ? (
-                <Text style={styles.joined}>
-                  Joined {MONTHS[joined.getMonth()]} {joined.getFullYear()}
-                </Text>
-              ) : null}
-            </View>
-            {stats?.place ? (
-              <Animated.View entering={fade} style={styles.bandBox}>
-                <Text style={styles.band}>{stats.place.band}</Text>
-                <Text style={styles.bandLabel}>Level</Text>
-              </Animated.View>
-            ) : noData ? null : (
-              <View style={[styles.bandBox, { gap: 6 }]}>
-                <Bone w={44} h={24} onPastel reduced={reduced} />
-                <Bone w={36} h={12} onPastel reduced={reduced} />
+        {/* Her name, where she is in the course, and the way to move to another section. */}
+        <Animated.View entering={rise(0, reduced)} style={styles.heroWrap}>
+          <LinearGradient colors={pastelGrad.sage} style={styles.hero}>
+            <View style={styles.heroHead}>
+              <View style={styles.heroNames}>
+                <FitText style={styles.name} lines={1}>
+                  {profile?.display_name || 'You'}
+                </FitText>
+                <FitText style={styles.email} lines={1}>
+                  {session?.user.email?.endsWith('@privaterelay.appleid.com')
+                    ? 'Signed in with Apple'
+                    : (session?.user.email ?? '')}
+                </FitText>
               </View>
-            )}
-          </View>
-
-          {noData ? null : (
-            <View style={{ gap: 8 }}>
-              <BandBar stats={stats} reduced={reduced} />
-              {stats?.place ? (
-                <Animated.Text entering={fade} style={styles.place}>
-                  <Text style={styles.placeStrong}>Section {stats.place.section}</Text> of {stats.place.sections} · Unit{' '}
-                  {stats.place.unit} of {stats.place.units}
-                </Animated.Text>
-              ) : (
-                <Bone w={200} h={14} onPastel reduced={reduced} style={{ marginVertical: 3 }} />
-              )}
+              <View style={styles.initial} accessible={false}>
+                <Text style={styles.initialText}>{(profile?.display_name || 'Y').trim().charAt(0).toUpperCase()}</Text>
+              </View>
             </View>
-          )}
+            {progress?.section ? (
+              <View style={styles.sectionCard}>
+                <View style={styles.sectionText}>
+                  <Text style={styles.sectionEyebrow}>Section {progress.section.ordinal}</Text>
+                  <FitText style={styles.sectionTitle} lines={1}>
+                    {progress.section.title_en}
+                  </FitText>
+                  {progress.sectionTotal > 0 ? (
+                    <Text style={styles.sectionCount}>
+                      {progress.sectionDone} of {progress.sectionTotal} lessons
+                    </Text>
+                  ) : null}
+                </View>
+                {progress.sectionTotal > 0 ? (
+                  <SectionRing done={progress.sectionDone} total={progress.sectionTotal} reduced={reduced} />
+                ) : null}
+              </View>
+            ) : null}
+          </LinearGradient>
+        </Animated.View>
+
+        {/* Her numbers. The streak tile is the way into the streak calendar. */}
+        <Animated.View entering={rise(1, reduced)} style={styles.statsBlock}>
+          <View style={styles.stats}>
+            <Stat
+              icon="flame"
+              fill={pastel.flame}
+              tone="peach"
+              value={week ? streakDays : null}
+              label="day streak"
+              onPress={week ? () => router.push('/streak') : undefined}
+            />
+            <Stat
+              icon="book"
+              fill={pastel.butter}
+              tone="butter"
+              value={progress?.lessonsDone ?? null}
+              label={progress?.lessonsDone === 1 ? 'lesson done' : 'lessons done'}
+            />
+            <Stat
+              icon="chatbubble-ellipses"
+              fill={pastel.sky}
+              tone="sky"
+              value={progress?.wordsPracticed ?? null}
+              label="words practiced"
+            />
+          </View>
+          {progress && progress.lessonsSkipped > 0 ? (
+            <Text style={styles.skippedNote}>
+              +{progress.lessonsSkipped.toLocaleString('en')} {progress.lessonsSkipped === 1 ? 'lesson' : 'lessons'} skipped with a level test
+            </Text>
+          ) : null}
         </Animated.View>
 
         {noData ? (
@@ -234,41 +262,6 @@ export default function ProfileScreen() {
           </Animated.View>
         ) : (
           <>
-            {/* The streak: the one sticker here she can press. */}
-            <Animated.View entering={rise(1, reduced)}>
-              <Pressable
-                onPress={() => router.push('/streak')}
-                disabled={!week}
-                accessibilityRole="button"
-                accessibilityLabel={week ? `${streakTitle}. ${streakSub}` : 'Streak, loading'}
-                style={({ pressed }) => [
-                  styles.streak,
-                  !week && styles.flat,
-                  { transform: [{ scale: pressed ? press.scale : 1 }] },
-                  webPress,
-                ]}>
-                <View style={[styles.streakIcon, { backgroundColor: streakDays > 0 ? pastel.flame : pastel.peach }]}>
-                  <Ionicons name="flame" size={22} color={colors.onPastel} />
-                </View>
-                {week ? (
-                  <Animated.View entering={fade} style={{ flex: 1 }}>
-                    <Text style={styles.streakTitle} numberOfLines={1}>
-                      {streakTitle}
-                    </Text>
-                    <Text style={styles.streakSub} numberOfLines={1}>
-                      {streakSub}
-                    </Text>
-                  </Animated.View>
-                ) : (
-                  <View style={{ flex: 1, gap: 8 }}>
-                    <Bone w={180} h={16} reduced={reduced} />
-                    <Bone w={120} h={12} reduced={reduced} />
-                  </View>
-                )}
-                <Ionicons name="chevron-forward" size={20} color={colors.ink} />
-              </Pressable>
-            </Animated.View>
-
             {/* The last seven days, in minutes. */}
             <Animated.View entering={rise(2, reduced)} style={styles.card}>
               <View style={styles.weekHead}>
@@ -293,20 +286,8 @@ export default function ProfileScreen() {
               <WeekBars stats={stats} reduced={reduced} />
             </Animated.View>
 
-            {/* Totals, read only. */}
-            <Animated.View entering={rise(3, reduced)} style={styles.list}>
-              <TotalRow label="Words learned" value={stats ? num(stats.words) : null} fade={fade} reduced={reduced} />
-              <TotalRow
-                label="Talking with Pancho"
-                value={stats ? formatMinutes(stats.hablarMinutes) : null}
-                fade={fade}
-                reduced={reduced}
-              />
-              <TotalRow label="Lessons done" value={stats ? num(stats.lessons) : null} fade={fade} reduced={reduced} last />
-            </Animated.View>
-
-            <Animated.View entering={rise(4, reduced)}>
-              <Album stats={stats} best={week ? best : null} reduced={reduced} fade={fade} />
+            <Animated.View entering={rise(3, reduced)}>
+              <Album stats={stats} progress={progress} best={week ? best : null} reduced={reduced} fade={fade} />
             </Animated.View>
           </>
         )}
@@ -349,38 +330,48 @@ function Bone({
   );
 }
 
-// --- Level bar ------------------------------------------------------------------
+// --- Section ring ---------------------------------------------------------------
 
-/** The whole course as its levels, each as wide as its share of the road. */
-function BandBar({ stats, reduced }: { stats: ProfileStats | null; reduced: boolean | null }) {
-  const bands = stats?.bands?.length ? stats.bands : ['A1', 'A2', 'B1', 'B2'].map((band) => ({ band, share: 0.25, done: 0 }));
-  return (
-    <View>
-      <View style={styles.bandRow}>
-        {bands.map((b, i) => (
-          <View key={b.band} style={[styles.bandSeg, { flex: b.share }]}>
-            <BandFill value={stats ? b.done : 0} delay={i * 60} reduced={reduced} />
-          </View>
-        ))}
-      </View>
-      <View style={styles.bandRow}>
-        {bands.map((b) => (
-          <Text key={b.band} style={[styles.bandName, { flex: b.share }]}>
-            {b.band}
-          </Text>
-        ))}
-      </View>
-    </View>
-  );
-}
+const RING = 60;
+const RING_STROKE = 7;
+const RING_R = (RING - RING_STROKE) / 2;
+const RING_C = 2 * Math.PI * RING_R;
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
-function BandFill({ value, delay, reduced }: { value: number; delay: number; reduced: boolean | null }) {
+/** How far through her section she is: a ring that fills once, the % inside. */
+function SectionRing({ done, total, reduced }: { done: number; total: number; reduced: boolean | null }) {
+  const value = Math.max(0, Math.min(1, done / total));
+  const pct = Math.round(value * 100);
   const p = useSharedValue(reduced ? value : 0);
   useEffect(() => {
-    p.value = reduced ? value : withDelay(150 + delay, withTiming(value, { duration: 500, easing: EASE_OUT }));
-  }, [value, delay, reduced, p]);
-  const fill = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
-  return <Animated.View style={[styles.bandFill, fill]} />;
+    p.value = reduced ? value : withDelay(150, withTiming(value, { duration: 500, easing: EASE_OUT }));
+  }, [value, reduced, p]);
+  const arc = useAnimatedProps(() => ({ strokeDashoffset: RING_C * (1 - p.value) }));
+  return (
+    <View
+      style={styles.ring}
+      accessible
+      accessibilityRole="progressbar"
+      accessibilityLabel={`${pct}% of this section done, ${done} of ${total} lessons`}
+      accessibilityValue={{ min: 0, max: 100, now: pct }}>
+      <Svg width={RING} height={RING} style={StyleSheet.absoluteFill}>
+        <Circle cx={RING / 2} cy={RING / 2} r={RING_R} stroke={colors.stone} strokeWidth={RING_STROKE} fill="none" />
+        <AnimatedCircle
+          cx={RING / 2}
+          cy={RING / 2}
+          r={RING_R}
+          stroke={colors.primary}
+          strokeWidth={RING_STROKE}
+          strokeLinecap="round"
+          strokeDasharray={`${RING_C} ${RING_C}`}
+          animatedProps={arc}
+          fill="none"
+          transform={`rotate(-90 ${RING / 2} ${RING / 2})`}
+        />
+      </Svg>
+      <Text style={styles.ringText}>{pct}%</Text>
+    </View>
+  );
 }
 
 // --- Week -------------------------------------------------------------------------
@@ -432,33 +423,54 @@ function Bar({ height, today, delay, reduced }: { height: number; today: boolean
 
 // --- Totals -------------------------------------------------------------------------
 
-function TotalRow({
-  label,
+/** The glyphs a stat can wear: each has a filled and an `-outline` cut. */
+type StatGlyph = 'flame' | 'book' | 'chatbubble-ellipses';
+
+/** A number of hers on a pastel tile — the same tile Hablar's stats use. A dash until it loads.
+ *  Its glyph is drawn the way the header's streak flame is: filled in colour,
+ *  outlined in ink, on a little cream sticker. */
+function Stat({
+  icon,
+  fill,
+  tone,
   value,
-  fade,
-  reduced,
-  last,
+  label,
+  onPress,
 }: {
+  icon: StatGlyph;
+  fill: string;
+  tone: PastelName;
+  value: number | null;
   label: string;
-  value: string | null;
-  fade: typeof FADE | undefined;
-  reduced: boolean | null;
-  last?: boolean;
+  onPress?: () => void;
 }) {
   return (
-    <View
-      style={[styles.row, !last && styles.rowLine]}
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
       accessible
-      accessibilityLabel={value ? `${label}: ${value}` : `${label}, loading`}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      {value ? (
-        <Animated.Text entering={fade} style={styles.rowValue}>
-          {value}
-        </Animated.Text>
-      ) : (
-        <Bone w={70} h={20} reduced={reduced} />
-      )}
-    </View>
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={`${value ?? 'Loading'} ${label}`}
+      style={({ pressed }) => [
+        styles.stat,
+        { backgroundColor: pastel[tone], transform: [{ scale: pressed ? press.scale : 1 }] },
+        onPress ? webPress : undefined,
+      ]}>
+      <View style={styles.statBadge}>
+        <View style={styles.statGlyph}>
+          <Ionicons name={icon} size={17} color={fill} style={StyleSheet.absoluteFill} />
+          <Ionicons name={`${icon}-outline`} size={17} color={colors.onPastel} style={StyleSheet.absoluteFill} />
+        </View>
+      </View>
+      {/* Keyed by the value: FitText hides while it measures, and "–" → the number
+          in a box of the same size fires no new layout, so it stayed hidden. */}
+      <FitText key={value ?? 'loading'} style={styles.statNum} lines={1}>
+        {value == null ? '–' : value.toLocaleString('en')}
+      </FitText>
+      <Text style={styles.statLabel} numberOfLines={2}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -468,16 +480,19 @@ const TILT = [-2, 2, -1, 2, -2, 1];
 
 function Album({
   stats,
+  progress,
   best,
   reduced,
   fade,
 }: {
   stats: ProfileStats | null;
+  /** Lessons and words she actually did: the tiles' numbers, so the two agree. */
+  progress: ProgressSummary | null;
   best: number | null;
   reduced: boolean | null;
   fade: typeof FADE | undefined;
 }) {
-  const ready = stats && best != null;
+  const ready = stats && progress && best != null;
   const bands = stats?.bands ?? [];
   const book = ready
     ? album({
@@ -485,9 +500,9 @@ function Album({
         bandsDone: bands.filter((b) => b.done >= 1).map((b) => b.band),
         bandProgress: bands.find((b) => b.done < 1)?.done ?? 1,
         bestStreak: best,
-        words: stats.words,
+        words: progress.wordsPracticed,
         hablarMinutes: stats.hablarMinutes,
-        lessons: stats.lessons,
+        lessons: progress.lessonsDone,
       })
     : null;
 
@@ -598,55 +613,58 @@ const styles = StyleSheet.create({
   },
   staleText: { ...type.body, fontSize: 14, lineHeight: 19, color: colors.ink, flex: 1 },
 
-  hero: {
-    backgroundColor: pastel.lav,
-    borderRadius: radius.lg,
-    padding: 18,
-    gap: 16,
-    boxShadow: clay.trough,
-  },
-  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.card, boxShadow: clay.trough },
-  heroText: { flex: 1 },
-  name: { ...type.title, letterSpacing: -0.4, color: colors.onPastel },
-  joined: { ...type.caption, fontSize: 13, color: colors.onPastel, marginTop: 1 },
-  bandBox: { alignItems: 'flex-end' },
-  band: { ...type.title, color: colors.onPastel, fontVariant: ['tabular-nums'] },
-  bandLabel: { ...type.caption, fontSize: 13, color: colors.onPastel },
-  bandRow: { flexDirection: 'row', gap: 6 },
-  bandSeg: {
-    height: 14,
-    borderRadius: 7,
-    backgroundColor: colors.card,
-    boxShadow: clay.trough,
-    overflow: 'hidden',
-  },
-  bandFill: { flex: 1, backgroundColor: colors.primary, transformOrigin: 'left' },
-  bandName: { ...type.caption, color: colors.onPastel, marginTop: 6 },
-  place: { ...type.body, color: colors.onPastel },
-  placeStrong: { ...font.body[800] },
-
-  streak: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    boxShadow: clay.surface,
-  },
-  flat: { boxShadow: clay.flat },
-  streakIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  heroWrap: { borderRadius: radius.xl, boxShadow: clay.surface },
+  hero: { borderRadius: radius.xl, paddingHorizontal: 20, paddingVertical: 20 },
+  heroHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  heroNames: { flex: 1 },
+  email: { ...type.body, color: colors.onPastel, opacity: 0.8, marginTop: 2 },
+  initial: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: pastel.butter,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow: clay.trough,
   },
-  streakTitle: { ...type.section, fontSize: 18, color: colors.ink },
-  streakSub: { ...type.body, fontSize: 14, lineHeight: 19, color: colors.muted },
+  initialText: { ...font.display[900], fontSize: 24, color: colors.onPastel },
+  sectionCard: {
+    marginTop: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    paddingVertical: 12,
+    paddingLeft: 16,
+    paddingRight: 12,
+    boxShadow: clay.trough,
+  },
+  sectionText: { flex: 1, gap: 2 },
+  sectionEyebrow: { ...type.label, fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.muted },
+  sectionTitle: { ...font.display[800], fontSize: 18, lineHeight: 22, color: colors.ink },
+  sectionCount: { ...type.caption, color: colors.muted },
+  statsBlock: { gap: 10 },
+  stats: { flexDirection: 'row', gap: 10 },
+  stat: { flex: 1, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 10, gap: 2, boxShadow: clay.surface },
+  statBadge: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: clay.trough,
+    marginBottom: 4,
+  },
+  statGlyph: { width: 17, height: 17 },
+  statNum: { ...font.display[800], fontSize: 26, lineHeight: 30, color: colors.onPastel, fontVariant: ['tabular-nums'] },
+  statLabel: { ...font.body[800], fontSize: 12, color: colors.onPastel, opacity: 0.8 },
+  skippedNote: { ...type.caption, color: colors.muted, paddingHorizontal: 4 },
+  name: { ...type.title, fontSize: 28, letterSpacing: -0.5, color: colors.onPastel },
+  ring: { width: RING, height: RING, alignItems: 'center', justifyContent: 'center' },
+  ringText: { ...font.display[800], fontSize: 15, color: colors.onPastel, fontVariant: ['tabular-nums'] },
+
 
   card: {
     backgroundColor: colors.card,
@@ -668,17 +686,6 @@ const styles = StyleSheet.create({
   barDay: { ...type.label, color: colors.muted },
   barDayToday: { color: colors.primary },
 
-  list: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: 18,
-    paddingVertical: 4,
-    boxShadow: clay.flat,
-  },
-  row: { minHeight: 54, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  rowLine: { borderBottomWidth: 2, borderBottomColor: colors.border },
-  rowLabel: { ...type.body, color: colors.ink },
-  rowValue: { ...font.display[900], fontSize: 22, color: colors.ink, fontVariant: ['tabular-nums'] },
 
   albumHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6 },
   albumTitle: { ...type.section, fontSize: 22, color: colors.ink },

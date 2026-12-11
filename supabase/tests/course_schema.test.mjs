@@ -21,6 +21,7 @@ const ENGINE = [
   '20260918000004_form_answers.sql',
   '20260918000005_admin_words.sql',
   '20260918000006_form_positions.sql',
+  '20261211000010_skipped_forms.sql',
 ];
 const db = new PGlite();
 
@@ -307,6 +308,14 @@ await as(reviewer, async () => {
     const prof = await db.query(`select placed_through from profiles where user_id = '${placed}'`);
     assert.equal(prof.rows[0].placed_through, 1);
     ok('apply_placement: skipped lessons passed, new states spread out, existing states untouched');
+
+    // Both words sit in the skipped unit; one review takes a word off the list.
+    const before = await db.query(`select my_skipped_forms() as ids`);
+    assert.deepEqual([...before.rows[0].ids].sort(), ['dddddddd-0000-4000-8000-000000000001', 'dddddddd-0000-4000-8000-000000000002']);
+    await db.exec(`insert into review_logs (user_id, form_id, rating, mode) values ('${placed}', 'dddddddd-0000-4000-8000-000000000002', 2, 'flashcard')`);
+    const after = await db.query(`select my_skipped_forms() as ids`);
+    assert.deepEqual(after.rows[0].ids, ['dddddddd-0000-4000-8000-000000000001']);
+    ok('my_skipped_forms: words of skipped units never reviewed, until a review');
   });
   console.log('\nall learning engine checks passed');
 }

@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router, useLocalSearchParams } from 'expo-router';
+import { usePostHog } from 'posthog-react-native';
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -25,7 +26,7 @@ import {
 } from '@/lib/hablar';
 import { audioPathOf, preloadAudio } from '@/lib/audio';
 import { freeChatArt, scenarioArt } from '@/lib/hablar-art';
-import { loadCourse } from '@/lib/course';
+import { loadCourse, skipSpeakLesson } from '@/lib/course';
 import { prime } from '@/lib/hablar-audio';
 import { goBack } from '@/lib/nav';
 import { useStatusBarColor } from '@/lib/status-bar-color';
@@ -46,7 +47,7 @@ import { clay, colors, font, pastel, radius } from '@/lib/theme';
 // ---------------------------------------------------------------------------
 
 export default function HablarBrief() {
-  const params = useLocalSearchParams<{ kind?: string; topic?: string; level?: string; lesson?: string }>();
+  const params = useLocalSearchParams<{ kind?: string; topic?: string; level?: string; lesson?: string; skip?: string }>();
   const kind: HablarKind = params.kind === 'unit' ? 'unit' : params.kind === 'scenario' ? 'scenario' : 'free';
   const lessonId = kind === 'unit' ? params.lesson : undefined;
   const [unit, setUnit] = useState<{ title: string; number: number } | null>(null);
@@ -64,6 +65,26 @@ export default function HablarBrief() {
 
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // "Can't talk right now?" (as Duolingo has it): a unit's chat can be passed
+  // on, and the road moves on to the next class. Not once it is passed on
+  // already and she came back for it (?skip=0).
+  const posthog = usePostHog();
+  const canSkip = !!lessonId && params.skip !== '0';
+  const [skipping, setSkipping] = useState(false);
+  const skip = async () => {
+    if (!lessonId || skipping) return;
+    setSkipping(true);
+    setError(null);
+    const ok = await skipSpeakLesson(lessonId);
+    if (!ok) {
+      setError("Couldn't skip it. Check your connection and try again.");
+      setSkipping(false);
+      return;
+    }
+    posthog?.capture('speak_skipped', { lesson_id: lessonId, unit: unit?.number ?? null });
+    goBack('/home');
+  };
 
   // The Speaking tab's level, unless the link carried one. A unit chat starts
   // at the unit's level.
@@ -171,9 +192,23 @@ export default function HablarBrief() {
           label={starting ? (kind === 'unit' ? 'Setting the scene…' : 'Starting…') : 'Start talking'}
           onPress={() => void begin()}
           busy={starting}
-          disabled={starting}
+          disabled={starting || skipping}
           accessibilityState={{ busy: starting }}
         />
+        {canSkip ? (
+          <Pressable
+            onPress={() => void skip()}
+            disabled={starting || skipping}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Can't talk right now? Skip this chat"
+            style={({ pressed }) => [styles.skip, (starting || skipping) && { opacity: 0.5 }, { transform: [{ scale: pressed ? 0.96 : 1 }] }, webPress]}>
+            <Text style={styles.skipText}>
+              {skipping ? 'Skipping…' : "Can't talk right now? "}
+              {skipping ? null : <Text style={styles.skipAction}>Skip</Text>}
+            </Text>
+          </Pressable>
+        ) : null}
       </View>
       <AiConsentSheet
         open={askConsent}
@@ -226,4 +261,9 @@ const styles = StyleSheet.create({
 
   footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, gap: 20, maxWidth: 560, width: '100%', alignSelf: 'center' },
   error: { ...font.body[700], fontSize: 14, color: colors.dangerInk, textAlign: 'center' },
+
+  /** Quiet, under the button: there for a bus ride, never louder than talking. */
+  skip: { alignSelf: 'center', paddingVertical: 4, paddingHorizontal: 10, marginTop: -8 },
+  skipText: { ...font.body[800], fontSize: 15, color: colors.muted, textAlign: 'center' },
+  skipAction: { color: colors.primary },
 });

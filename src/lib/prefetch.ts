@@ -60,7 +60,7 @@ export function prefetchTabs(userId: string, limited: boolean) {
   void loadLexicon().catch(failed);
   // How many pages her records took last time, so the first class of this
   // launch asks for them all at once (fetch-all.ts).
-  recallPages([`form_states:${userId}`, `sentence_states:${userId}`]);
+  recallPages([`form_states:${userId}`, `sentence_states:${userId}`, `lesson_progress:${userId}`]);
   // The class she is on: found, then read ahead — unless she has opened one
   // already, which has then done all of this for itself.
   const coming = warmSentences(userId).then((next) => {

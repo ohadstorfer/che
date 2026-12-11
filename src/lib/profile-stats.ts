@@ -112,7 +112,34 @@ type CallRow = {
   paused_seconds: number | null;
 };
 
-export async function fetchProfileStats(userId: string): Promise<ProfileStats> {
+// The last numbers counted this launch, and the count under way — so the page
+// paints at once when she comes back, and a count started early (the avatar's
+// press) is the one the page waits on, not a second.
+const latest = new Map<string, ProfileStats>();
+const counting = new Map<string, Promise<ProfileStats>>();
+
+/** This launch's last numbers, without waiting: what the page's first frame shows. */
+export const profileStatsNow = (userId: string) => latest.get(userId) ?? null;
+
+/** Starts the count ahead of the page (the avatar's press); never throws. */
+export function prefetchProfileStats(userId: string) {
+  fetchProfileStats(userId).catch(() => {});
+}
+
+export function fetchProfileStats(userId: string): Promise<ProfileStats> {
+  const going = counting.get(userId);
+  if (going) return going;
+  const count = countProfileStats(userId)
+    .then((stats) => {
+      latest.set(userId, stats);
+      return stats;
+    })
+    .finally(() => counting.delete(userId));
+  counting.set(userId, count);
+  return count;
+}
+
+async function countProfileStats(userId: string): Promise<ProfileStats> {
   const days = lastDays(7);
   const [clock, rounds, calls, words, course, done] = await Promise.all([
     all<ClockRow>(() =>
@@ -184,7 +211,8 @@ export async function fetchProfileStats(userId: string): Promise<ProfileStats> {
 }
 
 /** The phone's last copy, so the page opens filled in. */
-export const peekProfileStats = (userId: string) => readSnapshot<ProfileStats>(SNAPSHOT, userId);
+export const peekProfileStats = async (userId: string) =>
+  latest.get(userId) ?? (await readSnapshot<ProfileStats>(SNAPSHOT, userId));
 
 /** v2: the shape gained place, bands and savedAt; the old copy is passed over. */
 const SNAPSHOT = 'profile-stats-2';

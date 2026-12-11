@@ -539,6 +539,17 @@ function applyPlacement(args: {
   return [{ lessons_skipped: skipped, forms_scheduled: scheduled }];
 }
 
+/** Mirrors my_skipped_forms (migration 20261211000010): her words of units up
+ *  to placed_through with no review on record. */
+function skippedForms(): string[] {
+  const through = Number(tables.profiles.find((p) => p.user_id === STUDENT)?.placed_through ?? 0);
+  const order = new Map((tables.form_entries ?? []).map((f) => [f.id as string, Number(f.unit_order)]));
+  const reviewed = new Set(tables.review_logs.filter((r) => r.user_id === STUDENT).map((r) => r.form_id as string));
+  return tables.form_states
+    .filter((st) => st.user_id === STUDENT && (order.get(st.form_id as string) ?? Infinity) <= through && !reviewed.has(st.form_id as string))
+    .map((st) => st.form_id as string);
+}
+
 // --- the client ------------------------------------------------------------
 
 export const demoClient = {
@@ -572,6 +583,15 @@ export const demoClient = {
     if (name.startsWith('feedback_')) return Promise.resolve({ data: [], error: null });
     if (name === 'apply_placement') {
       return Promise.resolve({ data: applyPlacement(args as Parameters<typeof applyPlacement>[0]), error: null });
+    }
+    if (name === 'my_skipped_forms') return Promise.resolve({ data: skippedForms(), error: null });
+    // "Can't talk right now? Skip": the chat with Pancho marked passed on.
+    if (name === 'skip_speak_lesson') {
+      const id = String(args.p_lesson_id);
+      if (!tables.lesson_progress.some((p) => p.lesson_id === id && p.user_id === STUDENT)) {
+        tables.lesson_progress.push({ user_id: STUDENT, lesson_id: id, completed_at: new Date().toISOString(), score: null, attempts: 1, passed: true, passed_by: 'skipped' });
+      }
+      return Promise.resolve({ data: null, error: null });
     }
     return Promise.resolve({ data: null, error: { message: `demo: no rpc "${name}"` } });
   },

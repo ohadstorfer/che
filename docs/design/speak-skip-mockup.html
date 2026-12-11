@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking class — "Can't talk right now?" skip</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Gabarito:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root{--oat:#F7EFE6;--surface:#FFF9F3;--line:#E6D8C8;--ink:#3A2A20;--muted:#7A6556;--rosa:#B44A60;--rosaDark:#8A3347;--peach:#FFB38A;--chip:rgba(255,255,255,.72);--pod:rgba(255,255,255,.45)}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Figtree,system-ui,sans-serif;background:#ECE3D8;color:var(--ink);padding:32px 20px 60px}
+  h1{font:800 26px Gabarito,sans-serif;text-align:center}
+  .lead{text-align:center;color:var(--muted);max-width:640px;margin:8px auto 28px;line-height:1.45}
+  .row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+  figure{display:flex;flex-direction:column;align-items:center;gap:10px}
+  figcaption{font-weight:800;font-size:14px;color:var(--muted);text-align:center;max-width:300px;line-height:1.35}
+  figcaption b{color:var(--ink)}
+  .phone{width:300px;height:620px;border-radius:40px;background:var(--oat);border:8px solid #2b211b;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .content{flex:1;padding:44px 16px 0;display:flex;flex-direction:column;gap:12px}
+  .back{width:36px;height:36px;border-radius:99px;background:var(--surface);display:grid;place-items:center;box-shadow:0 2px 0 var(--line);font-size:18px;font-weight:800}
+  .scene{background:var(--peach);border-radius:28px;padding:10px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  .stage{height:170px;align-self:stretch;display:flex;justify-content:center;align-items:flex-end;position:relative}
+  .pod{position:absolute;top:6px;width:160px;height:160px;border-radius:50%;background:var(--pod)}
+  .stage img{width:160px;height:170px;object-fit:contain;position:relative}
+  .eyebrow{font-weight:800;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;opacity:.72}
+  .title{font:800 26px/1.08 Gabarito,sans-serif;letter-spacing:-.6px;text-align:center}
+  .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+  .rule{background:var(--chip);border-radius:99px;padding:5px 9px;font-weight:800;font-size:11px}
+  .footer{padding:8px 16px 18px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .level{align-self:center;background:var(--surface);border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;box-shadow:0 2px 0 var(--line)}
+  .start{height:56px;border-radius:28px;background:linear-gradient(var(--rosa),#A2405A);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;box-shadow:0 4px 0 var(--rosaDark)}
+  .disc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+  /* NEW */
+  .skip{align-self:center;font-weight:800;font-size:14px;color:var(--muted);padding:4px 10px;border-radius:99px;outline:2px dashed transparent}
+  .skip span{color:var(--rosa)}
+  .new{outline-color:#3B9C6B;outline-offset:4px}
+  .tag{position:absolute;background:#3B9C6B;color:#fff;font-weight:800;font-size:10px;letter-spacing:.8px;padding:3px 7px;border-radius:6px;text-transform:uppercase}
+  /* road */
+  .road{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:30px}
+  .unitbar{align-self:stretch;margin:0 4px;background:var(--peach);border-radius:20px;padding:12px 14px;font-weight:800}
+  .unitbar small{display:block;font-size:11px;opacity:.7;letter-spacing:1px;text-transform:uppercase}
+  .step{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+  .done{background:var(--peach)}
+  .skipped{background:var(--surface);border:3px dashed var(--peach);position:relative}
+  .skipped::after{content:"later";position:absolute;bottom:-18px;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+  .cur{background:var(--rosa);color:#fff;box-shadow:0 5px 0 var(--rosaDark);outline:5px solid rgba(180,74,96,.18)}
+  .lock{background:#E9DFD3;color:#B5A493}
+  .toast{position:absolute;left:14px;right:14px;bottom:22px;background:var(--ink);color:#FFF9F3;border-radius:18px;padding:12px 14px;font-weight:700;font-size:13px;line-height:1.35;display:flex;gap:10px;align-items:center}
+  .toast b{color:var(--peach)}
+  .notes{max-width:760px;margin:36px auto 0;background:var(--surface);border-radius:20px;padding:20px 24px;line-height:1.5}
+  .notes h2{font:800 18px Gabarito,sans-serif;margin-bottom:8px}
+  .notes li{margin:4px 0 4px 18px}
+</style>
+</head>
+<body>
+<h1>Speaking class: "Can't talk right now? Skip"</h1>
+<p class="lead">The course's speaking step opens this screen before the call with Pancho. The skip sits under <b>Start talking</b>, small and quiet, like Duolingo's "Can't speak now". Green outline = new.</p>
+
+<div class="row">
+  <figure>
+    <div class="phone">
+      <div class="content">
+        <div class="back">‹</div>
+        <div class="scene">
+          <div class="stage"><div class="pod"></div><img src="../../assets/images/capybara/capybara-mate-figure.webp" alt=""></div>
+          <div class="eyebrow">Unit 4 · Speaking</div>
+          <div class="title">At the kiosco</div>
+          <div class="rules"><span class="rule">💬 About 8 lines</span><span class="rule">🎙 Tap to talk</span><span class="rule">💡 3 hints</span></div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="level">A2 ▾</div>
+        <div class="start"><span class="disc">🎙</span>Start talking</div>
+      </div>
+    </div>
+    <figcaption>Today</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone">
+      <div class="content">
+        <div class="back">‹</div>
+        <div class="scene">
+          <div class="stage"><div class="pod"></div><img src="../../assets/images/capybara/capybara-mate-figure.webp" alt=""></div>
+          <div class="eyebrow">Unit 4 · Speaking</div>
+          <div class="title">At the kiosco</div>
+          <div class="rules"><span class="rule">💬 About 8 lines</span><span class="rule">🎙 Tap to talk</span><span class="rule">💡 3 hints</span></div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="level">A2 ▾</div>
+        <div class="start"><span class="disc">🎙</span>Start talking</div>
+        <div class="skip new">Can't talk right now? <span>Skip</span></div>
+      </div>
+    </div>
+    <figcaption><b>New:</b> one text button under the main one. Doesn't compete with "Start talking".</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone">
+      <div class="road">
+        <div class="unitbar"><small>Section 1 · Unit 4</small>At the kiosco</div>
+        <div class="step done">★</div>
+        <div class="step skipped">📞</div>
+        <div class="step cur">▶</div>
+        <div class="step lock">🔒</div>
+      </div>
+      <div class="toast">☎️ <div>Skipped. <b>Pancho will call you later</b> — tap the phone on the road anytime.</div></div>
+    </div>
+    <figcaption><b>After Skip:</b> back to the road, the next class opens. The call stays dashed so she can come back to it.</figcaption>
+  </figure>
+</div>
+
+<div class="notes">
+  <h2>How it would work</h2>
+  <ul>
+    <li>Only on the <b>course's</b> speaking step (unit calls), not on the free Speaking tab.</li>
+    <li>Tap Skip → no confirm sheet (one tap, like Duolingo) → back to Home, the road moves on to the next class.</li>
+    <li>The skipped call doesn't block the unit, doesn't spend one of the day's chats, and doesn't break the streak.</li>
+    <li>It stays on the road with a dashed ring ("later"), tappable anytime to do the call.</li>
+    <li>PostHog event <code>speak_skipped</code> so we see how many people skip.</li>
+  </ul>
+</div>
+</body>
+</html>

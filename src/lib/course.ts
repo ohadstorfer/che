@@ -150,14 +150,29 @@ export function assemble(sections: Section[], units: Unit[], lessons: Lesson[], 
  *  waiting on her, by lesson id. */
 export async function loadLessonProgress(
   userId: string,
-): Promise<{ done: Set<string>; checkAttempts: Map<string, number> }> {
-  const data = await all<{ lesson_id: string; passed?: boolean | null; attempts?: number }>(() =>
-    supabase.from('lesson_progress').select('lesson_id, passed, attempts').eq('user_id', userId).order('lesson_id'),
+): Promise<{ done: Set<string>; checkAttempts: Map<string, number>; skipped: Set<string> }> {
+  const data = await all<{ lesson_id: string; passed?: boolean | null; attempts?: number; passed_by?: string | null }>(() =>
+    supabase.from('lesson_progress').select('lesson_id, passed, attempts, passed_by').eq('user_id', userId).order('lesson_id'),
+    // Thousands of rows a few months in: remembered, so every page goes at once
+    // instead of the first alone and then the rest (fetch-all.ts).
+    { remember: `lesson_progress:${userId}`, label: 'progress' },
   );
   return {
     done: new Set(data.filter((r) => r.passed !== false).map((r) => r.lesson_id)),
     checkAttempts: new Map(data.filter((r) => r.passed === false).map((r) => [r.lesson_id, r.attempts ?? 1])),
+    // Chats with Pancho she passed on ("Can't talk right now?"): the road moved
+    // on, the step waits for her, marked "Later".
+    skipped: new Set(data.filter((r) => r.passed_by === 'skipped').map((r) => r.lesson_id)),
   };
+}
+
+/** "Can't talk right now?": a unit's chat with Pancho passed on. The road
+ *  moves on past it, the day's streak isn't credited (no lesson was had), and
+ *  the chat stays open for later (skip_speak_lesson). */
+export async function skipSpeakLesson(lessonId: string): Promise<boolean> {
+  const { error } = await supabase.rpc('skip_speak_lesson', { p_lesson_id: lessonId });
+  if (error) console.warn('skip_speak_lesson failed', error);
+  return !error;
 }
 
 /** Lesson ids she has finished (see loadLessonProgress). */

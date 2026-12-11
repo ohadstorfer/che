@@ -70,7 +70,7 @@ function Account() {
   const [error, setError] = useState<string | null>(null);
   // Testers' unread messages, shown on the staff Feedback inbox row.
   const [unread, setUnread] = useState(0);
-  // Her own chat with the team (from day 2, or a tester): "Talk to the team".
+  // Her own chat with the team (from day 2, or a tester): "Send feedback".
   const feedback = useFeedbackAccess();
   useFocusEffect(
     useCallback(() => {
@@ -179,9 +179,9 @@ function Account() {
             <>
               <View style={styles.divider} />
               <Row
-                icon="chatbubble-ellipses-outline"
-                tone="butter"
-                label="Talk to the team"
+                icon="chatbubbles-outline"
+                tone="sky"
+                label="Send feedback"
                 detail={feedback.unread > 0 ? `${feedback.unread} new` : undefined}
                 onPress={() => openFeedback()}
               />

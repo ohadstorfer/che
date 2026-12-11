@@ -79,6 +79,8 @@ interface HomeData {
   weekDone: string[];
   /** Unit checks tried and not yet passed, by lesson id: attempts so far. */
   checkAttempts: Map<string, number>;
+  /** Chats with Pancho she passed on ("Can't talk right now?"), by lesson id. */
+  skipped: ReadonlySet<string>;
   /** Drawn from the phone's copy; the real load hasn't landed yet. */
   cached?: boolean;
 }
@@ -89,6 +91,8 @@ interface HomeSnapshot {
   /** Lessons finished — kept as ids, so the copy still fits a course that changed. */
   done: string[];
   checkAttempts: [string, number][];
+  /** Left out by a copy kept before skipping existed. */
+  skipped?: string[];
   streak: Streak | null;
   known: number;
   weekDone: string[];
@@ -501,7 +505,7 @@ function SectionEnd({
       <Text style={styles.sectionEyebrow}>UP NEXT · SECTION {section.ordinal}</Text>
       <Text style={styles.sectionEndTitle}>{section.title_en}</Text>
       <Text style={styles.sectionEndText}>
-        {section.cefr} · {units.length} units
+        {units.length} units
         {onOpen ? '' : ' · opens when you finish this section'}
       </Text>
       {onOpen ? (
@@ -822,7 +826,7 @@ function CoursePreview() {
         pill={{
           label: `Course · Section ${section.ordinal}`,
           onPress: NOOP,
-          accessibilityLabel: `Section ${section.ordinal}: ${section.title_en}, level ${section.cefr}`,
+          accessibilityLabel: `Section ${section.ordinal}: ${section.title_en}`,
         }}
         status={PREVIEW_STREAK}
         weekDone={previewWeek()}
@@ -967,6 +971,7 @@ function Home() {
       known: snap.known,
       weekDone: snap.weekDone,
       checkAttempts: new Map(snap.checkAttempts),
+      skipped: new Set(snap.skipped ?? []),
       cached,
     });
   }, []);
@@ -975,7 +980,7 @@ function Home() {
   // nothing must not reload the path.
   const load = useCallback(async () => {
     if (!userId) return;
-    const [course, { done, checkAttempts }, counts, streakWeek] = await Promise.all([
+    const [course, { done, checkAttempts, skipped }, counts, streakWeek] = await Promise.all([
       loadCourse(),
       loadLessonProgress(userId),
       getPracticeCounts(userId),
@@ -986,6 +991,7 @@ function Home() {
     const snap: HomeSnapshot = {
       done: [...done],
       checkAttempts: [...checkAttempts],
+      skipped: [...skipped],
       streak: streakWeek.streak,
       known: counts.known,
       weekDone: streakWeek.weekDone,
@@ -1447,7 +1453,7 @@ function Home() {
             ? {
                 label: `Course · Section ${viewed.section.ordinal}`,
                 onPress: () => router.push('/sections'),
-                accessibilityLabel: `Section ${viewed.section.ordinal}: ${viewed.section.title_en}, level ${viewed.section.cefr}`,
+                accessibilityLabel: `Section ${viewed.section.ordinal}: ${viewed.section.title_en}`,
                 accessibilityHint: 'Shows every section of the course',
               }
             : null
@@ -1599,7 +1605,23 @@ function Home() {
         onClose={() => setGuide(null)}
         jump={guideJump}
       />
-      {redoLesson?.kind === 'speak' ? (
+      {redoLesson?.kind === 'speak' && doneChat === null && data?.skipped.has(redoLesson.id) ? (
+        // A chat she passed on ("Can't talk right now?"): still hers to have.
+        <RedoCard
+          at={redo?.at ?? null}
+          eyebrow="SKIPPED · AI CHAT"
+          title={redoLesson.unit.title_en}
+          unit="You skipped this call. Pancho's still up for it, whenever you can talk."
+          art={tomasArt}
+          action="Call Pancho now"
+          onClose={() => setRedo(null)}
+          onRedo={() => {
+            setRedo(null);
+            if (limited && redoLesson.unitIndex >= freeUnits) paywall('lesson');
+            else router.push(`/hablar-brief?kind=unit&lesson=${redoLesson.id}&skip=0`);
+          }}
+        />
+      ) : redoLesson?.kind === 'speak' ? (
         // Shown once the chat is read, so the card opens whole rather than changing under her.
         <RedoCard
           at={doneChat !== undefined ? (redo?.at ?? null) : null}

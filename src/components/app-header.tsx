@@ -22,6 +22,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/lib/auth";
+import { prefetchProfileStats } from "@/lib/profile-stats";
 import { useFeedbackAccess } from "@/lib/feedback";
 import { localDateStr, WEEKDAY_INITIALS, weekDates } from "@/lib/dates";
 import { streakStatus, type StreakStatus } from "@/lib/streak";
@@ -401,6 +402,10 @@ export function AppHeader({
           )}
           {/* The avatar is the way into her profile; its gear leads on to the account. */}
           <Pressable
+            // The count starts on touch, so the page opens with it under way.
+            onPressIn={() => {
+              if (session?.user.id) prefetchProfileStats(session.user.id);
+            }}
             onPress={() => router.push("/profile")}
             accessibilityRole="button"
             accessibilityLabel={

@@ -23,6 +23,7 @@ import { useAuth } from '@/lib/auth';
 import { CONCEPT_LABELS, type ConceptScore, conceptScores, weakestConcept } from '@/lib/concepts';
 import { all } from '@/lib/fetch-all';
 import { goBack } from '@/lib/nav';
+import { loadSkippedForms } from '@/lib/progress';
 import { loadLexicon } from '@/lib/session';
 import { useStatusBarColor } from '@/lib/status-bar-color';
 import { supabase } from '@/lib/supabase';
@@ -45,14 +46,20 @@ const webPress =
 // then a round of her weakest words (practice.tsx, ?mode=words); then the
 // words themselves, each with a dot for how settled it is, and the sentences
 // she has been shown.
+//
+// Words of units a level test skipped (progress.ts) are hers to review but not
+// yet practiced: they stay out of the count and the bar, wait under their own
+// chip, and join the rest at their first review.
 // ---------------------------------------------------------------------------
 
 type Tone = 'new' | 'growing' | 'strong';
-type Filter = 'all' | Tone | 'sentences';
+type Filter = 'all' | Tone | 'skipped' | 'sentences';
 
 interface WordRow {
   form: Form;
   state: FormState;
+  /** From a skipped unit, never practiced yet. */
+  skipped: boolean;
 }
 
 interface SentenceRow {
@@ -70,6 +77,7 @@ interface Row {
   note?: string | null;
   audio: string | null;
   tone?: Tone;
+  skipped?: boolean;
 }
 
 /** How settled a word is, in three steps a glance can read. */
@@ -106,11 +114,12 @@ export default function MyWords() {
         // Paged (all): her states are past PostgREST's 1,000 rows; the lexicon is shared.
         all<FormState>(() => supabase.from('form_states').select('*').eq('user_id', profile.id).order('form_id')),
         loadLexicon(),
-      ]).then(([states, forms]) => {
+        loadSkippedForms(),
+      ]).then(([states, forms, skipped]) => {
         const formById = new Map(((forms ?? []) as Form[]).map((f) => [f.id, f]));
         const rows = ((states ?? []) as FormState[]).flatMap((state) => {
           const form = formById.get(state.form_id);
-          return form ? [{ form, state }] : [];
+          return form ? [{ form, state, skipped: skipped.has(state.form_id) }] : [];
         });
         // In the order the course taught them — the newest words at the top.
         rows.sort(
@@ -157,8 +166,12 @@ export default function MyWords() {
 
   const counts = useMemo(() => {
     const c: Record<Tone, number> = { new: 0, growing: 0, strong: 0 };
-    for (const w of words ?? []) c[toneOf(w.state)]++;
-    return c;
+    let skipped = 0;
+    for (const w of words ?? []) {
+      if (w.skipped) skipped++;
+      else c[toneOf(w.state)]++;
+    }
+    return { ...c, skipped };
   }, [words]);
 
   const onSentences = filter === 'sentences';
@@ -171,9 +184,9 @@ export default function MyWords() {
         .filter((s) => !q || s.es.toLocaleLowerCase('es').includes(q) || s.en.toLowerCase().includes(q))
         .map((s) => ({ key: s.id, es: s.es, en: s.en, audio: s.audio_path }));
     }
-    return (words ?? []).flatMap(({ form, state }) => {
+    return (words ?? []).flatMap(({ form, state, skipped }) => {
       const tone = toneOf(state);
-      if (filter !== 'all' && filter !== tone) return [];
+      if (filter === 'skipped' ? !skipped : filter !== 'all' && (skipped || filter !== tone)) return [];
       if (
         q &&
         !form.form.toLocaleLowerCase('es').includes(q) &&
@@ -182,14 +195,17 @@ export default function MyWords() {
         !(form.gloss_note_en?.toLowerCase().includes(q) ?? false)
       )
         return [];
-      return [{ key: form.id, es: form.form, en: form.gloss_en, note: form.gloss_note_en, audio: form.audio_path, tone }];
+      return [{ key: form.id, es: form.form, en: form.gloss_en, note: form.gloss_note_en, audio: form.audio_path, tone, skipped }];
     });
   }, [onSentences, sentences, words, filter, q]);
 
   const total = words?.length ?? 0;
+  /** What the big number says: the words she has practiced, not the ones a test skipped. */
+  const practiced = total - counts.skipped;
   const chips: { id: Filter; label: string; count: number | null }[] = [
     { id: 'all', label: 'All', count: words ? total : null },
     ...TONES.map((t) => ({ id: t.tone as Filter, label: t.label, count: words ? counts[t.tone] : null })),
+    ...(counts.skipped > 0 ? [{ id: 'skipped' as Filter, label: 'Skipped', count: counts.skipped }] : []),
     { id: 'sentences', label: 'Sentences', count: sentences ? sentences.length : null },
   ];
 
@@ -211,8 +227,12 @@ export default function MyWords() {
       <View style={styles.stats}>
         <LinearGradient colors={pastelGrad.sage} style={[StyleSheet.absoluteFill, styles.statsFace]} pointerEvents="none" />
         <View style={styles.statsTop}>
-          <Text style={styles.statsCount}>{words ? total : '–'}</Text>
-          <Text style={styles.statsLabel}>{total === 1 ? 'word from the course' : 'words from the course'}</Text>
+          <Text style={styles.statsCount}>{words ? practiced.toLocaleString('en') : '–'}</Text>
+          <Text style={styles.statsLabel}>
+            {counts.skipped > 0
+              ? practiced === 1 ? "word you've practiced" : "words you've practiced"
+              : total === 1 ? 'word from the course' : 'words from the course'}
+          </Text>
         </View>
         <View style={styles.statsPanel}>
         <View style={styles.bar}>
@@ -234,6 +254,18 @@ export default function MyWords() {
           ))}
         </View>
         </View>
+        {counts.skipped > 0 ? (
+          <Pressable
+            onPress={() => setFilter('skipped')}
+            accessibilityRole="button"
+            accessibilityLabel={`${counts.skipped} words from units you skipped. They come up in review and count once you've practiced them. Show them`}
+            style={({ pressed }) => [styles.skipped, { transform: [{ scale: pressed ? 0.98 : 1 }] }, webPress]}>
+            <Text style={styles.skippedCount}>+{counts.skipped.toLocaleString('en')}</Text>
+            <Text style={styles.skippedText}>
+              from units you skipped. They come up in review, and count once you've practiced them.
+            </Text>
+          </Pressable>
+        ) : null}
         <PracticeButton count={words?.length ?? null} />
       </View>
 
@@ -335,7 +367,10 @@ export default function MyWords() {
               ) : (
                 <Text style={styles.es}>{item.es}</Text>
               )}
-              <Text style={styles.en}>{item.en}</Text>
+              <Text style={styles.en}>
+                {item.en}
+                {item.skipped ? <Text style={styles.skippedTag}>{'  ·  skipped'}</Text> : null}
+              </Text>
               {item.note ? <Text style={styles.enNote}>{item.note}</Text> : null}
             </View>
             {item.audio ? <PlayButton path={item.audio} label={item.es} /> : null}
@@ -475,6 +510,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.trough,
   },
   legend: { flexDirection: 'row', gap: 8 },
+  skipped: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: colors.ink,
+    backgroundColor: colors.chip,
+  },
+  skippedCount: { ...font.display[900], fontSize: 20, color: colors.onPastel, fontVariant: ['tabular-nums'] },
+  skippedText: { ...font.body[700], fontSize: 12.5, lineHeight: 16, color: colors.onPastel, flex: 1 },
+  skippedTag: { ...font.body[700], fontSize: 12, color: colors.faint },
   legendCount: { ...font.body[800], fontSize: 18, color: colors.ink, fontVariant: ['tabular-nums'] },
   legendLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendLabel: { ...font.body[600], fontSize: 13, color: colors.inkOnWash },
